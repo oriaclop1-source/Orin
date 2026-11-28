@@ -2,8 +2,14 @@
   Winter collection popup: 10% off tracksuits with code WINTER10.
   Shows once every 3 days per visitor, after a short delay.
 {%- endcomment -%}
+{%- comment -%} Until the Black Friday discount ends, the popup advertises it instead of WINTER10. {%- endcomment -%}
+{%- assign bf_end = 1796162399 -%}
+{%- assign bf_now = 'now' | date: '%s' | plus: 0 -%}
+{%- assign bf_active = false -%}
+{%- if bf_now < bf_end -%}{%- assign bf_active = true -%}{%- endif -%}
 {%- unless request.path contains '/checkout' or template.name == 'cart' -%}
-<div class="bw-pop" id="BallersWinterPopup" role="dialog" aria-modal="true" aria-labelledby="BallersWinterTitle" hidden>
+<div class="bw-pop{% if bf_active %} is-bf{% endif %}" id="BallersWinterPopup" role="dialog" aria-modal="true" aria-labelledby="BallersWinterTitle"
+     data-count-key="{% if bf_active %}ballersBfPopupCount{% else %}ballersWinterPopupCount{% endif %}"{% if bf_active %} data-end="{{ bf_end }}"{% endif %} hidden>
   <div class="bw-pop__backdrop" data-bw-close></div>
   <div class="bw-pop__card" dir="rtl">
     <button type="button" class="bw-pop__x" aria-label="סגירה" data-bw-close>&times;</button>
@@ -11,13 +17,26 @@
     <div class="bw-pop__media">
       <img src="{{ 'winter-tracksuit-popup.jpg' | file_img_url: '720x' }}"
            alt="חליפת אימון לחורף" width="720" height="756" loading="lazy">
-      <span class="bw-pop__badge">‎-10%</span>
+      <span class="bw-pop__badge">{% if bf_active %}‎-15%{% else %}‎-10%{% endif %}</span>
       <span class="bw-pop__snow" aria-hidden="true">
         <i>❄</i><i>❄</i><i>❄</i><i>❄</i><i>❄</i><i>❄</i>
       </span>
     </div>
 
     <div class="bw-pop__body">
+      {%- if bf_active -%}
+      <p class="bw-pop__eyebrow">BLACK FRIDAY 🖤</p>
+      <h2 class="bw-pop__title" id="BallersWinterTitle">15% הנחה על כל האתר</h2>
+      <p class="bw-pop__text">בלי קוד: ההנחה יורדת אוטומטית בעגלה. רק עד יום שני ב-23:59.</p>
+
+      <div class="bw-pop__code bw-pop__timer" aria-label="זמן שנותר למבצע">
+        <span class="bw-pop__code-label">נגמר בעוד</span>
+        <span class="bw-pop__code-value" dir="ltr" data-bw-timer>--:--:--</span>
+      </div>
+
+      <a class="bw-pop__cta" href="{{ routes.all_products_collection_url }}">לכל המוצרים ←</a>
+      <p class="bw-pop__fine">לא מצטבר עם מבצעים וקודים אחרים. משלוח חינם מעל 300 ₪.</p>
+      {%- else -%}
       <p class="bw-pop__eyebrow">קולקציית החורף ❄️</p>
       <h2 class="bw-pop__title" id="BallersWinterTitle">החורף הגיע. מתלבשים כמו מקצוענים.</h2>
       <p class="bw-pop__text">‏10% הנחה על כל חליפות האימון של הקבוצות הגדולות.</p>
@@ -30,6 +49,7 @@
 
       <a class="bw-pop__cta" href="{{ routes.collections_url }}/winter">לקולקציית החורף ←</a>
       <p class="bw-pop__fine">מזינים את הקוד בעמוד התשלום. בתוקף לחליפות האימון בלבד.</p>
+      {%- endif -%}
     </div>
   </div>
 </div>
@@ -71,6 +91,12 @@
     text-decoration:none;font-weight:900;font-size:17px;box-shadow:0 10px 24px rgba(9,105,216,.45)}
   .bw-pop__cta:hover{filter:brightness(1.08)}
   .bw-pop__fine{margin:10px 0 0;font-size:11px;color:#8ea6cf}
+  .bw-pop__timer{box-sizing:border-box;cursor:default;justify-content:center;gap:14px}
+  .bw-pop__timer .bw-pop__code-value{letter-spacing:1px}
+  .bw-pop.is-bf .bw-pop__card{background:linear-gradient(180deg,#141414 0%,#050505 60%,#000 100%);box-shadow:0 24px 60px rgba(0,0,0,.7),0 0 0 1px rgba(9,105,216,.5) inset}
+  .bw-pop.is-bf .bw-pop__media::after{background:linear-gradient(180deg,rgba(0,0,0,0) 0%,#141414 100%)}
+  .bw-pop.is-bf .bw-pop__eyebrow{color:#fff;letter-spacing:2px;direction:ltr}
+  .bw-pop.is-bf .bw-pop__snow{display:none}
   @keyframes bwFade{from{opacity:0}to{opacity:1}}
   @keyframes bwUp{from{opacity:0;transform:translateY(24px) scale(.96)}to{opacity:1;transform:none}}
   @keyframes bwSnow{0%{transform:translateY(0) rotate(0)}100%{transform:translateY(460px) rotate(200deg);opacity:0}}
@@ -80,13 +106,26 @@
 <script>
   (function () {
     // Shows once per visit, on the visitor's first MAX_SHOWS visits.
-    var COUNT_KEY = 'ballersWinterPopupCount';
-    var VISIT_KEY = 'ballersWinterPopupThisVisit';
     var MAX_SHOWS = 3;
     var DELAY_MS = 2000;
     var pop = document.getElementById('BallersWinterPopup');
     if (!pop || /[?&]bw_popup=off/.test(location.search)) return;
     var force = /[?&]bw_popup=1/.test(location.search);
+    // The Black Friday version counts its own shows, so it reaches people who already saw the winter one.
+    var COUNT_KEY = pop.getAttribute('data-count-key') || 'ballersWinterPopupCount';
+    var VISIT_KEY = COUNT_KEY + 'ThisVisit';
+    var saleEnd = parseInt(pop.getAttribute('data-end') || '0', 10) * 1000;
+    if (saleEnd && Date.now() >= saleEnd) return;
+
+    var timer = pop.querySelector('[data-bw-timer]');
+    function pad(n) { return n < 10 ? '0' + n : String(n); }
+    function tick() {
+      var left = Math.floor((saleEnd - Date.now()) / 1000);
+      if (left <= 0) { timer.textContent = '00:00:00'; return; }
+      timer.textContent = pad(Math.floor(left / 3600)) + ':' + pad(Math.floor(left % 3600 / 60)) + ':' + pad(left % 60);
+      setTimeout(tick, 1000);
+    }
+    if (timer && saleEnd) tick();
 
     function shownCount() {
       try { return parseInt(localStorage.getItem(COUNT_KEY) || '0', 10) || 0; } catch (e) { return 0; }
