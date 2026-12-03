@@ -1,8 +1,8 @@
 {%- comment -%}
-  Winter collection popup: 10% off tracksuits with code WINTER10.
+  Winter collection popup: tracksuits on sale (199 instead of 250), no code needed.
   Shows once every 3 days per visitor, after a short delay.
 {%- endcomment -%}
-{%- comment -%} Until the Black Friday discount ends, the popup advertises it instead of WINTER10. {%- endcomment -%}
+{%- comment -%} Until the Black Friday discount ends, the popup advertises it instead of the winter sale. {%- endcomment -%}
 {%- assign bf_end = 1796162399 -%}
 {%- assign bf_now = 'now' | date: '%s' | plus: 0 -%}
 {%- assign bf_active = false -%}
@@ -17,7 +17,7 @@
     <div class="bw-pop__media">
       <img src="{{ 'winter-tracksuit-popup.jpg' | file_img_url: '720x' }}"
            alt="חליפת אימון לחורף" width="720" height="756" loading="lazy">
-      <span class="bw-pop__badge">{% if bf_active %}‎-15%{% else %}‎-10%{% endif %}</span>
+      <span class="bw-pop__badge">{% if bf_active %}‎-15%{% else %}SALE{% endif %}</span>
       <span class="bw-pop__snow" aria-hidden="true">
         <i>❄</i><i>❄</i><i>❄</i><i>❄</i><i>❄</i><i>❄</i>
       </span>
@@ -39,16 +39,15 @@
       {%- else -%}
       <p class="bw-pop__eyebrow">קולקציית החורף ❄️</p>
       <h2 class="bw-pop__title" id="BallersWinterTitle">החורף הגיע. מתלבשים כמו מקצוענים.</h2>
-      <p class="bw-pop__text">‏10% הנחה על כל חליפות האימון של הקבוצות הגדולות.</p>
+      <p class="bw-pop__text">כל חליפות החורף במבצע, בלי קוד.</p>
 
-      <button type="button" class="bw-pop__code" data-bw-copy="WINTER10" aria-label="העתקת הקוד WINTER10">
-        <span class="bw-pop__code-label">קוד הנחה</span>
-        <span class="bw-pop__code-value">WINTER10</span>
-        <span class="bw-pop__code-copy" data-bw-copy-label>העתקה</span>
-      </button>
+      <div class="bw-pop__code bw-pop__timer" aria-label="מחיר מבצע">
+        <span class="bw-pop__code-label">מחיר חורף</span>
+        <span class="bw-pop__code-value" dir="rtl">199 ₪ <del style="font-size:15px;opacity:.6;font-weight:700">250 ₪</del></span>
+      </div>
 
       <a class="bw-pop__cta" href="{{ routes.collections_url }}/winter">לקולקציית החורף ←</a>
-      <p class="bw-pop__fine">מזינים את הקוד בעמוד התשלום. בתוקף לחליפות האימון בלבד.</p>
+      <p class="bw-pop__fine">המחיר כבר מעודכן באתר. משלוח חינם מעל 300 ₪.</p>
       {%- endif -%}
     </div>
   </div>

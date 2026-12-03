@@ -1,0 +1,33 @@
+{% comment %}
+  Product card used in the home page rows.
+  Params: p (product)
+  Shows a SALE badge and the crossed-out price when the product has a compare-at price.
+{% endcomment %}
+{%- assign pj_on_sale = false -%}
+{%- if p.compare_at_price > p.price -%}{%- assign pj_on_sale = true -%}{%- endif -%}
+<article class="ballers-product-card">
+  <a href="{{ p.url }}" class="ballers-image-box" tabindex="-1" aria-hidden="true" style="position:relative">
+    {% if p.featured_image %}
+      <img src="{{ p.featured_image | image_url: width: 800 }}" alt="" loading="lazy">
+    {% else %}
+      <div class="ballers-image-placeholder">אין תמונה</div>
+    {% endif %}
+    {%- if pj_on_sale -%}
+      <span style="position:absolute;top:10px;right:10px;z-index:2;padding:5px 11px;border-radius:999px;background:#e11d48;color:#fff;font-size:12px;font-weight:900;letter-spacing:1px;line-height:1;direction:ltr;box-shadow:0 4px 12px rgba(225,29,72,.45)">SALE</span>
+    {%- endif -%}
+  </a>
+  <div class="ballers-card-info">
+    <h3><a href="{{ p.url }}">{{ p.title }}</a></h3>
+    <p>
+      {% if p.price_varies %}
+        החל מ- {{ p.price_min | money_without_currency }} ₪
+      {% else %}
+        {{ p.price | money_without_currency }} ₪
+      {% endif %}
+      {%- if pj_on_sale %}
+        <del style="opacity:.6;font-size:.85em;margin-inline-start:6px">{{ p.compare_at_price | money_without_currency }} ₪</del>
+      {%- endif %}
+    </p>
+    <a href="{{ p.url }}" class="ballers-buy-btn" aria-label="לצפייה במוצר: {{ p.title | escape }}">לצפייה במוצר</a>
+  </div>
+</article>
