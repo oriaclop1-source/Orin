@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>מוסך הצפון — טיפולים, בלמים, טסט ומיזוג</title>
+<meta name="description" content="קונספט לדוגמה: אתר למוסך. מחירים שקופים, הכנה לטסט, תיאום בוואטסאפ.">
+<meta property="og:title" content="מוסך הצפון — קונספט לדוגמה">
+<meta property="og:image" content="../../assets/img/garage-wall.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Rubik:wght@500;800;900&family=Assistant:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#ecebe6;--tx:#121212;--mu:#5f5f5a;--y:#f2c230;--ln:#121212}
+*{box-sizing:border-box;margin:0}
+body{background:var(--bg);color:var(--tx);font:400 17px/1.6 Assistant,sans-serif}
+a{color:inherit;text-decoration:none}
+:focus-visible{outline:3px solid var(--tx);outline-offset:2px}
+.w{max-width:1240px;margin-inline:auto;padding-inline:20px}
+h1,h2,h3,.r{font-family:Rubik,sans-serif}
+.bar{background:var(--tx);color:var(--bg);font-size:14px}
+.bar .w{display:flex;justify-content:space-between;gap:16px;min-height:40px;align-items:center}
+.bar b{color:var(--y)}
+nav{border-bottom:2px solid var(--ln)}
+nav .w{display:flex;align-items:center;justify-content:space-between;height:76px}
+.logo{display:flex;align-items:center;gap:10px;font:900 24px Rubik}
+.logo i{width:30px;height:30px;background:var(--y);border:2px solid var(--tx);display:block;transform:rotate(45deg)}
+.call{background:var(--y);border:2px solid var(--tx);padding:12px 20px;font:800 16px Rubik;box-shadow:4px 4px 0 var(--tx);transition:.15s}
+.call:hover{transform:translate(2px,2px);box-shadow:2px 2px 0 var(--tx)}
+.hero{display:grid;border-bottom:2px solid var(--ln)}
+@media(min-width:960px){.hero{grid-template-columns:1.1fr 1fr}}
+.hero .t{padding:56px 20px 50px;display:flex;flex-direction:column;justify-content:space-between;gap:40px}
+@media(min-width:960px){.hero .t{padding:80px 56px 56px;border-inline-end:2px solid var(--ln)}}
+.hero h1{font-size:clamp(52px,8.4vw,112px);font-weight:900;line-height:.92;letter-spacing:-.02em}
+.hero h1 mark{background:var(--y);padding:0 .08em;box-decoration-break:clone;-webkit-box-decoration-break:clone}
+.hero p{font-size:20px;max-width:32ch;color:var(--mu)}
+.hero .acts{display:flex;gap:14px;flex-wrap:wrap;align-items:center}
+.hero .acts a.u{font-weight:600;border-bottom:2px solid var(--tx)}
+.hero .ph{min-height:320px;position:relative}
+.hero .ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.hero .ph .st{position:absolute;bottom:20px;inset-inline-start:20px;background:var(--bg);border:2px solid var(--tx);padding:14px 18px;font:800 15px Rubik}
+.hero .ph .st span{display:block;font:400 13px Assistant;color:var(--mu)}
+.tick{display:flex;overflow:hidden;border-bottom:2px solid var(--ln);background:var(--y)}
+.tick div{display:flex;gap:48px;padding:16px 24px;white-space:nowrap;font:800 18px Rubik}
+section{padding:96px 0}
+.hd{display:flex;justify-content:space-between;align-items:end;gap:20px;flex-wrap:wrap;margin-bottom:40px}
+.hd h2{font-size:clamp(40px,6vw,72px);font-weight:900;line-height:.95;letter-spacing:-.02em}
+.hd p{max-width:36ch;color:var(--mu)}
+table{width:100%;border-collapse:collapse;border-top:2px solid var(--ln)}
+td{padding:22px 8px;border-bottom:1px solid #c9c8c1;vertical-align:top}
+td:first-child{font:500 13px Rubik;color:var(--mu);width:56px;padding-top:28px}
+td b{font:800 22px Rubik;display:block}
+td small{color:var(--mu);font-size:15px}
+td.p{text-align:end;font:800 22px Rubik;white-space:nowrap}
+td.p small{display:block;font:400 13px Assistant}
+tr:hover td{background:#e3e2dc}
+.split{display:grid;gap:2px;background:var(--tx);border-block:2px solid var(--ln)}
+@media(min-width:960px){.split{grid-template-columns:1fr 1fr 1fr}}
+.split > div{background:var(--bg);padding:40px 28px}
+.split .n{font:900 64px Rubik;color:transparent;-webkit-text-stroke:2px var(--tx);line-height:1}
+.split h3{font-size:24px;margin:16px 0 8px}
+.split p{color:var(--mu)}
+.photo2{display:grid;gap:14px;margin-top:56px}
+@media(min-width:760px){.photo2{grid-template-columns:1.4fr 1fr}}
+.photo2 img{width:100%;height:100%;aspect-ratio:4/3;object-fit:cover;border:2px solid var(--tx)}
+.cta{background:var(--tx);color:var(--bg)}
+.cta .w{display:grid;gap:30px}
+@media(min-width:960px){.cta .w{grid-template-columns:1.4fr 1fr;align-items:end}}
+.cta h2{font-size:clamp(44px,7vw,92px);font-weight:900;line-height:.92;letter-spacing:-.02em}
+.cta h2 span{color:var(--y)}
+.cta dl{display:grid;grid-template-columns:auto 1fr;gap:8px 22px}
+.cta dt{color:#9a9a93}
+.cta .call{display:inline-block;margin-top:24px;color:var(--tx);box-shadow:4px 4px 0 var(--y);border-color:var(--y)}
+footer{background:var(--tx);color:#8b8b85;font-size:13px;border-top:1px solid #333}
+footer .w{display:flex;justify-content:space-between;padding-block:22px;flex-wrap:wrap;gap:8px}
+.demo{position:fixed;bottom:14px;inset-inline-end:14px;background:var(--y);border:2px solid var(--tx);font:800 12px Rubik;padding:5px 10px;z-index:20}
+</style>
+</head>
+<body>
+<div class="bar"><div class="w"><span>פתוח היום <b>07:30–17:00</b></span><span>[כתובת המוסך]</span></div></div>
+<nav><div class="w"><a class="logo" href="#"><i></i>מוסך הצפון</a><a class="call" href="#contact">תיאום טיפול</a></div></nav>
+
+<header class="hero">
+  <div class="t">
+    <h1>אומרים לך את המחיר <mark>לפני</mark> שפותחים את מכסה המנוע.</h1>
+    <div>
+      <p>טיפולים, בלמים, מיזוג והכנה לטסט לכל סוגי הרכב הפרטי. הצעת מחיר בוואטסאפ, ושום עבודה לא מתחילה בלי אישור שלך.</p>
+      <div class="acts" style="margin-top:28px"><a class="call" href="#contact">שליחת פרטי רכב</a><a class="u" href="#prices">למחירון ←</a></div>
+    </div>
+  </div>
+  <div class="ph">
+    <img src="../../assets/img/garage-wall.jpg" alt="קיר כלים מסודר במוסך" width="1800" height="1200">
+    <div class="st">רכב מוכן באותו יום<span>בטיפול תקופתי שמתואם מראש</span></div>
+  </div>
+</header>
+
+<div class="tick" aria-hidden="true"><div><span>טיפול 10,000</span><span>◆</span><span>בלמים</span><span>◆</span><span>מיזוג אוויר</span><span>◆</span><span>הכנה לטסט</span><span>◆</span><span>מצברים</span><span>◆</span><span>דיאגנוסטיקה ממוחשבת</span><span>◆</span><span>טיפול 10,000</span><span>◆</span><span>בלמים</span></div></div>
+
+<section id="prices"><div class="w">
+  <div class="hd"><h2>מחירון.<br>בלי הפתעות.</h2><p>מחירים לרכב פרטי עד 2,000 סמ״ק, כולל עבודה. חלקים לפי הצעה, תמיד לפני שמתחילים.</p></div>
+  <table>
+    <tr><td>01</td><td><b>טיפול תקופתי</b><small>שמן, פילטרים, בדיקת 30 נקודות</small></td><td class="p">מ־₪390<small>כולל שמן</small></td></tr>
+    <tr><td>02</td><td><b>החלפת רפידות בלם</b><small>צירים קדמיים, כולל בדיקת דיסקים</small></td><td class="p">מ־₪350<small>זוג</small></td></tr>
+    <tr><td>03</td><td><b>הכנה לטסט</b><small>בדיקה מלאה ותיקון ליקויים לפני המבחן</small></td><td class="p">₪180<small>בדיקה</small></td></tr>
+    <tr><td>04</td><td><b>מילוי גז מזגן</b><small>כולל בדיקת דליפות</small></td><td class="p">₪290</td></tr>
+    <tr><td>05</td><td><b>דיאגנוסטיקה ממוחשבת</b><small>נורת מנוע, קריאת תקלות</small></td><td class="p">₪150<small>מתקזז מהתיקון</small></td></tr>
+  </table>
+</div></section>
+
+<div class="split">
+  <div><span class="n">1</span><h3>שולחים תמונה</h3><p>של הרישיון או של התקלה, בוואטסאפ.</p></div>
+  <div><span class="n">2</span><h3>מקבלים מחיר</h3><p>הצעה כתובה, עם חלקים ועבודה בנפרד.</p></div>
+  <div><span class="n">3</span><h3>מאשרים, מגיעים</h3><p>מקבלים הודעה כשהרכב מוכן לאיסוף.</p></div>
+</div>
+
+<section><div class="w">
+  <div class="hd"><h2>מכונאים, לא מוכרים.</h2><p>אנחנו לא מרוויחים מלמכור לך חלקים שאתה לא צריך. מראים לך את החלק הישן כשמחליפים.</p></div>
+  <div class="photo2">
+    <img src="../../assets/img/garage-engine.jpg" alt="מנוע רכב פתוח, רצועות וגלגלות" loading="lazy">
+    <img src="../../assets/img/garage-oil.jpg" alt="מכונאי ממלא שמן מנוע" loading="lazy">
+  </div>
+</div></section>
+
+<section class="cta" id="contact"><div class="w">
+  <h2>הרכב עושה רעש? <span>שלח הודעה.</span></h2>
+  <div>
+    <dl><dt>א׳–ה׳</dt><dd>07:30–17:00</dd><dt>ו׳</dt><dd>07:30–12:00</dd><dt>כתובת</dt><dd>[כתובת המוסך]</dd><dt>טלפון</dt><dd>[טלפון]</dd></dl>
+    <a class="call" href="#">וואטסאפ למוסך</a>
+  </div>
+</div></section>
+<footer><div class="w"><span>מוסך הצפון</span><span>קונספט לדוגמה · עסק דמיוני</span></div></footer>
+<div class="demo">קונספט לדוגמה</div>
+</body>
+</html>
