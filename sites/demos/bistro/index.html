@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>זית ומלח — ביסטרו שכונתי</title>
+<meta name="description" content="קונספט לדוגמה: אתר לביסטרו. תפריט, שעות והזמנת שולחן.">
+<meta property="og:title" content="זית ומלח — קונספט לדוגמה">
+<meta property="og:image" content="../../assets/img/rest-plate.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bellefair&family=Assistant:wght@300;400;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f5efe3;--tx:#1f2e25;--mu:#6c7166;--ac:#a2482a;--ln:rgba(31,46,37,.18)}
+*{box-sizing:border-box;margin:0}
+body{background:var(--bg);color:var(--tx);font:300 18px/1.7 Assistant,sans-serif}
+a{color:inherit;text-decoration:none}
+:focus-visible{outline:2px solid var(--ac);outline-offset:3px}
+.w{max-width:1160px;margin-inline:auto;padding-inline:24px}
+.s{font-family:Bellefair,serif;font-weight:400;line-height:1.05}
+nav .w{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;height:90px;font-size:15px}
+nav .l{display:flex;gap:26px}
+nav .l a,nav .r a{border-bottom:1px solid transparent}
+nav .l a:hover,nav .r a:hover{border-color:var(--tx)}
+nav .r{justify-self:end}
+nav .logo{font-family:Bellefair;font-size:30px;text-align:center}
+@media(max-width:700px){nav .l{display:none}nav .w{grid-template-columns:1fr auto}nav .logo{text-align:start}}
+.hero{padding:30px 0 100px}
+.hero .g{display:grid;gap:40px;align-items:end}
+@media(min-width:900px){.hero .g{grid-template-columns:5fr 7fr}}
+.hero h1{font-size:clamp(58px,9vw,124px)}
+.hero h1 em{font-style:normal;color:var(--ac)}
+.hero p{font-size:20px;max-width:30ch;margin:26px 0 34px;color:var(--mu)}
+.hero .img{position:relative}
+.hero .img img{width:100%;height:auto;aspect-ratio:5/4;object-fit:cover;display:block;border-radius:240px 240px 0 0}
+.hero .img span{position:absolute;bottom:-16px;inset-inline-start:24px;background:var(--bg);padding:6px 14px;font-size:14px;color:var(--mu)}
+.btn{display:inline-flex;min-height:52px;align-items:center;padding:0 30px;background:var(--tx);color:var(--bg);font-weight:600;letter-spacing:.03em;transition:.2s}
+.btn:hover{background:var(--ac)}
+.rule{display:flex;align-items:center;gap:18px;color:var(--mu);font-size:13px;letter-spacing:.3em}
+.rule::before,.rule::after{content:"";flex:1;height:1px;background:var(--ln)}
+section{padding:100px 0}
+.menu{display:grid;gap:56px}
+@media(min-width:900px){.menu{grid-template-columns:1fr 1fr;column-gap:90px}}
+.menu h2{font-size:clamp(44px,6vw,70px);grid-column:1/-1;text-align:center}
+.menu h3{font-family:Bellefair;font-size:30px;font-weight:400;border-bottom:1px solid var(--tx);padding-bottom:8px;margin-bottom:8px}
+.dish{display:grid;grid-template-columns:1fr auto;gap:2px 18px;padding:16px 0;border-bottom:1px solid var(--ln)}
+.dish b{font-weight:600;font-size:18px}
+.dish span{font-family:Bellefair;font-size:24px;grid-row:span 2;align-self:start}
+.dish small{color:var(--mu);font-size:15px}
+.band{display:grid;min-height:70vh}
+@media(min-width:900px){.band{grid-template-columns:1fr 1fr}}
+.band img{width:100%;height:100%;object-fit:cover;min-height:340px}
+.band .t{background:var(--tx);color:var(--bg);padding:70px 40px;display:flex;flex-direction:column;justify-content:center}
+.band .t h2{font-size:clamp(44px,5.5vw,72px)}
+.band .t p{color:#c6c9bd;max-width:34ch;margin-top:20px}
+.info{display:grid;gap:40px;text-align:center}
+@media(min-width:900px){.info{grid-template-columns:repeat(3,1fr)}}
+.info h3{font-family:Bellefair;font-size:30px;font-weight:400;margin-bottom:10px}
+.info p{color:var(--mu)}
+.res{text-align:center;padding:110px 0;border-top:1px solid var(--ln)}
+.res h2{font-size:clamp(50px,8vw,104px)}
+.res p{color:var(--mu);margin:18px 0 32px}
+footer{border-top:1px solid var(--ln);font-size:13px;color:var(--mu)}
+footer .w{display:flex;justify-content:space-between;padding-block:24px;flex-wrap:wrap;gap:8px}
+.demo{position:fixed;bottom:14px;inset-inline-end:14px;background:var(--tx);color:var(--bg);font-size:12px;padding:6px 12px;z-index:20}
+</style>
+</head>
+<body>
+<nav><div class="w">
+  <div class="l"><a href="#menu">תפריט</a><a href="#info">שעות</a></div>
+  <a class="logo" href="#">זית ומלח</a>
+  <div class="r"><a href="#reserve">הזמנת שולחן</a></div>
+</div></nav>
+
+<header class="hero"><div class="w g">
+  <div>
+    <h1 class="s">ארוחת ערב<br>של <em>שכונה.</em></h1>
+    <p>תפריט קצר שמתחלף לפי מה שהגיע מהשוק בבוקר. יין טוב בכוס, ושולחן שמחכה לכם.</p>
+    <a class="btn" href="#reserve">הזמנת שולחן</a>
+  </div>
+  <div class="img"><img src="../../assets/img/rest-plate.jpg" alt="מנה מעוצבת על צלחת לבנה, כוסות יין ונרות" width="1800" height="1200"><span>המנה של השבוע</span></div>
+</div></header>
+
+<div class="w"><div class="rule">התפריט</div></div>
+
+<section id="menu"><div class="w menu">
+  <h2 class="s">מה מגישים הערב</h2>
+  <div>
+    <h3>להתחלה</h3>
+    <div class="dish"><b>לחם מהטאבון</b><span>28</span><small>חמאה מלוחה, שמן זית מהגליל</small></div>
+    <div class="dish"><b>סלק צלוי</b><span>46</span><small>לבנה, אגוזי מלך, דבש תמרים</small></div>
+    <div class="dish"><b>קרפצ׳יו דג ים</b><span>62</span><small>הדג של הבוקר, לימון כבוש, צ׳ילי</small></div>
+  </div>
+  <div>
+    <h3>עיקריות</h3>
+    <div class="dish"><b>פילה לברק</b><span>118</span><small>פולנטה, עגבניות שרי, צלפים</small></div>
+    <div class="dish"><b>ניוקי תפוחי אדמה</b><span>84</span><small>חמאה חומה, מרווה, פרמזן</small></div>
+    <div class="dish"><b>אנטריקוט 300 גרם</b><span>156</span><small>צ׳ימיצ׳ורי, תפוחי אדמה צלויים</small></div>
+  </div>
+</div></section>
+
+<div class="band">
+  <img src="../../assets/img/rest-room.jpg" alt="חלל מסעדה עם תאורה חמה ושולחנות עץ" loading="lazy">
+  <div class="t"><h2 class="s">חדר קטן.<br>ארבעים מקומות.</h2><p>אפשר לסגור את כל המקום לאירוע פרטי עד 40 איש, בימים א׳–ד׳.</p></div>
+</div>
+
+<section id="info"><div class="w info">
+  <div><h3>שעות</h3><p>ב׳–ש׳ · 18:00–23:30<br>א׳ · סגור</p></div>
+  <div><h3>כתובת</h3><p>[רחוב ומספר]<br>[עיר]</p></div>
+  <div><h3>טלפון</h3><p>[טלפון המסעדה]<br>הזמנות לקבוצות מעל 8</p></div>
+</div></section>
+
+<section class="res" id="reserve"><div class="w">
+  <h2 class="s">נשמור לכם שולחן.</h2>
+  <p>כמה אתם, איזה יום ובאיזו שעה. עונים תוך שעה.</p>
+  <a class="btn" href="#">הזמנה בוואטסאפ</a>
+</div></section>
+
+<footer><div class="w"><span>זית ומלח</span><span>קונספט לדוגמה · עסק דמיוני</span></div></footer>
+<div class="demo">קונספט לדוגמה</div>
+</body>
+</html>

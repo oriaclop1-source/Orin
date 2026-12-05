@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>מספרת הפינה — תספורת גבר, זקן וגילוח בתער</title>
+<meta name="description" content="קונספט לדוגמה: אתר למספרת גברים. תור בוואטסאפ, מחירון, שעות פתיחה.">
+<meta property="og:title" content="מספרת הפינה — קונספט לדוגמה">
+<meta property="og:image" content="../../assets/img/barber-shop.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Karantina:wght@400;700&family=Heebo:wght@300;400;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#141110;--bg2:#1d1916;--tx:#efe6d8;--mu:#a59784;--br:#c9a36a;--ln:rgba(239,230,216,.14)}
+*{box-sizing:border-box;margin:0}
+body{background:var(--bg);color:var(--tx);font:300 17px/1.7 Heebo,sans-serif}
+a{color:inherit;text-decoration:none}
+:focus-visible{outline:2px solid var(--br);outline-offset:3px}
+.w{max-width:1180px;margin-inline:auto;padding-inline:24px}
+.k{font-family:Karantina,sans-serif;font-weight:700;line-height:.86;letter-spacing:.01em}
+.cap{font-size:12px;letter-spacing:.32em;color:var(--br);font-weight:600}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:0 28px;border:1px solid var(--br);color:var(--bg);background:var(--br);font-weight:600;letter-spacing:.04em;transition:.2s}
+.btn:hover{background:transparent;color:var(--br)}
+.btn.o{background:transparent;color:var(--tx);border-color:var(--ln)}
+.btn.o:hover{border-color:var(--br);color:var(--br)}
+nav{position:absolute;inset-inline:0;top:0;z-index:5}
+nav .w{display:flex;justify-content:space-between;align-items:center;height:84px}
+nav .logo{font-family:Karantina;font-weight:700;font-size:34px;letter-spacing:.04em}
+nav .links{display:none;gap:34px;font-size:15px;color:var(--mu)}
+nav .links a:hover{color:var(--tx)}
+@media(min-width:900px){nav .links{display:flex}}
+.hero{position:relative;min-height:100svh;display:flex;align-items:flex-end;overflow:hidden}
+.hero img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:saturate(.8) brightness(.55)}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(to top,var(--bg) 4%,transparent 55%)}
+.hero .w{position:relative;z-index:2;padding-block:0 64px;width:100%}
+.hero h1{font-size:clamp(96px,22vw,280px)}
+.hero h1 span{color:var(--br)}
+.hero .row{display:flex;flex-wrap:wrap;gap:28px;align-items:center;justify-content:space-between;margin-top:22px;border-top:1px solid var(--ln);padding-top:24px}
+.hero .row p{max-width:34ch;color:var(--tx);font-size:19px}
+.hero .acts{display:flex;gap:12px;flex-wrap:wrap}
+.meta{display:grid;grid-template-columns:repeat(2,1fr);border-bottom:1px solid var(--ln)}
+.meta div{padding:26px 24px;border-inline-start:1px solid var(--ln)}
+.meta div:first-child{border-inline-start:0}
+.meta b{display:block;font-family:Karantina;font-size:34px;font-weight:700;line-height:1}
+.meta small{color:var(--mu);font-size:14px}
+@media(min-width:900px){.meta{grid-template-columns:repeat(4,1fr)}}
+section{padding:110px 0}
+.price{display:grid;gap:60px}
+@media(min-width:900px){.price{grid-template-columns:1fr 1.4fr}}
+.price h2{font-size:clamp(64px,10vw,130px);margin-top:12px}
+.price .ph{position:relative;margin-top:30px}
+.price .ph img{width:100%;height:auto;aspect-ratio:4/5;object-fit:cover;filter:grayscale(.3)}
+.price .ph figcaption{font-size:13px;color:var(--mu);margin-top:10px}
+.menu h3{font-family:Karantina;font-size:30px;color:var(--br);margin:0 0 6px;letter-spacing:.06em}
+.menu h3:not(:first-child){margin-top:48px}
+.it{display:flex;align-items:baseline;gap:12px;padding:16px 0;border-bottom:1px solid var(--ln)}
+.it .n{font-weight:400;font-size:19px}
+.it .n small{display:block;color:var(--mu);font-size:14px;font-weight:300}
+.it .d{flex:1;border-bottom:1px dotted var(--ln);transform:translateY(-6px)}
+.it .p{font-family:Karantina;font-size:32px;font-weight:700}
+.gal{display:grid;grid-template-columns:repeat(6,1fr);gap:10px;padding:0 10px}
+.gal img{width:100%;height:100%;object-fit:cover;display:block}
+.gal .a{grid-column:span 6;aspect-ratio:16/10}
+.gal .b,.gal .c{grid-column:span 3;aspect-ratio:3/4}
+@media(min-width:900px){.gal .a{grid-column:span 3;aspect-ratio:auto;grid-row:span 2}.gal .b{grid-column:span 2;aspect-ratio:4/5}.gal .c{grid-column:span 1;aspect-ratio:auto}}
+.quote{text-align:center;padding:120px 0}
+.quote p{font-family:Karantina;font-size:clamp(48px,7vw,92px);line-height:.95;max-width:16ch;margin:auto}
+.quote small{display:block;color:var(--mu);margin-top:20px;letter-spacing:.2em;font-size:13px}
+.visit{background:var(--bg2);border-top:1px solid var(--ln)}
+.visit .g{display:grid;gap:50px}
+@media(min-width:900px){.visit .g{grid-template-columns:repeat(3,1fr)}}
+.visit h2{font-size:clamp(58px,8vw,100px)}
+.visit dl{display:grid;grid-template-columns:auto 1fr;gap:10px 28px;font-size:16px}
+.visit dt{color:var(--mu)}
+.map{aspect-ratio:1;background:repeating-linear-gradient(45deg,#221d19 0 2px,transparent 2px 22px),#1a1613;border:1px solid var(--ln);display:grid;place-items:center;color:var(--mu);font-size:14px}
+footer{padding:30px 0;border-top:1px solid var(--ln);color:var(--mu);font-size:13px}
+footer .w{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
+.demo{position:fixed;bottom:14px;inset-inline-end:14px;background:#efe6d8;color:#141110;font-size:12px;padding:6px 12px;font-weight:600;z-index:20}
+</style>
+</head>
+<body>
+<nav><div class="w">
+  <a class="logo" href="#">הפינה</a>
+  <div class="links"><a href="#price">מחירון</a><a href="#gallery">עבודות</a><a href="#visit">שעות וכתובת</a></div>
+  <a class="btn o" href="#visit">קביעת תור</a>
+</div></nav>
+
+<header class="hero">
+  <img src="../../assets/img/barber-shop.jpg" alt="מספרה עם כיסאות עור, קירות לבנים ותאורה חמה" width="1800" height="1200">
+  <div class="w">
+    <span class="cap">מספרת גברים · מאז 2014</span>
+    <h1 class="k">מספרת<br><span>הפינה.</span></h1>
+    <div class="row">
+      <p>תספורת, זקן וגילוח בתער חם. בלי לחכות בתור: שולחים הודעה, מקבלים שעה.</p>
+      <div class="acts"><a class="btn" href="#visit">תור בוואטסאפ</a><a class="btn o" href="#price">מחירון</a></div>
+    </div>
+  </div>
+</header>
+
+<div class="meta">
+  <div><b>30 דק׳</b><small>תספורת ממוצעת</small></div>
+  <div><b>א׳–ה׳</b><small>עד 21:00</small></div>
+  <div><b>ו׳</b><small>עד שעתיים לפני שבת</small></div>
+  <div><b>חניה</b><small>חינם מאחורי המבנה</small></div>
+</div>
+
+<section id="price"><div class="w price">
+  <div>
+    <span class="cap">מחירון</span>
+    <h2 class="k">מה<br>עושים<br>פה.</h2>
+    <figure class="ph"><img src="../../assets/img/barber-tools.jpg" alt="מכונות תספורת, מספריים ומסרק על שולחן עץ" loading="lazy" width="1000" height="667"><figcaption>הכלים מעוקרים אחרי כל לקוח.</figcaption></figure>
+  </div>
+  <div class="menu">
+    <h3>תספורת</h3>
+    <div class="it"><span class="n">תספורת גבר<small>כולל חפיפה ועיצוב</small></span><span class="d"></span><span class="p">₪70</span></div>
+    <div class="it"><span class="n">פייד / סקין פייד<small>מעבר חלק עד העור</small></span><span class="d"></span><span class="p">₪80</span></div>
+    <div class="it"><span class="n">ילדים עד גיל 12</span><span class="d"></span><span class="p">₪55</span></div>
+    <h3>זקן</h3>
+    <div class="it"><span class="n">סידור זקן<small>קווים, אורך וצורה</small></span><span class="d"></span><span class="p">₪40</span></div>
+    <div class="it"><span class="n">גילוח בתער חם<small>מגבת חמה, קצף ושמן</small></span><span class="d"></span><span class="p">₪60</span></div>
+    <h3>חבילות</h3>
+    <div class="it"><span class="n">תספורת + זקן</span><span class="d"></span><span class="p">₪100</span></div>
+    <div class="it"><span class="n">חתן<small>תספורת, זקן וטיפוח פנים, יום לפני</small></span><span class="d"></span><span class="p">₪220</span></div>
+  </div>
+</div></section>
+
+<div class="gal" id="gallery">
+  <img class="a" src="../../assets/img/barber-cut.jpg" alt="ספר מעצב תספורת קצרה עם מספריים" loading="lazy">
+  <img class="b" src="../../assets/img/barber-beard.jpg" alt="לקוח עם זקן מעוצב ופייד חד" loading="lazy">
+  <img class="c" src="../../assets/img/barber-tools.jpg" alt="ציוד מספרה" loading="lazy">
+</div>
+
+<div class="quote w"><p class="k">״אתה יוצא מפה עם אותה תספורת שביקשת. כל פעם.״</p><small>— מה שאנחנו מבטיחים</small></div>
+
+<section class="visit" id="visit"><div class="w g">
+  <div><span class="cap">בואו</span><h2 class="k">שעות<br>וכתובת.</h2></div>
+  <div>
+    <dl>
+      <dt>א׳–ה׳</dt><dd>09:00–21:00</dd>
+      <dt>ו׳</dt><dd>08:00–14:00</dd>
+      <dt>שבת</dt><dd>סגור</dd>
+      <dt>כתובת</dt><dd>[רחוב ומספר, עיר]</dd>
+      <dt>טלפון</dt><dd>[טלפון העסק]</dd>
+    </dl>
+    <p style="margin-top:30px"><a class="btn" href="#">שליחת הודעה לתור</a></p>
+  </div>
+  <div class="map">[מפת גוגל]</div>
+</div></section>
+
+<footer><div class="w"><span>מספרת הפינה</span><span>קונספט לדוגמה · עסק דמיוני</span></div></footer>
+<div class="demo">קונספט לדוגמה</div>
+</body>
+</html>
