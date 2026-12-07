@@ -415,7 +415,15 @@ footer .cr{{grid-column:1/-1;border-top:1px solid #2b2b2b;padding-top:18px;displ
 .bar a{{display:flex;align-items:center;justify-content:center;gap:9px;height:60px;font:700 17px Rubik;background:var(--cta);color:var(--ctx)}}
 .bar a+a{{background:#fff;color:var(--tx)}}
 @media(min-width:980px){{.bar{{display:none}}}}
-@media(prefers-reduced-motion:reduce){{*{{transition:none!important}}html{{scroll-behavior:auto}}}}
+@keyframes up{{from{{opacity:0;transform:translateY(22px)}}}}
+@keyframes zoom{{from{{transform:scale(1.07)}}}}
+.hero>img{{animation:zoom 2.6s cubic-bezier(.2,.7,.2,1) both}}
+.hero .in>*{{animation:up .9s cubic-bezier(.2,.7,.2,1) both}}
+.hero .in>:nth-child(2){{animation-delay:.08s}}.hero .in>:nth-child(3){{animation-delay:.16s}}.hero .in>:nth-child(4){{animation-delay:.24s}}.hero .in>:nth-child(5){{animation-delay:.34s}}
+.rv{{opacity:0;transform:translateY(26px);transition:opacity .8s cubic-bezier(.2,.7,.2,1),transform .8s cubic-bezier(.2,.7,.2,1)}}
+.rv.on{{opacity:1;transform:none}}
+nav{{transition:box-shadow .3s}}nav.sc{{box-shadow:0 6px 24px rgba(0,0,0,.08)}}
+@media(prefers-reduced-motion:reduce){{*{{transition:none!important;animation:none!important}}.rv{{opacity:1;transform:none}}html{{scroll-behavior:auto}}}}
 </style>
 </head>
 <body>
@@ -478,6 +486,12 @@ footer .cr{{grid-column:1/-1;border-top:1px solid #2b2b2b;padding-top:18px;displ
   <div class="cr"><span>© {g['name']}</span><span>הצעת עיצוב מאת אורי · סטודיו לאתרים · תמונות להמחשה</span></div>
 </div></footer>
 <div class="bar"><a href="tel:{tel}">{PHONE_SVG}להתקשר עכשיו</a>{bar2}</div>
+<script>
+(function(){{var n=document.querySelector('nav');addEventListener('scroll',function(){{n.classList.toggle('sc',scrollY>40)}},{{passive:true}});
+if(!('IntersectionObserver' in window)||matchMedia('(prefers-reduced-motion:reduce)').matches)return;
+var io=new IntersectionObserver(function(es){{es.forEach(function(e){{if(e.isIntersecting){{e.target.classList.add('on');io.unobserve(e.target)}}}})}},{{rootMargin:'0px 0px -8% 0px'}});
+document.querySelectorAll('.hd,.svc li,.svcw figure,.story .w>*,.steps li,.chips,.cta .w>*,.contact .w>*,.facts li').forEach(function(el){{var s=el.parentNode.children,i=[].indexOf.call(s,el);el.style.transitionDelay=(i%4)*90+'ms';el.classList.add('rv');io.observe(el)}});}})();
+</script>
 </body>
 </html>
 """
