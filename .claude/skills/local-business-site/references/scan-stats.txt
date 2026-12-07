@@ -1,0 +1,34 @@
+
+===== g.jsonl 199 with h1 126
+h1 desktop px n=126 p25=28.00 med=42.00 p75=72.00
+h1 mobile px n=125 p25=24.00 med=32.00 p75=40.00
+h1 line-height n=116 p25=1.00 med=1.08 p75=1.20
+h1 letter-spacing em n=126 p25=4.97 med=4.99 p75=5.00 (minus 5)
+h1 weight [('400', 58), ('500', 24), ('700', 15), ('300', 10), ('600', 10), ('450', 2)]
+h1 uppercase 14 / 126
+h1 words n=126 p25=2.00 med=5.00 p75=8.00
+h1 fonts [('Inter', 7), ('Geist', 4), ('Inter Tight', 3), ('Times New Roman', 3), ('ui-sans-serif', 2), ('Suisse', 2), ('haas-grotesk-ds-pro', 1), ('New Spirit', 1), ('Silkscreen', 1), ('Girott', 1), ('Geist-Regular', 1), ('UncutSansMedium', 1), ('Italian Garamond', 1), ('TWKLausannePan', 1), ('Pinwheel', 1)]
+p size n=132 p25=14.00 med=16.00 p75=21.00 p lh n=126 p25=1.20 med=1.30 p75=1.45 p width n=132 p25=366.66 med=500.50 p75=690.88
+p fonts [('Inter', 10), ('Geist', 7), ('Geist Mono', 3), ('ui-sans-serif', 3), ('IBM Plex Mono', 2), ('Suisse', 2), ('IBM Plex Sans', 2), ('Archivo', 2), ('Inter Display', 2), ('Instrument Sans', 1), ('Geist-Regular', 1), ('UncutSansMedium', 1)]
+btn radius n=106 p25=0.01 med=6.01 p75=53.01 btn h n=106 p25=32.00 med=37.25 p75=45.75 padX n=93 p25=12.00 med=16.00 p75=20.00 size n=105 p25=12.00 med=14.00 p75=15.00
+btn pill(>=20) 35 square(<=2) 34 / 106 upper 17
+btn texts [('skip to content', 12), ('home', 2), ('sign up', 2), ('shop', 2), ('work', 2), ('start for free', 2), ('accept', 2), ('add to chrome', 1), ('playground', 1), ('send brief', 1), ('subscribe\nsubscribe', 1), ('list studies', 1)]
+bg dark(<60) 63 white(>=250) 72 offwhite(235-249) 42 / 193
+nav links n=199 p25=0.01 med=2.01 p75=6.01 imgs n=199 p25=3.01 med=15.01 p75=39.01 page height n=199 p25=900.00 med=5058.00 p75=9425.00
+
+===== t.jsonl 111 with h1 90
+h1 desktop px n=90 p25=40.00 med=50.00 p75=64.00
+h1 mobile px n=90 p25=30.00 med=36.00 p75=40.00
+h1 line-height n=86 p25=1.06 med=1.14 p75=1.21
+h1 letter-spacing em n=90 p25=5.00 med=5.00 p75=5.00 (minus 5)
+h1 weight [('700', 31), ('400', 22), ('600', 13), ('800', 8), ('900', 6), ('500', 6)]
+h1 uppercase 17 / 90
+h1 words n=90 p25=4.00 med=6.00 p75=8.00
+h1 fonts [('Inter', 5), ('Roboto', 4), ('system-ui', 3), ('Open Sans', 2), ('Avenir Next', 2), ('Montserrat', 2), ('Objectivity', 2), ('adobe-clean', 2), ('helvetica-w01-roman', 1), ('Roboto Local', 1), ('BebasNeue', 1), ('field-gothic-xcondensed', 1), ('Fjalla One', 1), ('lulo-clean-w01-one-bold', 1), ('rift-soft', 1)]
+p size n=90 p25=16.00 med=16.00 p75=19.00 p lh n=87 p25=1.45 med=1.50 p75=1.62 p width n=90 p25=500.00 med=597.00 p75=790.98
+p fonts [('Inter', 10), ('Roboto', 6), ('Montserrat', 5), ('Open Sans', 4), ('Lato', 3), ('system-ui', 3), ('Arial', 2), ('Archivo', 2), ('Poppins', 2), ('Objectivity', 2), ('adobe-clean', 2), ('Instrument Sans', 2)]
+btn radius n=77 p25=0.01 med=4.01 p75=18.01 btn h n=77 p25=42.00 med=48.00 p75=56.00 padX n=66 p25=16.00 med=20.00 p75=25.00 size n=77 p25=14.00 med=16.00 p75=18.00
+btn pill(>=20) 19 square(<=2) 29 / 77 upper 22
+btn texts [('skip to content', 4), ('skip to main content', 4), ('book now', 3), ('get started', 3), ('get a free quote', 2), ('get a quote', 2), ('get a free estimate', 2), ('schedule service', 2), ('instant price', 2), ('free estimate', 2), ('decline', 2), ('get demo', 2)]
+bg dark(<60) 51 white(>=250) 50 offwhite(235-249) 7 / 109
+nav links n=111 p25=0.01 med=21.01 p75=54.01 imgs n=111 p25=2.01 med=22.01 p75=55.01 page height n=111 p25=900.00 med=6730.00 p75=10078.00
