@@ -117,7 +117,7 @@ description: בניית אתר הדגמה / עיצוב מחדש לעסק מקו�
 
 ## בפרויקט הזה
 
-- הגנרטור: `sites/demo/_garages.py` (רשומה אחת לכל עסק). מריצים `python3 sites/demo/_garages.py`.
+- הנתונים: `sites/demo/_garages.py` (רשומה אחת לכל עסק). התבנית: `sites/demo/_v3.py` (גרסה 3 — ניווט צף מעוגל, hero מפוצל עם תמונה בחשיפה וכרטיסים צפים, מרקיז שירותים, כרטיסי bento עם אייקונים, פס מספרים עם ספירה, ציטוט, שלבים, שאלות נפוצות, כרטיס CTA, פס חיוג צף). מריצים `python3 sites/demo/_garages.py`.
 - תמונות: `sites/assets/img/` (Unsplash, רישיון חופשי).
 - פרסום: commit → PR → merge ל־main → GitHub Pages. אם הפריסה נכשלת ("Deployment failed, try again later"), להפעיל מחדש את `pages.yml` עם workflow_dispatch.
 - לעדכן את הסריקה מדי פעם: הסקריפטים ב־`references/scan-method.md`.
