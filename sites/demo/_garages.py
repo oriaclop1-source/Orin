@@ -611,7 +611,7 @@ document.querySelectorAll('.hd,.svc li,.svcw figure,.story .w>*,.steps li,.chips
 
 if __name__ == "__main__":
     import sys; sys.path.insert(0, str(HERE))
-    from _v3 import render3 as render  # template v3
+    from _v4 import render4 as render  # template v4 (editorial + smart quote)
     for g in G:
         d = HERE / g["slug"]
         d.mkdir(exist_ok=True)

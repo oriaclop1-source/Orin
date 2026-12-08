@@ -211,7 +211,15 @@
         <div class="opt"><div class="lbl"><span>צבע: <b>${esc(p.color)}</b></span></div><i class="dot" style="width:30px;height:30px;background:${p.hex};outline:1.5px solid var(--ink);outline-offset:3px"></i></div>
         <div class="opt" id="sizeOpt"><div class="lbl"><span>מידה: <b id="sizeLbl">${size ? esc(size) : 'בחרו מידה'}</b></span>${p.cat !== 'acc' ? '<button class="link" data-open="sizeModal" type="button">מדריך מידות</button>' : ''}</div>
           <div class="sizes">${p.sizes.map((s) => `<button type="button" data-s="${esc(s.s)}" aria-pressed="${s.s === size}" ${s.q ? '' : 'disabled title="אזל"'}>${esc(s.s)}</button>`).join('')}</div>
-          <div class="low" id="lowMsg"></div></div>
+          <div class="low" id="lowMsg"></div>
+          ${p.cat !== 'acc' ? `<div class="fit" id="fit"><button type="button" class="fit-t" id="fitT" aria-expanded="false"><i></i><span><b>לא בטוחים במידה?</b> העוזר החכם ימליץ לפי גובה ומשקל</span><em>←</em></button>
+            <div class="fit-b" id="fitB" hidden>
+              <label>גובה <b id="fH">175 ס״מ</b><input type="range" id="fitH" min="150" max="200" value="175"></label>
+              <label>משקל <b id="fW">72 ק״ג</b><input type="range" id="fitW" min="40" max="130" value="72"></label>
+              <div class="fit-c"><span>איך אוהבים שזה יושב?</span><div><button type="button" data-f="-0.5">צמוד</button><button type="button" data-f="0" aria-pressed="true">רגיל</button><button type="button" data-f="0.7">רפוי</button></div></div>
+              <div class="fit-c"><span>כתפיים</span><div><button type="button" data-sh="-0.3">צרות</button><button type="button" data-sh="0" aria-pressed="true">ממוצעות</button><button type="button" data-sh="0.4">רחבות</button></div></div>
+              <div class="fit-r" id="fitR" aria-live="polite"></div>
+            </div></div>` : ''}</div>
         <button class="btn full" id="addBtn" ${sold ? 'disabled' : ''}>${sold ? 'אזל מהמלאי' : 'הוספה לסל · ' + money(p.price)}</button>
         <div class="trust-row"><span>משלוח חינם מעל ${money(C.freeShipFrom)}</span><span>החלפה חינם 30 יום</span><span>נשלח תוך 24 שעות</span></div>
         <div class="acc">
@@ -227,6 +235,34 @@
       const q = p.sizes.find((s) => s.s == size).q;
       low.textContent = q <= 3 ? `נשארו רק ${q} במידה הזו` : '';
     }));
+    const fitB = $('#fitB');
+    if (fitB) {
+      const pick = (sz) => { const b = $$('.sizes button', pdp).find((x) => x.dataset.s == sz); if (b && !b.disabled) b.click(); };
+      const fs = { f: 0, sh: 0 };
+      const ORDER = ['XS', 'S', 'M', 'L', 'XL', 'XXL'];
+      const calcFit = () => {
+        const h = +$('#fitH').value, w = +$('#fitW').value;
+        $('#fH').textContent = h + ' ס״מ'; $('#fW').textContent = w + ' ק״ג';
+        let sc = (w - 52) / 11 + (h - 165) / 15 - 0.3 + fs.f + (p.cat === 'pants' ? 0 : fs.sh);
+        sc = Math.max(0, Math.min(5, sc));
+        const i = Math.round(sc), frac = sc - Math.floor(sc);
+        const numeric = /^\d+$/.test(p.sizes[0].s);
+        const toSz = (k) => numeric ? String(28 + Math.max(0, Math.min(4, k - 1)) * 2) : ORDER[k];
+        const rec = toSz(i), alt = frac > .35 && frac < .65 ? toSz(i === Math.floor(sc) ? i + 1 : i - 1) : null;
+        const st = p.sizes.find((x) => x.s == rec);
+        const conf = alt ? 'בין שתי מידות' : 'התאמה טובה';
+        const stockMsg = !st ? 'המידה הזו לא קיימת בפריט הזה' : !st.q ? 'אזלה כרגע במלאי' : st.q <= 3 ? `נשארו רק ${st.q}` : 'במלאי';
+        $('#fitR').innerHTML = `<div><span class="eyebrow">המידה המומלצת</span><strong>${rec}</strong><small>${conf}${alt && alt !== rec ? ` · ${alt} למראה ${alt > rec || ORDER.indexOf(alt) > ORDER.indexOf(rec) ? 'רפוי יותר' : 'מחויט יותר'}` : ''} · ${stockMsg}</small></div>` +
+          (st && st.q ? `<button type="button" class="btn" id="fitPick">לבחור ${rec}</button>` : '');
+        const fp = $('#fitPick'); if (fp) fp.onclick = () => { pick(rec); toast(`נבחרה מידה ${rec}`); };
+      };
+      $('#fitT').addEventListener('click', () => { const o = fitB.hidden; fitB.hidden = !o; $('#fitT').setAttribute('aria-expanded', o); if (o) calcFit(); });
+      ['#fitH', '#fitW'].forEach((q) => $(q).addEventListener('input', calcFit));
+      $$('.fit-c button', fitB).forEach((b) => b.addEventListener('click', () => {
+        const k = 'f' in b.dataset ? 'f' : 'sh'; fs[k] = +b.dataset[k];
+        $$('button', b.parentNode).forEach((x) => x.setAttribute('aria-pressed', x === b)); calcFit();
+      }));
+    }
     const add = () => {
       if (!size) { const o = $('#sizeOpt'); o.classList.remove('err-shake'); void o.offsetWidth; o.classList.add('err-shake'); low.textContent = 'רגע, איזו מידה?'; o.scrollIntoView({ block: 'center', behavior: 'smooth' }); return; }
       if (Cart.add(p.id, size)) { renderCart(); open($('#drawer')); }
