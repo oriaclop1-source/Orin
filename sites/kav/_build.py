@@ -3,7 +3,7 @@
 from pathlib import Path
 
 OUT = Path(__file__).parent
-V = '4'  # cache-bust for assets
+V = '5'  # cache-bust for assets
 
 ICON = {
     'search': '<svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>',
