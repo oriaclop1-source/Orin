@@ -363,3 +363,4 @@ th{font-weight:600;background:var(--bg)}
 .fit-r .eyebrow{color:#a9a397;font-size:11px}
 .fit-r .btn{background:var(--ac);border-color:var(--ac);min-height:46px;padding:0 18px;font-size:14px}
 .fit-r .btn:hover{background:#fff;color:var(--ink);border-color:#fff}
+.skip{inset-inline-start:auto;left:8px;transform:translateY(-200%)}.skip:focus{transform:none}
