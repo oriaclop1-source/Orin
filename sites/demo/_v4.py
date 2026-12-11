@@ -13,9 +13,9 @@ X = '<svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg>'
 
 
 KINDS = {'garage': 'kl-electric russky gini rafol asyag sun-motors gil-ram girim-2000 hamania auto-fix',
-         'roof': 'zafririm moran-itum dudi-gag ziput10 halabi', 'moving': 'goldraych ahim-levi zohar-express',
-         'lock': 'tanami key-man donlock', 'plumb': 'or-experts alush-plumbing bengolan', 'pest': 'elad-hadbara',
-         'ac': 'alex-ac hazvi kfir-ac haim-ac', 'appliance': 'pablo', 'heat': 'shemesh'}
+         'roof': 'zafririm moran-itum dudi-gag ziput10 halabi reaem', 'moving': 'goldraych ahim-levi zohar-express',
+         'lock': 'tanami key-man donlock', 'plumb': 'or-experts alush-plumbing bengolan tidhar almog', 'pest': 'elad-hadbara hatan',
+         'ac': 'alex-ac hazvi kfir-ac haim-ac', 'appliance': 'pablo kerur-rahamim', 'heat': 'shemesh'}
 
 
 def kind(g):
