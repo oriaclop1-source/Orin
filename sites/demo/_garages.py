@@ -348,7 +348,7 @@ G = [
                  ("ייעוץ", "איזה מזגן מתאים לחדר.")],
        story="שנות עבודה רבות וניסיון עם מגוון החברות והדגמים בשוק. שירות איכותי, מקצועי ואדיב — וזמינות בשעות גמישות."),
   # ---- batch 6 (filtered: personal email, old site, high-intent trade) ----
-  dict(slug="hatan", name="מנשה חתן הדברות", sub="הדברה מאז 1978 · קריית אונו", city="קריית אונו", addr="נחל סער 3, קריית אונו",
+  dict(slug="hatan", custom=True, name="מנשה חתן הדברות", sub="הדברה מאז 1978 · קריית אונו", city="קריית אונו", addr="נחל סער 3, קריית אונו",
        phones=["052-2595508"], hours=[("א׳–ה׳", "07:00–18:00"), ("ו׳", "07:00–15:00")], avail="מדביר מוסמך · חומרים מאושרים",
        acc="#1b4332", acc2="#95d5b2", h1="ג׳וקים, עכברים או יונים?<br><mark>מטפלים מאז 1978.</mark>",
        lead="הדברת כל סוגי המזיקים לבתים, לעסקים, למסעדות ולמוסדות — תיקנים, נמלים, פשפש מיטה, מכרסמים והרחקת יונים. רק חומרים מאושרים של המשרד להגנת הסביבה.",
@@ -680,6 +680,7 @@ if __name__ == "__main__":
     import sys; sys.path.insert(0, str(HERE))
     from _v4 import render4 as render  # template v4 (editorial + smart quote)
     for g in G:
+        if g.get("custom"): continue  # hand-built page, do not overwrite
         d = HERE / g["slug"]
         d.mkdir(exist_ok=True)
         (d / "index.html").write_text(render(g), encoding="utf-8")
