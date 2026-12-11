@@ -4,114 +4,652 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="robots" content="noindex,nofollow">
-<title>מנשה חתן הדברות · קריית אונו</title>
-<meta name="description" content="מנשה חתן הדברות — ג׳וקים, עכברים או יונים?  מטפלים מאז 1978.. 052-2595508">
-<meta property="og:title" content="מנשה חתן הדברות · קריית אונו"><meta property="og:image" content="../../assets/img/kitchen-clean.jpg">
-<meta name="theme-color" content="#f3f0ea">
+<title>מנשה חתן — הדברת מזיקים מאז 1978 · קריית אונו</title>
+<meta name="description" content="הדברת תיקנים, נמלים, פשפש מיטה, מכרסמים והרחקת יונים בקריית אונו והסביבה. מדביר מוסמך מאז 1978, חומרים מאושרים בלבד.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Frank+Ruhl+Libre:wght@400;500&family=Heebo:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../v4/v4.css?v=1">
-<style>:root{--ac:#1b4332;--actx:#fff;--ac2:#1b4332;--hi:#95d5b2}</style>
+<link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;700;800;900&family=Assistant:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="preload" as="image" href="img/hero.jpg">
+<style>
+:root{
+  --g:#0c3a2c; --g2:#0f4a38; --ink:#0a1712; --paper:#f5f3ec; --paper2:#ebe8de; --line:#d9d5c7;
+  --y:#f4c430; --y2:#ffd84d; --muted:#5d6a63; --w:#fff;
+  --ease:cubic-bezier(.2,.7,.2,1);
+  --wrap:1240px; --r:6px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{font:400 17px/1.6 Assistant,Heebo,Arial,sans-serif;color:var(--ink);background:var(--paper);overflow-x:hidden}
+img{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+button{font:inherit;cursor:pointer;border:0;background:none;color:inherit}
+h1,h2,h3,.disp{font-family:Heebo,Arial,sans-serif;letter-spacing:-.02em;line-height:1.05}
+.wrap{width:min(var(--wrap),100% - 48px);margin-inline:auto}
+.t{direction:ltr;unicode-bidi:isolate;display:inline-block}
+.ico{width:22px;height:22px;flex:none;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+:focus-visible{outline:3px solid var(--y);outline-offset:3px}
+
+/* demo notice */
+.demo{background:#000;color:#cfd6d2;font-size:13px;text-align:center;padding:7px 16px}
+.demo b{color:#fff}
+
+/* utility */
+.util{background:var(--g);color:#d8e6df;font-size:14.5px}
+.util .wrap{display:flex;gap:28px;align-items:center;min-height:42px}
+.util span{display:inline-flex;gap:8px;align-items:center}
+.util .ico{width:17px;height:17px;color:var(--y)}
+.util .ph{margin-inline-start:auto;font-weight:700;color:#fff;direction:ltr}
+
+/* nav */
+.nav{position:sticky;top:0;z-index:50;background:rgba(245,243,236,.94);backdrop-filter:saturate(1.4) blur(10px);transition:box-shadow .3s}
+.nav.sh{box-shadow:0 8px 30px -12px rgba(10,23,18,.25)}
+.nav .wrap{display:flex;align-items:center;gap:36px;height:78px}
+.logo{display:flex;align-items:center;gap:12px}
+.mark{width:44px;height:44px;border-radius:50%;background:var(--g);display:grid;place-items:center;color:var(--y)}
+.mark svg{width:26px;height:26px}
+.logo b{display:block;font:900 23px/1 Heebo;letter-spacing:-.02em}
+.logo small{display:block;font-size:13px;color:var(--muted);margin-top:4px;letter-spacing:.02em}
+.links{display:flex;gap:28px;font-weight:600;font-size:16px}
+.links a{position:relative;padding:6px 0}
+.links a:after{content:"";position:absolute;inset:auto 0 0;height:2px;background:var(--g);transform:scaleX(0);transform-origin:right;transition:transform .3s var(--ease)}
+.links a:hover:after{transform:none}
+.cta{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:54px;padding:0 26px;border-radius:var(--r);font:700 17px Heebo;transition:transform .2s var(--ease),background .2s,box-shadow .2s;white-space:nowrap}
+.cta:hover{transform:translateY(-2px)}
+.cta-y{background:var(--y);color:var(--ink);box-shadow:0 10px 24px -12px rgba(244,196,48,.9)}
+.cta-y:hover{background:var(--y2)}
+.cta-g{background:var(--g);color:#fff}
+.cta-o{border:1.5px solid rgba(255,255,255,.55);color:#fff}
+.cta-o:hover{background:rgba(255,255,255,.1)}
+.nav .cta{margin-inline-start:auto;min-height:48px;padding:0 20px}
+.nav .cta .num{direction:ltr}
+.burger{display:none}
+
+/* hero */
+.hero{position:relative;min-height:min(86vh,780px);color:#fff;display:flex;align-items:flex-end;overflow:hidden;isolation:isolate}
+.hero-bg{position:absolute;inset:0;z-index:-2}
+.hero-bg img{width:100%;height:100%;object-fit:cover;object-position:30% 50%;transform:scale(1.07);transition:transform 1.8s var(--ease)}
+.ready .hero-bg img{transform:none}
+.hero:before{content:"";position:absolute;inset:0;z-index:-1;background:
+  linear-gradient(270deg,rgba(7,30,22,.92) 0%,rgba(7,30,22,.78) 38%,rgba(7,30,22,.25) 68%,rgba(7,30,22,.1) 100%),
+  linear-gradient(0deg,rgba(7,30,22,.75),transparent 45%)}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) 380px;gap:48px;align-items:end;padding:120px 0 64px}
+.eyebrow{display:inline-flex;align-items:center;gap:10px;font-weight:700;font-size:15px;color:var(--y);letter-spacing:.02em}
+.eyebrow:before{content:"";width:28px;height:2px;background:var(--y)}
+.hero h1{font-size:clamp(42px,6.2vw,84px);font-weight:900;margin:18px 0 22px;max-width:12ch}
+.hero h1 em{font-style:normal;color:var(--y);display:block}
+.hero p.lead{font-size:clamp(17px,1.5vw,20px);max-width:52ch;color:#e3ece7}
+.hero .btns{display:flex;flex-wrap:wrap;gap:12px;margin-top:32px}
+.rating{display:flex;align-items:center;gap:14px;margin-top:34px;font-size:15px;color:#e3ece7}
+.rating .big{font:900 34px/1 Heebo;color:#fff}
+.stars{color:var(--y);letter-spacing:2px;font-size:17px}
+.rating .sep{width:1px;height:34px;background:rgba(255,255,255,.3)}
+
+/* quick quote card */
+.qq{background:#fff;color:var(--ink);border-radius:10px;padding:26px;box-shadow:0 30px 60px -20px rgba(0,0,0,.5)}
+.qq h2{font-size:24px;font-weight:800}
+.qq p{font-size:15px;color:var(--muted);margin:6px 0 16px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{display:inline-flex;align-items:center;gap:7px;padding:9px 13px;border:1.5px solid var(--line);border-radius:999px;font-weight:600;font-size:15px;transition:all .2s}
+.chip .ico{width:18px;height:18px}
+.chip[aria-pressed=true]{background:var(--g);border-color:var(--g);color:#fff}
+.qq label{display:block;font-weight:700;font-size:14px;margin:16px 0 6px}
+.qq select{width:100%;height:50px;border:1.5px solid var(--line);border-radius:var(--r);padding:0 14px;font:600 16px Assistant;background:#fff;color:var(--ink)}
+.qq .cta{width:100%;margin-top:16px}
+.qq .note{font-size:13px;color:var(--muted);margin-top:10px;text-align:center}
+
+/* trust bar */
+.trust{background:var(--y);color:var(--ink)}
+.trust .wrap{display:grid;grid-template-columns:repeat(4,1fr)}
+.trust div{display:flex;gap:12px;align-items:center;padding:22px 20px;font-weight:700;font-size:16px;line-height:1.3}
+.trust div+div{border-inline-start:1px solid rgba(10,23,18,.15)}
+.trust .ico{width:30px;height:30px;stroke-width:1.5}
+.trust small{display:block;font-weight:500;font-size:14px;opacity:.75}
+
+/* section heads */
+section{scroll-margin-top:90px}
+.sec{padding:110px 0}
+.hd{display:flex;justify-content:space-between;align-items:end;gap:40px;margin-bottom:48px}
+.hd .k{font-weight:700;color:var(--g2);font-size:15px;letter-spacing:.04em}
+.hd h2{font-size:clamp(34px,4vw,56px);font-weight:900;margin-top:10px;max-width:16ch}
+.hd p{max-width:44ch;color:var(--muted)}
+
+/* pest library */
+.pests{display:grid;grid-template-columns:330px 1fr;gap:28px;align-items:stretch}
+.plist{display:flex;flex-direction:column;border-top:1px solid var(--line)}
+.pbtn{display:flex;align-items:center;gap:14px;padding:16px 6px;border-bottom:1px solid var(--line);font:700 19px Heebo;text-align:start;transition:color .2s,padding .3s var(--ease)}
+.pbtn .ico{width:30px;height:30px;stroke-width:1.4;color:var(--g2)}
+.pbtn .n{margin-inline-start:auto;font:600 13px Assistant;color:var(--muted)}
+.pbtn:hover{padding-inline-start:12px}
+.pbtn[aria-selected=true]{color:var(--g)}
+.pbtn[aria-selected=true] .n{color:var(--g)}
+.pbtn[aria-selected=true]:before{content:"";width:4px;align-self:stretch;background:var(--y);margin-inline-end:-4px;border-radius:2px}
+.panel{position:relative;border-radius:10px;overflow:hidden;background:var(--g);color:#fff;min-height:520px;display:grid;grid-template-columns:1fr 1fr}
+.panel .txt{padding:46px 44px;display:flex;flex-direction:column}
+.panel .tag{display:inline-flex;gap:8px;align-items:center;font-weight:700;color:var(--y);font-size:14px}
+.panel h3{font-size:clamp(32px,3.2vw,46px);font-weight:900;margin:14px 0 16px}
+.panel p{color:#d6e4dd;font-size:17px}
+.panel ul{list-style:none;margin:22px 0 30px;display:grid;gap:10px}
+.panel li{display:flex;gap:10px;align-items:flex-start;font-weight:600}
+.panel li .ico{color:var(--y);width:20px;height:20px;margin-top:3px}
+.panel .cta{margin-top:auto;align-self:flex-start}
+.panel figure{position:relative}
+.panel figure img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.panel .txt>*{transition:opacity .35s var(--ease),transform .35s var(--ease)}
+.panel.sw .txt>*{opacity:0;transform:translateY(10px)}
+
+/* split: home / business */
+.dark{background:var(--ink);color:#fff}
+.dark .hd .k{color:var(--y)}
+.dark .hd p{color:#a9b7b0}
+.split{display:grid;grid-template-columns:1fr 1fr;gap:24px}
+.card{position:relative;border-radius:10px;overflow:hidden;min-height:560px;display:flex;align-items:flex-end;isolation:isolate}
+.card img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2;transition:transform 1.2s var(--ease)}
+.card:hover img{transform:scale(1.04)}
+.card:after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(0deg,rgba(5,15,11,.95) 0%,rgba(5,15,11,.55) 50%,rgba(5,15,11,.05) 100%)}
+.card .in{padding:40px}
+.card h3{font-size:clamp(30px,3vw,42px);font-weight:900}
+.card p{color:#c7d3cd;margin:10px 0 18px;max-width:44ch}
+.tags{display:flex;flex-wrap:wrap;gap:8px}
+.tags span{padding:7px 12px;border:1px solid rgba(255,255,255,.28);border-radius:999px;font-size:14.5px;font-weight:600}
+
+/* story */
+.story .wrap{display:grid;grid-template-columns:1.05fr 1fr;gap:80px;align-items:center}
+.story figure{position:relative}
+.story figure img{border-radius:10px;aspect-ratio:4/5;object-fit:cover;width:100%}
+.story .yr{position:absolute;bottom:-34px;inset-inline-start:-34px;background:var(--y);padding:22px 26px;border-radius:8px;box-shadow:0 20px 40px -20px rgba(0,0,0,.4)}
+.story .yr b{display:block;font:900 64px/1 Heebo;letter-spacing:-.03em}
+.story .yr span{font-weight:700;font-size:15px}
+.story .k{font-weight:700;color:var(--g2);font-size:15px;letter-spacing:.04em}
+.story h2{font-size:clamp(34px,4vw,54px);font-weight:900;margin:12px 0 22px}
+.story blockquote{font:800 clamp(22px,2.2vw,28px)/1.35 Heebo;border-inline-start:4px solid var(--y);padding-inline-start:20px;margin:26px 0}
+.story p{color:#39463f;margin-bottom:14px;max-width:56ch}
+.facts{display:grid;grid-template-columns:repeat(3,1fr);gap:0;margin-top:34px;border-top:1px solid var(--line)}
+.facts div{padding:18px 0}
+.facts b{display:block;font:900 30px/1.1 Heebo;color:var(--g)}
+.facts span{font-size:14.5px;color:var(--muted)}
+
+/* process */
+.proc{background:var(--paper2)}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;counter-reset:s}
+.step{background:#fff;border-radius:10px;padding:34px 30px;position:relative}
+.step:before{counter-increment:s;content:"0" counter(s);font:900 54px/1 Heebo;color:var(--paper2);position:absolute;top:22px;inset-inline-end:26px}
+.step .ico{width:40px;height:40px;stroke-width:1.4;color:var(--g)}
+.step h3{font-size:24px;font-weight:800;margin:22px 0 8px}
+.step p{color:var(--muted)}
+.h72{margin-top:20px;background:var(--g);color:#fff;border-radius:10px;display:grid;grid-template-columns:auto 1fr auto;gap:34px;align-items:center;padding:30px 36px}
+.h72 b{font:900 72px/1 Heebo;color:var(--y);letter-spacing:-.03em}
+.h72 b small{font-size:22px;font-weight:800;color:#fff;margin-inline-start:6px}
+.h72 p{color:#d6e4dd;max-width:60ch}
+.h72 strong{display:block;color:#fff;font:800 22px Heebo;margin-bottom:4px}
+
+/* event band */
+.event{position:relative;color:#fff;overflow:hidden;isolation:isolate}
+.event img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2}
+.event:after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(270deg,rgba(12,58,44,.96) 30%,rgba(12,58,44,.55))}
+.event .wrap{padding:90px 0;display:flex;justify-content:space-between;align-items:center;gap:40px}
+.event h2{font-size:clamp(32px,3.6vw,50px);font-weight:900;max-width:18ch}
+.event p{color:#d6e4dd;margin-top:12px;max-width:50ch}
+
+/* area */
+.area .wrap{display:grid;grid-template-columns:1fr 1.15fr;gap:60px;align-items:start}
+.area h2{font-size:clamp(34px,4vw,52px);font-weight:900;margin:10px 0 18px}
+.area .k{font-weight:700;color:var(--g2);font-size:15px;letter-spacing:.04em}
+.citys{display:flex;flex-wrap:wrap;gap:10px;margin:24px 0 34px}
+.citys span{display:inline-flex;align-items:center;gap:8px;padding:11px 16px;background:#fff;border:1px solid var(--line);border-radius:var(--r);font-weight:700}
+.citys span:first-child{background:var(--g);color:#fff;border-color:var(--g)}
+.hours{background:#fff;border-radius:10px;padding:8px 24px}
+.hours div{display:flex;justify-content:space-between;padding:14px 0;font-weight:600}
+.hours div+div{border-top:1px solid var(--line)}
+.hours .open{color:var(--g);font-weight:800}
+.map{border-radius:10px;overflow:hidden;height:100%;min-height:460px;background:var(--paper2)}
+.map iframe{width:100%;height:100%;min-height:460px;border:0;filter:grayscale(.3) contrast(1.05)}
+
+/* faq */
+.faq .wrap{display:grid;grid-template-columns:1fr 1.6fr;gap:60px}
+.faq h2{font-size:clamp(34px,4vw,52px);font-weight:900;margin-top:10px}
+.faq .k{font-weight:700;color:var(--g2);font-size:15px;letter-spacing:.04em}
+details{border-bottom:1px solid var(--line)}
+details:first-of-type{border-top:1px solid var(--line)}
+summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;gap:20px;align-items:center;padding:24px 0;font:800 20px/1.3 Heebo}
+summary::-webkit-details-marker{display:none}
+summary .pm{width:34px;height:34px;flex:none;border-radius:50%;border:1.5px solid var(--line);display:grid;place-items:center;transition:transform .3s var(--ease),background .2s}
+details[open] summary .pm{transform:rotate(45deg);background:var(--y);border-color:var(--y)}
+details p{padding:0 0 24px;color:#39463f;max-width:62ch}
+
+/* final cta */
+.final{background:var(--g);color:#fff;text-align:center;position:relative;overflow:hidden}
+.final .wrap{padding:110px 0}
+.final h2{font-size:clamp(38px,5vw,70px);font-weight:900}
+.final p{color:#cfe0d8;margin:16px auto 34px;max-width:48ch;font-size:19px}
+.final .tel{display:block;font:900 clamp(46px,7vw,96px)/1 Heebo;color:var(--y);direction:ltr;letter-spacing:-.02em;margin-bottom:34px}
+.final .btns{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+.final svg.bg{position:absolute;width:520px;height:520px;inset-inline-start:-140px;top:-120px;opacity:.06;color:#fff;stroke-width:.6}
+
+/* footer */
+footer{background:var(--ink);color:#a9b7b0;font-size:15px}
+footer .wrap{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:40px;padding:70px 0 40px}
+footer h4{color:#fff;font:800 17px Heebo;margin-bottom:14px}
+footer li{list-style:none;margin-bottom:8px}
+footer a:hover{color:#fff}
+footer .logo b{color:#fff}
+footer .logo small{color:#a9b7b0}
+footer .bottom{border-top:1px solid #1d2b25;padding:20px 0;display:flex;justify-content:space-between;gap:20px;font-size:13.5px;width:min(var(--wrap),100% - 48px);margin-inline:auto}
+
+/* mobile bar */
+.mbar{display:none}
+
+/* reveal */
+.js .rv{opacity:0;transform:translateY(26px);transition:opacity .8s var(--ease),transform .8s var(--ease)}
+.js .rv.in{opacity:1;transform:none}
+.js .h-in>*{opacity:0;transform:translateY(22px);transition:opacity .9s var(--ease),transform .9s var(--ease)}
+.ready .h-in>*{opacity:1;transform:none}
+.ready .h-in>*:nth-child(2){transition-delay:.08s}.ready .h-in>*:nth-child(3){transition-delay:.16s}
+.ready .h-in>*:nth-child(4){transition-delay:.24s}.ready .h-in>*:nth-child(5){transition-delay:.32s}
+.js .qq{opacity:0;transform:translateY(30px);transition:opacity 1s var(--ease) .35s,transform 1s var(--ease) .35s}
+.ready .qq{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){*,*:before,*:after{transition:none!important;animation:none!important}.js .rv,.js .h-in>*,.js .qq{opacity:1;transform:none}.hero-bg img{transform:none}}
+
+/* responsive */
+@media (max-width:1080px){
+  .hero .wrap{grid-template-columns:1fr;gap:34px}
+  .qq{max-width:520px}
+  .pests{grid-template-columns:1fr}
+  .plist{flex-direction:row;overflow-x:auto;border:0;gap:8px;padding-bottom:6px;scrollbar-width:none}
+  .plist::-webkit-scrollbar{display:none}
+  .pbtn{flex:none;border:1.5px solid var(--line);border-radius:999px;padding:10px 16px;font-size:16px}
+  .pbtn .n{display:none}.pbtn:hover{padding-inline-start:16px}
+  .pbtn[aria-selected=true]{background:var(--g);color:#fff;border-color:var(--g)}
+  .pbtn[aria-selected=true] .ico{color:var(--y)}
+  .pbtn[aria-selected=true]:before{display:none}
+  .pbtn .ico{width:22px;height:22px}
+  .story .wrap,.area .wrap,.faq .wrap{grid-template-columns:1fr;gap:50px}
+  .story figure{max-width:520px}
+  footer .wrap{grid-template-columns:1fr 1fr}
+}
+@media (max-width:860px){
+  .links,.util .hide-m{display:none}
+  .trust .wrap{grid-template-columns:1fr 1fr}
+  .trust div:nth-child(3){border-inline-start:0}
+  .trust div:nth-child(n+3){border-top:1px solid rgba(10,23,18,.15)}
+  .split,.steps{grid-template-columns:1fr}
+  .card{min-height:440px}
+  .panel{grid-template-columns:1fr}
+  .panel figure{height:220px;order:-1}
+  .h72{grid-template-columns:1fr;gap:12px}
+  .event .wrap{flex-direction:column;align-items:flex-start}
+  .hd{flex-direction:column;align-items:flex-start;gap:14px}
+}
+@media (max-width:600px){
+  body{font-size:16.5px}
+  .wrap{width:calc(100% - 36px)}
+  .util .wrap{gap:14px;font-size:13.5px}
+  .nav .wrap{height:66px;gap:12px}
+  .mark{width:38px;height:38px}.logo b{font-size:20px}.logo small{font-size:12px}
+  .nav .cta{min-height:44px;padding:0 14px;font-size:15px}
+  .nav .cta .num{display:none}
+  .hero{min-height:auto}
+  .hero:before{background:linear-gradient(0deg,rgba(7,30,22,.96) 0%,rgba(7,30,22,.8) 55%,rgba(7,30,22,.45) 100%)}
+  .hero .wrap{padding:90px 0 40px}
+  .hero-bg img{object-position:58% 50%}
+  .hero h1{font-size:44px}
+  .hero .btns .cta{flex:1}
+  .rating{flex-wrap:wrap;gap:10px}
+  .qq{padding:22px 18px}
+  .trust div{padding:16px 10px;font-size:14.5px;gap:9px}
+  .trust .ico{width:24px;height:24px}
+  .trust small{font-size:12.5px}
+  .sec{padding:76px 0}
+  .panel .txt{padding:30px 22px}
+  .card .in{padding:26px 22px}
+  .story .yr{inset-inline-start:auto;inset-inline-end:16px;bottom:-26px;padding:16px 20px}
+  .story .yr b{font-size:48px}
+  .facts b{font-size:24px}
+  .h72{padding:26px 22px}.h72 b{font-size:58px}
+  .event .wrap{padding:70px 0}
+  .event .cta{width:100%}
+  .map,.map iframe{min-height:320px}
+  summary{font-size:18px;padding:20px 0}
+  .final .wrap{padding:80px 0}
+  footer .wrap{grid-template-columns:1fr;gap:28px;padding:56px 0 30px}
+  footer .bottom{flex-direction:column;padding-bottom:96px}
+  .mbar{display:grid;grid-template-columns:1fr 1fr;gap:8px;position:fixed;inset:auto 0 0;z-index:60;padding:10px 12px calc(10px + env(safe-area-inset-bottom));background:rgba(10,23,18,.96);backdrop-filter:blur(8px);transform:translateY(110%);transition:transform .4s var(--ease)}
+  .mbar.on{transform:none}
+  .mbar .cta{min-height:52px;font-size:16px}
+}
+</style>
 </head>
 <body>
-<div class="demo">הצעה לעיצוב מחדש של האתר של <b>מנשה חתן הדברות</b> · זה עדיין לא האתר הרשמי</div>
-<div class="ann" aria-hidden="true"><div class="track"><span>מדביר מוסמך מאז 1978</span><span>חומרים מאושרים בלבד</span><span>קריית אונו והסביבה</span><span>מדביר מוסמך · חומרים מאושרים</span><span>052-2595508</span><span>מדביר מוסמך מאז 1978</span><span>חומרים מאושרים בלבד</span><span>קריית אונו והסביבה</span><span>מדביר מוסמך · חומרים מאושרים</span><span>052-2595508</span><span>מדביר מוסמך מאז 1978</span><span>חומרים מאושרים בלבד</span><span>קריית אונו והסביבה</span><span>מדביר מוסמך · חומרים מאושרים</span><span>052-2595508</span><span>מדביר מוסמך מאז 1978</span><span>חומרים מאושרים בלבד</span><span>קריית אונו והסביבה</span><span>מדביר מוסמך · חומרים מאושרים</span><span>052-2595508</span></div></div>
-<header class="hdr"><div class="w">
-  <nav class="nav" aria-label="ראשי"><a href="#smart-sec">הצעת מחיר</a><a href="#services">שירותים</a><a href="#about">עלינו</a><a href="#faq">שאלות</a><a href="#contact">צור קשר</a></nav>
-  <button class="burger" id="burger" aria-label="תפריט"><svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h10"/></svg></button>
-  <a class="brand" href="#"><b>מנשה חתן הדברות</b><small>הדברה מאז 1978 · קריית אונו</small></a>
-  <div class="tools"><a class="tel ltr" href="tel:0522595508">052-2595508</a><a class="btn acc" href="#smart-sec">הצעת מחיר <span>ב־30 שניות</span></a></div>
-</div></header>
-<div class="menu" id="menu"><div class="top"><b style="font:800 20px var(--sans)">מנשה חתן הדברות</b><button class="burger" style="display:grid" data-close aria-label="סגירה"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
-  <nav><a href="#smart-sec">הצעת מחיר</a><a href="#services">שירותים</a><a href="#about">עלינו</a><a href="#faq">שאלות</a><a href="#contact">צור קשר</a></nav>
-  <div class="foot"><a class="btn acc" href="tel:0522595508"><svg viewBox="0 0 24 24" class="f"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1z"/></svg>052-2595508</a><a class="btn line" href="https://wa.me/972522595508"><svg viewBox="0 0 24 24" class="f"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.6-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.4 0 .5l-.4.6-.3.4c-.1.1-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.1 1 2.1 1.3 2.4 1.5.3.1.5.1.6-.1l.9-1.1c.2-.3.4-.2.6-.1l1.9.9c.3.1.5.2.5.3.1.2.1.7-.1 1.3z"/></svg>וואטסאפ</a></div></div>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="i-phone" viewBox="0 0 24 24"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></symbol>
+    <symbol id="i-wa" viewBox="0 0 24 24"><path d="M3.5 20.5l1.3-4.2A8.5 8.5 0 1 1 8 19.4z"/><path d="M9 8.5c0 3.5 3 6.5 6.5 6.5l1-1.6-2-1-1 .8a5 5 0 0 1-2.2-2.2l.8-1-1-2z"/></symbol>
+    <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
+    <symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 21s7-6.2 7-12a7 7 0 0 0-14 0c0 5.8 7 12 7 12z"/><circle cx="12" cy="9" r="2.5"/></symbol>
+    <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 4.5-3.4 8.3-8 9-4.6-.7-8-4.5-8-9V6z"/><path d="M8.5 12l2.5 2.5 4.5-5"/></symbol>
+    <symbol id="i-leaf" viewBox="0 0 24 24"><path d="M5 19C5 10 10 5 20 4c0 10-5 15-14 15"/><path d="M5 19l8-8"/></symbol>
+    <symbol id="i-cal" viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="15" rx="2"/><path d="M3.5 10h17M8 3v4M16 3v4"/></symbol>
+    <symbol id="i-star" viewBox="0 0 24 24"><path d="M12 3.5l2.6 5.3 5.9.9-4.3 4.1 1 5.8L12 16.9l-5.2 2.7 1-5.8-4.3-4.1 5.9-.9z"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></symbol>
+    <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M19 12H5M11 6l-6 6 6 6"/></symbol>
+    <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+    <symbol id="i-chat" viewBox="0 0 24 24"><path d="M4 5h16v11H9l-5 4z"/><path d="M8 10h8M8 13h5"/></symbol>
+    <symbol id="i-spray" viewBox="0 0 24 24"><path d="M8 9h6v12H8z"/><path d="M9 9V6h4v3M13 6h3l2-2M17 8.5h3M17 11l2.5 1.5M17 6l2.5-1.5"/></symbol>
+    <symbol id="i-home" viewBox="0 0 24 24"><path d="M3.5 11L12 4l8.5 7"/><path d="M5.5 9.5V20h13V9.5"/><path d="M10 20v-5h4v5"/></symbol>
+    <!-- pests: one hand-drawn line family -->
+    <symbol id="p-roach" viewBox="0 0 32 32"><ellipse cx="16" cy="18" rx="5.5" ry="8.5"/><path d="M16 10.5v15"/><path d="M13 9.5c-1-2-3-4-6-5M19 9.5c1-2 3-4 6-5"/><path d="M10.6 15L6 13M10.5 19.5L5.5 20M11.5 23.5L7.5 27M21.4 15l4.6-2M21.5 19.5l5 .5M20.5 23.5l4 3.5"/></symbol>
+    <symbol id="p-ant" viewBox="0 0 32 32"><circle cx="16" cy="8" r="2.6"/><ellipse cx="16" cy="14.5" rx="2.4" ry="3"/><ellipse cx="16" cy="23" rx="4" ry="5.2"/><path d="M14.5 6l-3-3.5M17.5 6l3-3.5M13.8 13.5L8 11M13.6 15.5L7.5 18.5M14 20l-5 4.5M18.2 13.5L24 11M18.4 15.5l6.1 3M18 20l5 4.5"/></symbol>
+    <symbol id="p-bed" viewBox="0 0 32 32"><path d="M16 9c5.5 0 8 4.5 8 9.5S20.5 27 16 27s-8-3.5-8-8.5S10.5 9 16 9z"/><path d="M13 9.6a3 3 0 0 1 6 0"/><path d="M10 17.5h12M10.5 21.5h11M8.5 14l-3.5-2M8 19l-4 0M9.5 23.5L6 26.5M23.5 14l3.5-2M24 19h4M22.5 23.5l3.5 3"/></symbol>
+    <symbol id="p-flea" viewBox="0 0 32 32"><path d="M9 20c0-6 4-11 10-11 3.5 0 5 2 5 5 0 6-5 10-10 10-3 0-5-1.6-5-4z"/><circle cx="21" cy="12" r=".9"/><path d="M12 23l-3.5 5M15.5 23.5l-1.5 5M20 21.5l5 6.5 2.5-.5M24 13l3-1.5"/></symbol>
+    <symbol id="p-tick" viewBox="0 0 32 32"><ellipse cx="16" cy="18.5" rx="6.5" ry="7.5"/><path d="M13.5 11.6c0-2 1-3.6 2.5-3.6s2.5 1.6 2.5 3.6"/><path d="M14.5 8.5L14 6M17.5 8.5L18 6M9.8 15.5l-4.3-3M9.5 19l-5 .5M10.5 22.5l-4 3.5M22.2 15.5l4.3-3M22.5 19l5 .5M21.5 22.5l4 3.5"/></symbol>
+    <symbol id="p-mosq" viewBox="0 0 32 32"><path d="M16 12v13"/><circle cx="16" cy="10" r="2"/><path d="M15 8.5L9 3M16 12c-3-5-8-6-11-4M16 12c3-5 8-6 11-4M15 16l-5 4-2 6M17 16l5 4 2 6M15 19l-6 1M17 19l6 1"/></symbol>
+    <symbol id="p-rat" viewBox="0 0 32 32"><path d="M4 20c0-5.5 5-9 11-9 4.5 0 7 2 9.5 3.5L28 16l-3 2.5c-1.5 2-4.5 3.5-9 3.5H6"/><circle cx="23" cy="15.5" r=".9"/><path d="M19.5 11.5a3 3 0 0 1 4.5-.5M9 22v3M16 22v3M6 22c-2.5 0-3.5 2.5-1.5 4.5 1.5 1.5 4 1.5 6 .5"/></symbol>
+    <symbol id="p-pigeon" viewBox="0 0 32 32"><path d="M8 9a3.5 3.5 0 0 1 6 2.5c0 2 1 3.5 3.5 4.5L28 19c-3 3-7 5-13 5-4.5 0-7-2.5-7-6.5V12z"/><path d="M8 10.5L4.5 12 8 13M14 16c3 0 6 1.5 8 4M12 24l-1 4M15.5 24l1 4"/><circle cx="10.5" cy="10.5" r=".8"/></symbol>
+  </defs>
+</svg>
 
-<main>
+<div class="demo">הצעה לעיצוב מחדש של האתר של <b>מנשה חתן — הדברת מזיקים</b> · זה עדיין לא האתר הרשמי</div>
+
+<div class="util"><div class="wrap">
+  <span><svg class="ico"><use href="#i-clock"/></svg>א׳–ה׳ <span class="t">7:00–18:00</span> · ו׳ <span class="t">7:00–15:00</span></span>
+  <span class="hide-m"><svg class="ico"><use href="#i-pin"/></svg>קריית אונו והסביבה</span>
+  <span class="hide-m"><svg class="ico"><use href="#i-shield"/></svg>חומרים מאושרים בלבד</span>
+  <a class="ph" href="tel:0522595508">052-2595508</a>
+</div></div>
+
+<header class="nav" id="nav"><div class="wrap">
+  <a class="logo" href="#top" aria-label="מנשה חתן — לראש העמוד">
+    <span class="mark"><svg class="ico" viewBox="0 0 24 24"><use href="#i-shield"/></svg></span>
+    <span><b>מנשה חתן</b><small>הדברת מזיקים · מאז 1978</small></span>
+  </a>
+  <nav class="links" aria-label="ניווט ראשי">
+    <a href="#pests">ממה נפטרים</a><a href="#who">בית ועסק</a><a href="#story">מי אנחנו</a><a href="#area">אזורי שירות</a><a href="#faq">שאלות</a>
+  </nav>
+  <a class="cta cta-y" href="tel:0522595508"><svg class="ico"><use href="#i-phone"/></svg><span>להתקשר</span> <span class="num">052-2595508</span></a>
+</div></header>
+
+<main id="top">
 <section class="hero">
-  <img src="../../assets/img/kitchen-clean.jpg" alt="מטבח נקי" fetchpriority="high">
-  <div class="w">
-    <div class="in">
-      <span class="eyebrow"><i class="dot"></i>הדברה מאז 1978 · קריית אונו · מדביר מוסמך · חומרים מאושרים</span>
-      <h1 class="h-xl">ג׳וקים, עכברים או יונים?<br><mark>מטפלים מאז 1978.</mark></h1>
-      <p class="lead">הדברת כל סוגי המזיקים לבתים, לעסקים, למסעדות ולמוסדות — תיקנים, נמלים, פשפש מיטה, מכרסמים והרחקת יונים. רק חומרים מאושרים של המשרד להגנת הסביבה.</p>
+  <div class="hero-bg"><img src="img/hero.jpg" alt="מדביר בחליפת מגן מטפל בסלון של בית" fetchpriority="high"></div>
+  <div class="wrap">
+    <div class="h-in">
+      <span class="eyebrow">הדברה מקצועית בקריית אונו והסביבה</span>
+      <h1>שקט מג׳וקים, מכרסמים ויונים. <em>מאז 1978.</em></h1>
+      <p class="lead">מדביר מוסמך עם כל ההיתרים, שעובד רק עם חומרים שאושרו על ידי המשרד להגנת הסביבה. לבתים, לעסקים, למסעדות ולמוסדות.</p>
+      <div class="btns">
+        <a class="cta cta-y" href="tel:0522595508"><svg class="ico"><use href="#i-phone"/></svg>להתקשר למנשה</a>
+        <a class="cta cta-o" href="https://wa.me/972522595508" target="_blank" rel="noopener"><svg class="ico"><use href="#i-wa"/></svg>שליחת וואטסאפ</a>
+      </div>
+      <div class="rating">
+        <span class="big">4.8</span>
+        <span><span class="stars" aria-hidden="true">★★★★★</span><br>39 חוות דעת בדפי זהב</span>
+        <span class="sep"></span>
+        <span><b style="color:#fff;font:800 20px Heebo">48 שנה</b><br>של ניסיון</span>
+      </div>
     </div>
-    <div class="acts"><a class="btn white" href="#smart-sec">הצעת מחיר משוערת</a><a class="btn ghost-w" href="tel:0522595508"><svg viewBox="0 0 24 24" class="f"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1z"/></svg>להתקשר למנשה</a></div>
+
+    <form class="qq" id="qq" aria-labelledby="qq-h">
+      <h2 id="qq-h">מה מטריד אתכם?</h2>
+      <p>בוחרים, ושולחים למנשה הודעה מוכנה בוואטסאפ.</p>
+      <div class="chips" role="group" aria-label="סוג המזיק">
+        <button type="button" class="chip" aria-pressed="true" data-v="ג׳וקים"><svg class="ico" viewBox="0 0 32 32"><use href="#p-roach"/></svg>ג׳וקים</button>
+        <button type="button" class="chip" aria-pressed="false" data-v="נמלים"><svg class="ico" viewBox="0 0 32 32"><use href="#p-ant"/></svg>נמלים</button>
+        <button type="button" class="chip" aria-pressed="false" data-v="פשפש מיטה"><svg class="ico" viewBox="0 0 32 32"><use href="#p-bed"/></svg>פשפש מיטה</button>
+        <button type="button" class="chip" aria-pressed="false" data-v="עכברים או חולדות"><svg class="ico" viewBox="0 0 32 32"><use href="#p-rat"/></svg>מכרסמים</button>
+        <button type="button" class="chip" aria-pressed="false" data-v="יונים"><svg class="ico" viewBox="0 0 32 32"><use href="#p-pigeon"/></svg>יונים</button>
+        <button type="button" class="chip" aria-pressed="false" data-v="פרעושים או קרציות"><svg class="ico" viewBox="0 0 32 32"><use href="#p-flea"/></svg>פרעושים</button>
+      </div>
+      <label for="qq-place">איפה?</label>
+      <select id="qq-place">
+        <option>בבית פרטי / דירה</option><option>במסעדה או בעסק</option><option>באולם או באירוע</option><option>במוסד, מפעל או בניין</option>
+      </select>
+      <label for="qq-city">באיזו עיר?</label>
+      <select id="qq-city">
+        <option>קריית אונו</option><option>גבעת שמואל</option><option>אור יהודה</option><option>יהוד-מונוסון</option><option>פתח תקווה</option><option>עיר אחרת</option>
+      </select>
+      <button class="cta cta-g" type="submit"><svg class="ico"><use href="#i-wa"/></svg>לשלוח למנשה בוואטסאפ</button>
+      <div class="note">או בטלפון: <a href="tel:0522595508" style="font-weight:700;direction:ltr;display:inline-block">052-2595508</a></div>
+    </form>
   </div>
 </section>
 
-<div class="w"><ul class="perks"><li><svg viewBox="0 0 24 24" class="s"><path d="M12 3 4 6v6c0 5 3.5 8 8 9 4.5-1 8-4 8-9V6z"/><path d="m9 12 2 2 4-4"/></svg><div><b>1978</b><span>מדבירים מאז</span></div></li><li><svg viewBox="0 0 24 24" class="s"><path d="M4 5h16v11H9l-5 4z"/></svg><div><b>4.8★ בדפי זהב</b><span>39 חוות דעת</span></div></li><li><svg viewBox="0 0 24 24" class="s"><path d="M12 3s7 7.6 7 12.2A7 7 0 0 1 5 15.2C5 10.6 12 3 12 3z"/></svg><div><b>היתרים</b><span>הדברת חרקים ומכרסמים</span></div></li><li><svg viewBox="0 0 24 24" class="s"><path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L3 18l3 3 6.3-6.3a4 4 0 0 0 5.4-5.4l-2.5 2.5-2.5-2.5z"/></svg><div><b>מדביר מוסמך מאז 1978</b><span></span></div></li></ul></div>
+<div class="trust"><div class="wrap">
+  <div><svg class="ico"><use href="#i-cal"/></svg><span>מדבירים מאז 1978<small>ניסיון של עשרות שנים</small></span></div>
+  <div><svg class="ico"><use href="#i-shield"/></svg><span>כל ההיתרים<small>חרקים, מכרסמים ואיוד מוגבל</small></span></div>
+  <div><svg class="ico"><use href="#i-leaf"/></svg><span>חומרים מאושרים<small>של המשרד להגנת הסביבה</small></span></div>
+  <div><svg class="ico"><use href="#i-star"/></svg><span>4.8 בדפי זהב<small>מתוך 39 חוות דעת</small></span></div>
+</div></div>
 
-<section class="sec smart" id="smart-sec"><div class="w">
-  <div class="intro rv">
-    <span class="badge-ai"><i></i>עוזר חכם · חדש באתר</span>
-    <h2 class="h-l">מה צריך להדביר? כמה זה עולה?</h2>
-    <p class="lead">בוחרים מזיק וגודל נכס, ומקבלים הערכה ראשונית ומה כולל הטיפול.</p>
-    <ul><li><b>01</b>כותבים במילים שלכם, העוזר מזהה את הבעיה</li><li><b>02</b>מקבלים טווח מחיר ומה כלול</li><li><b>03</b>שולחים בוואטסאפ — והפרטים כבר אצלנו</li></ul>
+<section class="sec" id="pests">
+  <div class="wrap">
+    <div class="hd rv">
+      <div><span class="k">ממה נפטרים</span><h2>כל מזיק, טיפול שמתאים לו.</h2></div>
+      <p>לא מרססים "על כל מקרה". מזהים את המזיק, מגיעים למקור, ומסבירים לכם בדיוק מה לעשות אחרי.</p>
+    </div>
+    <div class="pests rv">
+      <div class="plist" role="tablist" aria-label="סוגי מזיקים" id="plist"></div>
+      <div class="panel" id="panel" role="tabpanel" aria-live="polite">
+        <div class="txt">
+          <span class="tag" id="p-tag"></span>
+          <h3 id="p-h"></h3>
+          <p id="p-p"></p>
+          <ul id="p-ul"></ul>
+          <a class="cta cta-y" id="p-cta" href="tel:0522595508"><svg class="ico"><use href="#i-phone"/></svg><span>להזמין טיפול</span></a>
+        </div>
+        <figure><img id="p-img" src="img/top.jpg" alt=""></figure>
+      </div>
+    </div>
   </div>
-  <div id="smart" class="rv"></div>
-</div></section>
+</section>
 
-<section class="sec" id="services"><div class="w">
-  <div class="shead rv"><div><span class="eyebrow">לבית, לעסק ולמוסד</span><h2 class="h-l">ממה נפטרים</h2></div>
-    <p>קריית אונו והסביבה. מתקשרים, מספרים מה צריך, ומקבלים תשובה ישירה מבעל המקצוע.</p></div>
-  <ul class="svc"><li class="rvi"><span class="n">01</span><div><h3>הדברת תיקנים ונמלים</h3><p>טיפול יסודי בבית ובעסק.</p></div><span class="ic"><svg viewBox="0 0 24 24" class="s"><path d="M9 7a3 3 0 0 1 6 0M8 9h8v6a4 4 0 0 1-8 0zM4 12h4M16 12h4M5 7l3 2M19 7l-3 2M5 19l3-2M19 19l-3-2"/></svg></span></li><li class="rvi"><span class="n">02</span><div><h3>פשפש מיטה ופרעושים</h3><p>הדברה ממוקדת לחרקים עקשנים.</p></div><span class="ic"><svg viewBox="0 0 24 24" class="s"><path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L3 18l3 3 6.3-6.3a4 4 0 0 0 5.4-5.4l-2.5 2.5-2.5-2.5z"/></svg></span></li><li class="rvi"><span class="n">03</span><div><h3>הדברת מכרסמים</h3><p>איתור המקור וחיסול הבעיה.</p></div><span class="ic"><svg viewBox="0 0 24 24" class="s"><path d="M12 3s7 7.6 7 12.2A7 7 0 0 1 5 15.2C5 10.6 12 3 12 3z"/></svg></span></li><li class="rvi"><span class="n">04</span><div><h3>הרחקת יונים</h3><p>תכנון נכון וציוד מתקדם.</p></div><span class="ic"><svg viewBox="0 0 24 24" class="s"><path d="M9 7a3 3 0 0 1 6 0M8 9h8v6a4 4 0 0 1-8 0zM4 12h4M16 12h4M5 7l3 2M19 7l-3 2M5 19l3-2M19 19l-3-2"/></svg></span></li><li class="rvi"><span class="n">05</span><div><h3>ריסוס לפני אירוע</h3><p>לאולמות, גנים ואירועים פרטיים.</p></div><span class="ic"><svg viewBox="0 0 24 24" class="s"><path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L3 18l3 3 6.3-6.3a4 4 0 0 0 5.4-5.4l-2.5 2.5-2.5-2.5z"/></svg></span></li><li class="rvi"><span class="n">06</span><div><h3>עסקים ומוסדות</h3><p>מסעדות, מפעלים, עיריות ומועצות.</p></div><span class="ic"><svg viewBox="0 0 24 24" class="s"><path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L3 18l3 3 6.3-6.3a4 4 0 0 0 5.4-5.4l-2.5 2.5-2.5-2.5z"/></svg></span></li></ul>
-</div></section>
-
-<section class="sec" id="about" style="padding-top:0"><div class="w split">
-  <figure class="rv"><img src="../../assets/img/pest-spray.jpg" alt="ריסוס" loading="lazy"><figcaption>תמונה להמחשה</figcaption></figure>
-  <div class="txt rv">
-    <span class="eyebrow">איך זה עובד</span>
-    <h2 class="h-l" style="margin-top:12px">פשוט, ישר וברור.</h2>
-    <ol class="steps"><li><span>1</span><h3>מתקשרים</h3><p>מספרים מה ראיתם ואיפה.</p></li><li><span>2</span><h3>מגיעים ומדבירים</h3><p>טיפול במקור, לא רק במה שרואים.</p></li><li><span>3</span><h3>שקט לאורך זמן</h3><p>הנחיות פשוטות אחרי הטיפול: לא שוטפים 72 שעות.</p></li></ol>
-    <div class="nums"><div><b data-count="1978">1978</b><span>מדבירים מאז</span></div><div><b data-count="4.8★">4.8★</b><span>39 חוות דעת</span></div><div><b data-count="היתרים">היתרים</b><span>הדברת חרקים ומכרסמים</span></div></div>
+<section class="sec dark" id="who">
+  <div class="wrap">
+    <div class="hd rv">
+      <div><span class="k">למי אנחנו עובדים</span><h2>מהדירה שלכם ועד העירייה.</h2></div>
+      <p>קהל הלקוחות של מנשה חתן כולל אנשים פרטיים, בתי עסק, מסעדות, אולמות אירועים, מוסדות, מפעלים, עיריות ומועצות מקומיות.</p>
+    </div>
+    <div class="split">
+      <article class="card rv">
+        <img src="img/home.jpg" alt="ריסוס מקצועי בחדר עבודה בבית" loading="lazy">
+        <div class="in">
+          <h3>לבית ולמשפחה</h3>
+          <p>טיפול נקי ומסודר בדירה, בבית או בבניין משותף, עם הסבר ברור מה עושים אחרי, כדי שהשקט יחזיק.</p>
+          <div class="tags"><span>דירות ובתים</span><span>בניינים משותפים</span><span>חצרות וגינות</span><span>מחסנים</span></div>
+        </div>
+      </article>
+      <article class="card rv">
+        <img src="img/biz.jpg" alt="איוד והדברה במחסן גדול" loading="lazy">
+        <div class="in">
+          <h3>לעסקים ומוסדות</h3>
+          <p>מסעדות, אולמות, מפעלים ומוסדות צריכים מדביר שאפשר לסמוך עליו. עם כל ההיתרים הנדרשים, כולל היתר לאיוד מוגבל.</p>
+          <div class="tags"><span>מסעדות</span><span>אולמות אירועים</span><span>מפעלים</span><span>עיריות ומועצות</span></div>
+        </div>
+      </article>
+    </div>
   </div>
-</div></section>
+</section>
 
-<section class="sec statement"><div class="w rv">
-  <p>מנשה חתן הקים את החברה ב־1978 עם מטרה אחת: שאצלו כישלון לא קיים. עשרות שנים אחרי, אותו יחס אישי ואותה הקפדה.</p><span class="who">מנשה חתן הדברות · קריית אונו</span>
-</div></section>
+<section class="sec story" id="story">
+  <div class="wrap">
+    <figure class="rv">
+      <img src="img/tech.jpg" alt="מדביר בציוד מגן מלא" loading="lazy">
+      <div class="yr"><b>1978</b><span>השנה שבה הכול התחיל</span></div>
+    </figure>
+    <div class="rv">
+      <span class="k">מי אנחנו</span>
+      <h2>חברה שהוקמה עם מטרה אחת.</h2>
+      <blockquote>להקים חברה שהכישלון לא קיים אצלה.</blockquote>
+      <p>מנשה חתן, מדביר מקצועי ומוסמך, הקים את החברה ב־1978. מאז היא מתמחה בהדברה של כל סוגי המזיקים: תיקנים, נמלים, פרעושים, פשפש מיטה, קרציות, יתושים ומכרסמים, וגם בהרחקת יונים.</p>
+      <p>החברה מחזיקה בכל ההיתרים הנדרשים ומשתמשת אך ורק בחומרי הדברה מורשים מטעם המשרד להגנת הסביבה. הדברה יעילה ובטוחה, במחיר הוגן ובשירות אישי.</p>
+      <div class="facts">
+        <div><b>1978</b><span>שנת הקמה</span></div>
+        <div><b>4.8★</b><span>דירוג בדפי זהב</span></div>
+        <div><b>5 ערים</b><span>באזור השירות</span></div>
+      </div>
+    </div>
+  </div>
+</section>
 
-<section class="sec" id="faq"><div class="w two">
-  <div class="rv"><span class="eyebrow">אזורי שירות</span><h2 class="h-l" style="margin-top:12px">איפה אנחנו עובדים</h2><ul class="chips"><li>קריית אונו</li><li>גבעת שמואל</li><li>אור יהודה</li><li>יהוד-מונוסון</li><li>פתח תקווה</li></ul></div>
-  <div class="rv"><span class="eyebrow">שאלות נפוצות</span><div class="acc" style="margin-top:22px"><details><summary>איך מקבלים הצעת מחיר?</summary><p>אפשר לקבל הערכה ראשונית בעוזר החכם למעלה, ואז להתקשר ל־<a class="ltr" href="tel:0522595508">052-2595508</a> או לשלוח את הפרטים בוואטסאפ.</p></details><details><summary>ההערכה באתר היא המחיר הסופי?</summary><p>לא. זו הערכה ראשונית שעוזרת לדעת למה לצפות. המחיר הסופי נקבע אחרי בדיקה, ותמיד מאושר מראש.</p></details><details><summary>באילו אזורים אתם נותנים שירות?</summary><p>קריית אונו, גבעת שמואל, אור יהודה, יהוד-מונוסון, פתח תקווה.</p></details><details><summary>מה שעות הפעילות?</summary><p>א׳–ה׳ 07:00–18:00; ו׳ 07:00–15:00.</p></details><details><summary>איך מגיעים?</summary><p>נחל סער 3, קריית אונו. <a href="https://waze.com/ul?q=%D7%A0%D7%97%D7%9C%20%D7%A1%D7%A2%D7%A8%203%2C%20%D7%A7%D7%A8%D7%99%D7%99%D7%AA%20%D7%90%D7%95%D7%A0%D7%95&navigate=yes">ניווט בוויז</a>.</p></details></div></div>
-</div></section>
+<section class="sec proc">
+  <div class="wrap">
+    <div class="hd rv">
+      <div><span class="k">איך זה עובד</span><h2>שלושה צעדים לבית נקי.</h2></div>
+    </div>
+    <div class="steps">
+      <div class="step rv"><svg class="ico"><use href="#i-chat"/></svg><h3>מספרים מה ראיתם</h3><p>שיחה או וואטסאפ: איזה מזיק, איפה ומתי ראיתם אותו. ככה מגיעים מוכנים.</p></div>
+      <div class="step rv"><svg class="ico"><use href="#i-spray"/></svg><h3>מגיעים ומטפלים</h3><p>מזהים את המקור ומטפלים בו עם חומרים מאושרים, לא רק במה שרואים על הרצפה.</p></div>
+      <div class="step rv"><svg class="ico"><use href="#i-home"/></svg><h3>שקט לאורך זמן</h3><p>מקבלים הנחיות פשוטות לימים שאחרי, כדי שהטיפול יעבוד עד הסוף.</p></div>
+    </div>
+    <div class="h72 rv">
+      <b>72<small>שעות</small></b>
+      <div><strong>הטיפ החשוב ביותר אחרי ריסוס</strong><p>המפתח הוא הדברה שנעשית באזור נקי, ולאחר מכן הימנעות משטיפת הבית במשך 72 שעות. זה מה שמבטיח שקט לאורך זמן.</p></div>
+      <a class="cta cta-y" href="tel:0522595508"><svg class="ico"><use href="#i-phone"/></svg>לתאם טיפול</a>
+    </div>
+  </div>
+</section>
 
-<section style="padding-bottom:clamp(64px,9vw,128px)"><div class="w"><div class="cbox rv">
-  <div><span class="eyebrow">מוכנים?</span><h2 class="h-l" style="margin-top:12px">צריכים אותנו? אנחנו פה.</h2><p>מתקשרים ומקבלים תשובה ישירה, בלי מוקדים ובלי סיבובים.</p></div>
-  <div><a class="bigtel ltr" href="tel:0522595508">052-2595508</a><div class="acts"><a class="btn" href="tel:0522595508"><svg viewBox="0 0 24 24" class="f"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1z"/></svg>להתקשר למנשה</a><a class="btn line" href="https://wa.me/972522595508"><svg viewBox="0 0 24 24" class="f"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.6-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.4 0 .5l-.4.6-.3.4c-.1.1-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.1 1 2.1 1.3 2.4 1.5.3.1.5.1.6-.1l.9-1.1c.2-.3.4-.2.6-.1l1.9.9c.3.1.5.2.5.3.1.2.1.7-.1 1.3z"/></svg>וואטסאפ</a></div></div>
-</div></div></section>
+<section class="event">
+  <img src="img/top.jpg" alt="" loading="lazy">
+  <div class="wrap rv">
+    <div>
+      <span class="eyebrow">ריסוס טרם אירוע</span>
+      <h2 style="margin-top:14px">יש לכם אירוע? שהמזיקים לא יהיו ברשימת המוזמנים.</h2>
+      <p>הופעה של מזיקים באירוע היא הסיוט של כל מארגן. ריסוס והדברה ביום האירוע, על ידי מדביר מקצועי, מרחיקים אותם מהאולם, מהגן או מהחצר.</p>
+    </div>
+    <a class="cta cta-y" href="https://wa.me/972522595508?text=%D7%A9%D7%9C%D7%95%D7%9D%20%D7%9E%D7%A0%D7%A9%D7%94%2C%20%D7%99%D7%A9%20%D7%9C%D7%A0%D7%95%20%D7%90%D7%99%D7%A8%D7%95%D7%A2%20%D7%95%D7%A0%D7%A9%D7%9E%D7%97%20%D7%9C%D7%AA%D7%90%D7%9D%20%D7%A8%D7%99%D7%A1%D7%95%D7%A1" target="_blank" rel="noopener"><svg class="ico"><use href="#i-wa"/></svg>לתאם ריסוס לאירוע</a>
+  </div>
+</section>
 
-<section id="contact"><div class="w ct">
-  <div class="rv"><h3>שעות פעילות</h3><div class="hrs"><div><span>א׳–ה׳</span><b class="ltr">07:00–18:00</b></div><div><span>ו׳</span><b class="ltr">07:00–15:00</b></div></div></div>
-  <div class="rv"><h3>פרטי קשר</h3><dl><dt>כתובת</dt><dd>נחל סער 3, קריית אונו</dd><dt>טלפון</dt><dd><a class="ltr" href="tel:0522595508">052-2595508</a></dd></dl><a class="btn line" href="https://waze.com/ul?q=%D7%A0%D7%97%D7%9C%20%D7%A1%D7%A2%D7%A8%203%2C%20%D7%A7%D7%A8%D7%99%D7%99%D7%AA%20%D7%90%D7%95%D7%A0%D7%95&navigate=yes"><svg viewBox="0 0 24 24" class="f"><path d="M12 2a7 7 0 0 0-7 7c0 5.2 7 13 7 13s7-7.8 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/></svg>ניווט בוויז</a></div>
-  <div class="map"><iframe title="מפה: נחל סער 3, קריית אונו" loading="lazy" src="https://maps.google.com/maps?q=%D7%A0%D7%97%D7%9C%20%D7%A1%D7%A2%D7%A8%203%2C%20%D7%A7%D7%A8%D7%99%D7%99%D7%AA%20%D7%90%D7%95%D7%A0%D7%95&z=16&output=embed"></iframe></div>
-</div></section>
+<section class="sec area" id="area">
+  <div class="wrap">
+    <div class="rv">
+      <span class="k">אזורי שירות</span>
+      <h2>קרובים אליכם.</h2>
+      <p style="color:var(--muted);max-width:46ch">המשרד בנחל סער 3, קריית אונו. משם יוצאים לכל הערים הסמוכות.</p>
+      <div class="citys">
+        <span><svg class="ico" style="width:18px;height:18px"><use href="#i-pin"/></svg>קריית אונו</span><span>גבעת שמואל</span><span>אור יהודה</span><span>יהוד-מונוסון</span><span>פתח תקווה</span>
+      </div>
+      <div class="hours">
+        <div><span>ראשון – חמישי</span><span><span class="t">7:00 – 18:00</span></span></div>
+        <div><span>שישי</span><span><span class="t">7:00 – 15:00</span></span></div>
+        <div><span>שבת</span><span>סגור</span></div>
+        <div><span>עכשיו</span><span class="open" id="nowopen">—</span></div>
+      </div>
+    </div>
+    <div class="map rv"><iframe title="מפה: נחל סער 3, קריית אונו" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="https://maps.google.com/maps?q=%D7%A0%D7%97%D7%9C%20%D7%A1%D7%A2%D7%A8%203%20%D7%A7%D7%A8%D7%99%D7%99%D7%AA%20%D7%90%D7%95%D7%A0%D7%95&z=15&output=embed"></iframe></div>
+  </div>
+</section>
+
+<section class="sec faq" id="faq" style="padding-top:0">
+  <div class="wrap">
+    <div class="rv"><span class="k">שאלות נפוצות</span><h2>לפני שמתקשרים.</h2></div>
+    <div class="rv">
+      <details><summary>כמה זמן לא שוטפים את הבית אחרי ריסוס?<span class="pm"><svg class="ico" style="width:16px;height:16px"><use href="#i-plus"/></svg></span></summary><p>72 שעות. ההדברה נעשית באזור נקי, ואחריה כדאי להימנע משטיפת הבית שלושה ימים כדי שהחומר ימשיך לעבוד.</p></details>
+      <details><summary>אילו חומרים אתם משתמשים?<span class="pm"><svg class="ico" style="width:16px;height:16px"><use href="#i-plus"/></svg></span></summary><p>אך ורק חומרי הדברה מורשים מטעם המשרד להגנת הסביבה. לחברה יש את כל ההיתרים הנדרשים, כולל היתר הדברת חרקים ומכרסמים והיתר לאיוד מוגבל.</p></details>
+      <details><summary>אתם עובדים גם עם עסקים ומסעדות?<span class="pm"><svg class="ico" style="width:16px;height:16px"><use href="#i-plus"/></svg></span></summary><p>כן. בין הלקוחות: בתי עסק, מסעדות, אולמות אירועים, מוסדות, מפעלים, עיריות ומועצות מקומיות.</p></details>
+      <details><summary>אפשר לטפל ביונים בלי לפגוע בהן?<span class="pm"><svg class="ico" style="width:16px;height:16px"><use href="#i-plus"/></svg></span></summary><p>הרחקת יונים נעשית בתכנון נכון של איש מקצוע ובמכשור מתקדם, כדי שהן פשוט יפסיקו לחזור למרפסת, לגג או למזגן.</p></details>
+      <details><summary>לאילו ערים אתם מגיעים?<span class="pm"><svg class="ico" style="width:16px;height:16px"><use href="#i-plus"/></svg></span></summary><p>קריית אונו, גבעת שמואל, אור יהודה, יהוד-מונוסון ופתח תקווה. גרים קרוב ולא ברשימה? שווה להתקשר ולשאול.</p></details>
+    </div>
+  </div>
+</section>
+
+<section class="final">
+  <svg class="bg ico" viewBox="0 0 32 32" aria-hidden="true"><use href="#p-roach"/></svg>
+  <div class="wrap rv">
+    <h2>ראיתם משהו זוחל?</h2>
+    <p>אל תחכו שיהיו יותר. מתקשרים עכשיו ומתאמים טיפול.</p>
+    <a class="tel" href="tel:0522595508">052-2595508</a>
+    <div class="btns">
+      <a class="cta cta-y" href="tel:0522595508"><svg class="ico"><use href="#i-phone"/></svg>להתקשר עכשיו</a>
+      <a class="cta cta-o" href="https://wa.me/972522595508" target="_blank" rel="noopener"><svg class="ico"><use href="#i-wa"/></svg>וואטסאפ</a>
+    </div>
+  </div>
+</section>
 </main>
 
-<footer class="ftr"><div class="w">
-  <div class="top">
-    <div><span class="nm">מנשה חתן הדברות</span><p style="max-width:36ch">הדברה מאז 1978 · קריית אונו. נחל סער 3, קריית אונו.</p></div>
-    <div><h4>ניווט</h4><ul><li><a href="#smart-sec">הצעת מחיר</a></li><li><a href="#services">שירותים</a></li><li><a href="#faq">שאלות נפוצות</a></li><li><a href="#contact">צור קשר</a></li></ul></div>
-    <div><h4>דברו איתנו</h4><ul><li><a class="ltr" href="tel:0522595508">052-2595508</a></li><li><a href="https://wa.me/972522595508">וואטסאפ</a></li></ul></div>
+<footer>
+  <div class="wrap">
+    <div>
+      <a class="logo" href="#top"><span class="mark"><svg class="ico" viewBox="0 0 24 24"><use href="#i-shield"/></svg></span><span><b>מנשה חתן</b><small>הדברת מזיקים · מאז 1978</small></span></a>
+      <p style="margin-top:16px;max-width:34ch">הדברת חרקים ומכרסמים והרחקת יונים לבתים, לעסקים ולמוסדות בקריית אונו והסביבה.</p>
+    </div>
+    <div><h4>שירותים</h4><ul><li>הדברת חרקים</li><li>הדברת מכרסמים</li><li>הרחקת יונים</li><li>ריסוס טרם אירוע</li></ul></div>
+    <div><h4>שעות</h4><ul><li>א׳–ה׳ <span class="t">7:00–18:00</span></li><li>ו׳ <span class="t">7:00–15:00</span></li><li>שבת סגור</li></ul></div>
+    <div><h4>יצירת קשר</h4><ul><li><a href="tel:0522595508" style="direction:ltr;display:inline-block">052-2595508</a></li><li><a href="mailto:menash.hatan@gmail.com">menash.hatan@gmail.com</a></li><li>נחל סער 3, קריית אונו</li><li><a href="https://waze.com/ul?q=%D7%A0%D7%97%D7%9C%20%D7%A1%D7%A2%D7%A8%203%20%D7%A7%D7%A8%D7%99%D7%99%D7%AA%20%D7%90%D7%95%D7%A0%D7%95" target="_blank" rel="noopener">ניווט ב־Waze</a></li></ul></div>
   </div>
-  <div class="bot"><span>© מנשה חתן הדברות</span><span>הצעת עיצוב מאת אורי · סטודיו לאתרים · תמונות להמחשה</span></div>
-  <div class="big-mark" aria-hidden="true">מנשה</div>
-</div></footer>
-<div class="mbar" id="mbar"><a class="btn acc" href="tel:0522595508"><svg viewBox="0 0 24 24" class="f"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1z"/></svg>להתקשר</a><a class="btn line" href="#smart-sec">הצעת מחיר</a></div>
+  <div class="bottom"><span>© מנשה חתן — הדברת מזיקים</span><span>הצעת עיצוב מאת אורי · סטודיו לאתרים · תמונות להמחשה (Pexels)</span></div>
+</footer>
 
-<script>window.BIZ={"kind": "pest", "name": "מנשה חתן הדברות", "tel": "0522595508", "wa": "https://wa.me/972522595508", "pension": false, "waIc": "<svg viewBox=\"0 0 24 24\" class=\"f\"><path d=\"M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.6-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.4 0 .5l-.4.6-.3.4c-.1.1-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.1 1 2.1 1.3 2.4 1.5.3.1.5.1.6-.1l.9-1.1c.2-.3.4-.2.6-.1l1.9.9c.3.1.5.2.5.3.1.2.1.7-.1 1.3z\"/></svg>", "telIc": "<svg viewBox=\"0 0 24 24\" class=\"f\"><path d=\"M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1z\"/></svg>"};</script>
-<script src="../v4/smart.js?v=1"></script>
+<div class="mbar" id="mbar">
+  <a class="cta cta-y" href="tel:0522595508"><svg class="ico"><use href="#i-phone"/></svg>להתקשר</a>
+  <a class="cta cta-g" href="https://wa.me/972522595508" target="_blank" rel="noopener"><svg class="ico"><use href="#i-wa"/></svg>וואטסאפ</a>
+</div>
+
 <script>
-(function(){var h=document.querySelector('.hdr'),mb=document.getElementById('mbar'),m=document.getElementById('menu');
-addEventListener('scroll',function(){var y=scrollY;h.classList.toggle('sc',y>20);mb.classList.toggle('on',y>500)},{passive:true});
-document.getElementById('burger').onclick=function(){m.classList.add('open')};
-m.addEventListener('click',function(e){if(e.target.closest('[data-close],nav a,.foot a'))m.classList.remove('open')});
-var els=document.querySelectorAll('.rv,.svc li');
-if(!('IntersectionObserver' in window)||matchMedia('(prefers-reduced-motion:reduce)').matches){els.forEach(function(e){e.classList.add('on')});return}
-var io=new IntersectionObserver(function(es){es.forEach(function(e){if(!e.isIntersecting)return;var t=e.target;t.classList.add('on');io.unobserve(t);
-t.querySelectorAll('[data-count]').forEach(function(b){var mm=b.dataset.count.match(/^(\D*)(\d+(?:\.\d)?)(.*)$/);if(!mm)return;var n=parseFloat(mm[2]),d=mm[2].indexOf('.')>-1?1:0;if(n>1900&&n<2100)return;var s=performance.now();
-(function f(now){var p=Math.min(1,(now-s)/1400);b.textContent=mm[1]+(n*(1-Math.pow(1-p,3))).toFixed(d)+mm[3];if(p<1)requestAnimationFrame(f)})(s)})})},{rootMargin:'0px 0px -8% 0px'});
-els.forEach(function(el){if(!el.classList.contains('rv'))el.classList.add('rv');var i=[].indexOf.call(el.parentNode.children,el);el.style.transitionDelay=(i%4)*90+'ms';io.observe(el)});})();
+(function(){
+  var d=document, H=d.documentElement;
+  H.classList.add('js');
+  requestAnimationFrame(function(){requestAnimationFrame(function(){H.classList.add('ready')})});
+
+  // nav shadow + mobile bar
+  var nav=d.getElementById('nav'), mbar=d.getElementById('mbar');
+  function onS(){var y=scrollY;nav.classList.toggle('sh',y>10);mbar.classList.toggle('on',y>520)}
+  addEventListener('scroll',onS,{passive:true});onS();
+
+  // reveal
+  var els=[].slice.call(d.querySelectorAll('.rv'));
+  if('IntersectionObserver' in window){
+    var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){var el=e.target,sib=[].slice.call(el.parentNode.children).filter(function(x){return x.classList.contains('rv')});el.style.transitionDelay=(Math.max(0,sib.indexOf(el))*90)+'ms';el.classList.add('in');io.unobserve(el)}})},{rootMargin:'0px 0px -8% 0px'});
+    els.forEach(function(el){io.observe(el)});
+  } else els.forEach(function(el){el.classList.add('in')});
+
+  // quick quote -> whatsapp
+  var chips=[].slice.call(d.querySelectorAll('.chip'));
+  chips.forEach(function(c){c.addEventListener('click',function(){c.setAttribute('aria-pressed',c.getAttribute('aria-pressed')==='true'?'false':'true')})});
+  d.getElementById('qq').addEventListener('submit',function(e){
+    e.preventDefault();
+    var p=chips.filter(function(c){return c.getAttribute('aria-pressed')==='true'}).map(function(c){return c.dataset.v});
+    var msg='שלום מנשה, הגעתי מהאתר. יש לי בעיה של '+(p.length?p.join(', '):'מזיקים')+' '+d.getElementById('qq-place').value.replace(/^ב/,'ב')+', ב'+d.getElementById('qq-city').value+'. אפשר לתאם טיפול?';
+    window.open('https://wa.me/972522595508?text='+encodeURIComponent(msg),'_blank','noopener');
+  });
+
+  // pest library
+  var P=[
+    {k:'roach',n:'ג׳וקים (תיקנים)',t:'הכי נפוץ בבתים',img:'img/roach.jpg',p:'תיקנים מתרבים מהר ומסתתרים בסדקים, מתחת לכיורים ובמנועים של מכשירי חשמל. ריסוס על הרצפה לא מספיק, צריך להגיע למקומות שבהם הם חיים.',l:['טיפול בבית, בבניין ובחדר האשפה','מתאים גם למטבחים של מסעדות','הנחיות ברורות ל־72 השעות שאחרי']},
+    {k:'ant',n:'נמלים',t:'מגיעות בשיירות',img:'img/home.jpg',p:'נמלים מגיעות בעקבות מזון ומים, ולרוב הקן נמצא מחוץ לבית. מטפלים במסלול ובמקור, לא רק בנמלים שרואים על השיש.',l:['איתור מסלול הכניסה','טיפול בבית ובחצר','פתרון גם למרפסות וגינות']},
+    {k:'bed',n:'פשפש מיטה',t:'דורש מקצוען',img:'img/top.jpg',p:'פשפש המיטה מסתתר בתפרים של מזרנים, בריהוט ובסדקים, ונודד בקלות בין חדרים. כאן הדברה מקצועית ויסודית היא ההבדל בין הקלה זמנית לבין פתרון.',l:['טיפול במיטות, בספות ובריהוט','הדרכה מה לעשות עם מצעים ובגדים','מעקב אם צריך טיפול נוסף']},
+    {k:'flea',n:'פרעושים וקרציות',t:'בבית ובחצר',img:'img/home.jpg',p:'פרעושים וקרציות מגיעים לרוב עם חיות מחמד או מהחצר, ועוקצים את בני הבית. מטפלים בתוך הבית ובשטחים הפתוחים סביבו.',l:['טיפול בבית, בחצר ובגינה','מתאים לבתים עם בעלי חיים','הסבר על טיפול משלים לחיית המחמד']},
+    {k:'mosq',n:'יתושים',t:'לקיץ שקט',img:'img/top.jpg',p:'יתושים מתרבים במים עומדים בחצר, בניקוזים ובעציצים. ריסוס בשטחים הפתוחים ואיתור מוקדי ההתרבות מחזירים את הערבים בחוץ.',l:['ריסוס חצרות וגינות','איתור מוקדי מים עומדים','גם לפני אירוע בחוץ']},
+    {k:'rat',n:'עכברים וחולדות',t:'הדברת מכרסמים',img:'img/biz.jpg',p:'מכרסמים עלולים לגרום לנזק רב לבית ולמזון, להעביר מחלות וליצור פאניקה. הדברה של מקור המזיקים וחיסול המכרסמים הם הפתרון היעיל ביותר.',l:['איתור נקודות הכניסה','טיפול בבתים, מחסנים ומפעלים','היתר הדברת מכרסמים']},
+    {k:'pigeon',n:'הרחקת יונים',t:'מרפסות, גגות ומזגנים',img:'img/tech.jpg',p:'יונים מלכלכות, פוגעות באיכות החיים ועלולות להעביר מחלות. תכנון נכון של הרחקת היונים על ידי איש מקצוע, עם המכשור המתקדם והיעיל ביותר, עושה את העבודה.',l:['מרפסות, גגות ועדני חלונות','מעל מזגנים ובחזיתות בניינים','לבתים פרטיים ולבניינים']}
+  ];
+  var list=d.getElementById('plist'), panel=d.getElementById('panel');
+  P.forEach(function(x,i){
+    var b=d.createElement('button');b.className='pbtn';b.type='button';b.setAttribute('role','tab');b.id='tab-'+x.k;
+    b.innerHTML='<svg class="ico" viewBox="0 0 32 32" aria-hidden="true"><use href="#p-'+x.k+'"/></svg><span>'+x.n+'</span><span class="n">0'+(i+1)+'</span>';
+    b.addEventListener('click',function(){show(i,true)});list.appendChild(b);
+  });
+  function show(i,anim){
+    var x=P[i];
+    [].forEach.call(list.children,function(b,j){b.setAttribute('aria-selected',j===i?'true':'false')});
+    function fill(){
+      d.getElementById('p-tag').innerHTML='<svg class="ico" viewBox="0 0 32 32" style="width:20px;height:20px"><use href="#p-'+x.k+'"/></svg>'+x.t;
+      d.getElementById('p-h').textContent=x.n;
+      d.getElementById('p-p').textContent=x.p;
+      d.getElementById('p-ul').innerHTML=x.l.map(function(s){return '<li><svg class="ico"><use href="#i-check"/></svg>'+s+'</li>'}).join('');
+      var im=d.getElementById('p-img');im.src=x.img;im.alt=x.n;
+      d.getElementById('p-cta').href='https://wa.me/972522595508?text='+encodeURIComponent('שלום מנשה, הגעתי מהאתר. אשמח לתאם טיפול ב'+x.n);
+      d.getElementById('p-cta').target='_blank';
+      d.querySelector('#p-cta span').textContent='לתאם טיפול ב'+x.n.split(' (')[0];
+      panel.classList.remove('sw');
+    }
+    if(anim){panel.classList.add('sw');setTimeout(fill,220)}else fill();
+  }
+  show(0,false);
+
+  // open now
+  var n=new Date(), day=n.getDay(), h=n.getHours()+n.getMinutes()/60, o=false;
+  if(day<=4) o=h>=7&&h<18; else if(day===5) o=h>=7&&h<15;
+  var el=d.getElementById('nowopen'); el.textContent=o?'פתוח עכשיו':'סגור כרגע · אפשר להשאיר וואטסאפ'; if(!o) el.style.color='#8a5a00';
+})();
 </script>
 </body>
 </html>
