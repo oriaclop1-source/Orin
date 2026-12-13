@@ -1,0 +1,506 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>מִידָּה · בגדים לעיר חמה</title>
+<meta name="description" content="מִידָּה — בגדים מודרניים לעיר חמה. פשתן, סריג, קרגו ובלייזרים בגזרות רחבות. והלוק של היום, לפי מזג האוויר אצלכם עכשיו.">
+<meta name="robots" content="noindex">
+<meta property="og:title" content="מִידָּה · בגדים לעיר חמה">
+<meta property="og:description" content="תגידו לנו איפה אתם, ונגיד לכם מה ללבוש היום.">
+<meta property="og:image" content="img/29147799.jpg">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%23151412'/%3E%3Ctext x='32' y='47' font-size='44' text-anchor='middle' fill='%23efebe4' font-family='serif'%3Eמ%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Karantina:wght@400;700&family=Assistant:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#efebe4;--paper:#f7f4ef;--ink:#151412;--mute:#6d675e;--line:#d6cfc3;--rust:#b5441b;--olive:#5b5f3a;--disp:'Karantina',serif;--body:'Assistant',system-ui,sans-serif}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--ink);font:400 17px/1.6 var(--body);overflow-x:hidden}
+img{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+:focus-visible{outline:2px solid var(--rust);outline-offset:3px}
+.wrap{width:min(1320px,calc(100% - 48px));margin-inline:auto}
+.tick{background:var(--ink);color:var(--bg);font-size:13px;font-weight:600;letter-spacing:.02em;overflow:hidden;white-space:nowrap}
+.tick div{display:inline-flex;gap:48px;padding:8px 0;animation:mq 38s linear infinite}
+.tick span::before{content:"◆";margin-inline-end:14px;color:var(--rust);font-size:9px;vertical-align:2px}
+@keyframes mq{to{transform:translateX(50%)}}
+header{position:sticky;top:0;z-index:40;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.hd{display:flex;align-items:center;justify-content:space-between;height:64px}
+.logo{font:700 40px/1 var(--disp);letter-spacing:.01em}
+.logo small{font:600 11px var(--body);letter-spacing:.2em;color:var(--mute);margin-inline-start:8px;vertical-align:6px}
+nav{display:flex;gap:28px;font-weight:600;font-size:15px}
+nav a{position:relative;padding:6px 0}
+nav a::after{content:"";position:absolute;inset-inline:0;bottom:0;height:1px;background:currentColor;transform:scaleX(0);transition:.25s}
+nav a:hover::after{transform:scaleX(1)}
+nav a.hot{color:var(--rust)}
+.bagbtn{display:flex;align-items:center;gap:8px;font-weight:700;min-height:44px;padding-inline:4px}
+.bagbtn b{display:inline-grid;place-items:center;min-width:24px;height:24px;border-radius:12px;background:var(--ink);color:var(--bg);font-size:13px;padding-inline:6px}
+.bagbtn.bump b{animation:bump .4s}
+@keyframes bump{50%{transform:scale(1.35);background:var(--rust)}}
+
+/* hero */
+.hero{display:grid;grid-template-columns:1.05fr 1fr;gap:40px;padding:48px 0 64px;align-items:end}
+.kick{font-size:13px;font-weight:700;letter-spacing:.18em;color:var(--mute);display:flex;gap:12px;align-items:center}
+.kick::before{content:"";width:36px;height:1px;background:currentColor}
+h1{font:700 clamp(96px,13.5vw,210px)/.82 var(--disp);letter-spacing:-.01em;margin:22px 0 26px}
+h1 em{font-style:normal;color:var(--rust);display:block}
+.lede{max-width:430px;font-size:19px;color:#3b3732}
+.cta{display:flex;gap:14px;flex-wrap:wrap;margin-top:30px}
+.btn{display:inline-flex;align-items:center;gap:10px;min-height:52px;padding:0 26px;background:var(--ink);color:var(--bg);font-weight:700;border:1px solid var(--ink);transition:.2s}
+.btn:hover{background:var(--rust);border-color:var(--rust)}
+.btn.ghost{background:transparent;color:var(--ink)}
+.btn.ghost:hover{background:var(--ink);color:var(--bg)}
+.btn svg{width:18px;height:18px}
+.collage{position:relative;display:grid;grid-template-columns:1fr .62fr;grid-template-rows:auto auto;gap:14px}
+.collage figure{position:relative;overflow:hidden}
+.collage img{width:100%;height:100%;object-fit:cover}
+.c1{grid-row:span 2;aspect-ratio:3/4.3}
+.c2{aspect-ratio:3/4;margin-top:56px}
+.c3{aspect-ratio:3/3.4}
+figcaption{position:absolute;inset-inline-start:10px;bottom:10px;background:var(--paper);font-size:12px;font-weight:700;padding:4px 9px}
+.stamp{position:absolute;top:-26px;inset-inline-end:-18px;width:118px;height:118px;border-radius:50%;background:var(--rust);color:#fff;display:grid;place-items:center;text-align:center;font:700 30px/.9 var(--disp);transform:rotate(-12deg);z-index:2;box-shadow:0 0 0 6px var(--bg)}
+.stamp small{display:block;font:700 11px var(--body);letter-spacing:.1em;margin-top:4px}
+
+/* surprise: weather */
+.wx{background:var(--ink);color:var(--bg);padding:84px 0 92px;position:relative;overflow:hidden}
+.wx .num{position:absolute;inset-inline-end:-2vw;top:-4vw;font:700 34vw/1 var(--disp);color:#211f1c;pointer-events:none;user-select:none}
+.wx .wrap{position:relative}
+.sec-h{display:flex;align-items:baseline;gap:18px;flex-wrap:wrap}
+.sec-h i{font:normal 700 15px var(--body);color:var(--rust);letter-spacing:.12em}
+h2{font:700 clamp(58px,8vw,112px)/.9 var(--disp)}
+.wx p.sub{color:#bdb6aa;max-width:560px;margin-top:14px;font-size:18px}
+.cities{display:flex;flex-wrap:wrap;gap:8px;margin:30px 0 40px}
+.cities button{min-height:44px;padding:0 18px;border:1px solid #4a4640;color:var(--bg);font-weight:600;transition:.2s}
+.cities button:hover{border-color:var(--bg)}
+.cities button[aria-pressed=true]{background:var(--bg);color:var(--ink);border-color:var(--bg)}
+.cities .geo{border-style:dashed}
+.wxgrid{display:grid;grid-template-columns:.8fr 1.6fr;gap:44px;align-items:start}
+.now{border-top:1px solid #4a4640;padding-top:18px}
+.now .place{font-weight:700;color:#bdb6aa;letter-spacing:.06em}
+.now .deg{font:700 clamp(120px,15vw,200px)/.85 var(--disp);margin:10px 0 4px;display:flex;align-items:flex-start;gap:6px}
+.now .deg sup{font-size:.35em;color:var(--rust);margin-top:.2em}
+.now .cond{font-size:20px;font-weight:700}
+.now .feel{color:#bdb6aa;font-size:15px;margin-top:4px}
+.verdict{margin-top:24px;font:700 38px/1 var(--disp);color:var(--bg);border-inline-start:3px solid var(--rust);padding-inline-start:14px}
+.verdict small{display:block;font:400 15px/1.5 var(--body);color:#bdb6aa;margin-top:8px}
+.look{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.look article{background:#1f1d1a;transition:opacity .35s,transform .35s}
+.look.swap article{opacity:0;transform:translateY(14px)}
+.look .im{aspect-ratio:3/4;overflow:hidden}
+.look img{width:100%;height:100%;object-fit:cover}
+.look .tx{padding:12px 14px 14px;display:flex;justify-content:space-between;gap:10px;font-size:15px}
+.look .tx b{font-weight:700}
+.look-foot{display:flex;justify-content:space-between;align-items:center;gap:16px;margin-top:18px;flex-wrap:wrap}
+.look-foot .tot{color:#bdb6aa}
+.look-foot .tot b{color:var(--bg);font-size:20px}
+.wx .btn{background:var(--rust);border-color:var(--rust)}
+.wx .btn:hover{background:var(--bg);color:var(--ink);border-color:var(--bg)}
+.wx .live{display:inline-flex;align-items:center;gap:8px;font-size:12px;font-weight:700;letter-spacing:.14em;color:#bdb6aa;margin-top:18px}
+.wx .live::before{content:"";width:8px;height:8px;border-radius:50%;background:#5fd27a;animation:pulse 1.6s infinite}
+.wx .live.off::before{background:#8a8378;animation:none}
+@keyframes pulse{50%{opacity:.25}}
+
+/* shop */
+.shop{padding:96px 0 40px}
+.shop-top{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;flex-wrap:wrap;margin-bottom:30px}
+.filters{display:flex;gap:6px;flex-wrap:wrap}
+.filters button{min-height:40px;padding:0 16px;font-weight:600;font-size:15px;border:1px solid var(--line);background:var(--paper)}
+.filters button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:36px 18px}
+.card{position:relative}
+.card .im{position:relative;aspect-ratio:3/4;overflow:hidden;background:#ddd6ca}
+.card img{width:100%;height:100%;object-fit:cover;transition:transform .7s cubic-bezier(.2,.7,.2,1)}
+.card:hover img{transform:scale(1.04)}
+.card .tag{position:absolute;top:10px;inset-inline-start:10px;background:var(--paper);font-size:12px;font-weight:800;padding:3px 8px}
+.card .tag.r{background:var(--rust);color:#fff}
+.sizes{position:absolute;inset-inline:10px;bottom:10px;background:var(--paper);padding:10px;display:flex;flex-direction:column;gap:8px;transform:translateY(calc(100% + 12px));transition:transform .3s}
+.card:hover .sizes,.card:focus-within .sizes,.card.open .sizes{transform:none}
+.sizes p{font-size:12px;font-weight:700;color:var(--mute)}
+.sizes div{display:flex;gap:4px}
+.sizes button{flex:1;min-height:38px;border:1px solid var(--line);font-weight:700;font-size:14px;transition:.15s}
+.sizes button:hover{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.card .meta{display:flex;justify-content:space-between;gap:12px;margin-top:12px;font-size:16px}
+.card .meta b{font-weight:700}
+.card .meta span{white-space:nowrap}
+.card .note{font-size:14px;color:var(--mute)}
+.card .quick{display:none}
+.shop .empty{display:none;padding:40px 0;color:var(--mute)}
+
+/* editorial */
+.ed{display:grid;grid-template-columns:1fr 1fr;gap:0;margin:80px 0 0;border-block:1px solid var(--line)}
+.ed .im{min-height:560px;position:relative}
+.ed .im img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.ed .tx{padding:72px clamp(24px,5vw,80px);display:flex;flex-direction:column;justify-content:center;background:var(--paper)}
+.ed ol{list-style:none;counter-reset:n;margin-top:26px;display:grid;gap:18px}
+.ed li{counter-increment:n;display:grid;grid-template-columns:44px 1fr;gap:6px;border-top:1px solid var(--line);padding-top:14px}
+.ed li::before{content:"0" counter(n);font:700 28px/1 var(--disp);color:var(--rust)}
+.ed li b{display:block}
+.ed li span{color:var(--mute);font-size:16px}
+
+/* fit finder */
+.fit{padding:96px 0;display:grid;grid-template-columns:1fr 1.1fr;gap:56px;align-items:center}
+.fit .panel{background:var(--paper);border:1px solid var(--line);padding:32px}
+.fit label{display:block;font-weight:700;margin-bottom:6px}
+.fit .row{margin-bottom:24px}
+.fit output{float:inline-end;font-weight:800;color:var(--rust)}
+input[type=range]{width:100%;accent-color:var(--ink);height:32px}
+.seg{display:flex;border:1px solid var(--ink)}
+.seg button{flex:1;min-height:44px;font-weight:600;font-size:15px}
+.seg button+button{border-inline-start:1px solid var(--ink)}
+.seg button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.res{display:flex;align-items:center;gap:22px;border-top:1px solid var(--line);padding-top:22px}
+.res .sz{font:700 96px/.8 var(--disp);min-width:96px;color:var(--rust)}
+.res p{color:var(--mute);font-size:15px}
+.res p b{color:var(--ink)}
+
+/* lookbook strip */
+.lb{padding:0 0 96px}
+.strip{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;padding:26px 24px 10px;scrollbar-width:thin}
+.strip figure{flex:0 0 clamp(220px,26vw,330px);scroll-snap-align:start;position:relative}
+.strip img{aspect-ratio:3/4;width:100%;height:auto;object-fit:cover}
+.strip figcaption{inset-inline-start:10px;bottom:10px}
+
+footer{background:var(--ink);color:#bdb6aa;padding:64px 0 120px;font-size:15px}
+.ft{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:40px}
+footer .logo{color:var(--bg);font-size:72px}
+footer h4{color:var(--bg);font-size:14px;letter-spacing:.14em;margin-bottom:12px}
+footer li{list-style:none;margin-bottom:6px}
+footer a:hover{color:var(--bg)}
+.fine{border-top:1px solid #33302b;margin-top:44px;padding-top:18px;font-size:13px;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+
+/* bag drawer */
+.scrim{position:fixed;inset:0;background:rgba(21,20,18,.45);opacity:0;pointer-events:none;transition:.3s;z-index:60}
+.drawer{position:fixed;top:0;bottom:0;inset-inline-end:0;width:min(440px,100%);background:var(--paper);z-index:70;transform:translateX(-105%);transition:transform .35s cubic-bezier(.2,.7,.2,1);display:flex;flex-direction:column}
+body.bag .scrim{opacity:1;pointer-events:auto}
+body.bag .drawer{transform:none}
+.dh{display:flex;justify-content:space-between;align-items:center;padding:18px 22px;border-bottom:1px solid var(--line)}
+.dh h3{font:700 40px/1 var(--disp)}
+.x{width:44px;height:44px;display:grid;place-items:center;font-size:26px}
+.promo{margin:16px 22px 0;padding:12px 14px;background:var(--bg);font-size:14px}
+.promo .bar{height:4px;background:var(--line);margin-top:8px}
+.promo .bar i{display:block;height:100%;background:var(--rust);transition:width .4s}
+.items{flex:1;overflow:auto;padding:8px 22px}
+.it{display:grid;grid-template-columns:72px 1fr auto;gap:14px;padding:14px 0;border-bottom:1px solid var(--line);align-items:center}
+.it img{width:72px;height:96px;object-fit:cover}
+.it b{display:block;font-size:15px}
+.it small{color:var(--mute)}
+.it .free{color:var(--rust);font-weight:800;font-size:13px}
+.it button{font-size:13px;text-decoration:underline;color:var(--mute);min-height:32px}
+.df{padding:18px 22px 22px;border-top:1px solid var(--line)}
+.df .ln{display:flex;justify-content:space-between;margin-bottom:6px}
+.df .ln.sv{color:var(--rust);font-weight:700}
+.df .ln.t{font-size:20px;font-weight:800;margin:10px 0 14px}
+.df .btn{width:100%;justify-content:center}
+.emptybag{padding:50px 0;text-align:center;color:var(--mute)}
+.toast{position:fixed;bottom:24px;inset-inline-start:50%;transform:translate(50%,140%);background:var(--ink);color:var(--bg);padding:14px 20px;font-weight:700;z-index:80;transition:transform .35s;white-space:nowrap}
+.toast.on{transform:translate(50%,0)}
+
+@media (max-width:1000px){
+  nav{display:none}
+  .hero{grid-template-columns:1fr;padding-top:28px;gap:30px}
+  .wxgrid{grid-template-columns:1fr;gap:30px}
+  .grid{grid-template-columns:repeat(2,1fr);gap:28px 12px}
+  .ed{grid-template-columns:1fr}.ed .im{min-height:420px}
+  .fit{grid-template-columns:1fr;gap:32px}
+  .ft{grid-template-columns:1fr 1fr}.ft>div:first-child{grid-column:1/-1}
+}
+@media (max-width:600px){
+  .wrap{width:calc(100% - 32px)}
+  body{font-size:16px}
+  .logo{font-size:34px}.logo small{display:none}
+  h1{font-size:clamp(84px,27vw,130px);margin:16px 0 18px}
+  .lede{font-size:17px}
+  .stamp{width:92px;height:92px;font-size:24px;top:-18px;inset-inline-end:-6px}
+  .c2{margin-top:30px}
+  .wx{padding:64px 0 70px}
+  .look{grid-template-columns:repeat(3,1fr);gap:8px}
+  .look .tx{flex-direction:column;gap:0;padding:8px;font-size:13px}
+  .verdict{font-size:32px}
+  .sizes{display:none}
+  .card .quick{display:flex;margin-top:8px;gap:4px}
+  .card .quick button{flex:1;min-height:40px;border:1px solid var(--line);font-weight:700;font-size:13px;background:var(--paper)}
+  .card .meta{font-size:15px;flex-direction:column;gap:0}
+  .fit .panel{padding:22px}
+  .res .sz{font-size:76px;min-width:76px}
+  .strip{padding-inline:16px}
+  .ft{grid-template-columns:1fr}
+}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<div class="tick" aria-hidden="true"><div>
+<span>קנו 3 — הרביעי עלינו</span><span>משלוח חינם מעל ₪350</span><span>החלפה עד 30 יום</span><span>הלוק של היום מתעדכן לפי מזג האוויר</span><span>קנו 3 — הרביעי עלינו</span><span>משלוח חינם מעל ₪350</span><span>החלפה עד 30 יום</span><span>הלוק של היום מתעדכן לפי מזג האוויר</span>
+</div></div>
+
+<header><div class="wrap hd">
+  <a class="logo" href="#top" aria-label="מידה, לעמוד הבית">מִידָּה<small>TLV · 26/27</small></a>
+  <nav aria-label="ראשי">
+    <a href="#shop" data-go="w">נשים</a><a href="#shop" data-go="m">גברים</a><a href="#shop" data-go="all">הכל</a><a href="#fit">איזו מידה אני?</a><a href="#today" class="hot">מה ללבוש היום</a>
+  </nav>
+  <button class="bagbtn" id="bagBtn" aria-label="פתיחת הסל">הסל <b id="bagN">0</b></button>
+</div></header>
+
+<main id="top">
+<section class="wrap hero">
+  <div>
+    <p class="kick">קולקציה 01 · חורף שלא באמת קר</p>
+    <h1>לבוש לעיר<em>חמה.</em></h1>
+    <p class="lede">פשתן כבד, סריג נושם, קרגו רחב ובלייזרים בגזרה גדולה. בגדים שעובדים בבוקר של 14 מעלות ובצהריים של 24.</p>
+    <div class="cta">
+      <a class="btn" href="#today">מה ללבוש היום? <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 5l-7 7 7 7"/></svg></a>
+      <a class="btn ghost" href="#shop">לכל הקולקציה</a>
+    </div>
+  </div>
+  <div class="collage">
+    <div class="stamp">3+1<small>הרביעי עלינו</small></div>
+    <figure class="c1"><img src="img/29147799.jpg" alt="דוגמנית בבלייזר אוברסייז בז׳ ומכנסיים רחבים ברחוב" width="900" height="1350"><figcaption>בלייזר חול · ₪459</figcaption></figure>
+    <figure class="c2"><img src="img/16983204.jpg" alt="מכנסי קרגו רחבים בצבע זית" width="900" height="1350"><figcaption>קרגו רחב</figcaption></figure>
+    <figure class="c3"><img src="img/33401602.jpg" alt="בלייזר ירוק מרווה ארוך" width="900" height="1350"><figcaption>מרווה</figcaption></figure>
+  </div>
+</section>
+
+<!-- SURPRISE: live weather stylist -->
+<section class="wx" id="today" aria-labelledby="wxh">
+    <div class="wrap">
+    <div class="sec-h"><i>ההפתעה</i><h2 id="wxh">מה ללבוש היום?</h2></div>
+    <p class="sub">בחרו עיר. אנחנו בודקים את מזג האוויר שם ממש עכשיו ומרכיבים לכם לוק מהקולקציה. מתעדכן כל יום מחדש.</p>
+    <div class="cities" role="group" aria-label="בחירת עיר">
+      <button data-c="תל אביב" data-la="32.08" data-lo="34.78" aria-pressed="true">תל אביב</button>
+      <button data-c="ירושלים" data-la="31.77" data-lo="35.21">ירושלים</button>
+      <button data-c="חיפה" data-la="32.79" data-lo="34.99">חיפה</button>
+      <button data-c="באר שבע" data-la="31.25" data-lo="34.79">באר שבע</button>
+      <button data-c="אילת" data-la="29.56" data-lo="34.95">אילת</button>
+      <button class="geo" id="geo"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true" style="vertical-align:-2px;margin-inline-end:6px"><path d="M12 21s-7-6.2-7-11a7 7 0 0114 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg><span>איפה שאני</span></button>
+    </div>
+    <div class="wxgrid">
+      <div class="now" aria-live="polite">
+        <p class="place" id="wPlace">תל אביב · עכשיו</p>
+        <p class="deg"><span id="wDeg">--</span><sup>°C</sup></p>
+        <p class="cond" id="wCond">בודקים את השמיים…</p>
+        <p class="feel" id="wFeel"></p>
+        <p class="verdict" id="wVerdict">רגע…<small></small></p>
+        <p class="live" id="wLive">מזג אוויר חי · Open-Meteo</p>
+      </div>
+      <div>
+        <div class="look" id="look"></div>
+        <div class="look-foot">
+          <p class="tot">כל הלוק: <b id="lookTot">₪0</b></p>
+          <button class="btn" id="lookAdd">כל הלוק לסל, במידה M</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="wrap shop" id="shop" aria-labelledby="shoph">
+  <div class="shop-top">
+    <div class="sec-h"><i>02</i><h2 id="shoph">הקולקציה</h2></div>
+    <div class="filters" role="group" aria-label="סינון">
+      <button data-f="all" aria-pressed="true">הכל</button>
+      <button data-f="w">נשים</button>
+      <button data-f="m">גברים</button>
+      <button data-f="outer">עליוניות</button>
+      <button data-f="knit">סריגים</button>
+      <button data-f="pants">מכנסיים</button>
+      <button data-f="summer">לימים חמים</button>
+    </div>
+  </div>
+  <div class="grid" id="grid"></div>
+  <p class="empty" id="empty">אין פריטים בסינון הזה.</p>
+</section>
+
+<section class="ed" aria-labelledby="edh">
+  <div class="im"><img src="img/8581381.jpg" alt="מתלה בגדים עם חולצות פשתן וכובע" loading="lazy" width="900" height="1350"></div>
+  <div class="tx">
+    <p class="kick">איך אנחנו בוחרים בד</p>
+    <h2 id="edh" style="margin-top:14px">בגד אחד,<br>שלוש עונות.</h2>
+    <ol>
+      <li><div><b>פשתן כבד במקום כותנה דקה</b><span>נושם באוגוסט, ומחזיק חום בערב של נובמבר.</span></div></li>
+      <li><div><b>גזרה רחבה, לא גדולה</b><span>מקום לאוויר בין הגוף לבד. זה מה שמקרר.</span></div></li>
+      <li><div><b>צבעים של אדמה</b><span>חול, זית, חלודה, דיו. הכל מתאים להכל, אז שלושה פריטים כבר לוק.</span></div></li>
+    </ol>
+  </div>
+</section>
+
+<section class="wrap fit" id="fit" aria-labelledby="fith">
+  <div>
+    <div class="sec-h"><i>03</i><h2 id="fith">איזו מידה אני?</h2></div>
+    <p style="margin-top:14px;max-width:440px;color:#3b3732">הגזרות שלנו רחבות בכוונה. שני נתונים ואיך אתם אוהבים שזה יושב, ותקבלו מידה. ככה פחות החזרות ופחות ניחושים.</p>
+  </div>
+  <div class="panel">
+    <div class="row"><label for="h">גובה <output id="hO">170 ס״מ</output></label><input type="range" id="h" min="150" max="200" value="170"></div>
+    <div class="row"><label for="kg">משקל <output id="kgO">65 ק״ג</output></label><input type="range" id="kg" min="40" max="120" value="65"></div>
+    <div class="row"><label id="fl">איך שזה יושב</label>
+      <div class="seg" role="group" aria-labelledby="fl"><button data-v="-1">צמוד</button><button data-v="0" aria-pressed="true">רגיל</button><button data-v="1">אוברסייז</button></div></div>
+    <div class="res"><span class="sz" id="sz">M</span><p id="szT"></p></div>
+  </div>
+</section>
+
+<section class="lb" aria-labelledby="lbh">
+  <div class="wrap sec-h"><i>04</i><h2 id="lbh">ברחוב</h2></div>
+  <div class="strip">
+    <figure><img src="img/30373577.jpg" alt="לוק שחור עם מכנס רחב, מבט מאחור" loading="lazy" width="900" height="1350"><figcaption>שלישי, 09:10</figcaption></figure>
+    <figure><img src="img/5365474.jpg" alt="קרגו ירוק וטופ קצר" loading="lazy" width="900" height="1350"><figcaption>שישי בצהריים</figcaption></figure>
+    <figure><img src="img/37401715.jpg" alt="בלייזר שחור אוברסייז וגרביונים אדומים" loading="lazy" width="900" height="1350"><figcaption>ערב, 17°</figcaption></figure>
+    <figure><img src="img/7061988.jpg" alt="ז׳קט ג׳ינס ומכנס שחור" loading="lazy" width="900" height="1353"><figcaption>אחרי הגשם</figcaption></figure>
+    <figure><img src="img/32049296.jpg" alt="לוק שחור עם מכנס רחב" loading="lazy" width="900" height="1603"><figcaption>הכל שחור</figcaption></figure>
+    <figure><img src="img/14641440.jpg" alt="סריגים מקופלים בגווני חול" loading="lazy" width="900" height="1350"><figcaption>הסריג מקרוב</figcaption></figure>
+  </div>
+</section>
+</main>
+
+<footer><div class="wrap">
+  <div class="ft">
+    <div><p class="logo">מִידָּה</p><p style="max-width:340px;margin-top:10px">בגדים לעיר חמה. מעצבים בתל אביב, בוחרים בד שמחזיק שלוש עונות.</p></div>
+    <div><h4>קנייה</h4><ul><li><a href="#shop">הקולקציה</a></li><li><a href="#today">מה ללבוש היום</a></li><li><a href="#fit">איזו מידה אני</a></li></ul></div>
+    <div><h4>שירות</h4><ul><li>החלפה עד 30 יום</li><li>משלוח חינם מעל ₪350</li><li>הזמנה בוואטסאפ</li></ul></div>
+  </div>
+  <div class="fine"><span>אתר תצוגה · המותג, הפריטים והמחירים להמחשה</span><span>צילומים: Pexels · מזג אוויר: Open-Meteo</span></div>
+</div></footer>
+
+<div class="scrim" id="scrim"></div>
+<aside class="drawer" id="drawer" aria-label="הסל" aria-hidden="true">
+  <div class="dh"><h3>הסל</h3><button class="x" id="close" aria-label="סגירה">×</button></div>
+  <div class="promo" id="promo"></div>
+  <div class="items" id="items"></div>
+  <div class="df" id="df"></div>
+</aside>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+const P=[
+ {id:'linen-jkt',n:'ז׳קט פשתן אוברסייז',c:'m',t:'outer',p:389,img:'18031037',note:'פשתן כבד · קרם',s:['warm','mild']},
+ {id:'cargo-olive',n:'קרגו זית ישר',c:'m',t:'pants',p:279,img:'11716436',note:'כותנה טוויל',s:['warm','mild','cold']},
+ {id:'cargo-wide',n:'קרגו רחב במיוחד',c:'w',t:'pants',p:299,img:'16983204',note:'גזרת בלון · זית',s:['mild'],tag:'חדש'},
+ {id:'overshirt',n:'אוברשירט קרם',c:'w',t:'outer',p:329,img:'26425710',note:'קנבס רך',s:['warm']},
+ {id:'knit-mustard',n:'סוודר סריג חרדל',c:'w',t:'knit',p:299,img:'30956493',note:'צמר-כותנה',s:['cool']},
+ {id:'turtle-rust',n:'גולף סריג חלודה',c:'w',t:'knit',p:279,img:'37065565',note:'צלעות רחבות',s:['cold','rain'],tag:'אחרונים',r:1},
+ {id:'trench-sand',n:'טרנץ׳ חגורה חול',c:'w',t:'outer',p:549,img:'32692474',note:'דוחה טיפות',s:['cool']},
+ {id:'trench-navy',n:'טרנץ׳ נייבי',c:'w',t:'outer',p:549,img:'18742599',note:'דוחה טיפות · חגורה',s:['rain']},
+ {id:'blazer-sage',n:'בלייזר ארוך מרווה',c:'w',t:'outer',p:459,img:'33401602',note:'צמר קל',s:['mild'],tag:'חדש'},
+ {id:'blazer-black',n:'בלייזר שחור אוברסייז',c:'w',t:'outer',p:459,img:'37401715',note:'כתף נשמטת',s:['cool']},
+ {id:'puffer',n:'פאפר קצר לבן',c:'u',t:'outer',p:599,img:'19392467',note:'מילוי ממוחזר',s:['cold']},
+ {id:'stripe',n:'חולצת פסים פשתן',c:'m',t:'top',p:249,img:'40162360',note:'שרוול ארוך, מתקפל',s:['hot','warm'],sum:1},
+ {id:'linen-set',n:'סט פשתן לבן',c:'m',t:'set',p:349,img:'9637778',note:'חולצה + ברמודה',s:['hot'],sum:1,tag:'קיץ'},
+ {id:'sweat',n:'סווטשירט אפור מלאנז׳',c:'m',t:'knit',p:229,img:'8408671',note:'פוטר 400 גר׳',s:['mild']},
+ {id:'denim',n:'ז׳קט ג׳ינס משופשף',c:'m',t:'outer',p:389,img:'7061988',note:'ג׳ינס 14oz',s:['mild']},
+ {id:'jorts',n:'סט ברמודה ג׳ינס',c:'m',t:'set',p:299,img:'35347257',note:'חולצה ירוקה + ג׳ורטס',s:['hot'],sum:1},
+ {id:'mint',n:'חליפת מנטה',c:'w',t:'set',p:689,img:'8483647',note:'בלייזר + מכנס',s:['warm'],sum:1},
+ {id:'crop-rib',n:'טופ ריב קצר',c:'w',t:'top',p:149,img:'5365474',note:'כותנה סטרץ׳ · שחור',s:['hot','warm'],sum:1},
+ {id:'indigo',n:'חולצת פשתן אינדיגו',c:'u',t:'top',p:269,img:'38571603',note:'צבע צמחי',s:['hot'],sum:1,tag:'חדש'},
+ {id:'wide-black',n:'מכנס רחב שחור',c:'w',t:'pants',p:299,img:'32049296',note:'קפלים קדמיים',s:['cool','rain']}
+];
+const SZ=['XS','S','M','L','XL'];
+const LOOKS={hot:['linen-set','jorts','stripe'],warm:['linen-jkt','stripe','cargo-olive'],mild:['sweat','denim','cargo-wide'],cool:['trench-sand','knit-mustard','wide-black'],cold:['puffer','turtle-rust','cargo-olive'],rain:['trench-navy','turtle-rust','wide-black']};
+const VERD={hot:['שכבה אחת. פשתן.','חם מדי לג׳ינס. בגד שנושם, צבע בהיר, וזהו.'],warm:['חולצה, ז׳קט קל ביד.','נעים עכשיו, אבל לקראת ערב תרצו משהו על הכתפיים.'],mild:['שכבות. אפשר להוריד.','בוקר קריר, צהריים נעים. סווטשירט מתחת, ג׳קט מעל.'],cool:['מעיל אמיתי, סריג מתחת.','היום רואים את הטרנץ׳. סריג חם וחגורה מהודקת.'],cold:['ממלאים. גולף + פאפר.','קר באמת. גולף צמוד לצוואר, פאפר קצר כדי לא להיראות כמו שק שינה.'],rain:['יורד. טרנץ׳, ומכנס כהה.','מכנס כהה שלא מראה כתמים, טרנץ׳ דוחה טיפות, וסריג שלא אכפת לו מלחות.']};
+const by=id=>P.find(x=>x.id===id);
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+const ils=n=>'₪'+n.toLocaleString('he-IL');
+
+/* ---- shop ---- */
+let F='all';
+function card(x){return `<article class="card" data-c="${x.c}" data-t="${x.t}">
+ <div class="im">${x.tag?`<span class="tag ${x.r?'r':''}">${x.tag}</span>`:''}<img src="img/${x.img}.jpg" alt="${x.n}" loading="lazy" width="900" height="1350">
+ <div class="sizes"><p>הוספה מהירה, בחרו מידה</p><div>${SZ.map(s=>`<button data-add="${x.id}" data-s="${s}" aria-label="הוספת ${x.n} במידה ${s}">${s}</button>`).join('')}</div></div></div>
+ <div class="meta"><b>${x.n}</b><span>${ils(x.p)}</span></div><p class="note">${x.note}</p>
+ <div class="quick">${['S','M','L'].map(s=>`<button data-add="${x.id}" data-s="${s}" aria-label="הוספת ${x.n} במידה ${s}">+ ${s}</button>`).join('')}</div></article>`}
+function renderGrid(){
+ const L=P.filter(x=>F==='all'||(F==='w'&&(x.c==='w'||x.c==='u'))||(F==='m'&&(x.c==='m'||x.c==='u'))||x.t===F||(F==='summer'&&x.sum));
+ $('#grid').innerHTML=L.map(card).join('');$('#empty').style.display=L.length?'none':'block';
+}
+function setF(f){F=f;$$('.filters button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.f===f));renderGrid()}
+$$('.filters button').forEach(b=>b.onclick=()=>setF(b.dataset.f));
+$$('nav [data-go]').forEach(a=>a.addEventListener('click',()=>setF(a.dataset.go)));
+renderGrid();
+
+/* ---- bag (3+1: every 4th item, cheapest free) ---- */
+let B=[];try{B=JSON.parse(localStorage.getItem('mida-bag')||'[]')}catch(e){}
+const save=()=>{try{localStorage.setItem('mida-bag',JSON.stringify(B))}catch(e){}};
+function calc(){
+ const units=[];B.forEach((l,i)=>{for(let k=0;k<l.q;k++)units.push({i,p:by(l.id).p})});
+ const nFree=Math.floor(units.length/4);units.sort((a,b)=>a.p-b.p);
+ const free=units.slice(0,nFree);const freeBy={};free.forEach(u=>freeBy[u.i]=(freeBy[u.i]||0)+1);
+ const sub=units.reduce((s,u)=>s+u.p,0),sv=free.reduce((s,u)=>s+u.p,0);
+ return{count:units.length,sub,sv,tot:sub-sv,freeBy}
+}
+function add(id,s,q=1,quiet){const l=B.find(l=>l.id===id&&l.s===s);l?l.q+=q:B.push({id,s,q});save();renderBag();
+ const bb=$('#bagBtn');bb.classList.remove('bump');void bb.offsetWidth;bb.classList.add('bump');
+ if(!quiet){const c=calc();toast(c.count%4===3?'נוסף. עוד פריט אחד והוא עלינו':c.count%4===0?'הרביעי עלינו! ✓':`${by(id).n} · ${s} בסל`)}}
+function renderBag(){
+ const c=calc();$('#bagN').textContent=c.count;
+ const need=4-(c.count%4);
+ $('#promo').innerHTML=c.count===0?'קנו 3, הרביעי עלינו (הזול מביניהם).':need===4?`<b>יש לכם ${c.count/4>1?c.count/4+' פריטים':'פריט'} במתנה.</b> עוד 4 ותקבלו עוד אחד.`:`עוד <b>${need}</b> ${need===1?'פריט':'פריטים'} והזול שבהם עלינו.`;
+ $('#promo').innerHTML+=`<div class="bar"><i style="width:${(c.count%4)/4*100||(c.count?100:0)}%"></i></div>`;
+ if(!B.length){$('#items').innerHTML='<p class="emptybag">הסל ריק.<br>אולי תתחילו מ<a href="#today" style="text-decoration:underline" onclick="closeBag()">הלוק של היום</a>?</p>';$('#df').innerHTML='';return}
+ $('#items').innerHTML=B.map((l,i)=>{const x=by(l.id);const f=c.freeBy[i]||0;return `<div class="it"><img src="img/${x.img}.jpg" alt=""><div><b>${x.n}</b><small>מידה ${l.s} · כמות ${l.q}</small>${f?`<div class="free">${f>1?f+' יח׳ ':''}במתנה</div>`:''}</div><div style="text-align:end"><div>${ils(x.p*l.q)}</div><button data-rm="${i}">הסרה</button></div></div>`}).join('');
+ $('#df').innerHTML=`<div class="ln"><span>סכום ביניים</span><span>${ils(c.sub)}</span></div>${c.sv?`<div class="ln sv"><span>3+1</span><span>−${ils(c.sv)}</span></div>`:''}<div class="ln"><span>משלוח</span><span>${c.tot>=350?'חינם':ils(29)}</span></div><div class="ln t"><span>לתשלום</span><span>${ils(c.tot+(c.tot>=350?0:29))}</span></div><button class="btn" id="order">הזמנה בוואטסאפ</button>`;
+}
+function openBag(){document.body.classList.add('bag');$('#drawer').setAttribute('aria-hidden','false');$('#close').focus()}
+function closeBag(){document.body.classList.remove('bag');$('#drawer').setAttribute('aria-hidden','true')}
+$('#bagBtn').onclick=openBag;$('#close').onclick=closeBag;$('#scrim').onclick=closeBag;
+addEventListener('keydown',e=>{if(e.key==='Escape')closeBag()});
+document.addEventListener('click',e=>{
+ const a=e.target.closest('[data-add]');if(a){add(a.dataset.add,a.dataset.s)}
+ const r=e.target.closest('[data-rm]');if(r){B.splice(+r.dataset.rm,1);save();renderBag()}
+ if(e.target.id==='order'){const c=calc();const t='היי מִידָּה, אשמח להזמין:\n'+B.map(l=>`• ${by(l.id).n} · ${l.s} × ${l.q}`).join('\n')+`\nסה״כ: ${ils(c.tot+(c.tot>=350?0:29))}${c.sv?` (כולל 3+1, חסכתי ${ils(c.sv)})`:''}`;
+  open('https://wa.me/'+WA+'?text='+encodeURIComponent(t),'_blank')}
+});
+const WA=''; // [מספר וואטסאפ של החנות, למשל 9725XXXXXXXX]
+let tt;function toast(m){const t=$('#toast');t.textContent=m;t.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>t.classList.remove('on'),2200)}
+renderBag();
+
+/* ---- SURPRISE: weather stylist ---- */
+const WC=c=>c===0?'שמיים בהירים':c<=2?'קצת עננים':c===3?'מעונן':c<=48?'ערפל':c<=57?'טפטוף':c<=67?'גשם':c<=77?'שלג (!)':c<=82?'ממטרים':'סופת רעמים';
+const wet=c=>(c>=51&&c<=67)||(c>=80&&c<=99);
+function band(t,code){if(wet(code))return'rain';return t>=28?'hot':t>=22?'warm':t>=16?'mild':t>=10?'cool':'cold'}
+let curLook=[];
+function showLook(b){
+ curLook=LOOKS[b].map(by);const el=$('#look');el.classList.add('swap');
+ setTimeout(()=>{el.innerHTML=curLook.map(x=>`<article><div class="im"><img src="img/${x.img}.jpg" alt="${x.n}" width="900" height="1350"></div><div class="tx"><b>${x.n}</b><span>${ils(x.p)}</span></div></article>`).join('');
+  el.classList.remove('swap')},180);
+ const sum=curLook.reduce((s,x)=>s+x.p,0);$('#lookTot').textContent=ils(sum);
+ const[v,s]=VERD[b];$('#wVerdict').innerHTML=v+'<small>'+s+'</small>';
+}
+function fallback(city){ // no network: guess by month (Israeli coast averages)
+ const m=new Date().getMonth();const avg=[13,14,16,19,22,25,27,28,27,24,19,15][m];
+ $('#wDeg').textContent='~'+avg;$('#wCond').textContent='ממוצע לעונה (אין חיבור לתחזית)';$('#wFeel').textContent='';
+ $('#wLive').classList.add('off');$('#wLive').textContent='הערכה לפי העונה';showLook(band(avg,0));
+}
+async function wx(la,lo,city){
+ $('#wPlace').textContent=city+' · עכשיו';$('#wCond').textContent='בודקים את השמיים…';
+ try{
+  const r=await fetch(`https://api.open-meteo.com/v1/forecast?latitude=${la}&longitude=${lo}&current=temperature_2m,apparent_temperature,weather_code,wind_speed_10m&daily=temperature_2m_max,temperature_2m_min&forecast_days=1&timezone=auto`);
+  if(!r.ok)throw 0;const d=await r.json();const c=d.current;
+  const t=Math.round(c.temperature_2m),f=Math.round(c.apparent_temperature);
+  $('#wDeg').textContent=t;$('#wCond').textContent=WC(c.weather_code)+(c.wind_speed_10m>25?', ורוח':'');
+  $('#wFeel').textContent=`מרגיש כמו ${f}° · היום בין ${Math.round(d.daily.temperature_2m_min[0])}° ל־${Math.round(d.daily.temperature_2m_max[0])}°`;
+  $('#wLive').classList.remove('off');$('#wLive').textContent='מזג אוויר חי · Open-Meteo';
+  showLook(band(f,c.weather_code));
+ }catch(e){fallback(city)}
+}
+function pick(btn){$$('.cities button').forEach(b=>b.setAttribute('aria-pressed',b===btn));}
+$$('.cities button[data-c]').forEach(b=>b.onclick=()=>{pick(b);wx(b.dataset.la,b.dataset.lo,b.dataset.c)});
+$('#geo').onclick=()=>{const b=$('#geo');if(!navigator.geolocation)return toast('הדפדפן לא תומך במיקום');
+ b.lastChild.textContent='מאתרים…';navigator.geolocation.getCurrentPosition(p=>{pick(b);b.lastChild.textContent='איפה שאני';wx(p.coords.latitude.toFixed(2),p.coords.longitude.toFixed(2),'אצלכם')},()=>{b.lastChild.textContent='איפה שאני';toast('לא קיבלנו מיקום. בחרו עיר')},{timeout:8000})};
+$('#lookAdd').onclick=()=>{curLook.forEach(x=>add(x.id,'M',1,true));const c=calc();toast(c.count>=4?'הלוק בסל · הרביעי כבר עלינו':'הלוק בסל · עוד פריט אחד והוא עלינו');};
+wx(32.08,34.78,'תל אביב');
+
+/* ---- fit finder ---- */
+let fitV=0;
+function fit(){
+ const h=+$('#h').value,kg=+$('#kg').value;$('#hO').textContent=h+' ס״מ';$('#kgO').textContent=kg+' ק״ג';
+ const bmi=kg/((h/100)**2);let i=bmi<18.5?0:bmi<21?1:bmi<24.5?2:bmi<28?3:4;
+ if(h>=186&&i<4)i++; if(h<=158&&i>0)i--; i=Math.max(0,Math.min(4,i+(fitV===1?0:fitV===-1?0:0)));
+ const s=SZ[i];$('#sz').textContent=s;
+ $('#szT').innerHTML=fitV===1?`<b>${s}</b> כבר יוצא רחב אצלנו. תישארו בה, אל תעלו מידה.`:fitV===-1?`הגזרות רחבות, אז אם אתם אוהבים צמוד, קחו <b>${SZ[Math.max(0,i-1)]}</b>.`:`<b>${s}</b> תשב רחב ונינוח, כמו בתמונות.`;
+}
+$('#h').oninput=fit;$('#kg').oninput=fit;
+$$('.seg button').forEach(b=>b.onclick=()=>{fitV=+b.dataset.v;$$('.seg button').forEach(x=>x.setAttribute('aria-pressed',x===b));fit()});
+fit();
+</script>
+</body>
+</html>
