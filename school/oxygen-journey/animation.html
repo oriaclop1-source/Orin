@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>המסע של מולקולת החמצן</title>
+<meta name="claude:search" content="אנימציה מונפשת בעברית על תחלופת גזים במערכת הנשימה: מסע מולקולת חמצן מהאוויר דרך הנאדיות, דיפוזיה לפי מפל ריכוזים, קשירה לתאי דם אדומים, נשימה תאית ויציאת פחמן דו-חמצני. נגן סצנות עם כתוביות קריינות, חלוקת תפקידים לקבוצה ותסריט להצגה פיזית. מתאים להקלטת מסך כסרטון למשימה במדעים.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE: lively science-class explainer, clear and friendly, for 8th graders
+   IDEA: a nature-documentary player following one oxygen molecule on its trip
+   PICTURE: large animated SVG stage, scene by scene, with narrated captions
+   COLOUR and TYPE: tissue pink ground, blood red lead, oxygen blue, CO2 violet; Rubik
+   LAYOUT: title + names, player first, then steps, roles, full script, terms */
+:root{color-scheme:light dark;
+--bg:light-dark(#fff4f2,#1c0a0f);--ink:light-dark(#2a0f14,#fbe9ec);--mute:light-dark(#7a4f57,#c9a3aa);
+--panel:light-dark(#ffffff,#2a1218);--line:light-dark(#f1d3d6,#4a2730);
+--red:light-dark(#d7263d,#ff5a6e);--o2:light-dark(#1f6fe0,#62a8ff);--co2:light-dark(#8a4fc8,#c093ff);
+--tis:light-dark(#fbdde0,#4b1f29);--cap:light-dark(#f6a9b1,#7a2a37);--vein:light-dark(#9a4a8a,#b977ab);--glu:light-dark(#e08a00,#ffb84d);--h2o:light-dark(#4fb8e0,#7fd3f0)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Rubik,"Segoe UI",Arial,sans-serif;overflow-x:clip}
+.band{padding:clamp(22px,4vw,56px) max(5vw,16px);max-width:1000px;margin:auto}
+h1{font-size:clamp(30px,6vw,48px);line-height:1.05;margin:0 0 8px;text-wrap:balance;font-weight:800}
+h2{font-size:24px;line-height:1.2;margin:0 0 12px}
+.sub{color:var(--mute);margin:0}
+.names{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px;padding:0;list-style:none}
+.names li{background:var(--red);color:#fff;border-radius:99px;padding:4px 14px;font-weight:500}
+.player{background:var(--panel);border-radius:22px;overflow:hidden;box-shadow:0 10px 40px -18px #7a1a2a55;border:1px solid var(--line)}
+.player:fullscreen{display:flex;flex-direction:column;justify-content:center;border-radius:0}
+.stage{aspect-ratio:400/250;background:var(--tis);position:relative}
+.stage svg{position:absolute;inset:0;width:100%;height:100%}
+.bar{height:5px;background:var(--line)}.bar i{display:block;height:100%;width:0;background:var(--red)}
+.cap{padding:16px 20px 6px}
+.cap .who{display:inline-block;font-size:14px;font-weight:500;background:var(--tis);border-radius:99px;padding:2px 12px;margin-bottom:6px}
+.cap h3{margin:0 0 4px;font-size:21px}
+.cap p{margin:0;font-size:18px;min-height:4.8em}
+.ctl{display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:10px 16px 16px}
+button{font:inherit;font-size:16px;min-height:44px;padding:0 16px;border-radius:12px;border:1px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer}
+button.main{background:var(--red);color:#fff;border-color:var(--red);font-weight:700;min-width:110px}
+button:focus-visible{outline:3px solid var(--o2);outline-offset:2px}
+.dots{display:flex;gap:6px;margin-inline-start:auto}
+.dots button{width:14px;height:14px;min-height:14px;padding:0;border-radius:50%;background:var(--line);border:0}
+.dots button.on{background:var(--red)}
+.steps{counter-reset:s;list-style:none;padding:0;margin:0;display:grid;gap:10px}
+.steps li{counter-increment:s;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:12px 16px 12px 16px;padding-inline-start:52px;position:relative}
+.steps li::before{content:counter(s);position:absolute;inset-inline-start:14px;top:12px;width:28px;height:28px;border-radius:50%;background:var(--red);color:#fff;display:grid;place-items:center;font-weight:700}
+.roles{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr));gap:12px}
+.role{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:14px 16px}
+.role b{display:block;font-size:18px}.role span{color:var(--mute);font-size:15px}
+.role .ic{width:34px;height:34px;border-radius:50%;margin-bottom:8px}
+table{width:100%;border-collapse:collapse;background:var(--panel);border-radius:14px;overflow:hidden}
+th,td{text-align:start;padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+th{background:var(--tis);font-weight:500}
+.terms{display:flex;flex-wrap:wrap;gap:8px}
+.terms span{border:2px solid var(--o2);color:var(--ink);border-radius:99px;padding:3px 12px;font-weight:500}
+.note{font-size:14px;color:var(--mute)}
+svg text{font-family:Rubik,Arial,sans-serif;fill:var(--ink)}
+.o2{fill:var(--o2)}.co2{fill:var(--co2)}.rbc{fill:var(--red)}.rbc2{fill:#0002}.glu{fill:var(--glu)}.h2o{fill:var(--h2o)}
+.jig{animation:jig 1.6s ease-in-out infinite alternate}
+@keyframes jig{to{transform:translate(3px,-3px)}}
+.pulse{animation:pulse 1.4s ease-in-out infinite;transform-box:fill-box;transform-origin:center}
+@keyframes pulse{50%{transform:scale(1.12)}}
+.breathe{animation:br 3.5s ease-in-out infinite;transform-box:fill-box;transform-origin:center}
+@keyframes br{50%{transform:scale(1.05)}}
+@media(prefers-reduced-motion:reduce){.jig,.pulse,.breathe{animation:none}}
+@media(max-width:600px){table{font-size:14px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 12px;padding-inline-start:6.5em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:6em;margin-inline-start:-6.5em;font-weight:500}.cap p{font-size:17px}}
+</style><script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script></head>
+<body>
+<header class="band" style="padding-bottom:12px">
+<h1>המסע של מולקולת החמצן</h1>
+<p class="sub">משימה במדעים · סיכום פרק: מערכת הנשימה · אפשרות 4 — אנימציה בנושא תחלופת גזים</p>
+<ul class="names"><li>אורי אליהו</li><li>אלון וקנין</li><li>תיאו סלברשיין</li><li>יונתן אמורס</li></ul>
+</header>
+
+<section class="band" style="padding-top:8px">
+<div class="player" id="player">
+<div class="stage" id="stage"></div>
+<div class="bar"><i id="prog"></i></div>
+<div class="cap"><span class="who" id="who"></span><h3 id="ttl"></h3><p id="txt"></p></div>
+<div class="ctl">
+<button id="prev" aria-label="סצנה קודמת">הקודם</button>
+<button id="play" class="main">השהה</button>
+<button id="next" aria-label="סצנה הבאה">הבא</button>
+<button id="fs">מסך מלא</button>
+<div class="dots" id="dots"></div>
+</div>
+</div>
+</section>
+
+<section class="band">
+<h2>מה צריך לעשות</h2>
+<ol class="steps">
+<li><b>להקליט סרטון:</b> בטלפון, לגרור מלמעלה ← <b>מקליט מסך</b> ← לבחור <b>"מדיה ומיקרופון"</b>. לפתוח את הדף, ללחוץ <b>מסך מלא</b> ולהתחיל מהסצנה הראשונה.</li>
+<li><b>לקריין:</b> כל אחד מקריא בקול את הקטע שלו כשהשם שלו מופיע בכתובית (הטקסט כתוב מתחת לאנימציה). אפשר ללחוץ "השהה" אם צריך עוד זמן.</li>
+<li><b>להגיש:</b> בדף המשימה ללחוץ <b>הגשה</b>, לצרף את הסרטון ולכתוב את ארבעת השמות.</li>
+<li><b>אם המורה רוצה הצגה חיה:</b> משתמשים בחלוקת התפקידים והתסריט שלמטה — כל אחד "משחק" את החלק שלו.</li>
+</ol>
+</section>
+
+<section class="band">
+<h2>חלוקת תפקידים (גם להצגה פיזית)</h2>
+<div class="roles">
+<div class="role"><div class="ic" style="background:var(--cap)"></div><b>אורי אליהו</b><span>קריין ראשי + הנאדית. אביזר: חישוק או בלון גדול. פותח, מסביר על שטח פנים וסוגר.</span></div>
+<div class="role"><div class="ic" style="background:var(--o2)"></div><b>אלון וקנין</b><span>מולקולת החמצן. אביזר: כדור או שלט כחול "O₂". עובר מהאוויר לנאדית ולדם.</span></div>
+<div class="role"><div class="ic" style="background:var(--red)"></div><b>תיאו סלברשיין</b><span>תא דם אדום. אביזר: עיגול קרטון אדום. "תופס" את החמצן ומוביל אותו לתא.</span></div>
+<div class="role"><div class="ic" style="background:var(--co2)"></div><b>יונתן אמורס</b><span>תא בגוף. מבצע נשימה תאית ו"מוציא" פחמן דו-חמצני (כדור סגול "CO₂").</span></div>
+</div>
+</section>
+
+<section class="band">
+<h2>התסריט המלא</h2>
+<table class="stack"><thead><tr><th>סצנה</th><th>מי</th><th>טקסט</th></tr></thead><tbody id="script"></tbody></table>
+</section>
+
+<section class="band">
+<h2>מונחי חובה — כולם בפנים</h2>
+<div class="terms"><span>דיפוזיה</span><span>מפל ריכוזים</span><span>נשימה תאית</span><span>תאי דם אדומים</span><span>חמצן</span><span>פחמן דו-חמצני</span><span>נאדיות הריאה</span><span>הגדלת שטח פנים</span></div>
+<p class="note">הנתון "כ־70 מ״ר" הוא הערכה מקובלת לשטח הפנים של הנאדיות אצל אדם בוגר.</p>
+</section>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+const mv=(shape,path,dur,beg,extra='')=>shape.replace('/>',`>${extra}<animateMotion path="${path}" dur="${dur}s" begin="${beg}s" repeatCount="indefinite"/></`+shape.match(/^<(\w+)/)[1]+'>');
+const o2=(r=5)=>`<circle class="o2" r="${r}"/>`, co2=(r=5)=>`<circle class="co2" r="${r}"/>`;
+const hex=r=>{let p=[];for(let k=0;k<6;k++){const a=Math.PI/3*k;p.push((r*Math.cos(a)).toFixed(1)+','+(r*Math.sin(a)).toFixed(1))}return`<polygon class="glu" points="${p.join(' ')}"/>`};
+const T=(x,y,s,sz=13,w=500)=>`<text x="${x}" y="${y}" font-size="${sz}" font-weight="${w}" text-anchor="middle">${s}</text>`;
+const legend=(x,y)=>`<circle class="o2" cx="${x}" cy="${y}" r="5"/>${T(x-34,y+4,'חמצן',12)}<circle class="co2" cx="${x}" cy="${y+18}" r="5"/>${T(x-48,y+22,'פחמן דו-חמצני',12)}`;
+const rand=(s=>()=>(s=(s*9301+49297)%233280)/233280)(7);
+const range=n=>[...Array(n).keys()];
+const cluster=(cx,cy,r,n)=>range(n).map(k=>{const a=k*2.4,d=r*Math.sqrt(k/n)*1.6;return`<circle cx="${(cx+d*Math.cos(a)).toFixed(1)}" cy="${(cy+d*Math.sin(a)).toFixed(1)}" r="${r}" fill="var(--panel)" stroke="var(--cap)" stroke-width="2.5"/>`}).join('');
+
+const S=[
+{t:'מתחילים במסע',who:'אורי אליהו',txt:'שלום! אנחנו אורי, אלון, תיאו ויונתן. היום נלווה מולקולת חמצן במסע שלה מהאוויר אל תאי הגוף — ובחזרה.',
+svg:()=>`<g class="breathe"><ellipse cx="135" cy="150" rx="58" ry="78" fill="var(--cap)"/><ellipse cx="265" cy="150" rx="58" ry="78" fill="var(--cap)"/></g>
+<rect x="190" y="20" width="20" height="80" rx="8" fill="var(--panel)" stroke="var(--red)" stroke-width="3"/>
+${mv(o2(9),'M200,-20 L200,60 L200,-20',3,0)}${T(200,240,'מערכת הנשימה',15,700)}${legend(370,24)}`},
+{t:'שאיפה: האוויר נכנס',who:'אלון וקנין',txt:'בשאיפה, אוויר עשיר בחמצן נכנס דרך האף, עובר בקנה הנשימה, מתפצל לסימפונות ומגיע עד נאדיות הריאה.',
+svg:()=>`<g class="breathe"><ellipse cx="125" cy="160" rx="62" ry="74" fill="var(--cap)"/><ellipse cx="275" cy="160" rx="62" ry="74" fill="var(--cap)"/></g>
+<path d="M200,0 V105 L150,135 L125,180 M200,105 L250,135 L275,180" fill="none" stroke="var(--panel)" stroke-width="16" stroke-linecap="round" stroke-linejoin="round"/>
+${cluster(125,188,7,9)}${cluster(275,188,7,9)}
+${range(10).map(k=>mv(o2(),k%2?'M200,-10 L200,105 L150,135 L125,185':'M200,-10 L200,105 L250,135 L275,185',3.5,-k*.35)).join('')}
+${T(250,45,'קנה הנשימה')}${T(200,150,'סימפונות')}${T(200,215,'נאדיות')}${legend(370,24)}`},
+{t:'נאדיות = שטח פנים ענק',who:'אורי אליהו',txt:'בריאות יש מאות מיליוני נאדיות — שקיקים זעירים עטופים בנימי דם. הן מגדילות מאוד את שטח הפנים: כ־70 מ״ר! ככל ששטח הפנים גדול יותר, יותר חמצן עובר לדם בכל נשימה.',
+svg:()=>`<path d="M200,0 V80 M200,80 L120,140 M200,80 V160 M200,80 L280,140" stroke="var(--panel)" stroke-width="12" stroke-linecap="round" fill="none"/>
+<g class="breathe">${cluster(120,160,13,10)}${cluster(200,180,13,10)}${cluster(280,160,13,10)}</g>
+${range(8).map(k=>mv(o2(4),`M200,-10 V80 L${[120,200,280][k%3]},${[150,170,150][k%3]}`,2.8,-k*.35)).join('')}
+<rect x="10" y="12" width="120" height="58" rx="12" fill="var(--panel)"/>${T(70,38,'≈ 70 מ״ר',20,800)}${T(70,58,'שטח פנים',12)}
+${T(330,38,'מאות מיליוני',13,700)}${T(330,55,'נאדיות',13,700)}`},
+{t:'דיפוזיה לפי מפל ריכוזים',who:'אלון וקנין',txt:'בנאדית ריכוז החמצן גבוה, ובדם שמגיע אליה הוא נמוך. לכן החמצן עובר בדיפוזיה — מריכוז גבוה לריכוז נמוך, לפי מפל הריכוזים — דרך הדפנות הדקות של הנאדית ונימת הדם. בכיוון ההפוך עובר פחמן דו-חמצני.',
+svg:()=>`<circle cx="115" cy="112" r="92" fill="var(--panel)" stroke="var(--cap)" stroke-width="4"/>
+<rect x="222" y="-5" width="62" height="260" fill="var(--cap)"/>
+${range(11).map(()=>`<circle class="o2 jig" cx="${(60+rand()*110).toFixed(0)}" cy="${(55+rand()*110).toFixed(0)}" r="5" style="animation-delay:-${(rand()*2).toFixed(1)}s"/>`).join('')}
+<circle class="o2" cx="245" cy="40" r="5"/><circle class="o2" cx="262" cy="200" r="5"/>
+${range(6).map(k=>{const y=70+k*16;return mv(o2(),`M${150+k*6},${y} L250,${y+10} L252,262`,4,-k*.66)}).join('')}
+${range(4).map(k=>{const y=60+k*30;return mv(co2(),`M260,-10 L262,${y} L140,${y+15}`,4.5,-k*1.1)}).join('')}
+${T(115,128,'נאדית (אוויר)',13,700)}
+<text x="253" y="125" font-size="12" text-anchor="middle" transform="rotate(-90 253 125)">נימת דם</text>
+<path d="M120,234 H230" stroke="var(--ink)" stroke-width="2" marker-end="url(#ar)"/><defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10Z" fill="var(--ink)"/></marker></defs>
+${T(68,239,'ריכוז גבוה',12,700)}${T(175,226,'מפל ריכוזים',12)}${T(330,239,'ריכוז נמוך',12,700)}${legend(372,24)}`},
+{t:'תאי הדם האדומים',who:'תיאו סלברשיין',txt:'בדם, החמצן נקשר להמוגלובין שבתוך תאי הדם האדומים. כל תא דם אדום הוא כמו מונית שמסיעה את החמצן הלאה בגוף.',
+svg:()=>`<rect x="0" y="0" width="400" height="72" fill="var(--panel)"/>${T(50,22,'נאדית',13,700)}
+${range(7).map(k=>`<circle class="o2 jig" cx="${80+k*48}" cy="${30+(k%3)*12}" r="5" style="animation-delay:-${k*.3}s"/>`).join('')}
+<rect x="0" y="86" width="400" height="90" fill="var(--cap)"/>${T(46,195,'נימת דם',13,700)}
+${range(5).map(k=>`<g><ellipse class="rbc" rx="22" ry="13"/><ellipse class="rbc2" rx="10" ry="5"/>${[[-9,-4],[8,-5],[-6,5],[9,4]].map(([x,y],j)=>`<circle class="o2" r="4.5"><animateMotion path="M0,-95 L${x},${y}" keyPoints="0;0;1;1" keyTimes="0;${(.1+j*.05).toFixed(2)};${(.35+j*.05).toFixed(2)};1" calcMode="linear" dur="8s" begin="${-k*1.6}s" repeatCount="indefinite"/></circle>`).join('')}<animateMotion path="M-40,131 H440" dur="8s" begin="${-k*1.6}s" repeatCount="indefinite"/></g>`).join('')}
+${T(250,222,'המוגלובין בתא הדם האדום קושר חמצן',14,700)}`},
+{t:'החמצן מגיע לתאי הגוף',who:'תיאו סלברשיין',txt:'הלב מזרים את הדם לכל הגוף. ליד התאים ריכוז החמצן נמוך, כי הם צורכים אותו כל הזמן — ולכן החמצן משתחרר מתא הדם האדום ועובר בדיפוזיה אל התא.',
+svg:()=>`<ellipse cx="45" cy="125" rx="22" ry="40" fill="var(--cap)"/><ellipse cx="75" cy="125" rx="22" ry="40" fill="var(--cap)"/>${T(60,185,'ריאות',13,700)}
+<path d="M95,105 C150,30 230,30 268,100" fill="none" stroke="var(--red)" stroke-width="16" stroke-linecap="round"/>
+<path d="M268,100 L268,150 C230,220 150,220 95,145 L95,105" fill="none" stroke="var(--vein)" stroke-width="16" stroke-linecap="round"/>
+<circle cx="335" cy="125" r="56" fill="var(--panel)" stroke="var(--co2)" stroke-width="3"/><circle cx="350" cy="110" r="14" fill="var(--tis)"/>${T(335,200,'תא בגוף',13,700)}
+<path class="pulse" d="M182,214 C160,196 160,180 172,180 C178,180 182,186 182,190 C182,186 186,180 192,180 C204,180 204,196 182,214Z" fill="var(--red)" stroke="var(--panel)" stroke-width="2"/>${T(182,236,'לב',12,700)}
+${range(4).map(k=>`<g><ellipse class="rbc" rx="11" ry="7" stroke="var(--panel)" stroke-width="1"/><circle class="o2" cx="-4" cy="-8" r="4"><animate attributeName="opacity" values="1;1;0;0;1" keyTimes="0;.42;.48;.95;1" dur="8s" begin="${-k*2}s" repeatCount="indefinite"/></circle><circle class="co2" cx="4" cy="-8" r="4"><animate attributeName="opacity" values="0;0;1;1;0" keyTimes="0;.5;.56;.9;1" dur="8s" begin="${-k*2}s" repeatCount="indefinite"/></circle><animateMotion path="M95,105 C150,30 230,30 268,100 L268,150 C230,220 150,220 95,145 Z" dur="8s" begin="${-k*2}s" repeatCount="indefinite"/></g>`).join('')}
+${range(3).map(k=>mv(o2(4),`M272,${108+k*6} L${318+k*8},${108+k*6}`,1.8,-k*.6)).join('')}
+${range(2).map(k=>mv(co2(4),`M318,${140+k*8} L272,${142+k*8}`,2,-k*1)).join('')}${legend(372,24)}`},
+{t:'נשימה תאית',who:'יונתן אמורס',txt:'בתוך התא, במיטוכונדריה, מתרחשת נשימה תאית: גלוקוז + חמצן ← פחמן דו-חמצני + מים + אנרגיה. האנרגיה הזאת מפעילה את כל מה שהתא עושה.',
+svg:()=>`<circle cx="200" cy="125" r="108" fill="var(--panel)" stroke="var(--co2)" stroke-width="4"/><circle cx="130" cy="92" r="24" fill="var(--tis)"/>${T(130,96,'גרעין',11)}
+<ellipse cx="230" cy="135" rx="56" ry="30" fill="var(--cap)" stroke="var(--red)" stroke-width="3"/>
+<path d="M185,135 l9,-16 l9,32 l9,-32 l9,32 l9,-32 l9,32 l9,-32 l9,16" fill="none" stroke="var(--red)" stroke-width="2.5"/>${T(230,183,'מיטוכונדריה',13,700)}
+<polygon class="pulse" points="234,72 220,96 232,96 226,116 246,88 234,88 242,72" fill="var(--glu)"/>${T(280,92,'אנרגיה',13,700)}
+${range(4).map(k=>mv(o2(),`M-10,${50+k*6} L215,${128+k*3}`,3.4,-k*.85)).join('')}
+${range(3).map(k=>mv(hex(7),`M-10,${200+k*6} L225,${140+k*2}`,3.6,-k*1.2)).join('')}
+${range(4).map(k=>mv(co2(),`M245,${130+k*3} L410,${50+k*8}`,3.2,-k*.8)).join('')}
+${range(3).map(k=>mv(`<circle class="h2o" r="4"/>`,`M240,${140+k*2} L410,${205+k*8}`,3.4,-k*1.1)).join('')}
+${T(36,40,'חמצן',13,700)}${T(40,232,'גלוקוז',13,700)}${T(355,30,'פחמן דו-חמצני',12,700)}${T(370,240,'מים',13,700)}`},
+{t:'פחמן דו-חמצני יוצא בנשיפה',who:'יונתן אמורס',txt:'הפחמן הדו-חמצני עובר בדיפוזיה מהתא אל הדם, נישא חזרה לריאות, עובר לנאדית — כי שם ריכוזו נמוך — ויוצא החוצה בנשיפה.',
+svg:()=>`<rect x="186" y="-5" width="28" height="62" rx="6" fill="var(--panel)" stroke="var(--red)" stroke-width="3"/>
+<circle cx="200" cy="112" r="58" fill="var(--panel)" stroke="var(--cap)" stroke-width="4"/>${T(200,118,'נאדית',14,700)}
+<rect x="0" y="184" width="400" height="56" fill="var(--vein)" opacity=".75"/>${T(55,218,'נימת דם',13,700)}
+${range(7).map(k=>mv(co2(),`M${110+k*30},${212+(k%2)*10} L${170+k*10},140 L200,60 L200,-15`,4.6,-k*.66)).join('')}
+<path d="M250,50 V10" stroke="var(--ink)" stroke-width="2" marker-end="url(#ar2)"/><defs><marker id="ar2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10Z" fill="var(--ink)"/></marker></defs>${T(285,35,'נשיפה',14,700)}${legend(372,24)}`},
+{t:'סיכום המסע',who:'אורי אליהו',txt:'וזה כל המסע: חמצן נכנס, פחמן דו-חמצני יוצא — הכול בזכות דיפוזיה לפי מפל ריכוזים, שטח פנים גדול של הנאדיות ותאי דם אדומים. תודה שצפיתם!',
+svg:()=>`<ellipse cx="200" cy="125" rx="130" ry="90" fill="none" stroke="var(--line)" stroke-width="8"/>
+${range(5).map(k=>mv(o2(),'M200,35 A130,90 0 0 1 200,215',4,-k*.8)).join('')}${range(5).map(k=>mv(co2(),'M200,215 A130,90 0 0 1 200,35',4,-k*.8)).join('')}
+${[[200,35,'ריאות: חמצן נכנס'],[330,125,'דם: תאי דם אדומים'],[200,215,'תא: נשימה תאית'],[70,125,'דם: CO₂ חוזר']].map(([x,y,s])=>`<rect x="${x-62}" y="${y-16}" width="124" height="32" rx="10" fill="var(--panel)" stroke="var(--red)" stroke-width="2"/>${T(x,y+5,s,12,700)}`).join('')}`}
+];
+
+const stage=$('stage'),prog=$('prog'),dots=$('dots'),play=$('play');
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+let i=0,playing=true,timer;
+const dur=s=>Math.max(9000,s.txt.length*80);
+dots.innerHTML=S.map((s,k)=>`<button aria-label="סצנה ${k+1}: ${s.t}" data-k="${k}"></button>`).join('');
+$('script').innerHTML=S.map((s,k)=>`<tr><td>${k+1}. ${s.t}</td><td>${s.who}</td><td>${s.txt}</td></tr>`).join('');
+function show(n){
+  i=Math.max(0,Math.min(S.length-1,n));const s=S[i];
+  stage.innerHTML=`<svg viewBox="0 0 400 250" role="img" aria-label="${s.t}">${s.svg()}</svg>`;
+  if(reduce)stage.firstChild.pauseAnimations?.();
+  $('who').textContent='קריין: '+s.who;$('ttl').textContent=(i+1)+'. '+s.t;$('txt').textContent=s.txt;
+  [...dots.children].forEach((d,k)=>d.classList.toggle('on',k===i));
+  clearTimeout(timer);prog.style.transition='none';prog.style.width='0';
+  if(playing){const d=dur(s);requestAnimationFrame(()=>requestAnimationFrame(()=>{prog.style.transition=`width ${d}ms linear`;prog.style.width='100%'}));
+    timer=setTimeout(()=>{if(i<S.length-1)show(i+1);else{playing=false;sync()}},d)}
+}
+function sync(){play.textContent=playing?'השהה':(i===S.length-1?'מההתחלה':'נגן')}
+play.onclick=()=>{if(!playing&&i===S.length-1)i=0;playing=!playing;sync();show(i)};
+$('next').onclick=()=>show(i+1);$('prev').onclick=()=>show(i-1);
+dots.onclick=e=>{const k=e.target.dataset.k;if(k!=null)show(+k)};
+$('fs').onclick=()=>{const p=$('player');try{(document.fullscreenElement?document.exitFullscreen():p.requestFullscreen())?.catch?.(()=>{})}catch(e){}};
+addEventListener('keydown',e=>{if(e.key==='ArrowLeft')show(i+1);if(e.key==='ArrowRight')show(i-1)});
+show(0);sync();
+}
+</script>
+</body>
+</html>
