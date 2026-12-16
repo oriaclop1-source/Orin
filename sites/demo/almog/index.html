@@ -3,229 +3,403 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="robots" content="noindex,nofollow">
 <title>אלמוג בן חמו — חשמל, אינסטלציה, דודי שמש ושיפוצים · כרמיאל</title>
-<meta name="description" content="איש מקצוע אחד לכל הבית בכרמיאל ובצפון: חשמלאי מוסמך, אינסטלציה, דודי שמש ושיפוצים כלליים.">
+<meta name="description" content="חשמלאי מוסמך שעושה גם אינסטלציה, דודי שמש ושיפוצים בכרמיאל ובצפון. 050-7996583">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#f3f0ea">
+<meta property="og:title" content="אלמוג בן חמו — חשמל, אינסטלציה, דודי שמש ושיפוצים · כרמיאל"><meta property="og:description" content="חשמלאי מוסמך שעושה גם אינסטלציה, דודי שמש ושיפוצים בכרמיאל ובצפון. 050-7996583"><meta property="og:image" content="img/hero.jpg">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%23151412'/%3E%3Cpath d='M14 36h36' stroke='%23f3f0ea' stroke-width='6'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Rubik:wght@600;700;800&family=Heebo:wght@400;500;700&display=swap" rel="stylesheet">
-<link rel="preload" as="image" href="img/hero.jpg">
+<link href="https://fonts.googleapis.com/css2?family=Frank+Ruhl+Libre:wght@400;500&family=Heebo:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
-*{box-sizing:border-box;margin:0;padding:0}
+:root{--bg:#f3f0ea;--paper:#faf8f4;--card:#e9e4da;--ink:#151412;--mu:#6d685f;--ln:#d8d2c6;--ac:#a8482a;--w:1440px;--g:clamp(18px,3vw,40px);--ease:cubic-bezier(.2,.7,.2,1);--sans:'Heebo',system-ui,sans-serif;--serif:'Frank Ruhl Libre',Georgia,serif}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
-body{overflow-x:hidden;-webkit-font-smoothing:antialiased}
-img{display:block;max-width:100%}
+body{font:400 16px/1.6 var(--sans);background:var(--bg);color:var(--ink);-webkit-font-smoothing:antialiased;overflow-x:hidden}
+img{display:block;max-width:100%;height:auto}
 a{color:inherit;text-decoration:none}
-button,select{font:inherit;color:inherit}
-button{cursor:pointer;border:0;background:none}
-.wrap{width:min(1220px,100% - 48px);margin-inline:auto}
-.ico{width:22px;height:22px;flex:none;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+button,input,select{font:inherit;color:inherit}
+button{cursor:pointer;background:none;border:0}
+ul,ol{list-style:none}
+:focus-visible{outline:2px solid var(--ac);outline-offset:3px}
+.w{max-width:var(--w);margin-inline:auto;padding-inline:var(--g)}
 .t{direction:ltr;unicode-bidi:isolate;display:inline-block}
-:focus-visible{outline:3px solid var(--acc);outline-offset:3px}
-.demo{background:#000;color:#cfd6d2;font:13px/1.4 Assistant,Arial;text-align:center;padding:7px 16px}.demo b{color:#fff}
-.cta{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:54px;padding:0 26px;font-weight:700;font-size:17px;white-space:nowrap;transition:transform .2s cubic-bezier(.2,.7,.2,1),filter .2s,box-shadow .2s}
-.cta:hover{transform:translateY(-2px);filter:brightness(1.06)}
-section{scroll-margin-top:90px}
-details summary{list-style:none;cursor:pointer}details summary::-webkit-details-marker{display:none}
-.js .rv{opacity:0;transform:translateY(26px);transition:opacity .8s cubic-bezier(.2,.7,.2,1),transform .8s cubic-bezier(.2,.7,.2,1)}
-.js .rv.in{opacity:1;transform:none}
-.js .h-in>*{opacity:0;transform:translateY(22px);transition:opacity .9s cubic-bezier(.2,.7,.2,1),transform .9s cubic-bezier(.2,.7,.2,1)}
-.ready .h-in>*{opacity:1;transform:none}
-.ready .h-in>*:nth-child(2){transition-delay:.08s}.ready .h-in>*:nth-child(3){transition-delay:.16s}.ready .h-in>*:nth-child(4){transition-delay:.24s}.ready .h-in>*:nth-child(5){transition-delay:.32s}.ready .h-in>*:nth-child(6){transition-delay:.4s}
-.mbar{display:none}
-@media (max-width:600px){
-  .wrap{width:calc(100% - 36px)}
-  .mbar{display:grid;grid-template-columns:1fr 1fr;gap:8px;position:fixed;inset:auto 0 0;z-index:60;padding:10px 12px calc(10px + env(safe-area-inset-bottom));transform:translateY(110%);transition:transform .4s cubic-bezier(.2,.7,.2,1)}
-  .mbar.on{transform:none}.mbar .cta{min-height:52px;font-size:16px;padding:0 10px}
-  footer .bottom{padding-bottom:96px!important}
-}
-@media (prefers-reduced-motion:reduce){*,*:before,*:after{transition:none!important;animation:none!important}.js .rv,.js .h-in>*{opacity:1;transform:none}}
+.eyebrow{font:500 13px/1 var(--sans);letter-spacing:.14em;color:var(--mu)}
+.h-xl{font:800 clamp(46px,7.4vw,112px)/.98 var(--sans);letter-spacing:-.035em}
+.h-l{font:800 clamp(32px,4.6vw,64px)/1.02 var(--sans);letter-spacing:-.03em}
+.h-m{font:700 clamp(24px,2.6vw,34px)/1.12 var(--sans);letter-spacing:-.02em}
+.lead{font-size:clamp(17px,1.5vw,19px);color:var(--mu);max-width:52ch}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:54px;padding:0 30px;background:var(--ink);color:#fff;font:500 16px var(--sans);border:1.5px solid var(--ink);transition:background .25s var(--ease),color .25s,border-color .25s}
+.btn:hover{background:var(--ac);border-color:var(--ac)}
+.btn.line{background:transparent;color:var(--ink)}.btn.line:hover{background:var(--ink);color:#fff}
+.btn.white{background:#fff;color:var(--ink);border-color:#fff}.btn.white:hover{background:var(--ac);color:#fff;border-color:var(--ac)}
+.btn.ghost-w{background:transparent;color:#fff;border-color:rgba(255,255,255,.8)}.btn.ghost-w:hover{background:#fff;color:var(--ink)}
+.btn svg{width:20px;height:20px;stroke:currentColor;fill:none;stroke-width:1.6}
+.link{font-weight:500;padding-bottom:3px;background:linear-gradient(currentColor,currentColor) 100% 100%/100% 1.5px no-repeat;transition:background-size .35s var(--ease)}
+.link:hover{background-size:0 1.5px}
 
-:root{--ink:#101828;--navy:#14213d;--navy2:#1e3160;--sand:#f6f3ee;--line:#e4ddd2;--acc:#fca311;--acc2:#ffb733;--muted:#5d6676}
-body{font:400 17px/1.6 Heebo,Arial,sans-serif;color:var(--ink);background:var(--sand)}
-h1,h2,h3{font-family:Rubik,Heebo,sans-serif;font-weight:800;letter-spacing:-.02em;line-height:1.04}
-.cta{border-radius:8px}.cta-a{background:var(--acc);color:#111}.cta-n{background:var(--navy);color:#fff}.cta-o{border:1.5px solid rgba(255,255,255,.55);color:#fff}
-.nav{position:sticky;top:0;z-index:50;background:var(--navy);color:#fff;transition:box-shadow .3s}
-.nav.sh{box-shadow:0 12px 30px -16px rgba(0,0,0,.6)}
-.nav .wrap{display:flex;align-items:center;gap:32px;height:74px}
-.logo{display:flex;align-items:center;gap:12px}
-.logo .m{width:42px;height:42px;border-radius:8px;background:var(--acc);color:var(--navy);display:grid;place-items:center;font:800 20px Rubik}
-.logo b{display:block;font:800 21px/1 Rubik}.logo small{display:block;font-size:13px;opacity:.7;margin-top:3px}
-.links{display:flex;gap:24px;font-weight:500;opacity:.9}.links a:hover{color:var(--acc)}
-.nav .cta{margin-inline-start:auto;min-height:46px;padding:0 18px}
-.hero{position:relative;color:#fff;min-height:min(84vh,760px);display:flex;align-items:center;isolation:isolate;overflow:hidden}
-.hero img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:60% 40%;z-index:-2;transform:scale(1.07);transition:transform 1.8s cubic-bezier(.2,.7,.2,1)}
-.ready .hero img{transform:none}
-.hero:before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(270deg,rgba(20,33,61,.96) 0%,rgba(20,33,61,.82) 42%,rgba(20,33,61,.2) 80%)}
-.hero .wrap{padding:80px 0}
-.eye{display:inline-flex;gap:10px;align-items:center;font-weight:700;color:var(--acc);font-size:15px}
-.hero h1{font-size:clamp(44px,6.4vw,92px);margin:16px 0 18px;max-width:11ch}
-.hero h1 em{font-style:normal;color:var(--acc)}
-.hero .lead{max-width:48ch;color:#d5dcea;font-size:clamp(17px,1.5vw,20px)}
-.hero .btns{display:flex;gap:12px;flex-wrap:wrap;margin-top:30px}
-.four{display:flex;gap:10px;flex-wrap:wrap;margin-top:34px}
-.four span{display:inline-flex;gap:8px;align-items:center;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.2);border-radius:8px;padding:9px 13px;font-weight:600;font-size:15px}
-.four .ico{width:18px;height:18px;color:var(--acc)}
-.rate{position:absolute;inset-inline-end:max(24px,calc((100% - 1220px)/2));bottom:40px;background:#fff;color:var(--ink);border-radius:14px;padding:18px 22px;display:flex;gap:14px;align-items:center;box-shadow:0 30px 60px -30px rgba(0,0,0,.6)}
-.rate b{font:800 40px/1 Rubik;color:var(--navy)}.rate .st{color:var(--acc);letter-spacing:2px}.rate small{display:block;color:var(--muted);font-size:13.5px}
-.sec{padding:100px 0}
-.k{font-weight:700;font-size:14px;letter-spacing:.1em;color:#b9740a}
-.hd h2{font-size:clamp(34px,4.2vw,58px);color:var(--navy);margin:10px 0 14px;max-width:16ch}
-.hd{margin-bottom:40px}.hd p{color:var(--muted);max-width:52ch}
-/* trade tabs */
-.tabs{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:14px}
-.tabs button{background:#fff;border:1.5px solid var(--line);border-radius:12px;padding:18px;display:flex;gap:12px;align-items:center;font:700 18px Rubik;color:var(--navy);transition:all .2s}
-.tabs button .ico{width:30px;height:30px;padding:6px;border-radius:8px;background:var(--sand);color:var(--navy2)}
-.tabs button[aria-pressed=true]{background:var(--navy);border-color:var(--navy);color:#fff}
-.tabs button[aria-pressed=true] .ico{background:var(--acc);color:var(--navy)}
-.pane{display:grid;grid-template-columns:1fr 1fr;background:#fff;border-radius:16px;overflow:hidden;min-height:460px}
-.pane figure{position:relative}.pane figure img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:opacity .35s}
-.pane .txt{padding:44px;display:flex;flex-direction:column}
-.pane h3{font-size:clamp(30px,3vw,42px);color:var(--navy)}
-.pane p{color:#475163;margin:12px 0 18px}
-.pane ul{list-style:none;display:grid;grid-template-columns:1fr 1fr;gap:10px 18px;margin-bottom:26px}
-.pane li{display:flex;gap:8px;font-weight:600}.pane li .ico{width:20px;height:20px;color:#b9740a;margin-top:3px}
-.pane .cta{margin-top:auto;align-self:flex-start}
-.fade .txt>*,.fade figure img{opacity:0}.pane .txt>*{transition:opacity .3s}
-.cert{background:var(--navy);color:#fff}
-.cert .wrap{display:grid;grid-template-columns:.9fr 1.1fr;gap:70px;align-items:center}
-.cert img{border-radius:16px;aspect-ratio:4/5;object-fit:cover;width:100%}
-.cert h2{font-size:clamp(34px,4vw,54px);margin:12px 0 18px}
-.cert p{color:#c3cbdc;margin-bottom:12px}
-.cert blockquote{border-inline-start:4px solid var(--acc);padding-inline-start:18px;font:700 22px/1.45 Rubik;margin:24px 0}
-.nums{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:26px}
-.nums div{background:rgba(255,255,255,.06);border-radius:12px;padding:18px}
-.nums b{display:block;font:800 30px Rubik;color:var(--acc)}.nums span{color:#c3cbdc;font-size:14.5px}
-.area .wrap{display:grid;grid-template-columns:1fr 1fr;gap:24px}
-.box{background:#fff;border-radius:16px;padding:34px}
-.box h3{font-size:26px;color:var(--navy);margin-bottom:16px}
-.chips{display:flex;flex-wrap:wrap;gap:10px}.chips span{padding:11px 16px;border-radius:8px;background:var(--sand);font-weight:700;color:var(--navy)}
-.hrs div{display:flex;justify-content:space-between;padding:13px 0;border-bottom:1px solid var(--line);font-weight:600}.hrs div:last-child{border:0}
-details{border-bottom:1px solid var(--line)}
-summary{display:flex;justify-content:space-between;gap:20px;align-items:center;padding:22px 0;font:700 19px/1.35 Rubik;color:var(--navy)}
-.pm{width:34px;height:34px;flex:none;border-radius:8px;background:#fff;display:grid;place-items:center;transition:transform .3s,background .2s}
-details[open] .pm{transform:rotate(45deg);background:var(--acc)}
-details p{padding:0 0 22px;color:#475163;max-width:62ch}
-.final{background:var(--acc)}
-.final .wrap{padding:84px 0;display:grid;grid-template-columns:1.2fr 1fr;gap:40px;align-items:center}
-.final h2{font-size:clamp(36px,4.8vw,66px);color:var(--navy)}
-.final .tel{display:block;font:800 clamp(40px,5.4vw,72px)/1 Rubik;color:var(--navy);margin-bottom:16px}
-footer{background:var(--ink);color:#9aa3b5;font-size:15px}
-footer .wrap{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:40px;padding:64px 0 36px}
-footer h4{color:#fff;font:700 17px Rubik;margin-bottom:12px}footer li{list-style:none;margin-bottom:8px}
-footer .bottom{border-top:1px solid #1f2a3d;padding:18px 0;display:flex;justify-content:space-between;gap:16px;font-size:13.5px;width:min(1220px,100% - 48px);margin-inline:auto}
-.mbar{background:rgba(20,33,61,.97)}
-@media (max-width:1000px){.links{display:none}.tabs{grid-template-columns:1fr 1fr}.pane,.cert .wrap,.area .wrap,.final .wrap{grid-template-columns:1fr}.pane figure{height:240px;order:-1}.hero{flex-direction:column;align-items:stretch;justify-content:center}.hero .wrap{width:min(1220px,100% - 48px)}.rate{position:static;align-self:flex-start;margin:0 24px 36px}.cert img{max-height:420px}}
-@media (max-width:600px){.nav .wrap{height:66px}.nav .cta .num{display:none}.nav .cta{min-height:44px;padding:0 14px}
- .hero{min-height:0}.hero .wrap{width:calc(100% - 36px)}.rate{margin:0 18px 30px}.hero:before{background:linear-gradient(0deg,rgba(20,33,61,.97) 30%,rgba(20,33,61,.7))}.hero .wrap{padding:70px 0 44px}.hero h1{font-size:46px}.hero .btns .cta{flex:1}
- .sec{padding:70px 0}.tabs button{padding:13px;font-size:16px}.pane .txt{padding:26px 20px}.pane ul{grid-template-columns:1fr}.nums b{font-size:24px}.box{padding:24px}
- footer .wrap{grid-template-columns:1fr;gap:24px}footer .bottom{flex-direction:column}}
-</style>
+.demo{background:var(--ac);color:#fff;text-align:center;font-size:13px;padding:6px 12px}
+.ann{background:var(--ink);color:#e9e5dd;font-size:13px;overflow:hidden;white-space:nowrap}
+.ann .track{display:inline-flex;gap:56px;padding:9px 0;animation:marq 40s linear infinite}
+.ann .track>span::after{content:"✦";margin-inline-start:56px;opacity:.5}
+@keyframes marq{to{transform:translateX(50%)}}
+
+.hdr{position:sticky;top:0;z-index:40;background:rgba(243,240,234,.92);backdrop-filter:saturate(1.4) blur(10px);border-bottom:1px solid transparent;transition:border-color .3s}
+.hdr.sc{border-color:var(--ln)}
+.hdr .w{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;height:68px}
+.logo{font:800 22px/1 var(--sans);letter-spacing:.14em;justify-self:center;text-align:center}
+.logo small{display:block;font:500 10px/1 var(--sans);letter-spacing:.3em;color:var(--mu);margin-top:5px}
+.nav{display:flex;gap:28px;font-size:15px}
+.nav a{position:relative;padding:6px 0}
+.nav a::after{content:"";position:absolute;inset-inline:0;bottom:0;height:1.5px;background:currentColor;transform:scaleX(0);transform-origin:right;transition:transform .3s var(--ease)}
+.nav a:hover::after{transform:scaleX(1)}
+.tools{display:flex;gap:6px;justify-content:flex-end;align-items:center}
+.ic{display:grid;place-items:center;width:44px;height:44px}
+.ic svg{width:22px;height:22px;stroke:currentColor;fill:none;stroke-width:1.6}
+.tel{font-weight:600;font-size:15px;padding-inline:6px}
+.burger{display:none}
+@media(max-width:1100px){.nav{gap:18px;font-size:14px}}
+@media(max-width:900px){.nav,.tel{display:none}.burger{display:grid}.hdr .w{height:60px}.logo{font-size:19px}}
+.menu{position:fixed;inset:0;z-index:60;background:var(--bg);padding:24px var(--g);transform:translateX(100%);transition:transform .45s var(--ease);display:flex;flex-direction:column;visibility:hidden}
+.menu.open{transform:none;visibility:visible}
+.menu .top{display:flex;justify-content:space-between;align-items:center;margin-bottom:36px}
+.menu nav a{display:block;font:700 34px/1.25 var(--sans);letter-spacing:-.02em;padding:6px 0;border-bottom:1px solid var(--ln)}
+.menu .foot{margin-top:auto;color:var(--mu);font-size:14px}
+
+.hero{position:relative;height:min(90svh,900px);min-height:560px;color:#fff;overflow:hidden;isolation:isolate;display:flex;align-items:flex-end}
+.hero>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:58% 40%;z-index:-2;animation:zoom 2.8s var(--ease) both}
+.hero::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(0deg,rgba(15,12,10,.78) 0%,rgba(15,12,10,.3) 48%,rgba(15,12,10,0) 72%)}
+.hero .w{width:100%;padding-bottom:clamp(36px,6vw,80px);display:grid;gap:28px;align-items:end}
+@media(min-width:900px){.hero .w{grid-template-columns:1fr auto}}
+.hero .eyebrow{color:rgba(255,255,255,.82)}
+.hero h1{margin-top:16px;max-width:11ch}
+.hero .acts{display:flex;gap:12px;flex-wrap:wrap}
+.hero .in>*,.hero .acts{animation:up 1s var(--ease) both}
+.hero .in>:nth-child(2){animation-delay:.12s}.hero .acts{animation-delay:.25s}
+.hero .rate{display:flex;gap:10px;align-items:center;margin-top:18px;font-size:15px;color:rgba(255,255,255,.88)}
+.hero .rate b{font-size:20px;color:#fff}
+@keyframes zoom{from{transform:scale(1.08)}}
+@keyframes up{from{opacity:0;transform:translateY(24px)}}
+
+.sec{padding-block:clamp(64px,9vw,128px)}
+.sec.tight{padding-block:clamp(48px,6vw,80px)}
+.shead{display:flex;justify-content:space-between;align-items:flex-end;gap:20px;margin-bottom:clamp(26px,3.4vw,44px)}
+.shead .eyebrow{display:block;margin-bottom:12px}
+
+.cats{display:grid;grid-template-columns:repeat(5,1fr);gap:12px}
+.cat{position:relative;aspect-ratio:3/4;overflow:hidden;background:var(--card);color:#fff;display:flex;align-items:flex-end;padding:18px;text-align:start}
+.cat img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform 1s var(--ease)}
+.cat::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(0,0,0,.6),rgba(0,0,0,0) 55%)}
+.cat:hover img{transform:scale(1.06)}
+.cat span{position:relative;z-index:1;display:flex;justify-content:space-between;align-items:center;width:100%;font:700 20px var(--sans)}
+.cat span svg{width:22px;height:22px;stroke:#fff;fill:none;stroke-width:1.8;transition:transform .3s var(--ease)}
+.cat:hover span svg{transform:translateX(-6px)}
+.more{margin-top:16px;color:var(--mu);font-size:15px}
+.more button{text-decoration:underline;text-underline-offset:3px;color:var(--ink);min-height:36px}
+
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:clamp(14px,2vw,26px)}
+.card{display:block;text-align:start;width:100%}
+.card .im{position:relative;aspect-ratio:4/5;overflow:hidden;background:var(--card)}
+.card .im img{width:100%;height:100%;object-fit:cover;transition:transform 1s var(--ease)}
+.card:hover .im img{transform:scale(1.05)}
+.card .tag{position:absolute;top:12px;inset-inline-end:12px;background:var(--paper);font-size:12px;padding:4px 10px;z-index:1}
+.card .cta{position:absolute;inset-inline:12px;bottom:12px;background:var(--ink);color:#fff;font-size:14px;font-weight:500;min-height:44px;display:flex;align-items:center;justify-content:center;transform:translateY(calc(100% + 14px));transition:transform .35s var(--ease)}
+.card:hover .cta,.card:focus-visible .cta{transform:none}
+.card .meta{display:flex;justify-content:space-between;gap:12px;margin-top:14px;font-size:16px}
+.card .meta b{font-weight:500}
+.card .sub{font-size:14px;color:var(--mu);margin-top:2px}
+
+.split{display:grid;grid-template-columns:1fr 1fr;gap:clamp(28px,6vw,96px);align-items:center}
+.split figure img{width:100%;aspect-ratio:4/5;object-fit:cover}
+.split .txt{display:grid;gap:22px;justify-items:start}
+.split blockquote{font:400 clamp(22px,2.2vw,28px)/1.35 var(--serif);border-inline-start:2px solid var(--ac);padding-inline-start:16px}
+.nums{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;width:100%;border-top:1px solid var(--ln);padding-top:22px}
+.nums b{display:block;font:800 40px/1 var(--sans);letter-spacing:-.03em}
+.nums span{font-size:13px;color:var(--mu)}
+
+.statement{background:var(--ink);color:#f3f0ea;text-align:center}
+.statement p{font:400 clamp(30px,4.6vw,64px)/1.2 var(--serif);max-width:20ch;margin-inline:auto}
+.statement em{font-style:normal;color:#e39a78}
+.statement small{display:block;font:400 15px/1.6 var(--sans);color:#a9a397;margin-top:22px}
+
+.qq{background:var(--card);padding:clamp(24px,5vw,72px);display:grid;grid-template-columns:1fr 1.2fr;gap:clamp(24px,5vw,72px);align-items:start}
+.qq .lab{font-weight:600;margin:0 0 10px;display:block}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:24px}
+.chips button{min-height:44px;padding:0 18px;border:1.5px solid var(--ink);font-size:15px;transition:.2s}
+.chips button[aria-pressed=true]{background:var(--ink);color:#fff}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:24px}
+select{width:100%;min-height:52px;border:0;border-bottom:1.5px solid var(--ink);background:transparent;padding:0 4px;font-size:16px;appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23151412' stroke-width='1.6'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:left 4px center;background-size:18px}
+.qq .note{font-size:14px;color:var(--mu);margin-top:12px}
+
+.look{display:grid;grid-template-columns:1.2fr 1fr 1fr;gap:12px;align-items:start}
+.look figure{position:relative;overflow:hidden}
+.look img{width:100%;aspect-ratio:4/5;object-fit:cover}
+.look figure:nth-child(2){margin-top:clamp(40px,8vw,120px)}
+.look figcaption{position:absolute;bottom:14px;inset-inline-start:14px;background:var(--paper);font-size:13px;padding:6px 12px}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(20px,3vw,40px);margin-top:clamp(36px,5vw,64px);border-top:1px solid var(--ln);padding-top:28px}
+.steps b{font:800 48px/1 var(--sans);letter-spacing:-.04em;color:var(--ac)}
+.steps h3{font:700 20px/1.3 var(--sans);margin:10px 0 6px}
+.steps p{color:var(--mu);font-size:15px}
+
+.perks{display:grid;grid-template-columns:repeat(4,1fr);border-block:1px solid var(--ln)}
+.perks li{display:flex;gap:16px;align-items:flex-start;padding:30px 24px}
+.perks li+li{border-inline-start:1px solid var(--ln)}
+.perks svg{width:30px;height:30px;flex:none;stroke:var(--ink);fill:none;stroke-width:1.4}
+.perks b{display:block;font-weight:600}
+.perks span{font-size:14px;color:var(--mu)}
+
+.area{display:grid;grid-template-columns:1fr 1fr;gap:clamp(28px,5vw,72px)}
+.cities{display:flex;flex-wrap:wrap;gap:8px;margin:22px 0 30px}
+.cities li{border:1.5px solid var(--ink);padding:8px 16px;font-size:15px}
+.hours{border-top:1px solid var(--ln)}
+.hours div{display:flex;justify-content:space-between;align-items:center;padding:14px 0;border-bottom:1px solid var(--ln)}
+.hours div.now{font-weight:700}
+.hours div.now span:first-child::after{content:"היום";font-size:11px;font-weight:500;background:var(--ac);color:#fff;padding:2px 8px;margin-inline-start:10px;vertical-align:2px}
+.openst{margin-top:16px;font-weight:600}
+.openst i{display:inline-block;width:9px;height:9px;border-radius:50%;background:#2f6b4a;margin-inline-end:8px}
+.openst.off i{background:var(--mu)}
+.map{min-height:420px;background:var(--card)}
+.map iframe{width:100%;height:100%;min-height:420px;border:0;filter:grayscale(1) contrast(1.05)}
+
+.faq{max-width:900px}
+.faq details{border-bottom:1px solid var(--ln)}
+.faq summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;gap:20px;padding:22px 0;font:600 18px/1.4 var(--sans)}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";font:300 28px/1 var(--sans);transition:transform .3s}
+.faq details[open] summary::after{transform:rotate(45deg)}
+.faq details p{padding-bottom:22px;color:var(--mu);max-width:65ch}
+
+footer{background:var(--ink);color:#bdb7ac;padding-top:72px;overflow:hidden}
+.ft{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:32px}
+footer h4{color:#fff;font-size:15px;margin-bottom:14px}
+footer li{margin-bottom:8px;font-size:15px}
+footer a:hover{color:#fff}
+footer .logo{color:#fff;display:block;text-align:start}
+.fine{border-top:1px solid #2c2a26;margin-top:48px;padding:22px 0;font-size:13px;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.giant{font:800 clamp(120px,24vw,360px)/.8 var(--sans);letter-spacing:-.04em;color:#22201d;text-align:center;user-select:none;margin-top:10px;transform:translateY(12%)}
+
+.drawer{position:fixed;inset-block:0;inset-inline-end:0;width:min(480px,100%);background:var(--paper);z-index:70;transform:translateX(-105%);transition:transform .45s var(--ease);display:flex;flex-direction:column}
+.drawer.open{transform:none}
+.scrim{position:fixed;inset:0;background:rgba(21,20,18,.45);z-index:65;opacity:0;pointer-events:none;transition:.3s}
+.scrim.on{opacity:1;pointer-events:auto}
+.dh{display:flex;justify-content:space-between;align-items:center;padding:10px 22px;border-bottom:1px solid var(--ln)}
+.dtabs{display:flex;gap:6px;overflow-x:auto;padding:14px 22px;border-bottom:1px solid var(--ln);scrollbar-width:none}
+.dtabs button{flex:none;min-height:38px;padding:0 14px;border:1px solid var(--ln);font-size:14px}
+.dtabs button[aria-selected=true]{background:var(--ink);color:#fff;border-color:var(--ink)}
+.dbody{flex:1;overflow:auto}
+.dbody img{width:100%;aspect-ratio:16/10;object-fit:cover}
+.dbody .in{padding:22px}
+.dbody h3{font:800 32px/1.05 var(--sans);letter-spacing:-.02em;margin:8px 0 12px}
+.dbody p{color:var(--mu)}
+.dbody ul{margin-top:18px;border-top:1px solid var(--ln)}
+.dbody li{padding:12px 0;border-bottom:1px solid var(--ln);display:flex;gap:10px}
+.dbody li::before{content:"";width:6px;height:6px;background:var(--ac);margin-top:10px;flex:none}
+.df{padding:18px 22px;border-top:1px solid var(--ln);display:grid;gap:10px}
+
+.mbar{position:fixed;inset-inline:0;bottom:0;z-index:50;display:none;grid-template-columns:1fr 1fr;background:var(--ink);transform:translateY(100%);transition:transform .35s var(--ease);padding-bottom:env(safe-area-inset-bottom)}
+.mbar.on{transform:none}
+.mbar a{min-height:56px;display:flex;align-items:center;justify-content:center;gap:8px;color:#fff;font-weight:500}
+.mbar a+a{background:var(--ac)}
+.mbar svg{width:20px;height:20px;stroke:currentColor;fill:none;stroke-width:1.6}
+
+[data-rv]{opacity:0;transform:translateY(26px);transition:opacity .9s var(--ease),transform .9s var(--ease)}
+[data-rv].in{opacity:1;transform:none}
+html:not(.js) [data-rv]{opacity:1;transform:none}
+
+@media(max-width:1000px){
+ .cats{grid-template-columns:repeat(5,40%);overflow-x:auto;scroll-snap-type:x mandatory;margin-inline:calc(var(--g)*-1);padding-inline:var(--g);scrollbar-width:none}
+ .cat{scroll-snap-align:start}
+ .grid{grid-template-columns:repeat(2,1fr)}
+ .split,.qq,.area{grid-template-columns:1fr}
+ .look{grid-template-columns:1fr 1fr}.look figure:first-child{grid-column:1/-1}.look figure:nth-child(2){margin-top:0}
+ .perks{grid-template-columns:1fr 1fr}.perks li:nth-child(3){border-inline-start:0}.perks li:nth-child(n+3){border-top:1px solid var(--ln)}
+ .ft{grid-template-columns:1fr 1fr}.ft>div:first-child{grid-column:1/-1}
+ .mbar{display:grid}
+ footer{padding-bottom:56px}
+}
+@media(max-width:600px){
+ .cats{grid-template-columns:repeat(5,64%)}
+ .card .cta{display:none}
+ .steps{grid-template-columns:1fr}
+ .perks{grid-template-columns:1fr}.perks li+li{border-inline-start:0;border-top:1px solid var(--ln)}
+ .row2{grid-template-columns:1fr}
+ .shead{flex-direction:column;align-items:flex-start}
+ .nums b{font-size:30px}
+ .hero .acts .btn{flex:1;padding:0 18px}
+ .card .meta{font-size:15px}
+}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}[data-rv]{opacity:1;transform:none}html{scroll-behavior:auto}}
+
+.cts{border-top:1px solid var(--ln)}
+.cts a,.cts div{display:flex;justify-content:space-between;align-items:center;padding:14px 0;border-bottom:1px solid var(--ln)}
+.cts a b{font-weight:600}
+.brands{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px}
+.brands li{border:1px solid rgba(255,255,255,.35);padding:6px 14px;font-size:14px;color:#e9e5dd}
+.hero>img{object-position:50% 40%}</style>
 </head>
 <body>
-<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
-<symbol id="i-phone" viewBox="0 0 24 24"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></symbol>
-<symbol id="i-wa" viewBox="0 0 24 24"><path d="M3.5 20.5l1.3-4.2A8.5 8.5 0 1 1 8 19.4z"/><path d="M9 8.5c0 3.5 3 6.5 6.5 6.5l1-1.6-2-1-1 .8a5 5 0 0 1-2.2-2.2l.8-1-1-2z"/></symbol>
-<symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
-<symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 21s7-6.2 7-12a7 7 0 0 0-14 0c0 5.8 7 12 7 12z"/><circle cx="12" cy="9" r="2.5"/></symbol>
-<symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 4.5-3.4 8.3-8 9-4.6-.7-8-4.5-8-9V6z"/><path d="M8.5 12l2.5 2.5 4.5-5"/></symbol>
-<symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></symbol>
-<symbol id="i-star" viewBox="0 0 24 24"><path d="M12 3.5l2.6 5.3 5.9.9-4.3 4.1 1 5.8L12 16.9l-5.2 2.7 1-5.8-4.3-4.1 5.9-.9z"/></symbol>
-<symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
-<symbol id="i-bolt" viewBox="0 0 24 24"><path d="M13 3L5 14h6l-1 7 8-11h-6z"/></symbol>
-<symbol id="i-drop" viewBox="0 0 24 24"><path d="M12 3s6 6.5 6 11a6 6 0 0 1-12 0c0-4.5 6-11 6-11z"/></symbol>
-<symbol id="i-wrench" viewBox="0 0 24 24"><path d="M14.5 6.5a4 4 0 0 0 5 5l-8.5 8.5a2.1 2.1 0 0 1-3-3L16.5 8.5"/><path d="M14.5 6.5a4 4 0 0 1 5-3l-2.5 2.5.5 2 2 .5 2.5-2.5a4 4 0 0 1-3 5"/></symbol>
-<symbol id="i-cam" viewBox="0 0 24 24"><rect x="3" y="7" width="18" height="13" rx="2"/><circle cx="12" cy="13.5" r="3.5"/><path d="M8.5 7l1.5-3h4l1.5 3"/></symbol>
-<symbol id="i-pipe" viewBox="0 0 24 24"><path d="M3 8h8a3 3 0 0 1 3 3v10M7 8V4M3 4v8M14 21h-4M18 21h-4"/><path d="M14 13h7M21 10v6"/></symbol>
-<symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></symbol>
-<symbol id="i-home" viewBox="0 0 24 24"><path d="M3.5 11L12 4l8.5 7"/><path d="M5.5 9.5V20h13V9.5"/><path d="M10 20v-5h4v5"/></symbol>
-<symbol id="i-roof" viewBox="0 0 24 24"><path d="M2 12L12 4l10 8"/><path d="M5 10v10h14V10"/><path d="M9 14c1-1 2-1 3 0s2 1 3 0"/></symbol>
-<symbol id="i-snow" viewBox="0 0 24 24"><path d="M12 2v20M3.3 7l17.4 10M3.3 17L20.7 7M9 4l3 2 3-2M9 20l3-2 3 2"/></symbol>
-<symbol id="i-hammer" viewBox="0 0 24 24"><path d="M14 4l6 6-3 3-6-6zM11 7L3 15l3 3 8-8"/></symbol>
-<symbol id="i-award" viewBox="0 0 24 24"><circle cx="12" cy="9" r="6"/><path d="M8.5 14L7 22l5-3 5 3-1.5-8"/></symbol>
-<symbol id="i-chat" viewBox="0 0 24 24"><path d="M4 5h16v11H9l-5 4z"/></symbol>
-<symbol id="i-arrow" viewBox="0 0 24 24"><path d="M19 12H5M11 6l-6 6 6 6"/></symbol>
-</defs></svg>
+<div class="demo">הצעה לעיצוב מחדש · זה עדיין לא האתר הרשמי</div>
+<div class="ann" aria-label="הודעות"><div class="track">
+<span>חשמלאי מוסמך</span><span>4.95 · 52 ביקורות באתר העסק</span><span>חשמל · אינסטלציה · דודי שמש · שיפוצים</span><span>כרמיאל והצפון</span><span>א׳–ה׳ <span class="t">7:00–20:00</span> · ו׳ <span class="t">7:00–15:00</span></span>
+<span>חשמלאי מוסמך</span><span>4.95 · 52 ביקורות באתר העסק</span><span>חשמל · אינסטלציה · דודי שמש · שיפוצים</span><span>כרמיאל והצפון</span><span>א׳–ה׳ <span class="t">7:00–20:00</span> · ו׳ <span class="t">7:00–15:00</span></span>
+</div></div>
 
-<div class="demo">הצעה לעיצוב מחדש של האתר של <b>אלמוג בן חמו</b> · זה עדיין לא האתר הרשמי</div>
-<header class="nav"><div class="wrap">
-  <a class="logo" href="#top"><span class="m">א</span><span><b>אלמוג בן חמו</b><small>חשמל · אינסטלציה · שיפוצים</small></span></a>
-  <nav class="links"><a href="#work">מה אני עושה</a><a href="#me">עליי</a><a href="#area">אזורים ושעות</a><a href="#faq">שאלות</a></nav>
-  <a class="cta cta-a" href="tel:0507996583"><svg class="ico" aria-hidden="true"><use href="#i-phone"/></svg><span>להתקשר</span> <span class="num t">050-7996583</span></a>
+<header class="hdr" id="hdr"><div class="w">
+  <nav class="nav" aria-label="ראשי"><a href="#what">מה אני עושה</a><a href="#services">עבודות</a><a href="#story">עליי</a><a href="#area">אזורים ושעות</a><a href="#faq">שאלות</a></nav>
+  <button class="ic burger" id="burger" aria-label="תפריט"><svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h10"/></svg></button>
+  <a class="logo" href="#top">אלמוג בן חמו<small>חשמל · אינסטלציה · שיפוצים</small></a>
+  <div class="tools">
+    <a class="tel t" href="tel:0507996583">050-7996583</a>
+    <a class="ic" href="tel:0507996583" aria-label="להתקשר"><svg viewBox="0 0 24 24"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg></a>
+    <a class="ic" href="https://wa.me/972507996583" target="_blank" rel="noopener" aria-label="וואטסאפ"><svg viewBox="0 0 24 24"><path d="M3.5 20.5l1.3-4.2A8.5 8.5 0 1 1 8 19.3z"/><path d="M9 8.5c0 3.5 3 6.5 6.5 6.5l1-1.6-2-1-1 .8a5 5 0 0 1-2.7-2.7l.8-1-1-2z"/></svg></a>
+  </div>
 </div></header>
+
+<div class="menu" id="menu" aria-label="תפריט נייד">
+  <div class="top"><span class="logo" style="justify-self:start;text-align:start">אלמוג בן חמו</span><button class="ic" data-close aria-label="סגירה"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
+  <nav><a href="#what">מה אני עושה</a><a href="#services">עבודות</a><a href="#story">עליי</a><a href="#area">אזורים ושעות</a><a href="#faq">שאלות</a><a href="#quote">הודעה מהירה</a></nav>
+  <div class="foot">הגליל 12, כרמיאל · <a class="t" href="tel:0507996583">050-7996583</a></div>
+</div>
+
 <main id="top">
 <section class="hero">
-  <img src="img/hero.jpg" alt="חשמלאי עובד על לוח חשמל" fetchpriority="high">
-  <div class="wrap"><div class="h-in">
-    <span class="eye"><svg class="ico" style="width:18px;height:18px" aria-hidden="true"><use href="#i-pin"/></svg>כרמיאל והצפון</span>
-    <h1>בעל מקצוע אחד <em>לכל הבית.</em></h1>
-    <p class="lead">חשמלאי מוסמך שעושה גם אינסטלציה, דודי שמש ושיפוצים. מתקשרים פעם אחת לאלמוג, והוא פותר: בבטיחות, בזמן ובעבודה נקייה.</p>
-    <div class="btns"><a class="cta cta-a" href="tel:0507996583"><svg class="ico" aria-hidden="true"><use href="#i-phone"/></svg>להתקשר לאלמוג</a><a class="cta cta-o" href="https://wa.me/972507996583" target="_blank" rel="noopener"><svg class="ico" aria-hidden="true"><use href="#i-wa"/></svg>וואטסאפ</a></div>
-    <div class="four"><span><svg class="ico" aria-hidden="true"><use href="#i-bolt"/></svg>חשמל</span><span><svg class="ico" aria-hidden="true"><use href="#i-pipe"/></svg>אינסטלציה</span><span><svg class="ico" aria-hidden="true"><use href="#i-sun"/></svg>דודי שמש</span><span><svg class="ico" aria-hidden="true"><use href="#i-hammer"/></svg>שיפוצים</span></div>
-  </div></div>
-  <div class="rate"><b>4.95</b><span><span class="st">★★★★★</span><small>52 ביקורות באתר העסק</small></span></div>
+  <img src="img/hero.jpg" alt="חשמלאי עובד בלוח חשמל" fetchpriority="high" width="2000" height="1500">
+  <div class="w">
+    <div class="in">
+      <span class="eyebrow">כרמיאל והצפון</span>
+      <h1 class="h-xl">בעל מקצוע אחד לכל הבית.</h1>
+      <p class="rate"><b>4.95</b> ★★★★★ · 52 ביקורות באתר העסק</p>
+    </div>
+    <div class="acts"><a class="btn white" href="tel:0507996583">להתקשר</a><a class="btn ghost-w" href="#quote">הודעה בוואטסאפ</a></div>
+  </div>
 </section>
 
-<section class="sec" id="work"><div class="wrap">
-  <div class="hd rv"><span class="k">מה אני עושה</span><h2>ארבעה מקצועות, מספר טלפון אחד.</h2><p>במקום לחפש חשמלאי, אינסטלטור ושיפוצניק — אחד שמכיר את כל הבית.</p></div>
-  <div class="tabs rv" id="tabs" data-pick><button type="button" aria-pressed="true" data-k="elec"><svg class="ico" aria-hidden="true"><use href="#i-bolt"/></svg>חשמל</button><button type="button" aria-pressed="false" data-k="plumb"><svg class="ico" aria-hidden="true"><use href="#i-pipe"/></svg>אינסטלציה</button><button type="button" aria-pressed="false" data-k="solar"><svg class="ico" aria-hidden="true"><use href="#i-sun"/></svg>דודי שמש</button><button type="button" aria-pressed="false" data-k="reno"><svg class="ico" aria-hidden="true"><use href="#i-hammer"/></svg>שיפוצים</button></div>
-  <div class="pane rv" id="pane">
-    <div class="txt"><h3 id="p-h"></h3><p id="p-p"></p><ul id="p-ul"></ul><a class="cta cta-n" id="p-cta" href="#" target="_blank" rel="noopener"><svg class="ico" aria-hidden="true"><use href="#i-wa"/></svg><span>לתאם</span></a></div>
-    <figure><img id="p-img" src="img/hero.jpg" alt=""></figure>
+<section class="sec tight" id="what"><div class="w">
+  <div class="shead"><div><span class="eyebrow">ארבעה מקצועות, טלפון אחד</span><h2 class="h-m">במה צריך עזרה?</h2></div><a class="link" href="#quote">לא בטוחים? תשלחו הודעה</a></div>
+  <div class="cats"><button class="cat" data-pest="elec"><img src="img/panel.jpg" alt="" loading="lazy" width="1400" height="2489"><span>חשמל<svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></span></button><button class="cat" data-pest="plumb"><img src="img/pipe.jpg" alt="" loading="lazy" width="1400" height="933"><span>אינסטלציה<svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></span></button><button class="cat" data-pest="solar"><img src="img/solar.jpg" alt="" loading="lazy" width="1600" height="1067"><span>דודי שמש<svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></span></button><button class="cat" data-pest="reno"><img src="img/reno.jpg" alt="" loading="lazy" width="1400" height="933"><span>שיפוצים<svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></span></button><button class="cat" data-pest="light"><img src="img/switches.jpg" alt="" loading="lazy" width="1400" height="933"><span>תאורה ושקעים<svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></span></button></div>
+  
+</div></section>
+
+<section class="sec" style="padding-top:0" id="services"><div class="w">
+  <div class="shead"><div><span class="eyebrow">עבודות נפוצות</span><h2 class="h-l">מתקשרים פעם אחת. אלמוג פותר.</h2></div><a class="link" href="tel:0507996583">לתאם בטלפון</a></div>
+  <div class="grid"><a class="card" data-rv data-wa="יש לי תקלה בלוח החשמל" href="#"><div class="im"><span class="tag">חשמל</span><img src="img/breaker.jpg" alt="חשמלאי עובד בלוח" loading="lazy" width="1400" height="1867"><span class="cta">לתאם</span></div><div class="meta"><b>תקלה בלוח</b></div><p class="sub">קפיצות, פחת ולוחות ישנים</p></a><a class="card" data-rv data-wa="אני צריך נקודות חשמל חדשות" href="#"><div class="im"><span class="tag">חשמל</span><img src="img/cables.jpg" alt="חיווט חשמל" loading="lazy" width="1400" height="933"><span class="cta">לתאם</span></div><div class="meta"><b>נקודות חדשות</b></div><p class="sub">למטבח, למזגן ולדוד</p></a><a class="card" data-rv data-wa="אני מתכנן שיפוץ אמבטיה או מטבח" href="#"><div class="im"><span class="tag">שיפוץ</span><img src="img/bath.jpg" alt="אמבטיה משופצת" loading="lazy" width="1400" height="934"><span class="cta">לתאם</span></div><div class="meta"><b>אמבטיה ומטבח</b></div><p class="sub">חשמל ומים בלי לתאם בין בעלי מקצוע</p></a><a class="card" data-rv data-wa="אני צריך התקנת תאורה או שקעים" href="#"><div class="im"><span class="tag">תאורה</span><img src="img/switch.jpg" alt="מפסקים על הקיר" loading="lazy" width="1400" height="932"><span class="cta">לתאם</span></div><div class="meta"><b>תאורה ומפסקים</b></div><p class="sub">גופי תאורה, שקעים ומפסקים</p></a></div>
+</div></section>
+
+<section class="sec" style="padding-top:0" id="story"><div class="w split">
+  <figure data-rv><img src="img/drill.jpg" alt="בעל מקצוע עם מברגה" loading="lazy" width="1000" height="1498"></figure>
+  <div class="txt" data-rv>
+    <span class="eyebrow">עליי</span>
+    <h2 class="h-l">אלמוג בן חמו, חשמלאי מוסמך.</h2>
+    <blockquote>״כשמשהו נתקע בבית, אתם צריכים מישהו שפשוט יגיע ויפתור.״</blockquote>
+    <p class="lead">אני מקפיד על זמינות גבוהה, על בטיחות ועל עבודה נקייה. עובד בכרמיאל ובכל הצפון, בבתים פרטיים ובדירות. במקום לחפש חשמלאי, אינסטלטור ושיפוצניק, אחד שמכיר את כל הבית.</p>
+    <a class="btn line" href="tel:0507996583">לדבר עם אלמוג</a>
+    <div class="nums"><div><b><span class="t">4.95★</span></b><span>52 ביקורות באתר</span></div><div><b>מוסמך</b><span>תעודת חשמלאי</span></div><div><b><span class="t">6</span></b><span>ימים בשבוע</span></div></div>
   </div>
 </div></section>
 
-<section class="sec cert" id="me"><div class="wrap">
-  <img class="rv" src="img/drill.jpg" alt="בעל מקצוע עם מקדחה" loading="lazy">
-  <div class="rv">
-    <span class="k" style="color:var(--acc)">עליי</span>
-    <h2>אלמוג בן חמו, חשמלאי מוסמך.</h2>
-    <blockquote>"כשמשהו נתקע בבית, אתם צריכים מישהו שפשוט יגיע ויפתור."</blockquote>
-    <p>אני מקפיד על זמינות גבוהה, על בטיחות ועל עבודה נקייה. עובד בכרמיאל ובכל הצפון, בבתים פרטיים ובדירות.</p>
-    <div class="nums"><div><b>4.95</b><span>52 ביקורות באתר</span></div><div><b>מוסמך</b><span>תעודת חשמלאי</span></div><div><b>6 ימים</b><span>בשבוע</span></div></div>
+<section class="sec statement"><div class="w">
+  <p data-rv>חשמל, מים ודוד. <em>ביקור אחד.</em></p>
+  <small>אפשר לתאם כמה עבודות יחד, ואלמוג מגיע עם מה שצריך לכולן.</small>
+  
+</div></section>
+
+<section class="sec" id="quote"><div class="w">
+  <form class="qq" id="qq" data-rv>
+    <div><span class="eyebrow">הודעה מהירה</span><h2 class="h-l" style="margin-top:12px">מה צריך לסדר?</h2><p class="lead" style="margin-top:14px">בוחרים במה מדובר ומתי נוח, ואלמוג מקבל הודעה מוכנה בוואטסאפ.</p></div>
+    <div>
+      <span class="lab" id="l1">העבודה (אפשר כמה)</span>
+      <div class="chips" role="group" aria-labelledby="l1"><button type="button" aria-pressed="true" data-v="חשמל">חשמל</button><button type="button" aria-pressed="false" data-v="אינסטלציה">אינסטלציה</button><button type="button" aria-pressed="false" data-v="דוד שמש">דוד שמש</button><button type="button" aria-pressed="false" data-v="שיפוץ">שיפוץ</button><button type="button" aria-pressed="false" data-v="תאורה ושקעים">תאורה ושקעים</button></div>
+      <div class="row2"><label><span class="lab">מתי</span><select id="q0"><option>כמה שיותר מהר</option><option>השבוע</option><option>אין לחץ</option></select></label><label><span class="lab">עיר</span><select id="q1"><option>כרמיאל</option><option>משגב</option><option>מעלות</option><option>נהריה</option><option>עכו</option><option>צפת</option><option>עיר אחרת</option></select></label></div>
+      <button class="btn" type="submit" style="width:100%">לשלוח לאלמוג בוואטסאפ</button>
+      <p class="note">מעדיפים לדבר? <a class="link t" href="tel:0507996583">050-7996583</a></p>
+    </div>
+  </form>
+</div></section>
+
+<section class="sec" style="padding-top:0"><div class="w">
+  <div class="shead"><div><span class="eyebrow">איך זה עובד</span><h2 class="h-l">שלושה צעדים לבית שעובד.</h2></div></div>
+  <div class="look"><figure data-rv><img src="img/cables.jpg" alt="עבודת חיווט" loading="lazy" width="1400" height="933"><figcaption>אבחון</figcaption></figure><figure data-rv><img src="img/pipe.jpg" alt="תיקון צנרת" loading="lazy" width="1400" height="933"><figcaption>עבודה נקייה</figcaption></figure><figure data-rv><img src="img/reno.jpg" alt="חדר בשיפוץ" loading="lazy" width="1400" height="933"><figcaption>גימור</figcaption></figure></div>
+  <div class="steps"><div data-rv><b>01</b><h3>מתקשרים פעם אחת</h3><p>מספרים מה צריך, גם אם זה חשמל, מים ודוד ביחד.</p></div><div data-rv><b>02</b><h3>אלמוג מגיע</h3><p>בזמן, עם הציוד, ומתקן בבטיחות.</p></div><div data-rv><b>03</b><h3>משאיר נקי</h3><p>עבודה מסודרת, בלי לרדוף אחרי שלושה בעלי מקצוע.</p></div></div>
+</div></section>
+
+<section class="sec tight" style="padding-top:0"><div class="w"><ul class="perks"><li><svg viewBox="0 0 32 32"><path d="M18 3 7 18h8l-2 11 12-16h-8z"/></svg><div><b>חשמלאי מוסמך</b><span>לוחות, נקודות ודוד חשמלי</span></div></li><li><svg viewBox="0 0 32 32"><path d="M16 4s9 10 9 16a9 9 0 0 1-18 0c0-6 9-16 9-16Z"/></svg><div><b>גם אינסטלציה</b><span>סתימות, נזילות וצנרת</span></div></li><li><svg viewBox="0 0 32 32"><path d="m16 4 3.6 7.6 8.4 1-6.2 5.8 1.6 8.3L16 22.6l-7.4 4.1 1.6-8.3L4 12.6l8.4-1z"/></svg><div><b>4.95</b><span>52 ביקורות באתר העסק</span></div></li><li><svg viewBox="0 0 32 32"><path d="M16 29s9-8.5 9-15a9 9 0 0 0-18 0c0 6.5 9 15 9 15Z"/><circle cx="16" cy="14" r="3"/></svg><div><b>כרמיאל והצפון</b><span>6 ערים ויישובים</span></div></li></ul></div></section>
+
+<section class="sec" style="padding-top:0" id="area"><div class="w area">
+  <div data-rv>
+    <span class="eyebrow">אזורי שירות ושעות</span>
+    <h2 class="h-l" style="margin-top:12px">כרמיאל והצפון.</h2>
+    <p class="lead" style="margin-top:14px">הבסיס בהגליל 12, כרמיאל.</p>
+    <ul class="cities"><li>כרמיאל</li><li>משגב</li><li>מעלות</li><li>נהריה</li><li>עכו</li><li>צפת</li></ul>
+    <div class="hours" id="hours"><div data-d="0,1,2,3,4"><span>ראשון – חמישי</span><span class="t">7:00 – 20:00</span></div><div data-d="5"><span>שישי</span><span class="t">7:00 – 15:00</span></div><div data-d="6"><span>שבת</span><span>סגור</span></div></div><p class="openst" id="openst"><i></i><span></span></p>
   </div>
+  <div class="map" data-rv><iframe title="מפה: הגליל 12, כרמיאל" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="https://maps.google.com/maps?q=%D7%94%D7%92%D7%9C%D7%99%D7%9C%2012%2C%20%D7%9B%D7%A8%D7%9E%D7%99%D7%90%D7%9C&amp;z=15&amp;output=embed"></iframe></div>
 </div></section>
 
-<section class="sec area" id="area"><div class="wrap">
-  <div class="box rv"><h3>אזורי שירות</h3><div class="chips"><span>כרמיאל</span><span>משגב</span><span>מעלות</span><span>נהריה</span><span>עכו</span><span>צפת</span></div><p style="color:var(--muted);margin-top:16px">הגליל 12, כרמיאל.</p></div>
-  <div class="box rv"><h3>שעות</h3><div class="hrs"><div><span>ראשון – חמישי</span><span class="t">7:00–20:00</span></div><div><span>שישי</span><span class="t">7:00–15:00</span></div><div><span>שבת</span><span>סגור</span></div></div></div>
-</div></section>
-
-<section class="sec" id="faq" style="padding-top:0"><div class="wrap" style="max-width:860px">
-  <div class="hd rv" style="margin-bottom:16px"><span class="k">שאלות נפוצות</span><h2>לפני שמתקשרים.</h2></div>
-  <details><summary>אתה חשמלאי מוסמך?<span class="pm"><svg class="ico" style="width:16px;height:16px" aria-hidden="true"><use href="#i-plus"/></svg></span></summary><p>כן. ולכן אפשר לסמוך גם על עבודות לוח, נקודות ודוד חשמלי.</p></details><details><summary>אפשר לסגור כמה עבודות בביקור אחד?<span class="pm"><svg class="ico" style="width:16px;height:16px" aria-hidden="true"><use href="#i-plus"/></svg></span></summary><p>בדיוק בשביל זה. חשמל, אינסטלציה ודוד — אפשר לתאם הכול יחד.</p></details><details><summary>לאן אתה מגיע?<span class="pm"><svg class="ico" style="width:16px;height:16px" aria-hidden="true"><use href="#i-plus"/></svg></span></summary><p>כרמיאל, משגב, מעלות, נהריה, עכו, צפת והסביבה.</p></details><details><summary>מה השעות?<span class="pm"><svg class="ico" style="width:16px;height:16px" aria-hidden="true"><use href="#i-plus"/></svg></span></summary><p>א׳–ה׳ 7:00–20:00, ו׳ 7:00–15:00.</p></details>
-</div></section>
-
-<section class="final"><div class="wrap rv">
-  <h2>משהו נתקע בבית? אלמוג פותר.</h2>
-  <div><a class="tel t" href="tel:0507996583">050-7996583</a><a class="cta cta-n" href="https://wa.me/972507996583?text=%D7%94%D7%99%D7%99%20%D7%90%D7%9C%D7%9E%D7%95%D7%92%2C%20%D7%94%D7%92%D7%A2%D7%AA%D7%99%20%D7%9E%D7%94%D7%90%D7%AA%D7%A8%20%D7%95%D7%90%D7%A9%D7%9E%D7%97%20%D7%9C%D7%AA%D7%90%D7%9D%20%D7%A2%D7%91%D7%95%D7%93%D7%94" target="_blank" rel="noopener"><svg class="ico" aria-hidden="true"><use href="#i-wa"/></svg>לתאם בוואטסאפ</a></div>
+<section class="sec" style="padding-top:0" id="faq"><div class="w">
+  <div class="shead"><div><span class="eyebrow">שאלות נפוצות</span><h2 class="h-l">לפני שמתקשרים.</h2></div></div>
+  <div class="faq"><details><summary>אתה חשמלאי מוסמך?</summary><p>כן. ולכן אפשר לסמוך גם על עבודות לוח, נקודות ודוד חשמלי.</p></details><details><summary>אפשר לסגור כמה עבודות בביקור אחד?</summary><p>בדיוק בשביל זה. חשמל, אינסטלציה ודוד: אפשר לתאם הכול יחד.</p></details><details><summary>לאן אתה מגיע?</summary><p>כרמיאל, משגב, מעלות, נהריה, עכו, צפת והסביבה.</p></details><details><summary>מה השעות?</summary><p>א׳–ה׳ 7:00–20:00, ו׳ 7:00–15:00.</p></details></div>
 </div></section>
 </main>
-<footer><div class="wrap">
-  <div><a class="logo" href="#top" style="color:#fff"><span class="m">א</span><span><b>אלמוג בן חמו</b><small>חשמל · אינסטלציה · שיפוצים</small></span></a><p style="margin-top:14px;max-width:34ch">חשמלאי מוסמך, אינסטלציה, דודי שמש ושיפוצים בכרמיאל ובצפון.</p></div>
-  <div><h4>יצירת קשר</h4><ul><li><a class="t" href="tel:0507996583">050-7996583</a></li><li><a href="mailto:almogbh01@walla.com">almogbh01@walla.com</a></li><li>הגליל 12, כרמיאל</li></ul></div>
-  <div><h4>שעות</h4><ul><li>א׳–ה׳ <span class="t">7:00–20:00</span></li><li>ו׳ <span class="t">7:00–15:00</span></li></ul></div>
-</div><div class="bottom"><span>© אלמוג בן חמו</span><span>הצעת עיצוב מאת אורי · סטודיו לאתרים · תמונות להמחשה (Pexels)</span></div></footer>
-<div class="mbar"><a class="cta cta-a" href="tel:0507996583"><svg class="ico" aria-hidden="true"><use href="#i-phone"/></svg>להתקשר</a><a class="cta cta-o" href="https://wa.me/972507996583" target="_blank" rel="noopener"><svg class="ico" aria-hidden="true"><use href="#i-wa"/></svg>וואטסאפ</a></div>
-<script>
-(function(){var d=document,H=d.documentElement;H.classList.add('js');
-requestAnimationFrame(function(){requestAnimationFrame(function(){H.classList.add('ready')})});
-var nav=d.querySelector('.nav'),mb=d.querySelector('.mbar');
-function s(){var y=scrollY;if(nav)nav.classList.toggle('sh',y>10);if(mb)mb.classList.toggle('on',y>520)}
-addEventListener('scroll',s,{passive:true});s();
-var els=[].slice.call(d.querySelectorAll('.rv'));
-if('IntersectionObserver' in window){var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){var el=e.target,sib=[].slice.call(el.parentNode.children).filter(function(x){return x.classList.contains('rv')});el.style.transitionDelay=(Math.max(0,sib.indexOf(el))*90)+'ms';el.classList.add('in');io.unobserve(el)}})},{rootMargin:'0px 0px -8% 0px'});els.forEach(function(el){io.observe(el)})}else els.forEach(function(el){el.classList.add('in')});
-window.WA=function(num,msg){window.open('https://wa.me/'+num+'?text='+encodeURIComponent(msg),'_blank','noopener')};
-d.querySelectorAll('[data-pick]').forEach(function(g){var multi=g.hasAttribute('data-multi');g.addEventListener('click',function(e){var b=e.target.closest('button');if(!b||!g.contains(b))return;if(multi){b.setAttribute('aria-pressed',b.getAttribute('aria-pressed')==='true'?'false':'true')}else{g.querySelectorAll('button').forEach(function(x){x.setAttribute('aria-pressed',x===b?'true':'false')})}g.dispatchEvent(new CustomEvent('pick',{detail:b}))})});
-window.picked=function(id){return [].slice.call(d.querySelectorAll('#'+id+' button[aria-pressed=true]')).map(function(b){return b.dataset.v||b.textContent.trim()})};
-})();
 
-var D={elec:['עבודות חשמל','חשמלאי מוסמך לכל עבודה בבית: מתקלה בלוח ועד נקודות חדשות למטבח או למזגן.',['תיקון תקלות ולוחות','נקודות חשמל ושקעים','גופי תאורה','חשמל לדוד ולמזגן'],'img/hero.jpg'],
-plumb:['אינסטלציה','סתימות, נזילות וצנרת. מגיעים, מאתרים את הבעיה ומתקנים בצורה נקייה.',['פתיחת סתימות','תיקון נזילות','החלפת צנרת','ברזים וכלים סניטריים'],'img/pipe.jpg'],
-solar:['דודי שמש','התקנה ותיקון של דודים וקולטים, כולל החשמל לדוד — הכול אצל אותו אחד.',['התקנת דוד חדש','תיקון דוד שדולף','החלפת גוף חימום','טיימר ואלמנט חשמלי'],'img/solar.jpg'],
-reno:['שיפוצים כלליים','שיפוץ מטבח, אמבטיה או חדר — עם חשמל ואינסטלציה בלי לתאם בין בעלי מקצוע.',['שיפוץ מטבח ואמבטיה','הכנות חשמל ומים','עבודות גמר','ליווי מההתחלה ועד הסוף'],'img/reno.jpg']};
-var pane=document.getElementById('pane');
-function sh(k,a){var x=D[k];function f(){document.getElementById('p-h').textContent=x[0];document.getElementById('p-p').textContent=x[1];document.getElementById('p-ul').innerHTML=x[2].map(function(s){return '<li><svg class="ico"><use href="#i-check"/></svg>'+s+'</li>'}).join('');var im=document.getElementById('p-img');im.src=x[3];im.alt=x[0];document.getElementById('p-cta').href='https://wa.me/972507996583?text='+encodeURIComponent('היי אלמוג, הגעתי מהאתר. אני צריך עזרה ב'+x[0]);document.querySelector('#p-cta span').textContent='לתאם '+x[0];pane.classList.remove('fade')}if(a){pane.classList.add('fade');setTimeout(f,200)}else f()}
-sh('elec');document.getElementById('tabs').addEventListener('pick',function(e){sh(e.detail.dataset.k,1)});
+<footer><div class="w">
+  <div class="ft">
+    <div><span class="logo">אלמוג בן חמו<small>חשמל · אינסטלציה · שיפוצים</small></span><p style="max-width:34ch;margin-top:16px">חשמלאי מוסמך, אינסטלציה, דודי שמש ושיפוצים בכרמיאל ובצפון.</p></div>
+    <div><h4>שירותים</h4><ul><li>עבודות חשמל</li><li>אינסטלציה</li><li>דודי שמש</li><li>שיפוצים כלליים</li></ul></div>
+    <div><h4>שעות</h4><ul><li>א׳–ה׳ <span class="t">7:00–20:00</span></li><li>ו׳ <span class="t">7:00–15:00</span></li><li>שבת סגור</li></ul></div>
+    <div><h4>יצירת קשר</h4><ul><li><a class="t" href="tel:0507996583">050-7996583</a></li><li><a href="mailto:almogbh01@walla.com">almogbh01@walla.com</a></li><li>הגליל 12, כרמיאל</li><li><a href="https://waze.com/ul?q=%D7%94%D7%92%D7%9C%D7%99%D7%9C%2012%2C%20%D7%9B%D7%A8%D7%9E%D7%99%D7%90%D7%9C" target="_blank" rel="noopener">ניווט ב־Waze</a></li></ul></div>
+  </div>
+  <div class="fine"><span>© אלמוג בן חמו</span><span>הצעת עיצוב מאת אורי · סטודיו לאתרים · תמונות להמחשה (Pexels)</span></div>
+  <div class="giant" aria-hidden="true">אלמוג</div>
+</div></footer>
+
+<div class="scrim" id="scrim"></div>
+<aside class="drawer" id="drawer" aria-label="במה צריך עזרה" aria-hidden="true">
+  <div class="dh"><b>במה צריך עזרה</b><button class="ic" data-close aria-label="סגירה"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
+  <div class="dtabs" id="dtabs" role="tablist"></div>
+  <div class="dbody" id="dbody"></div>
+  <div class="df"><a class="btn" id="dwa" target="_blank" rel="noopener">לשלוח לאלמוג בוואטסאפ</a><a class="btn line" href="tel:0507996583">להתקשר <span class="t">050-7996583</span></a></div>
+</aside>
+
+<nav class="mbar" id="mbar" aria-label="פעולות מהירות">
+  <a href="tel:0507996583"><svg viewBox="0 0 24 24"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg>להתקשר</a>
+  <a href="https://wa.me/972507996583" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path d="M3.5 20.5l1.3-4.2A8.5 8.5 0 1 1 8 19.3z"/></svg>וואטסאפ</a>
+</nav>
+
+<script>
+var C={"wa": "972507996583", "hi": "היי אלמוג, הגעתי מהאתר.", "P": [{"k": "elec", "n": "חשמל", "m": "עבודות חשמל", "t": "חשמלאי מוסמך", "img": "panel", "p": "חשמלאי מוסמך לכל עבודה בבית: מתקלה בלוח ועד נקודות חדשות למטבח או למזגן.", "l": ["תיקון תקלות ולוחות", "נקודות חשמל ושקעים", "חשמל לדוד ולמזגן"]}, {"k": "plumb", "n": "אינסטלציה", "t": "סתימות, נזילות וצנרת", "img": "pipe", "p": "מגיעים, מאתרים את הבעיה ומתקנים בצורה נקייה.", "l": ["פתיחת סתימות", "תיקון נזילות", "החלפת צנרת", "ברזים וכלים סניטריים"]}, {"k": "solar", "n": "דודי שמש", "t": "הכול אצל אותו אחד", "img": "solar", "p": "התקנה ותיקון של דודים וקולטים, כולל החשמל לדוד.", "l": ["התקנת דוד חדש", "תיקון דוד שדולף", "החלפת גוף חימום", "טיימר ואלמנט חשמלי"]}, {"k": "reno", "n": "שיפוצים", "m": "שיפוץ", "t": "בלי לתאם בין בעלי מקצוע", "img": "reno", "p": "שיפוץ מטבח, אמבטיה או חדר, עם חשמל ואינסטלציה, מההתחלה ועד הסוף.", "l": ["שיפוץ מטבח ואמבטיה", "הכנות חשמל ומים", "עבודות גמר"]}, {"k": "light", "n": "תאורה ושקעים", "t": "גופי תאורה, שקעים ומפסקים", "img": "switches", "p": "התקנה והחלפה של גופי תאורה, שקעים ומפסקים, בבטיחות ובעבודה נקייה.", "l": ["גופי תאורה", "שקעים ומפסקים", "נקודות חדשות"]}], "dmsg": "אני צריך עזרה ב{n}.", "fmsg": "אני צריך עזרה ב{p}, ב{b}. מתי: {a}.", "fmsg_def": "עבודה בבית", "H": [[[0, 1, 2, 3, 4], 420, 1200], [[5], 420, 900]], "off": "סגור עכשיו · אפשר להשאיר הודעה בוואטסאפ"};
+(function(){
+var d=document,H=d.documentElement;H.classList.add('js');
+function wa(t){return 'https://wa.me/'+C.wa+'?text='+encodeURIComponent(C.hi+' '+t)}
+var hdr=d.getElementById('hdr'),mbar=d.getElementById('mbar');
+function onS(){var y=scrollY;hdr.classList.toggle('sc',y>10);mbar.classList.toggle('on',y>500)}
+addEventListener('scroll',onS,{passive:true});onS();
+var els=[].slice.call(d.querySelectorAll('[data-rv]'));
+if('IntersectionObserver' in window){var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){var el=e.target,sib=[].slice.call(el.parentNode.children).filter(function(x){return x.hasAttribute('data-rv')});el.style.transitionDelay=Math.max(0,sib.indexOf(el))*90+'ms';el.classList.add('in');io.unobserve(el)}})},{rootMargin:'0px 0px -8% 0px'});els.forEach(function(el){io.observe(el)})}else els.forEach(function(el){el.classList.add('in')});
+[].forEach.call(d.querySelectorAll('[data-wa]'),function(a){a.href=wa(a.dataset.wa);a.target='_blank';a.rel='noopener'});
+var menu=d.getElementById('menu');
+d.getElementById('burger').onclick=function(){menu.classList.add('open')};
+[].forEach.call(menu.querySelectorAll('nav a'),function(a){a.addEventListener('click',function(){menu.classList.remove('open')})});
+var P=C.P,dr=d.getElementById('drawer'),sc=d.getElementById('scrim'),tabs=d.getElementById('dtabs'),body=d.getElementById('dbody'),dwa=d.getElementById('dwa');
+tabs.innerHTML=P.map(function(x){return '<button role="tab" data-k="'+x.k+'">'+x.n+'</button>'}).join('');
+function show(k){var x=P.filter(function(p){return p.k===k})[0];
+ [].forEach.call(tabs.children,function(b){b.setAttribute('aria-selected',b.dataset.k===k)});
+ body.innerHTML='<img src="img/'+x.img+'.jpg" alt=""><div class="in"><span class="eyebrow">'+x.t+'</span><h3>'+x.n+'</h3><p>'+x.p+'</p><ul>'+x.l.map(function(i){return '<li>'+i+'</li>'}).join('')+'</ul></div>';
+ dwa.href=wa(C.dmsg.replace('{n}',x.m||x.n));body.scrollTop=0;}
+function openD(k){show(k);dr.classList.add('open');sc.classList.add('on');dr.setAttribute('aria-hidden','false')}
+function close(){dr.classList.remove('open');sc.classList.remove('on');dr.setAttribute('aria-hidden','true');menu.classList.remove('open')}
+d.addEventListener('click',function(e){var b=e.target.closest('[data-pest]');if(b)openD(b.dataset.pest);var t=e.target.closest('#dtabs [data-k]');if(t)show(t.dataset.k);if(e.target.closest('[data-close]'))close()});
+sc.onclick=close;addEventListener('keydown',function(e){if(e.key==='Escape')close()});
+var chips=[].slice.call(d.querySelectorAll('.chips button'));
+chips.forEach(function(c){c.onclick=function(){c.setAttribute('aria-pressed',c.getAttribute('aria-pressed')==='true'?'false':'true')}});
+d.getElementById('qq').addEventListener('submit',function(e){e.preventDefault();
+ var p=chips.filter(function(c){return c.getAttribute('aria-pressed')==='true'}).map(function(c){return c.dataset.v});
+ var a=d.getElementById('q0'),b=d.getElementById('q1');
+ window.open(wa(C.fmsg.replace('{p}',p.length?p.join(', '):C.fmsg_def||'תקלה').replace('{a}',a?a.value:'').replace('{b}',b?b.value:'')),'_blank','noopener')});
+if(C.H){try{var now=new Date(new Date().toLocaleString('en-US',{timeZone:'Asia/Jerusalem'})),day=now.getDay(),m=now.getHours()*60+now.getMinutes();
+ [].forEach.call(d.querySelectorAll('#hours [data-d]'),function(r){if(r.dataset.d.split(',').indexOf(String(day))>-1)r.classList.add('now')});
+ var op=C.H.some(function(h){return h[0].indexOf(day)>-1&&m>=h[1]&&m<h[2]});var st=d.getElementById('openst');
+ st.querySelector('span').textContent=op?'פתוח עכשיו':C.off;if(!op)st.classList.add('off');}catch(e){}}
+})();
 </script>
 </body>
 </html>
