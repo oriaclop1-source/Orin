@@ -47,6 +47,7 @@ function cardMat(url, aspect, radius, side) {
   const cv = document.getElementById('hgl'); const card = document.querySelector('.hcard');
   if (!cv || !card || !C.hero) return;
   const R = mk(cv); if (!R) return;
+  const host = C.split ? cv.parentElement : card;
   const scene = new THREE.Scene();
   const cam = new THREE.PerspectiveCamera(35, 1, 0.1, 50); cam.position.z = 6;
   const geo = new THREE.PlaneGeometry(1, 1, 90, 60);
@@ -76,18 +77,18 @@ function cardMat(url, aspect, radius, side) {
 
   let W = 1, Hh = 1, ready = 0, vis = true, mx = 0, my = 0;
   function size() {
-    const r = card.getBoundingClientRect(); W = r.width; Hh = r.height;
+    const r = host.getBoundingClientRect(); W = r.width; Hh = r.height;
     R.setSize(W, Hh, false); cam.aspect = W / Hh; cam.updateProjectionMatrix();
     const vh = 2 * Math.tan(cam.fov * Math.PI / 360) * cam.position.z, vw = vh * cam.aspect;
     fabric.scale.set(vw * 1.08, vh * 1.08, 1); U.uA.value = (vw * 1.08) / (vh * 1.08);
-    const mob = W < 700, sc = mob ? vh * 0.15 : vh * 0.24;
+    const mob = innerWidth < 700, sc = C.split ? vh * (mob ? 0.2 : 0.22) : mob ? vh * 0.15 : vh * 0.24;
     // RTL: headline on the right, cards float on the left
-    const spots = mob ? [[-vw * .33, vh * .0], [-vw * .14, -vh * .12], [vw * .25, vh * .0]] : [[-vw * .31, vh * .14], [-vw * .17, -vh * .12], [-vw * .37, -vh * .02]];
+    const spots = C.split ? [[-vw * .30, vh * .22], [vw * .28, -vh * .18], [-vw * .26, -vh * .26]] : mob ? [[-vw * .33, vh * .0], [-vw * .14, -vh * .12], [vw * .25, vh * .0]] : [[-vw * .31, vh * .14], [-vw * .17, -vh * .12], [-vw * .37, -vh * .02]];
     floats.forEach((f, i) => { f.scale.setScalar(sc * (i === 0 ? 1.15 : 0.9)); f.userData.x = spots[i][0]; f.userData.y = spots[i][1]; f.position.z = 0.6 + i * 0.35; });
-    if (mob && floats[2]) floats[2].visible = false;
+    if (mob && floats[2] && !C.split) floats[2].visible = false;
   }
   size(); addEventListener('resize', size);
-  visibleWatch(card, v => vis = v);
+  visibleWatch(host, v => vis = v);
   (function frame(now) {
     requestAnimationFrame(frame); if (!vis || !ready) return;
     const t = (now - ready) / 1000, inn = ease(t / 1.4);
