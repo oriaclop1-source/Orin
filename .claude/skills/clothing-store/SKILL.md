@@ -30,16 +30,15 @@ description: בניית אתר/חנות בגדים לעסק (דמו או אמי�
 - הרצה: `python3 sites/store-kit/build.py sites/store-kit/stores/<name>.json`
 - התוצאה נכתבת ל־`sites/demo/<slug>/` (התמונות מוקטנות ל־1400px ומועתקות).
 - כתובת אחרי מיזוג ל־main: `https://oriaclop1-source.github.io/Orin/sites/demo/<slug>/`
-- דוגמאות מוכנות להעתקה ב־`sites/store-kit/stores/`:
-
-| קובץ | ערכה | מה זה |
-|---|---|---|
-| `sade.json` | `light` | בייסיק, בסגנון Horizon |
-| `asfalt.json` | `dark` | סטריטוור, צבע מבטא ליים |
-| `pika.json` | `cream` | הסגנון של אורי: קרם, נקודות, מונו, כפתורי pill |
+- **סגנון אחד בלבד: העיצובים של אורי** (`design-refs/README.md`):
+  - header בצורת pill צף, hero בכרטיס מעוגל עם פס pill לבן;
+  - פס עובדות כהה עם צ'קים צבעוניים;
+  - קטגוריות bento, רקע קרם עם נקודות, תוויות מונו.
+- אין ערכות נושא אחרות. לא מוסיפים סגנון שאורי לא שלח.
+- דוגמאות להעתקה ב־`sites/store-kit/stores/`: `sade.json` (בייסיק), `asfalt.json` (סטריטוור), `pika.json` (סריגים).
 
 ## שדות ה־JSON
-- **בסיס:** `slug`, `brand`, `theme` (light / dark / cream), `accent` (אופציונלי), `currency`, `wa` (מספר וואטסאפ בפורמט 972..., או ריק), `free_ship`, `announce[]`.
+- **בסיס:** `slug`, `brand`, `currency`, `wa` (מספר וואטסאפ בפורמט 972..., או ריק), `free_ship`, `announce[]` (3 עובדות קצרות לפס ה־pill הכהה).
 - **`hero`:** `img`, `label`, `h1`, `sub`, `cta`, `cta2`.
 - **`categories[]`:** `id`, `name`, `img`.
 - **`products[]`:**
