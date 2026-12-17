@@ -115,33 +115,56 @@ function build(cat){
  cat.collections.forEach(function(c){COLS[c.h]=c});
  PROMO.collections.forEach(function(h){(COLS[h]&&COLS[h].p||[]).forEach(function(x){promo[x]=true})});
  var best=(cfg.bestSellers||[]).filter(function(h){return P[h]});
- var rails=[['best','הנמכרים ביותר','Best sellers',best]].concat(ORDER.filter(function(o){return COLS[o[0]]}).map(function(o){var c=COLS[o[0]];return [o[0],c.t,o[1],c.p.filter(function(h){return P[h]&&P[h].img.length})]}));
+ function items(h){return (COLS[h]?COLS[h].p:[]).filter(function(x){return P[x]&&P[x].img.length})}
+ var ALL=ORDER.filter(function(o){return COLS[o[0]]&&items(o[0]).length});
+ ENG={};ALL.forEach(function(o){ENG[o[0]]=o[1]});
+ // home: only a few rails, everything else lives on the category pages
+ var rails=[['best','הנמכרים ביותר','Best sellers',best]].concat(['season-26-27','מונדיאל-2026','רטרו'].filter(function(h){return COLS[h]}).map(function(h){return [h,COLS[h].t,ENG[h],items(h)]}));
  var out='';
- rails.forEach(function(r){if(!r[3].length)return;var id='c-'+r[0];
-  out+='<section class="rail-sec" id="'+esc(id)+'"><div class="w"><div class="shead"><div><span class="tag">'+r[3].length+' מוצרים</span><h2 class="d2">'+esc(r[1])+'<em>'+esc(r[2])+'</em></h2></div><div class="rnav"><button type="button" class="pv" aria-label="הקודם">'+ARR+'</button><button type="button" class="nx" aria-label="הבא">'+ARL+'</button></div></div>'+
-   '<div class="grid">'+r[3].map(function(h){return card(P[h])}).join('')+'</div><div class="prog"><i></i></div></div></section>'});
+ rails.forEach(function(r){if(!r[3].length)return;var all=r[0]!=='best';
+  out+='<section class="rail-sec" id="r-'+esc(r[0])+'"><div class="w"><div class="shead"><div><span class="tag">'+r[3].length+' מוצרים</span><h2 class="d2">'+esc(r[1])+'<em>'+esc(r[2])+'</em></h2></div><div class="rnav">'+(all?'<a class="btn lt sm" href="#/c/'+esc(r[0])+'">לכל ה־'+r[3].length+'</a>':'')+'<button type="button" class="pv" aria-label="הקודם">'+ARR+'</button><button type="button" class="nx" aria-label="הבא">'+ARL+'</button></div></div>'+
+   '<div class="grid">'+r[3].slice(0,16).map(function(h){return card(P[h])}).join('')+(all&&r[3].length>16?'<a class="card more-card" href="#/c/'+esc(r[0])+'"><div class="im"><span>לכל '+esc(r[1])+'<br><small>עוד '+(r[3].length-16)+' מוצרים</small></span></div></a>':'')+'</div><div class="prog"><i></i></div></div></section>'});
  d.getElementById('rails').innerHTML=out;
- [].forEach.call(d.querySelectorAll('.rail-sec'),function(s){railNav(s.querySelector('.grid'),s.querySelector('.pv'),s.querySelector('.nx'),s.querySelector('.prog i'))});
- var chips=rails.filter(function(r){return r[3].length}).map(function(r){return '<a href="#c-'+esc(r[0])+'">'+esc(r[1])+' <small>'+r[3].length+'</small></a>'}).join('');
- d.getElementById('chips').innerHTML=chips;d.getElementById('mnav').innerHTML=rails.filter(function(r){return r[3].length}).slice(0,9).map(function(r){return '<a href="#c-'+esc(r[0])+'">'+esc(r[1])+'</a>'}).join('')+'<a href="#faq">שאלות נפוצות</a>';
+ [].forEach.call(d.querySelectorAll('#rails .rail-sec'),function(s){railNav(s.querySelector('.grid'),s.querySelector('.pv'),s.querySelector('.nx'),s.querySelector('.prog i'))});
+ d.getElementById('chips').innerHTML=ALL.map(function(o){return '<a href="#/c/'+esc(o[0])+'">'+esc(COLS[o[0]].t)+' <small>'+items(o[0]).length+'</small></a>'}).join('');
+ d.getElementById('mnav').innerHTML='<a href="#cats">כל הקטגוריות</a>'+ALL.slice(0,8).map(function(o){return '<a href="#/c/'+esc(o[0])+'">'+esc(COLS[o[0]].t)+'</a>'}).join('')+'<a href="#faq">שאלות נפוצות</a>';
  var f1=['season-26-27','מונדיאל-2026','רטרו','נבחרות','חליפות-ילדים','special'],f2=['premier-league','spanish-league','italian-league','israeli-league','שאר-העולם'];
- function fl(a){return a.filter(function(h){return COLS[h]}).map(function(h){return '<li><a href="#c-'+esc(h)+'">'+esc(COLS[h].t)+'</a></li>'}).join('')}
+ function fl(a){return a.filter(function(h){return COLS[h]}).map(function(h){return '<li><a href="#/c/'+esc(h)+'">'+esc(COLS[h].t)+'</a></li>'}).join('')}
  d.getElementById('fcol1').innerHTML=fl(f1);d.getElementById('fcol2').innerHTML=fl(f2);
  // category tiles with photos
- var CI={'season-26-27':'season','מונדיאל-2026':'wc','רטרו':'retro','נבחרות':'nations','premier-league':'epl','spanish-league':'spain','italian-league':'italy','israeli-league':'israel','חליפות-ילדים':'kids','חליפות-אימון':'training','special':'special','ליגיונרים':'legion','שאר-העולם':'world','nba':'nba','stussy':'stussy','מיסטרי-בוקס':'mystery','nike-mind':'nikemind','מוצרים-נוספים':'extras'};
- d.getElementById('catGrid').innerHTML=ORDER.filter(function(o){return COLS[o[0]]&&CI[o[0]]}).map(function(o){var c=COLS[o[0]];var n=c.p.filter(function(h){return P[h]&&P[h].img.length}).length;
-  return '<a class="cat" href="#c-'+esc(o[0])+'"><img src="img/cat-'+CI[o[0]]+'.jpg" alt="" loading="lazy" width="800" height="500"><span>'+esc(c.t)+' <small>'+n+'</small><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></span></a>'}).join('');
+ TILE=function(o){var c=COLS[o[0]];return '<a class="cat" href="#/c/'+esc(o[0])+'"><img src="img/cat-'+CI[o[0]]+'.jpg" alt="" loading="lazy" width="800" height="500"><span>'+esc(c.t)+' <small>'+items(o[0]).length+'</small><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></span></a>'};
+ ALLC=ALL.filter(function(o){return CI[o[0]]});ITEMS=items;
+ d.getElementById('catGrid').innerHTML=ALLC.map(TILE).join('');
  // customer photos
  var base=cfg.customerPhotoBase||'';var u=d.getElementById('ugc');
  u.innerHTML=(cfg.customerPhotos||[]).map(function(n){return '<figure><img src="'+esc(im(base+n,600))+'" alt="לקוח עם חולצה מ־primejersey" loading="lazy"></figure>'}).join('');
  if(!u.children.length)d.getElementById('happy').remove();
  // ring data for the 3D module
- window.PJ_RING=best.concat(COLS['season-26-27']?COLS['season-26-27'].p:[]).filter(function(h,i,a){return P[h]&&P[h].img.length&&a.indexOf(h)===i}).slice(0,14).map(function(h){return {h:h,u:im(P[h].img[0],600)}});
+ window.PJ_RING=best.concat(items('season-26-27')).filter(function(h,i,a){return a.indexOf(h)===i}).slice(0,14).map(function(h){return {h:h,u:im(P[h].img[0],600)}});
  d.dispatchEvent(new Event('pj-ring'));
  d.getElementById('ringFb').innerHTML=window.PJ_RING.slice(0,3).map(function(r){return '<img src="'+esc(r.u)+'" alt="">'}).join('');
- render();reveal();
- if(location.hash&&location.hash.length>1){var t=d.getElementById(decodeURIComponent(location.hash.slice(1)));if(t)setTimeout(function(){t.scrollIntoView()},50)}
+ render();reveal();ready=true;route();
 }
+var CI={'season-26-27':'season','מונדיאל-2026':'wc','רטרו':'retro','נבחרות':'nations','premier-league':'epl','spanish-league':'spain','italian-league':'italy','israeli-league':'israel','חליפות-ילדים':'kids','חליפות-אימון':'training','special':'special','ליגיונרים':'legion','שאר-העולם':'world','nba':'nba','stussy':'stussy','מיסטרי-בוקס':'mystery','nike-mind':'nikemind','מוצרים-נוספים':'extras'};
+var ENG={},TILE,ALLC=[],ITEMS,ready=false,curCat=null,sortBy='rec';
+var DESC={'season-26-27':'החולצות החדשות של עונת 2026/2027: בית, חוץ ושלישית של הקבוצות הגדולות.','מונדיאל-2026':'החולצות של הנבחרות לקראת גביע העולם 2026 בארה״ב, קנדה ומקסיקו.','רטרו':'חולצות רטרו של קבוצות ונבחרות מכל הזמנים: עיצובים אייקוניים ורגעים גדולים.','נבחרות':'חולצות נבחרות מכל העולם: קלאסיות, עונתיות ומהמונדיאל.','premier-league':'מנצ׳סטר יונייטד, ליברפול, ארסנל, צ׳לסי, סיטי ועוד.','spanish-league':'ריאל מדריד, ברצלונה, אתלטיקו מדריד ועוד מהלה ליגה.','italian-league':'מילאן, אינטר, יובנטוס, נאפולי, רומא ועוד מהסרייה א׳.','israeli-league':'מכבי חיפה, מכבי תל אביב, הפועל באר שבע, בית״ר ירושלים ועוד.','חליפות-ילדים':'חליפות כדורגל לילדים, נוחות וצבעוניות, לאוהדים הצעירים.','חליפות-אימון':'חליפות אימון של קבוצות ונבחרות, נוחות ליום־יום.','special':'עיצובים מיוחדים ודגמים שלא רואים בכל מקום.','ליגיונרים':'החולצות של השחקנים הישראלים מעבר לים.','שאר-העולם':'קבוצות ונבחרות מחוץ לליגות הגדולות, עם עיצובים מפתיעים.','nba':'גופיות כדורסל: רטרו, קלאסיקות וספיישלים.','stussy':'חולצות STUSSY בסטייל רחוב.','nike-mind':'נעלי NIKE MIND בצבעים בולטים.','מיסטרי-בוקס':'בוחרים סוג בוקס ומידה, ואנחנו בוחרים בשבילכם חולצה מפתיעה.','מוצרים-נוספים':'אקססוריז ופריטים משלימים לכל אוהד.'};
+function catPage(h){var c=COLS[h];if(!c)return false;curCat=h;var L=ITEMS(h).map(function(x){return P[x]});
+ if(sortBy==='low')L.sort(function(a,b){return minP(a)-minP(b)});else if(sortBy==='high')L.sort(function(a,b){return minP(b)-minP(a)});
+ var others=ALLC.filter(function(o){return o[0]!==h});
+ d.getElementById('catPage').innerHTML=
+  '<div class="hero-wrap"><section class="chero"><img src="img/cat-'+(CI[h]||'season')+'.jpg" alt=""><div class="ctxt"><a class="back" href="#cats">→ כל הקטגוריות</a><h1 class="d1">'+esc(c.t)+'<em>'+esc(ENG[h]||'')+'</em></h1><p>'+esc(DESC[h]||'')+'</p><div class="cmeta"><span>'+L.length+' מוצרים</span>'+(PROMO.collections.indexOf(h)>-1?'<span>3+1 מתנה</span>':'')+'<span>משלוח חינם</span></div></div></section></div>'+
+  '<section class="sec tt"><div class="w"><div class="ctools"><div class="filters" id="sortB" role="group" aria-label="מיון">'+[['rec','מומלץ'],['low','מחיר: מהזול'],['high','מחיר: מהיקר']].map(function(s){return '<button data-sort="'+s[0]+'" aria-pressed="'+(sortBy===s[0])+'">'+s[1]+'</button>'}).join('')+'</div><label class="search sm2"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg><input id="cq" type="search" placeholder="חיפוש בקטגוריה…"></label></div>'+
+  '<div class="results cgrid" id="cgrid">'+L.map(card).join('')+'</div></div></section>'+
+  '<section class="sec tt" style="padding-top:0"><div class="w"><div class="shead"><div><span class="tag">עוד קטגוריות</span><h2 class="d2">אולי גם <em>these.</em></h2></div></div><div class="grid ctiles">'+others.map(TILE).join('')+'</div></div></section>';
+ var cq=d.getElementById('cq');cq.addEventListener('input',function(){var v=norm(cq.value);[].forEach.call(d.querySelectorAll('#cgrid .card'),function(el){var p=P[el.dataset.h];el.hidden=v.length>1&&norm(p.t+' '+p.h).indexOf(v)<0})});
+ return true}
+d.addEventListener('click',function(e){var s=e.target.closest('[data-sort]');if(s&&curCat){sortBy=s.dataset.sort;catPage(curCat)}});
+function route(){if(!ready)return;var hs=decodeURIComponent(location.hash||'');var home=d.getElementById('home'),cp=d.getElementById('catPage');
+ var m=hs.match(/^#\/c\/(.+)$/);
+ if(m&&catPage(m[1])){home.hidden=true;cp.hidden=false;scrollTo(0,0);document.title=COLS[m[1]].t+' · primejersey.il';closeAll();return}
+ var was=home.hidden;home.hidden=false;cp.hidden=true;curCat=null;document.title='primejersey.il — חולצות כדורגל · 3+1 מתנה · משלוח חינם';
+ if(hs.length>1){var t=d.getElementById(hs.slice(1));if(t)setTimeout(function(){t.scrollIntoView()},was?60:30)}else if(was)scrollTo(0,0)}
+addEventListener('hashchange',route);
 window.PJ_OPEN=openSheet;
 
 /* ---------- search ---------- */

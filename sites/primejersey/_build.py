@@ -102,6 +102,30 @@ EXTRA = r"""
 .cat::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(0,0,0,.25),rgba(0,0,0,0) 45%);pointer-events:none}
 .cat span{z-index:1}
 @media(max-width:520px){.cats{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:0;padding:0}.cat{aspect-ratio:1/1}.cat span{bottom:8px;inset-inline-start:8px;padding:6px 11px;font-size:13.5px}.cat span svg{display:none}}
+
+/* category page */
+.chero{position:relative;border-radius:var(--r);overflow:hidden;min-height:clamp(380px,52vh,520px);display:flex;align-items:flex-end;isolation:isolate;margin-top:70px;animation:enter3d 1.1s var(--ease) both}
+.chero>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2;animation:hz 2s var(--ease) both}
+.chero::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(0deg,rgba(10,10,10,.72),rgba(10,10,10,.1) 60%)}
+.ctxt{padding:clamp(22px,4vw,56px);color:#fff;display:grid;gap:14px;justify-items:start;max-width:760px}
+.ctxt .d1{color:#fff;font-size:clamp(44px,6vw,92px)}
+.ctxt .d1 em{display:block;margin-top:.1em;color:rgba(255,255,255,.78);font-size:.6em}
+.ctxt p{font-size:clamp(16px,1.4vw,19px);color:rgba(255,255,255,.88);max-width:48ch}
+.back{background:rgba(255,255,255,.9);color:var(--ink);border-radius:999px;padding:8px 16px;font-size:14px;font-weight:500}
+.cmeta{display:flex;gap:8px;flex-wrap:wrap}
+.cmeta span{background:rgba(255,255,255,.16);backdrop-filter:blur(8px);border:1px solid rgba(255,255,255,.25);border-radius:999px;padding:6px 14px;font-size:13.5px}
+.ctools{display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap;margin-bottom:26px}
+.ctools .filters{margin:0}
+.search.sm2{margin:0;min-height:44px;max-width:320px;width:100%}
+.cgrid{grid-template-columns:repeat(4,1fr);gap:clamp(14px,1.6vw,24px) clamp(12px,1.4vw,20px)}
+@media(max-width:1000px){.cgrid{grid-template-columns:repeat(3,1fr)}}
+@media(max-width:700px){.cgrid{grid-template-columns:1fr 1fr}.ctools{flex-direction:column;align-items:stretch}.search.sm2{max-width:none}}
+.ctiles{grid-auto-columns:clamp(240px,26vw,380px)}
+.ctiles .cat{scroll-snap-align:start}
+.more-card .im{display:grid;place-items:center;background:var(--ink);color:#fff;text-align:center;font:600 20px/1.3 var(--d)}
+.more-card small{font:400 14px var(--f);color:#bbb}
+.rnav .btn{margin-inline-end:6px}
+@media(max-width:760px){.chero{margin-top:64px;min-height:420px}}
 .ugc2{grid-auto-columns:clamp(200px,20vw,280px)}
 .ugc2 figure{border-radius:var(--rs);overflow:hidden;aspect-ratio:3/4;scroll-snap-align:start}
 .ugc2 img{width:100%;height:100%;object-fit:cover}
@@ -135,7 +159,7 @@ html = f'''<!DOCTYPE html>
 
 <header class="hdr" id="hdr"><div class="bar">
   <a class="logo" href="#top"><i></i>primejersey<small>.il</small></a>
-  <nav class="nav" aria-label="ראשי"><a href="#cats">קטגוריות</a><a href="#c-season-26-27">עונה 26/27</a><a href="#c-מונדיאל-2026">מונדיאל 2026</a><a href="#c-רטרו">רטרו</a><a href="#c-נבחרות">נבחרות</a><a href="#c-חליפות-ילדים">ילדים</a><a href="#faq">שאלות</a></nav>
+  <nav class="nav" aria-label="ראשי"><a href="#cats">קטגוריות</a><a href="#/c/season-26-27">עונה 26/27</a><a href="#/c/מונדיאל-2026">מונדיאל 2026</a><a href="#/c/רטרו">רטרו</a><a href="#/c/נבחרות">נבחרות</a><a href="#/c/חליפות-ילדים">ילדים</a><a href="#faq">שאלות</a></nav>
   <div class="tools"><button class="btn sm bag" id="bagBtn" aria-label="סל קניות">הסל <b id="bagN">0</b></button></div>
   <button class="burger" id="burger" aria-label="תפריט">{ICON['burger']}</button>
 </div></header>
@@ -147,10 +171,11 @@ html = f'''<!DOCTYPE html>
 </div>
 
 <main id="top">
+<div id="home">
 <div class="hero-wrap"><section class="hero" id="hero">
   <div class="ph" id="ph"><img src="img/stadium.jpg" alt="אצטדיון כדורגל ריק תחת שמיים כחולים" width="2000" height="1333"></div>
   <h1 class="d1"><span class="ln"><span>החולצות של העונה,</span></span><span class="ln"><span><em>26/27</em> כבר כאן.</span></span></h1>
-  <div class="pill"><p>380 חולצות של קבוצות ונבחרות. 3+1 מתנה, משלוח חינם, ומזמינים בוואטסאפ בדקה.</p><a class="btn" href="#c-season-26-27">לעונה החדשה {ICON['arrow']}</a></div>
+  <div class="pill"><p>380 חולצות של קבוצות ונבחרות. 3+1 מתנה, משלוח חינם, ומזמינים בוואטסאפ בדקה.</p><a class="btn" href="#/c/season-26-27">לעונה החדשה {ICON['arrow']}</a></div>
   <div class="hmeta"><span>3+1 מתנה</span><span>משלוח חינם לכל הארץ</span></div>
 </section></div>
 
@@ -186,6 +211,9 @@ html = f'''<!DOCTYPE html>
   <div class="shead"><div><span class="tag">לקוחות מרוצים</span><h2 class="d2" data-split>ככה זה נראה <em>in real life.</em></h2></div><span class="tag" style="margin:0">תמונות שלקוחות שלחו לנו</span></div>
   <div class="grid ugc2" id="ugc"></div>
 </div></section>
+
+</div>
+<div id="catPage" hidden></div>
 
 <section class="sec tt" style="padding-top:0"><div class="w"><ul class="perks">
   <li data-rv><svg viewBox="0 0 32 32"><path d="M5 10h22v6H5zM7 16v11h18V16M16 10v17"/></svg><b>3+1 מתנה</b><span>בארבעה פריטים מהמבצע, הזול מביניהם עלינו</span></li>
