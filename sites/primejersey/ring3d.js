@@ -15,7 +15,7 @@ function start() {
   renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
   renderer.outputColorSpace = THREE.SRGBColorSpace;
   const scene = new THREE.Scene();
-  scene.fog = new THREE.Fog(0xebe8e2, 9.5, 15.5);
+  scene.fog = new THREE.Fog(0x0a0a0a, 9.5, 15.5);
   const cam = new THREE.PerspectiveCamera(30, 1, 0.1, 60);
   cam.position.set(0, 0.6, 12);
 
