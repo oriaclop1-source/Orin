@@ -1,0 +1,51 @@
+{
+ "slug": "luma", "brand": "LUMA", "title_sub": "בגדים שנשארים", "intro": true,
+ "desc": "סקיצת דגל: חנות בגדים בשילוב שלושת הסרטונים והעיצובים של אורי.",
+ "currency": "₪", "wa": "", "free_ship": 350,
+ "announce": ["משלוח חינם מעל 350 ₪", "החלפה חינם ב־30 יום", "כותנה 260 גרם"],
+ "hero": {"layout": "split", "img": "sheket/img/p3.jpg", "alt": "דוגמנית בסוודר שמנת", "label": "קולקציה 01 · חורף",
+  "h1": "בגדים שנשארים|איתך שנים.", "accent": "שנים.", "sub2": "בייסיק כבד, גזרות נקיות, 9 צבעים.",
+  "rating": "4.9 · ביקורות לדוגמה", "checks": ["החלפה חינם", "משלוח 2–4 ימים"],
+  "sub": "מזמינים עד 14:00, יוצא באותו יום.", "cta": "לקולקציה"},
+ "marquee": ["כותנה 260g", "פשתן", "צמר ממוחזר", "תפרים כפולים", "צבע שלא דוהה"],
+ "cats_h": "מה בוחרים היום?", "cats_accent": "היום?",
+ "categories": [
+  {"id": "knit", "name": "סריגים", "img": "sheket/img/u3.jpg"},
+  {"id": "outer", "name": "מעילים", "img": "sheket/img/p6.jpg"},
+  {"id": "tee", "name": "טישרטים", "img": "sheket/img/p1.jpg"},
+  {"id": "pants", "name": "מכנסיים", "img": "sheket/img/set1.jpg"}
+ ],
+ "rows_label": "לפני שזה מגיע אליך", "rows_h": "ארבעה דברים שבודקים בכל בגד", "rows_accent": "בכל בגד",
+ "rows": [
+  {"h": "הבד", "p": "כותנה 260 גרם. לא שקופה, לא נמתחת.", "img": "sheket/img/fold.jpg"},
+  {"h": "הגזרה", "p": "שלוש גזרות בלבד: צמודה, ישרה, רחבה.", "img": "sheket/img/p8.jpg"},
+  {"h": "הצבע", "p": "נצבע לפני התפירה. לא דוהה בכביסה.", "img": "sheket/img/stack.jpg"},
+  {"h": "ההחלפה", "p": "לא מתאים? מחליפים תוך 30 יום, עלינו.", "img": "sheket/img/rack.jpg"}
+ ],
+ "rail": true, "rail_label": "נבחרים", "rail_h": "מה לובשים השבוע", "rail_accent": "השבוע",
+ "ring_h": "סובבו את הקולקציה",
+ "shop_label": "הכול", "shop_h": "כל הקולקציה",
+ "products": [
+  {"id": "k1", "name": "סוודר שמנת", "cat": "knit", "price": 289, "img": "sheket/img/p3.jpg", "img2": "hamsin/img/sweater-salt-1.jpg", "color": "שמנת", "badge": "חדש", "featured": true, "desc": "צמר ממוחזר. רך, לא מגרד."},
+  {"id": "o1", "name": "מעיל חרדל", "cat": "outer", "price": 589, "img": "sheket/img/p6.jpg", "color": "חרדל", "badge": "נשארו 5", "featured": true, "desc": "צמר מעורב, בטנה מלאה."},
+  {"id": "t1", "name": "טי כבדה", "cat": "tee", "price": 119, "img": "sheket/img/p1.jpg", "img2": "sheket/img/p2.jpg", "color": "לבן", "featured": true, "desc": "כותנה 260 גרם, צווארון כפול."},
+  {"id": "p1", "name": "מכנס רחב", "cat": "pants", "price": 299, "img": "sheket/img/set1.jpg", "img2": "sheket/img/set2.jpg", "color": "לבן", "featured": true, "desc": "מותן גבוה, קפלים מקדימה."},
+  {"id": "o2", "name": "טרנץ׳ אבן", "cat": "outer", "price": 649, "compare": 749, "img": "sheket/img/u1.jpg", "img2": "sheket/img/u4.jpg", "color": "אבן", "badge": "‎-13%", "featured": true, "desc": "חגורה במותן, כפתורים כפולים."},
+  {"id": "k2", "name": "סריג קלוע", "cat": "knit", "price": 319, "img": "sheket/img/camp2.jpg", "color": "קינמון", "featured": true, "desc": "קליעה עבה, צווארון עגול."},
+  {"id": "t2", "name": "חולצת פשתן", "cat": "tee", "price": 239, "img": "sheket/img/camp1.jpg", "color": "לבן", "desc": "פשתן 100%, שרוול מתקפל."},
+  {"id": "p2", "name": "ג׳ינס מום", "cat": "pants", "price": 269, "img": "sheket/img/p7.jpg", "color": "כחול בהיר", "sizes": ["24", "26", "28", "30", "32"], "desc": "כותנה 100%, גזרה רחבה."},
+  {"id": "k3", "name": "סוודר אפור", "cat": "knit", "price": 279, "img": "sheket/img/p4.jpg", "color": "אפור", "desc": "גזרה רפויה, כתפיים נמוכות."},
+  {"id": "o3", "name": "ז׳קט צמר", "cat": "outer", "price": 549, "img": "sheket/img/u2.jpg", "color": "שחור", "desc": "צמר מעורב, שני כיסים."}
+ ],
+ "lookbook": ["sheket/img/hero-w.jpg", "sheket/img/p5.jpg", "sheket/img/hero.jpg"], "look_h": "שלוש דרכים לשכבות",
+ "story": {"img": "sheket/img/salt.jpg", "label": "למה LUMA", "h": "פחות דגמים. בד טוב יותר.", "accent": "בד טוב יותר.", "p": "9 דגמים, 9 צבעים. כל אחד נבדק בכביסה לפני שהוא עולה לאתר.", "cta": "לכל הדגמים"},
+ "reviews_h": "מה אומרים",
+ "reviews": [
+  {"name": "נועה", "item": "סוודר שמנת", "text": "לא מגרד בכלל. לובשת כל יום."},
+  {"name": "עומר", "item": "טי כבדה", "text": "עבה כמו שכתוב. לא שקופה."},
+  {"name": "ליה", "item": "מכנס רחב", "text": "יושב מושלם, גם בגובה 1.60."}
+ ],
+ "perks": [["משלוח חינם", "מעל 350 ₪"], ["החלפה חינם", "30 יום"], ["יוצא היום", "בהזמנה עד 14:00"], ["ייעוץ מידות", "בוואטסאפ"]],
+ "faq": [["כמה זמן משלוח?", "2–4 ימי עסקים. הזמנה עד 14:00 יוצאת באותו יום."], ["איך בוחרים מידה?", "בכל מוצר יש מידות בס״מ. בספק? שולחים גובה ומשקל ונמליץ."], ["אפשר להחליף?", "כן, תוך 30 יום, עם התווית. ההחלפה עלינו."]],
+ "footer": "סקיצת דגל לחנות בגדים."
+}

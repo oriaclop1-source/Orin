@@ -45,6 +45,19 @@ description: בניית אתר/חנות בגדים לעסק (דמו או אמי�
 - **מגירת המוצר:** כרטיס שמסתובב בגרירה בין תמונה 1 לתמונה 2.
 - **בלי WebGL:** האתר עובד רגיל, עם תמונה סטטית.
 
+## רמת "דגל" (שילוב 3 הסרטונים): `stores/luma.json` → https://oriaclop1-source.github.io/Orin/sites/demo/luma/
+- **`"intro": true`:** מסך פתיחה כהה. אותיות הלוגו עולות, ואז מסך נפתח כמו וילון.
+- **`hero.layout: "split"`** (NORDLYS × Cypress):
+  - טקסט בצד אחד, ובצד השני תמונה עם "בד" תלת־ממדי וכרטיסים מרחפים;
+  - `hero.accent`: מילה בסריף דק וורוד, כמו Halftone Studio;
+  - `hero.h1` עם `|` מחלק לשורות שעולות במסכה;
+  - `hero.sub2`, `hero.rating` (לסמן "לדוגמה" כשהביקורות לא אמיתיות), `hero.checks[]`.
+- **`marquee[]`:** טקסט ענק רץ במתאר (outline).
+- **`rows[]` {h,p,img}** + `rows_h`/`rows_accent`: רשימת שורות בסגנון Halftone. השורה מתמלאת בכהה ב־hover, החץ מסתובב, ותמונה צפה אחרי העכבר.
+- **`"rail": true`:** מסילת "מה לובשים השבוע" בסגנון Cypress, עם חיצים. מציגה את המוצרים שסומנו `featured`.
+- **`*_accent`:** מילת סריף בכל כותרת (`cats_accent`, `rail_accent`, `story.accent`).
+- **תמונת הסיפור:** מקבלת נקודות halftone בצבע מבטא.
+
 ## שדות ה־JSON
 - **בסיס:** `slug`, `brand`, `currency`, `wa` (מספר וואטסאפ בפורמט 972..., או ריק), `free_ship`, `announce[]` (3 עובדות קצרות לפס ה־pill הכהה).
 - **`hero`:** `img`, `label`, `h1`, `sub`, `cta`, `cta2`.

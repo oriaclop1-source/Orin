@@ -29,7 +29,7 @@ THEMES = {
 
 FONTS = ('<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>'
          '<link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;700;800;900&family=Inter+Tight:wght@600;700;800'
-         '&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">')
+         '&family=JetBrains+Mono:wght@500;700&family=Frank+Ruhl+Libre:wght@300;400&display=swap" rel="stylesheet">')
 
 IC = {
  'menu': '<svg viewBox="0 0 24 24"><path d="M3 7h18M3 12h18M3 17h12"/></svg>',
@@ -70,6 +70,11 @@ def build(path):
         u, (w, h) = img_copy(src, slug, cache)
         return f'<img src="{u}" alt="{E(alt)}" width="{w}" height="{h}"{" loading=\"lazy\"" if lazy else " fetchpriority=\"high\""}{f" class=\"{cls}\"" if cls else ""}>'
 
+    def acc(t, a):
+        t = E(t)
+        if a and E(a) in t:
+            t = t.replace(E(a), f'<em class="acc">{E(a)}</em>', 1)
+        return t
     cats = c['categories']; prods = c['products']
     catname = {k['id']: k['name'] for k in cats}
     # product data for JS
@@ -112,8 +117,8 @@ def build(path):
     st = c.get('story')
     story = ''
     if st:
-        story = (f'<section class="sec"><div class="w split"><figure class="rv">{I(st["img"], st.get("alt", ""))}</figure>'
-                 f'<div class="txt rv"><span class="lab">{E(st.get("label", "הסיפור"))}</span><h2 class="h2">{E(st["h"])}</h2>'
+        story = (f'<section class="sec"><div class="w split"><figure class="rv ht">{I(st["img"], st.get("alt", ""))}</figure>'
+                 f'<div class="txt rv"><span class="lab">{E(st.get("label", "הסיפור"))}</span><h2 class="h2">{acc(st["h"], st.get("accent"))}</h2>'
                  f'<p>{E(st["p"])}</p><a class="btn line" href="#shop">{E(st.get("cta", "לקולקציה"))}</a></div></div></section>')
 
     perk_ic = ['truck', 'swap', 'chat', 'tag']
@@ -125,9 +130,34 @@ def build(path):
         lookh = (f'<section class="sec look"><div class="w"><div class="sh"><div><span class="lab">לוקבוק</span><h2 class="h2">{E(c.get("look_h", "איך לובשים"))}</h2></div></div>'
                  f'<div class="lk">' + ''.join(f'<figure class="rv">{I(x)}</figure>' for x in look) + '</div></div></section>')
 
+    # ---------- flagship blocks (all optional) ----------
+    h1 = acc(hero['h1'], hero.get('accent'))
+    split = hero.get('layout') == 'split'
+    proof = ''
+    if hero.get('rating') or hero.get('checks'):
+        proof = '<div class="proof">' + (f'<span class="rt"><b>★★★★★</b> {E(hero["rating"])}</span>' if hero.get('rating') else '') + ''.join(
+            f'<span class="okc">✓ {E(x)}</span>' for x in hero.get('checks', [])) + '</div>'
+    intro = f'<div class="intro" id="intro" aria-hidden="true"><div class="il">{"".join(f"<span style=--d:{i}>{E(ch)}</span>" for i, ch in enumerate(c["brand"]))}</div></div>' if c.get('intro') else ''
+    mq = c.get('marquee', [])
+    marquee = (f'<div class="omq" aria-hidden="true"><div class="omt">' + ('<span>' + '</span><i>✦</i><span>'.join(E(x) for x in mq) + '</span><i>✦</i>') * 2 + '</div></div>') if mq else ''
+    rows = c.get('rows', [])
+    rowsh = ''
+    if rows:
+        rowsh = (f'<section class="sec rowsec"><div class="w"><div class="sh"><div><span class="lab">{E(c.get("rows_label", "איך זה עובד"))}</span>'
+                 f'<h2 class="h2 big">{acc(c.get("rows_h", ""), c.get("rows_accent"))}</h2></div></div><ol class="rows">'
+                 + ''.join(f'<li class="row rv" data-img="{img_copy(r["img"], slug, cache)[0] if r.get("img") else ""}"><span class="rn">{i+1:02d}</span><b>{E(r["h"])}</b><p>{E(r["p"])}</p><span class="ra">{IC["arrow"]}</span></li>' for i, r in enumerate(rows))
+                 + '</ol></div><img class="rfloat" id="rfloat" alt="" aria-hidden="true"></section>')
+    rail = ''
+    if c.get('rail'):
+        rail = (f'<section class="sec railsec"><div class="w"><div class="sh"><div><span class="lab">{E(c.get("rail_label", "נבחרים"))}</span><h2 class="h2">{acc(c.get("rail_h", "מה לובשים השבוע"), c.get("rail_accent"))}</h2></div>'
+                f'<div class="rnav"><button class="ib rb" data-rail="1" aria-label="הבא">{IC["arrow"]}</button><button class="ib rb" data-rail="-1" aria-label="הקודם" style="transform:scaleX(-1)">{IC["arrow"]}</button></div></div>'
+                f'<div class="rail" id="rail">' + ''.join(
+                    f'<article class="rc"><button class="ph" data-open="{p["id"]}">{I(p["img"], p["name"])}{(chr(60)+"span class=badge"+chr(62)+E(p["badge"])+"</span>") if p.get("badge") else ""}</button>'
+                    f'<div class="ci"><b>{E(p["name"])}</b><span class="pr">{money(p["price"], cur)}</span></div><small>{E(p.get("desc", ""))}</small></article>'
+                    for p in [x for x in prods if x.get('featured')] or prods[:6]) + '</div></div></section>')
     free = c.get('free_ship', 0)
     cfg = dict(P=pj, cur=cur, wa=c.get('wa', ''), brand=c['brand'], free=free, hero=img_copy(hero['img'], slug, cache)[0],
-               floats=[x['i'] for x in pj[:3]], ring=[dict(u=x['i'], id=x['id']) for x in pj])
+               floats=[x['i'] for x in pj[:3]], ring=[dict(u=x['i'], id=x['id']) for x in pj], split=split)
     demo = c.get('demo_note', 'סקיצה לדוגמה · מוצרים, מחירים ותמונות להמחשה')
     T = th
     css = CSS.replace('/*VARS*/', f"--bg:{T['bg']};--bg2:{T['bg2']};--ink:{T['ink']};--mu:{T['mu']};--ln:{T['ln']};--ac:{T['ac']};--acink:{T['acink']};"
@@ -142,7 +172,7 @@ def build(path):
 <meta name="description" content="{E(c.get('desc', ''))}">
 {FONTS}<style>{css}</style></head>
 <body>
-<div class="demo">{E(demo)}</div>
+{intro}<div class="demo">{E(demo)}</div>
 <header class="hdr" id="hdr"><div class="hin">
  <a class="logo" href="#top">{E(c['brand'])}</a>
  <nav class="nav">{nav}</nav>
@@ -151,12 +181,15 @@ def build(path):
 <aside class="dr dl" id="menu" aria-label="תפריט"><div class="dh"><b>{E(c['brand'])}</b><button class="ib" data-x>{IC['x']}</button></div>
  <nav class="mn"><a href="#shop" data-f="all">כל המוצרים</a>{nav}<a href="#reviews">ביקורות</a><a href="#faq">שאלות</a></nav></aside>
 <main id="top">
-<section class="hero"><div class="hcard" data-depth>{I(hero['img'], hero.get('alt', ''), lazy=False)}<canvas id="hgl" aria-hidden="true"></canvas>
- <div class="hx"><span class="lab">{E(hero.get('label', ''))}</span><h1 class="h1">{E(hero['h1'])}</h1></div>
+<section class="hero"><div class="hcard{' split' if split else ''}" data-depth>{('<div class="hph">' if split else '')}{I(hero['img'], hero.get('alt', ''), lazy=False)}<canvas id="hgl" aria-hidden="true"></canvas>{('</div>' if split else '')}
+ <div class="hx"><span class="lab">{E(hero.get('label', ''))}</span><h1 class="h1">{''.join(f'<span class="ln"><span>{x}</span></span>' for x in h1.split('|'))}</h1>{(f'<p class="hs">{E(hero["sub2"])}</p>' if hero.get('sub2') else '')}{proof}</div>
  <div class="hbar"><p>{E(hero.get('sub', ''))}</p><a class="btn" href="#shop">{E(hero.get('cta', 'לחנות'))} <span class="ar">↗</span></a></div></div></section>
 {pbar}
-<section class="sec" id="cats"><div class="w"><div class="sh"><div><span class="lab">קטגוריות</span><h2 class="h2">{E(c.get('cats_h', 'מה בוחרים היום?'))}</h2></div></div>
+{marquee}
+<section class="sec" id="cats"><div class="w"><div class="sh"><div><span class="lab">קטגוריות</span><h2 class="h2">{acc(c.get('cats_h', 'מה בוחרים היום?'), c.get('cats_accent'))}</h2></div></div>
  <div class="tiles n{len(cats)}">{cat_tiles}</div></div></section>
+{rowsh}
+{rail}
 <section class="sec ringsec" id="r360"><div class="w"><div class="sh"><div><span class="lab">360°</span><h2 class="h2">{E(c.get('ring_h', 'סובבו את הקולקציה'))}</h2></div><p class="hint">גוררים לסובב · לוחצים על פריט</p></div>
  <div class="ringbox" id="ringBox"><canvas id="gl" aria-label="הקולקציה בתלת־ממד"></canvas></div></div></section>
 <section class="sec" id="shop"><div class="w"><div class="sh"><div><span class="lab">{E(c.get('shop_label', 'חדש'))}</span><h2 class="h2">{E(c.get('shop_h', 'הקולקציה'))}</h2></div>
@@ -333,8 +366,56 @@ body::before{content:"";position:fixed;inset:-20% -10% auto;height:70vh;backgrou
 .fin img+img{transform:rotateY(180deg)}
 .fh{display:block;text-align:center;color:var(--mu);font:500 11px var(--lf);letter-spacing:.08em;margin-top:10px}
 .pdi{display:block}
+
+.acc{font:300 1.06em/1 'Frank Ruhl Libre',serif;font-style:normal;color:var(--c2,#f0506e);letter-spacing:-.01em}
+.h1 .ln{display:block;overflow:hidden;padding-bottom:.06em}.h1 .ln>span{display:block;animation:lnup 1.1s var(--e) both}
+.h1 .ln:nth-child(2)>span{animation-delay:.12s}.h1 .ln:nth-child(3)>span{animation-delay:.24s}
+@keyframes lnup{from{transform:translateY(105%)}}
+.body-intro .h1 .ln>span{animation-delay:1.35s}.body-intro .h1 .ln:nth-child(2)>span{animation-delay:1.47s}
+.hs{font-size:clamp(16px,1.4vw,19px);margin-top:16px;max-width:40ch;opacity:.9}
+.proof{display:flex;flex-wrap:wrap;gap:8px 18px;margin-top:22px;font-size:14px}
+.proof .rt b{color:#f5b301;letter-spacing:1px;font-weight:400}.okc{opacity:.85}
+/* split hero (NORDLYS × Cypress) */
+.hcard.split{display:flex;flex-direction:column;justify-content:space-between;color:var(--ink);background:#fbf7f0;min-height:min(86vh,820px);padding-left:54%}
+.hcard.split::before{display:none}
+.hcard.split .hx{padding:clamp(28px,4.5vw,64px) clamp(28px,4.5vw,64px) 20px}.hcard.split .hx .lab{color:var(--mu)}
+.hcard.split .h1{font-size:clamp(42px,5.2vw,88px)}
+.hph{position:absolute;left:10px;top:10px;bottom:10px;width:calc(54% - 20px);overflow:hidden;border-radius:calc(var(--r) - 6px);isolation:isolate}
+.hph>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2}
+.hph #hgl{position:absolute;inset:0;width:100%;height:100%;z-index:-1}
+.hcard.split.gl-on .hph>img{opacity:0;transition:opacity .6s}
+.hcard.split .hbar{background:var(--ink);color:#f3ece0}
+.hcard.split .hbar p{color:#f3ece0}.hcard.split .hbar .btn{background:#f3ece0;color:var(--ink);border-color:#f3ece0}
+/* intro loader */
+.intro{position:fixed;inset:0;z-index:100;background:var(--ink);display:grid;place-items:center;animation:curt .9s 1.1s cubic-bezier(.7,0,.2,1) forwards}
+.il{display:flex;direction:ltr;font:800 clamp(56px,12vw,170px)/1 var(--hf);letter-spacing:-.04em;color:#f3ece0;overflow:hidden}
+.il span{display:block;animation:lnup .7s calc(var(--d)*60ms) var(--e) both}
+@keyframes curt{to{transform:translateY(-100%);visibility:hidden}}
+/* outlined marquee */
+.omq{overflow:hidden;white-space:nowrap;padding:clamp(28px,4vw,52px) 0 0;direction:ltr}
+.omt{display:inline-flex;align-items:center;gap:36px;animation:mq2 40s linear infinite}
+.omt span{font:800 clamp(48px,8vw,120px)/1 var(--hf);letter-spacing:-.04em;color:transparent;-webkit-text-stroke:1.4px var(--ink);direction:rtl}
+.omt span:nth-of-type(3n+2){color:var(--ink);-webkit-text-stroke:0}.omt i{font-style:normal;font-size:28px;color:#f0506e}
+@keyframes mq2{to{transform:translateX(-50%)}}
+/* Halftone rows */
+.h2.big{font-size:clamp(34px,5vw,76px);max-width:16ch}
+.rows{list-style:none;border-top:1px solid var(--ink)}
+.row{display:grid;grid-template-columns:70px 1.1fr 1.6fr 56px;align-items:center;gap:20px;padding:26px 6px;border-bottom:1px solid var(--ln);cursor:default;transition:background .35s,padding .35s var(--e);border-radius:16px}
+.row:hover{background:var(--ink);color:#f3ece0;padding-inline:22px}.row:hover p{color:#cfc6b8}
+.rn{font:500 13px var(--lf);color:var(--mu)}.row b{font:800 clamp(22px,2.4vw,34px)/1.05 var(--hf);letter-spacing:-.02em}
+.row p{color:var(--mu)}.ra{display:grid;place-items:center;width:48px;height:48px;border-radius:50%;border:1px solid currentColor;transition:transform .35s var(--e)}
+.row:hover .ra{transform:rotate(-45deg);background:#f0506e;border-color:#f0506e;color:#fff}
+.rfloat{position:fixed;top:0;left:0;width:240px;aspect-ratio:4/5;object-fit:cover;border-radius:18px;pointer-events:none;z-index:40;opacity:0;transform:translate(-50%,-50%) scale(.8) rotate(-4deg);transition:opacity .25s,transform .35s var(--e);box-shadow:0 30px 60px -25px rgba(0,0,0,.5)}
+.rfloat.on{opacity:1;transform:translate(-50%,-50%) scale(1) rotate(3deg)}
+/* rail (Cypress "homes this season") */
+.rnav{display:flex;gap:8px}.rb{border:1px solid var(--ln);background:#fffaf2}
+.rail{display:grid;grid-auto-flow:column;grid-auto-columns:clamp(240px,27vw,380px);gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;padding-bottom:6px}
+.rail::-webkit-scrollbar{display:none}.rc{scroll-snap-align:start;position:relative}.rc small{color:var(--mu);font-size:13px;display:block;margin-top:2px}
+/* halftone story image */
+.ht{position:relative}.ht::after{content:"";position:absolute;inset:auto auto 0 0;width:60%;height:55%;background:radial-gradient(circle,#f0506e 1.6px,transparent 2px) 0 0/11px 11px;-webkit-mask:linear-gradient(35deg,#000,transparent 70%);mask:linear-gradient(35deg,#000,transparent 70%);mix-blend-mode:multiply;opacity:.75;pointer-events:none}
 @media(max-width:1000px){.grid{grid-template-columns:repeat(3,1fr)}.nav{display:none}#mbtn{display:inline-grid}.perks ul{grid-template-columns:1fr 1fr}.perks li:nth-child(3){border:0}.revs{grid-template-columns:1fr 1fr}}
-@media(max-width:700px){.grid{grid-template-columns:1fr 1fr;gap:22px 10px}.tiles{grid-template-columns:1fr 1fr;grid-auto-rows:150px;gap:10px}.tiles.n4 .t0{grid-column:span 2;grid-row:span 2}.tiles.n4 .t1{grid-column:span 1;grid-row:span 2}.tiles.n4 .t2,.tiles.n4 .t3{grid-column:span 1;grid-row:span 1}
+@media(max-width:700px){.hcard.split{padding-left:0}.hph{position:relative;left:auto;top:auto;bottom:auto;width:auto;align-self:stretch;height:54vh;margin:0 10px;order:2}.hcard.split .hx{order:1;padding:26px 22px 18px}.hcard.split .hbar{order:3;margin:12px}.row{grid-template-columns:40px 1fr 44px;gap:12px;padding:20px 4px}.row p{grid-column:2/4;grid-row:2;margin-top:-6px}.ra{width:40px;height:40px;grid-column:3;grid-row:1}.rfloat{display:none}.rail{grid-auto-columns:72%}.omt span{font-size:52px}
+ .grid{grid-template-columns:1fr 1fr;gap:22px 10px}.tiles{grid-template-columns:1fr 1fr;grid-auto-rows:150px;gap:10px}.tiles.n4 .t0{grid-column:span 2;grid-row:span 2}.tiles.n4 .t1{grid-column:span 1;grid-row:span 2}.tiles.n4 .t2,.tiles.n4 .t3{grid-column:span 1;grid-row:span 1}
  .tiles:not(.n4) .tile{grid-column:span 1}.hl{display:none}.hbar{border-radius:22px;flex-direction:column;align-items:stretch;padding:14px;text-align:center}.hbar .btn{width:100%}.hcard{min-height:76vh}.ringbox{height:330px}.pbar ul{border-radius:20px;padding:12px 16px;gap:8px 14px;font-size:12px}.hdr{top:8px;margin-top:8px}.hin{height:56px}.split,.fg{grid-template-columns:1fr}.lk{grid-template-columns:1fr 1fr}.lk figure:nth-child(2){margin-top:0}.lk figure:nth-child(3){display:none}
  .revs{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;margin-inline:calc(-1*var(--g));padding-inline:var(--g)}.rev{flex:0 0 82%;scroll-snap-align:start}
  .qa{opacity:1;transform:none;width:34px;height:34px}.ci{flex-direction:column;gap:2px;font-size:14px}.chips{flex-wrap:nowrap;overflow-x:auto;width:100%;scrollbar-width:none}.chip{white-space:nowrap}
@@ -383,6 +464,10 @@ function render(){var tot=0,h='';cart.forEach(function(x,i){var p=P[x.id];if(!p)
  $$('[data-q]').forEach(function(b){b.onclick=function(){var x=cart[b.dataset.q];x.q+=+b.dataset.d;if(x.q<1)cart.splice(b.dataset.q,1);save();render()}})}
 $('#co').onclick=function(){if(!cart.length)return;var t='היי, אני רוצה להזמין:\n'+cart.map(function(x){var p=P[x.id];return '• '+p.n+' · מידה '+x.s+' · '+x.q+' יח׳'}).join('\n');
  if(C.wa)window.open('https://wa.me/'+C.wa+'?text='+encodeURIComponent(t),'_blank');else toast('בחנות האמיתית: מעבר לקופה')};
+if(d.getElementById('intro')){d.body.classList.add('body-intro');setTimeout(function(){var it=d.getElementById('intro');it&&it.remove()},2200)}
+var rf=d.getElementById('rfloat');if(rf&&matchMedia('(hover:hover)').matches){$$('.row').forEach(function(r){r.addEventListener('pointerenter',function(){if(r.dataset.img){rf.src=r.dataset.img;rf.classList.add('on')}});r.addEventListener('pointerleave',function(){rf.classList.remove('on')})});
+ addEventListener('pointermove',function(e){rf.style.left=e.clientX+'px';rf.style.top=e.clientY+'px'},{passive:true})}
+$$('[data-rail]').forEach(function(b){b.onclick=function(){var r=d.getElementById('rail');r.scrollBy({left:-b.dataset.rail*r.clientWidth*.8,behavior:'smooth'})}});
 save();
 var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{rootMargin:'0px 0px -8% 0px'});
 $$('.rv').forEach(function(el,i){el.style.transitionDelay=(i%4)*70+'ms';io.observe(el)});
