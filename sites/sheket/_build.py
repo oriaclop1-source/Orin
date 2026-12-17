@@ -30,7 +30,66 @@ TOPS = [('tee-heavy', 'טישרט כבדה', 89, 'p1'), ('merino', 'סוודר �
 BOTTOMS = [('linen-wide', 'מכנסי פשתן', 219, 'p5'), ('balloon', 'ג׳ינס בלון', 259, 'p7'), ('tailored', 'מכנס מחויט רחב', 239, 'set1')]
 CATS = [('סריגים', 'c-knit', 'knit'), ('חולצות', 'c-shirt', 'shirt'), ('טישרטים', 'c-tee', 'tee'), ('מכנסיים', 'c-pants', 'pants'), ('מעילים', 'c-coat', 'outer'), ('ג׳ינס', 'c-denim', 'pants')]
 
-EXTRA = """
+EXTRA = """.btn{white-space:nowrap}
+/* ---- type system: bold grotesk + serif accent + english editorial ---- */
+:root{--disp:'Heebo',system-ui,sans-serif;--acc:'Bellefair','Frank Ruhl Libre',serif;--en:'Instrument Serif',Georgia,serif;--dark:#0e0d0c}
+.h-xl,.h-l,.h-m,.camp h3,.ih{font-family:var(--disp);font-weight:900;letter-spacing:-.045em}
+.h-l{font-size:clamp(36px,5.4vw,80px);line-height:.98}
+.h-l em,.h-m em,.camp h3 em,.ih em{font-family:var(--acc);font-style:normal;font-weight:400;letter-spacing:-.01em;color:var(--ac);font-size:1.08em}
+.camp h3 em{color:#f0c9b4}
+.en{font-family:var(--en);font-style:italic;letter-spacing:0;text-transform:none;direction:ltr;unicode-bidi:isolate}
+.eyebrow .en{font-size:15px;color:var(--ac);margin-inline-end:6px}
+[data-split] .wd{display:inline-block;overflow:hidden;vertical-align:top;padding-bottom:.08em;margin-bottom:-.08em}
+[data-split] .wd>span{display:inline-block;transform:translateY(105%);transition:transform 1s var(--ease)}
+[data-split].go .wd>span{transform:none}
+/* ---- loader ---- */
+.loader{position:fixed;inset:0;z-index:100;background:var(--dark);color:#f3f0ea;display:flex;align-items:center;justify-content:center;font:900 clamp(64px,12vw,160px)/1 var(--disp);letter-spacing:-.04em;animation:lout .8s 1.25s var(--ease) forwards}
+.loader span{display:inline-block;opacity:0;transform:translateY(40%);animation:lin .7s var(--ease) forwards}
+.loader span:nth-child(1){animation-delay:.05s}.loader span:nth-child(3){animation-delay:.15s}.loader span:nth-child(5){animation-delay:.25s}
+@keyframes lin{to{opacity:1;transform:none}}
+@keyframes lout{to{transform:translateY(-100%)}}
+/* ---- intro ---- */
+.intro{position:relative;height:calc(100svh - 140px);min-height:600px;max-height:1000px;background:radial-gradient(120% 90% at 25% 45%,#2a2622 0%,var(--dark) 60%);color:#f3f0ea;overflow:hidden;display:grid;grid-template-rows:auto 1fr auto}
+.intro canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.ifb{display:none}
+.no3d .ifb{display:flex;position:absolute;inset-inline-start:auto;left:6%;top:18%;gap:14px;transform:rotate(-6deg)}
+.no3d .ifb img{width:min(16vw,220px);aspect-ratio:4/5;object-fit:cover}
+.ihead{position:relative;display:flex;justify-content:space-between;padding-top:22px;font-size:17px;color:#bdb6aa;width:100%}
+.ibody{position:relative;align-self:end;width:100%;display:grid;grid-template-columns:minmax(0,760px);gap:26px;align-items:end;padding-bottom:clamp(60px,9vh,110px);pointer-events:none}
+.ibody a{pointer-events:auto}
+.ih{font-size:clamp(56px,8.4vw,150px);line-height:.9}
+.ih .ln{display:block;overflow:hidden;padding-bottom:.06em}
+.ih .ln>span{display:block;transform:translateY(110%);animation:rise 1.2s var(--ease) forwards}
+.ih .ln:nth-child(1)>span{animation-delay:1.45s}.ih .ln:nth-child(2)>span{animation-delay:1.6s}
+.ih em{color:#e8a27f;font-size:1.12em}
+.iside{display:grid;gap:22px;justify-items:start;opacity:0;animation:fade 1s 2s var(--ease) forwards}
+.iside p{color:#c9c2b6;font-size:17px;max-width:34ch}
+.iside .acts{display:flex;gap:10px;flex-wrap:wrap}
+.scrollcue{position:absolute;bottom:22px;left:50%;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:8px;font-size:12px;letter-spacing:.2em;color:#9b9488}
+.scrollcue i{width:1px;height:38px;background:linear-gradient(#9b9488,transparent);animation:cue 2s infinite}
+@keyframes rise{to{transform:none}}
+@keyframes fade{to{opacity:1}}
+@keyframes cue{0%{transform:scaleY(0);transform-origin:top}50%{transform:scaleY(1);transform-origin:top}51%{transform-origin:bottom}100%{transform:scaleY(0);transform-origin:bottom}}
+.hdr{background:rgba(243,240,234,.86);transition:background .4s,color .4s,border-color .3s}
+.hdr:not(.sc){background:var(--dark);color:#f3f0ea}.hdr:not(.sc) .logo small{color:#9b9488}
+/* ---- big outlined marquee ---- */
+.bigmq{overflow:hidden;white-space:nowrap;background:var(--dark);padding:18px 0 26px;border-top:1px solid #24211e}
+.bigmq>div{display:inline-flex;align-items:center;gap:36px;animation:marq 30s linear infinite}
+.bigmq span{font:900 clamp(56px,8vw,120px)/1 var(--disp);letter-spacing:-.04em;color:transparent;-webkit-text-stroke:1.2px #6d665c}
+.bigmq span.en{font:italic 400 clamp(60px,8.6vw,130px)/1 var(--en);-webkit-text-stroke:0;color:#e8a27f}
+.bigmq b{color:#6d665c;font-size:28px}
+.statement p{font-family:var(--acc)}
+@media(max-width:760px){
+ .intro{grid-template-rows:auto 1fr auto}
+ .ibody{grid-template-columns:1fr;gap:20px;padding-bottom:84px}
+ .ih{font-size:clamp(54px,16vw,80px)}
+ .ihead{font-size:14px}
+ .no3d .ifb{left:50%;transform:translate(-50%) rotate(-6deg);top:14%}
+ .no3d .ifb img{width:26vw}
+ .iside .acts .btn{flex:1;padding:0 16px}
+}
+@media(prefers-reduced-motion:reduce){.loader{display:none}.ih .ln>span,.iside{transform:none;opacity:1}[data-split] .wd>span{transform:none}}
+
 .hdr .bag{position:relative}
 .hdr .bag b{position:absolute;top:6px;inset-inline-end:4px;min-width:18px;height:18px;border-radius:9px;background:var(--ac);color:#fff;font:600 11px/18px var(--sans);text-align:center;transform:scale(0);transition:transform .3s var(--ease)}
 .hdr .bag b.on{transform:scale(1)}
@@ -93,8 +152,8 @@ EXTRA = """
 .ship .bar{height:4px;background:var(--ln);margin-top:8px}
 .ship .bar i{display:block;height:100%;background:var(--ac);transition:width .4s var(--ease)}
 .empty{padding:40px 22px;color:var(--mu);text-align:center}
-.toast{position:fixed;bottom:110px;left:50%;transform:translate(-50%,140%);background:var(--ink);color:#fff;padding:14px 22px;z-index:90;transition:transform .4s var(--ease);font-size:15px;max-width:90vw;text-align:center}
-.toast.on{transform:translate(-50%,0)}
+.toast{position:fixed;bottom:110px;left:50%;transform:translate(-50%,40px);opacity:0;visibility:hidden;background:var(--ink);color:#fff;padding:14px 22px;z-index:90;transition:transform .4s var(--ease);font-size:15px;max-width:90vw;text-align:center}
+.toast.on{transform:translate(-50%,0);opacity:1;visibility:visible}
 .cats.six{grid-template-columns:repeat(6,1fr)}
 @media(max-width:1000px){.cats.six{grid-template-columns:repeat(6,40%)}.camp{grid-template-columns:1fr 1fr}.setb{grid-template-columns:1fr}.ugc{grid-template-columns:1fr 1fr}}
 @media(max-width:600px){.cats.six{grid-template-columns:repeat(6,64%)}.camp{grid-template-columns:1fr}.camp a{aspect-ratio:4/5}.qm{display:flex}.card .qa{display:none}}
@@ -139,7 +198,7 @@ html = f'''<!DOCTYPE html>
 <meta property="og:title" content="שֶׁקֶט — בגדים בסיסיים שנשארים"><meta property="og:image" content="img/hero-d.jpg">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%23151412'/%3E%3Cpath d='M14 36h36' stroke='%23f3f0ea' stroke-width='6'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Frank+Ruhl+Libre:wght@400;500&family=Heebo:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Bellefair&family=Frank+Ruhl+Libre:wght@300;400;500&family=Heebo:wght@300;400;500;600;700;800;900&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
 <style>{CSS}{EXTRA}</style>
 </head>
 <body>
@@ -162,17 +221,25 @@ html = f'''<!DOCTYPE html>
 </div>
 
 <main id="top">
-<section class="hero">
-  <picture><source media="(max-width:700px)" srcset="img/hero.jpg"><img src="img/hero-d.jpg" alt="שתי דוגמניות בבגדים שחורים בסטודיו" width="{hw}" height="{hh}" fetchpriority="high"></picture>
-  <div class="w">
-    <div class="in">
-      <span class="eyebrow">קולקציית חורף · בסיסים</span>
-      <h1 class="h-xl">פחות בגדים. יותר שקט.</h1>
-      <p class="rate">גזרות נקיות, בדים כבדים, צבעים שמתאימים אחד לשני.</p>
-    </div>
-    <div class="acts"><a class="btn white" href="#shop">לקנות עכשיו</a><a class="btn ghost-w" href="#set">לבנות סט · 15%</a></div>
+<div class="loader" id="loader" aria-hidden="true"><span>ש</span><span>ֶׁ</span><span>ק</span><span>ֶ</span><span>ט</span></div>
+<section class="intro" id="intro">
+  <canvas id="gl" data-imgs="p1,p3,p5,camp1,p6,p7,p8,camp2,p2,p4,set1,set2" aria-hidden="true"></canvas>
+  <div class="ifb" aria-hidden="true">{img('p3','')}{img('p6','')}{img('p1','')}</div>
+  <div class="w ihead">
+    <span class="en">Collection N°04 — <i>Winter Basics</i></span>
+    <span class="en">Tel Aviv · 2026</span>
   </div>
+  <div class="w ibody">
+    <h1 class="ih"><span class="ln"><span>פחות בגדים.</span></span><span class="ln"><span>יותר <em>שקט</em>.</span></span></h1>
+    <div class="iside">
+      <p>בסיסים בבדים כבדים ובגזרות נקיות, בשבעה צבעים שמתאימים אחד לשני. ארון קטן, הרבה לוקים.</p>
+      <div class="acts"><a class="btn white" href="#shop">לקנות עכשיו</a><a class="btn ghost-w" href="#set">לבנות סט</a></div>
+    </div>
+  </div>
+  <a class="scrollcue" href="#shop"><i></i>גללו</a>
 </section>
+
+<div class="bigmq" aria-hidden="true"><div>{"".join("<span>שקט</span><b>✦</b><span class=\"en\">Sheket</span><b>✦</b><span>בסיסים</span><b>✦</b>" for _ in range(4))}</div></div>
 
 <section class="sec tight promise"><div class="w">
   <p data-rv>קונים פחות פריטים, אבל כאלה שנלבשים כל שבוע.</p>
@@ -180,19 +247,19 @@ html = f'''<!DOCTYPE html>
 </div></section>
 
 <section class="sec tight"><div class="w camp">
-  <a href="#shop" data-filter-go="all" data-rv>{img('camp1', 'אישה בחולצה לבנה')}<div><span class="eyebrow" style="color:#eee">לה</span><h3>הלבן שלא נגמר.</h3><span class="btn white">לקולקציה</span></div></a>
-  <a href="#shop" data-filter-go="knit" data-rv>{img('camp2', 'גבר בסוודר סרוג')}<div><span class="eyebrow" style="color:#eee">לו</span><h3>סריגים לחורף.</h3><span class="btn white">לסריגים</span></div></a>
+  <a href="#shop" data-filter-go="all" data-rv>{img('camp1', 'אישה בחולצה לבנה')}<div><span class="eyebrow" style="color:#eee">לה</span><h3>הלבן <em>שלא נגמר</em>.</h3><span class="btn white">לקולקציה</span></div></a>
+  <a href="#shop" data-filter-go="knit" data-rv>{img('camp2', 'גבר בסוודר סרוג')}<div><span class="eyebrow" style="color:#eee">לו</span><h3>סריגים <em>לחורף</em>.</h3><span class="btn white">לסריגים</span></div></a>
 </div></section>
 
 <section class="sec tight" style="padding-top:0"><div class="w">
-  <div class="shead"><div><span class="eyebrow">לפי קטגוריה</span><h2 class="h-m">מה חסר בארון?</h2></div></div>
+  <div class="shead"><div><span class="eyebrow"><i class="en">(01)</i> לפי קטגוריה</span><h2 class="h-m">מה חסר <em>בארון</em>?</h2></div></div>
   <div class="cats six">
   {"".join(f'<a class="cat" href="#shop" data-filter-go="{k}">{img(im, "")}<span>{E(n)}{ICON["arrow"]}</span></a>' for n, im, k in CATS)}
   </div>
 </div></section>
 
 <section class="sec" style="padding-top:clamp(30px,4vw,60px)" id="shop"><div class="w">
-  <div class="shead"><div><span class="eyebrow">כולם לובשים</span><h2 class="h-l">רבי המכר.</h2></div><a class="link" href="#set">או לבנות סט ב־15% הנחה</a></div>
+  <div class="shead"><div><span class="eyebrow"><i class="en">(02)</i> כולם לובשים</span><h2 class="h-l" data-split>רבי <em>המכר</em>.</h2></div><a class="link" href="#set">או לבנות סט ב־15% הנחה</a></div>
   <div class="filters" id="filters" role="group" aria-label="סינון">
     <button aria-pressed="true" data-f="all">הכול</button><button aria-pressed="false" data-f="tee">טישרטים</button><button aria-pressed="false" data-f="knit">סריגים</button><button aria-pressed="false" data-f="pants">מכנסיים</button><button aria-pressed="false" data-f="outer">מעילים</button>
   </div>
@@ -201,7 +268,7 @@ html = f'''<!DOCTYPE html>
 
 <section class="sec" style="padding-top:0" id="set"><div class="w">
   <div class="setb" data-rv>
-    <div><span class="eyebrow">בונים סט</span><h2 class="h-l">עליון + תחתון = 15% הנחה.</h2><p class="lead">בוחרים חלק עליון ומכנס, רואים איך הם נראים ביחד, ומכניסים את שניהם לסל במחיר של סט.</p>
+    <div><span class="eyebrow"><i class="en">(03)</i> בונים סט</span><h2 class="h-l" data-split>עליון + תחתון = <em>15% הנחה</em>.</h2><p class="lead">בוחרים חלק עליון ומכנס, רואים איך הם נראים ביחד, ומכניסים את שניהם לסל במחיר של סט.</p>
       <span class="lab2" style="margin-top:22px">1. חלק עליון</span><div class="opts" id="tops">{"".join(opt("top", o, i) for i, o in enumerate(TOPS))}</div></div>
     <div><span class="lab2">2. תחתון</span><div class="opts" id="bots">{"".join(opt("bot", o, i) for i, o in enumerate(BOTTOMS))}</div></div>
     <div class="sum" aria-live="polite">
@@ -218,8 +285,8 @@ html = f'''<!DOCTYPE html>
 <section class="sec" style="padding-top:0" id="fiber"><div class="w split">
   <figure data-rv>{img('fold', 'ידיים מחזיקות ערימת סריגים מקופלים')}</figure>
   <div class="txt" data-rv>
-    <span class="eyebrow">מהסיב ועד התפר</span>
-    <h2 class="h-l">בד כבד. תפר כפול. כביסה אחרי כביסה.</h2>
+    <span class="eyebrow"><i class="en">(04)</i> מהסיב ועד התפר</span>
+    <h2 class="h-l" data-split>בד כבד. תפר כפול. <em>כביסה אחרי כביסה.</em></h2>
     <blockquote>״בגד בסיסי טוב הוא כזה ששוכחים שהוא שם.״</blockquote>
     <p class="lead">טישרטים בכותנה 240 גרם שלא מתעוותים, סריגי מרינו דקים שלא עוקצים, ופשתן שנעשה רך יותר עם כל כביסה. פלטה של שבעה צבעים, כדי שהכול יתאים להכול.</p>
     <a class="btn line" href="#shop">לכל הבסיסים</a>
@@ -233,7 +300,7 @@ html = f'''<!DOCTYPE html>
 </div></section>
 
 <section class="sec" id="street"><div class="w">
-  <div class="shead"><div><span class="eyebrow">#שקט_ברחוב</span><h2 class="h-l">ככה לובשים את זה.</h2></div><span class="link" style="background:none;color:var(--mu)">תמונות להמחשה</span></div>
+  <div class="shead"><div><span class="eyebrow"><i class="en">(05)</i> #שקט_ברחוב</span><h2 class="h-l" data-split>ככה <em>לובשים</em> את זה.</h2></div><span class="link" style="background:none;color:var(--mu)">תמונות להמחשה</span></div>
   <div class="ugc">{"".join(f'<figure data-rv>{img(n, "סטייל רחוב בצבעים ניטרליים")}</figure>' for n in ['u1', 'u2', 'u3', 'set2'])}</div>
 </div></section>
 
@@ -245,7 +312,7 @@ html = f'''<!DOCTYPE html>
 </ul></div></section>
 
 <section class="sec" style="padding-top:0" id="faq"><div class="w">
-  <div class="shead"><div><span class="eyebrow">שאלות נפוצות</span><h2 class="h-l">לפני שמזמינים.</h2></div></div>
+  <div class="shead"><div><span class="eyebrow"><i class="en">(06)</i> שאלות נפוצות</span><h2 class="h-l" data-split>לפני <em>שמזמינים</em>.</h2></div></div>
   <div class="faq">
     <details><summary>איך עובד "בונים סט"?</summary><p>בוחרים חלק עליון ומכנס מהרשימה. ההנחה של 15% מחושבת אוטומטית על שני הפריטים ונכנסת לסל כסט.</p></details>
     <details><summary>כמה עולה משלוח?</summary><p>חינם בהזמנה מעל ₪300. מתחת לזה, משלוח עד הבית ב־₪25.</p></details>
@@ -280,6 +347,7 @@ html = f'''<!DOCTYPE html>
 var CAT={json.dumps(CATALOG, ensure_ascii=False)};
 {open(os.path.join(HERE, '_app.js'), encoding='utf-8').read()}
 </script>
+<script type="module" src="hero3d.js"></script>
 </body>
 </html>
 '''
