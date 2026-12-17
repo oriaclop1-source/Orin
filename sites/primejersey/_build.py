@@ -98,6 +98,10 @@ EXTRA = r"""
 .contact b{font:600 22px var(--d);letter-spacing:-.02em;direction:ltr;unicode-bidi:isolate;text-align:start}
 .contact span{color:var(--mu);font-size:14px}
 @media(max-width:760px){.contact{grid-template-columns:1fr}}
+ .cat span small{color:var(--mu);font-weight:400;font-size:12.5px}
+.cat::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(0,0,0,.25),rgba(0,0,0,0) 45%);pointer-events:none}
+.cat span{z-index:1}
+@media(max-width:520px){.cats{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:0;padding:0}.cat{aspect-ratio:1/1}.cat span{bottom:8px;inset-inline-start:8px;padding:6px 11px;font-size:13.5px}.cat span svg{display:none}}
 .ugc2{grid-auto-columns:clamp(200px,20vw,280px)}
 .ugc2 figure{border-radius:var(--rs);overflow:hidden;aspect-ratio:3/4;scroll-snap-align:start}
 .ugc2 img{width:100%;height:100%;object-fit:cover}
@@ -131,7 +135,7 @@ html = f'''<!DOCTYPE html>
 
 <header class="hdr" id="hdr"><div class="bar">
   <a class="logo" href="#top"><i></i>primejersey<small>.il</small></a>
-  <nav class="nav" aria-label="ראשי"><a href="#c-season-26-27">עונה 26/27</a><a href="#c-מונדיאל-2026">מונדיאל 2026</a><a href="#c-רטרו">רטרו</a><a href="#c-נבחרות">נבחרות</a><a href="#c-חליפות-ילדים">ילדים</a><a href="#faq">שאלות</a></nav>
+  <nav class="nav" aria-label="ראשי"><a href="#cats">קטגוריות</a><a href="#c-season-26-27">עונה 26/27</a><a href="#c-מונדיאל-2026">מונדיאל 2026</a><a href="#c-רטרו">רטרו</a><a href="#c-נבחרות">נבחרות</a><a href="#c-חליפות-ילדים">ילדים</a><a href="#faq">שאלות</a></nav>
   <div class="tools"><button class="btn sm bag" id="bagBtn" aria-label="סל קניות">הסל <b id="bagN">0</b></button></div>
   <button class="burger" id="burger" aria-label="תפריט">{ICON['burger']}</button>
 </div></header>
@@ -153,6 +157,11 @@ html = f'''<!DOCTYPE html>
 <section class="sec intro"><div class="w row">
   <span class="tag" data-rv>primejersey.il</span>
   <p data-rv>כל הקבוצות, כל העונות, <em>one place.</em> <span class="mu">מהחולצה החדשה של העונה ועד הרטרו שגדלתם עליו, עם שם ומספר לבחירה.</span></p>
+</div></section>
+
+<section class="sec tt" id="cats" style="padding-top:0"><div class="w">
+  <div class="shead"><div><span class="tag">קטגוריות</span><h2 class="d2" data-split>מה בא לכם <em>today?</em></h2></div></div>
+  <div class="cats" id="catGrid"></div>
 </div></section>
 
 <section class="sec tt" id="ring" style="padding-top:0"><div class="w">
