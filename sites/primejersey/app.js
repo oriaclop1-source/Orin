@@ -127,6 +127,10 @@ function build(cat){
  var f1=['season-26-27','מונדיאל-2026','רטרו','נבחרות','חליפות-ילדים','special'],f2=['premier-league','spanish-league','italian-league','israeli-league','שאר-העולם'];
  function fl(a){return a.filter(function(h){return COLS[h]}).map(function(h){return '<li><a href="#c-'+esc(h)+'">'+esc(COLS[h].t)+'</a></li>'}).join('')}
  d.getElementById('fcol1').innerHTML=fl(f1);d.getElementById('fcol2').innerHTML=fl(f2);
+ // category tiles with photos
+ var CI={'season-26-27':'season','מונדיאל-2026':'wc','רטרו':'retro','נבחרות':'nations','premier-league':'epl','spanish-league':'spain','italian-league':'italy','israeli-league':'israel','חליפות-ילדים':'kids','חליפות-אימון':'training','special':'special','ליגיונרים':'legion','שאר-העולם':'world','nba':'nba','stussy':'stussy','מיסטרי-בוקס':'mystery','nike-mind':'nikemind','מוצרים-נוספים':'extras'};
+ d.getElementById('catGrid').innerHTML=ORDER.filter(function(o){return COLS[o[0]]&&CI[o[0]]}).map(function(o){var c=COLS[o[0]];var n=c.p.filter(function(h){return P[h]&&P[h].img.length}).length;
+  return '<a class="cat" href="#c-'+esc(o[0])+'"><img src="img/cat-'+CI[o[0]]+'.jpg" alt="" loading="lazy" width="800" height="500"><span>'+esc(c.t)+' <small>'+n+'</small><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></span></a>'}).join('');
  // customer photos
  var base=cfg.customerPhotoBase||'';var u=d.getElementById('ugc');
  u.innerHTML=(cfg.customerPhotos||[]).map(function(n){return '<figure><img src="'+esc(im(base+n,600))+'" alt="לקוח עם חולצה מ־primejersey" loading="lazy"></figure>'}).join('');
