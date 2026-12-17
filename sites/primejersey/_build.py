@@ -1,0 +1,234 @@
+#!/usr/bin/env python3
+"""primejersey.il in the SHEKET design (sites/sheket): floating pill nav, rounded
+photo hero, draggable 3D ring, horizontal product rails for every collection,
+product sheet with options, bag with 3+1 and WhatsApp checkout.
+Products are loaded at runtime from data/catalog.json (the store's real catalog);
+settings (WhatsApp, phones, best sellers, customer photos) from assets/config.js."""
+import os, re, json
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+ROOT = os.path.join(HERE, '..', '..')
+SHEKET = open(os.path.join(HERE, '..', 'sheket', 'index.html'), encoding='utf-8').read()
+BASE = re.search(r'<style>(.*?)</style>', SHEKET, re.S).group(1)
+
+EXTRA = r"""
+:root{--f:'Inter','Heebo',system-ui,sans-serif;--d:'Inter Tight','Rubik','Heebo',sans-serif}
+.d1,.d2,.d3{letter-spacing:-.035em}
+.d1 em,.d2 em,.d3 em,.intro em,.giant em{unicode-bidi:isolate}
+.drawer{transform:translateX(-110%)}.drawer.open{transform:none}
+.hero .ph img{transform:none;object-position:50% 60%}
+@keyframes hz{from{transform:scale(1.15)}}
+.hero h1{max-width:none;font-size:clamp(46px,6.2vw,96px)}
+.hero h1 em{margin-inline-end:.12em}
+.ann{background:#141414;color:#d9d5cd;font-size:13px;overflow:hidden;white-space:nowrap;padding:7px 0}
+.ann>div{display:inline-flex;gap:48px;animation:marq 38s linear infinite}
+.ann span::after{content:"•";margin-inline-start:48px;opacity:.4}
+@keyframes marq{to{transform:translateX(50%)}}
+/* chips: jump to collection */
+.chips{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;padding-block:4px;margin-inline:calc(var(--g)*-1);padding-inline:var(--g)}
+.chips::-webkit-scrollbar{display:none}
+.chips a{flex:none;min-height:42px;display:inline-flex;align-items:center;gap:8px;padding:0 16px;border-radius:999px;background:#fff;box-shadow:inset 0 0 0 1px var(--ln);font-size:14.5px;white-space:nowrap}
+.chips a small{color:var(--mu);font-size:12px}
+.chips a:hover{background:var(--ink);color:#fff}.chips a:hover small{color:#bbb}
+.search{display:flex;align-items:center;gap:10px;background:#fff;border-radius:999px;padding:0 18px;min-height:52px;box-shadow:inset 0 0 0 1px var(--ln);max-width:520px;margin-bottom:16px}
+.search svg{width:18px;height:18px;stroke:var(--mu);fill:none;stroke-width:2;flex:none}
+.search input{flex:1;border:0;background:none;font-size:16px;min-width:0;outline:none}
+/* rails */
+.rail-sec{padding-block:clamp(34px,4.4vw,64px)}
+.rail-sec .shead{margin-bottom:22px}
+.rail-sec .d2{font-size:clamp(30px,3.6vw,52px)}
+.rail-sec .d2 em{font-size:.9em;margin-inline-start:.25em;color:var(--mu)}
+.grid{grid-auto-columns:clamp(220px,22vw,320px)}
+@media(max-width:600px){.grid{grid-auto-columns:64%}}
+.card{text-align:start;cursor:pointer}
+.card .im{aspect-ratio:1/1;background:#eceae5}
+.card .im .new{background:var(--ink);color:#fff}
+.card .meta{display:block;margin-top:12px}
+.card .meta b{display:block;font-size:15.5px;line-height:1.35}
+.card .meta span{display:block;margin-top:4px;font-size:15px;color:var(--ink)}
+.card .meta span small{color:var(--mu);font-weight:400;font-size:13px}
+.more{display:inline-flex}
+.results{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:16px}
+.results:empty::after{content:"לא נמצאו מוצרים. נסו שם של קבוצה או נבחרת.";color:var(--mu)}
+/* product sheet */
+.sheet{position:fixed;inset:0;z-index:85;display:grid;place-items:center;padding:16px;visibility:hidden;pointer-events:none}
+.sheet.open{visibility:visible;pointer-events:auto}
+.sheet .box{background:var(--bg);border-radius:var(--r);width:min(1000px,100%);max-height:calc(100svh - 32px);overflow:auto;display:grid;grid-template-columns:1fr 1fr;transform:translateY(30px) scale(.98);opacity:0;transition:transform .45s var(--ease),opacity .3s}
+.sheet.open .box{transform:none;opacity:1}
+.sheet .gal{background:#eceae5;position:relative}
+.sheet .gal img{width:100%;aspect-ratio:1/1;object-fit:cover}
+.sheet .thumbs{display:flex;gap:6px;padding:8px}
+.sheet .thumbs img{width:64px;height:64px;border-radius:10px;cursor:pointer;opacity:.6}
+.sheet .thumbs img.on{opacity:1;box-shadow:0 0 0 2px var(--ink)}
+.sheet .info{padding:clamp(20px,3vw,36px);display:grid;gap:16px;align-content:start}
+.sheet .info h3{font:600 clamp(24px,2.4vw,32px)/1.15 var(--d);letter-spacing:-.03em}
+.sheet .price{font:600 26px var(--d);letter-spacing:-.02em}
+.sheet .desc{color:var(--mu);font-size:14.5px}
+.sheet .desc p{margin-bottom:6px}
+.og{display:grid;gap:8px}
+.og>span{font-size:13.5px;color:var(--mu);font-weight:500}
+.og .vals{display:flex;flex-wrap:wrap;gap:6px}
+.og button{min-height:40px;padding:0 14px;border-radius:999px;background:#fff;box-shadow:inset 0 0 0 1px var(--ln);font-size:14px}
+.og button[aria-pressed=true]{background:var(--ink);color:#fff;box-shadow:none}
+.og.err>span{color:#b3261e}
+.cf{display:grid;grid-template-columns:1fr 110px;gap:8px}
+.cf input,.co input,.co textarea{width:100%;min-height:46px;border-radius:14px;border:0;background:#fff;box-shadow:inset 0 0 0 1px var(--ln);padding:0 14px;font-size:15px}
+.co textarea{padding:12px 14px;min-height:80px;resize:vertical}
+.hint{font-size:13px;color:var(--mu)}
+.sz{display:flex;gap:8px;flex-wrap:wrap}
+.sz button{font-size:13.5px;text-decoration:underline;text-underline-offset:3px;color:var(--mu)}
+.sheet .x{position:absolute;top:12px;inset-inline-end:12px;z-index:2}
+.sheet .box{position:relative}
+.lb{position:fixed;inset:0;z-index:95;background:rgba(20,20,20,.7);display:none;place-items:center;padding:20px}
+.lb.on{display:grid}
+.lb img{max-width:min(900px,100%);max-height:90svh;border-radius:16px;background:#fff}
+@media(max-width:760px){.sheet{place-items:end center;padding:0}.sheet .box{grid-template-columns:1fr;border-radius:var(--r) var(--r) 0 0;max-height:92svh}}
+/* bag */
+.it img{width:64px;height:64px}
+.it{grid-template-columns:64px 1fr auto}
+.disc{display:flex;justify-content:space-between;color:#1f7a3a;font-weight:500}
+.co{display:grid;gap:8px;margin-top:6px}
+.co .pay{display:flex;gap:6px;flex-wrap:wrap}
+.co .pay label{display:inline-flex;align-items:center;gap:6px;background:#fff;border-radius:999px;padding:8px 14px;box-shadow:inset 0 0 0 1px var(--ln);font-size:14px;cursor:pointer}
+.co input[type=radio]{width:auto;min-height:0;box-shadow:none;padding:0;accent-color:#141414}
+.co .err{color:#b3261e;font-size:13.5px;min-height:1em}
+.btn.wa{background:#1f7a3a}
+.contact{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.contact a{background:#fff;border-radius:18px;padding:22px;display:grid;gap:4px}
+.contact b{font:600 22px var(--d);letter-spacing:-.02em;direction:ltr;unicode-bidi:isolate;text-align:start}
+.contact span{color:var(--mu);font-size:14px}
+@media(max-width:760px){.contact{grid-template-columns:1fr}}
+.ugc2{grid-auto-columns:clamp(200px,20vw,280px)}
+.ugc2 figure{border-radius:var(--rs);overflow:hidden;aspect-ratio:3/4;scroll-snap-align:start}
+.ugc2 img{width:100%;height:100%;object-fit:cover}
+"""
+
+ICON = {
+ 'close': '<svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg>',
+ 'burger': '<svg viewBox="0 0 24 24"><path d="M4 8h16M4 16h16"/></svg>',
+ 'arrow': '<svg viewBox="0 0 24 24"><path d="M17 17 7 7M7 16V7h9"/></svg>',
+ 'search': '<svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg>',
+}
+
+html = f'''<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>primejersey.il — חולצות כדורגל · 3+1 מתנה · משלוח חינם</title>
+<meta name="description" content="חולצות כדורגל של קבוצות ונבחרות: עונה 26/27, רטרו, מונדיאל 2026, חליפות ילדים ועוד. 3+1 מתנה ומשלוח חינם. מזמינים בוואטסאפ.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#f4f2ee">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='30' fill='%23141414'/%3E%3Ctext x='32' y='42' font-size='30' text-anchor='middle' fill='%23fff' font-family='Arial' font-weight='700'%3EP%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preconnect" href="https://cdn.shopify.com">
+<link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;600&family=Inter:wght@400;500;600&family=Inter+Tight:wght@500;600;700&family=Instrument+Serif:ital@0;1&family=Rubik:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="preload" as="image" href="img/stadium.jpg">
+<style>{BASE}{EXTRA}</style>
+</head>
+<body>
+<div class="ann" id="ann" aria-label="הודעות"><div></div></div>
+
+<header class="hdr" id="hdr"><div class="bar">
+  <a class="logo" href="#top"><i></i>primejersey<small>.il</small></a>
+  <nav class="nav" aria-label="ראשי"><a href="#c-season-26-27">עונה 26/27</a><a href="#c-מונדיאל-2026">מונדיאל 2026</a><a href="#c-רטרו">רטרו</a><a href="#c-נבחרות">נבחרות</a><a href="#c-חליפות-ילדים">ילדים</a><a href="#faq">שאלות</a></nav>
+  <div class="tools"><button class="btn sm bag" id="bagBtn" aria-label="סל קניות">הסל <b id="bagN">0</b></button></div>
+  <button class="burger" id="burger" aria-label="תפריט">{ICON['burger']}</button>
+</div></header>
+
+<div class="menu" id="menu" aria-label="תפריט נייד">
+  <div class="top"><span class="logo"><i></i>primejersey</span><button class="x" data-close aria-label="סגירה">{ICON['close']}</button></div>
+  <nav id="mnav"></nav>
+  <div class="foot">הזמנות בוואטסאפ · משלוח חינם · 3+1 מתנה</div>
+</div>
+
+<main id="top">
+<div class="hero-wrap"><section class="hero" id="hero">
+  <div class="ph" id="ph"><img src="img/stadium.jpg" alt="אצטדיון כדורגל ריק תחת שמיים כחולים" width="2000" height="1333"></div>
+  <h1 class="d1"><span class="ln"><span>החולצות של העונה,</span></span><span class="ln"><span><em>26/27</em> כבר כאן.</span></span></h1>
+  <div class="pill"><p>380 חולצות של קבוצות ונבחרות. 3+1 מתנה, משלוח חינם, ומזמינים בוואטסאפ בדקה.</p><a class="btn" href="#c-season-26-27">לעונה החדשה {ICON['arrow']}</a></div>
+  <div class="hmeta"><span>3+1 מתנה</span><span>משלוח חינם לכל הארץ</span></div>
+</section></div>
+
+<section class="sec intro"><div class="w row">
+  <span class="tag" data-rv>primejersey.il</span>
+  <p data-rv>כל הקבוצות, כל העונות, <em>one place.</em> <span class="mu">מהחולצה החדשה של העונה ועד הרטרו שגדלתם עליו, עם שם ומספר לבחירה.</span></p>
+</div></section>
+
+<section class="sec tt" id="ring" style="padding-top:0"><div class="w">
+  <div class="ring" id="ringBox">
+    <canvas id="gl" aria-hidden="true"></canvas>
+    <div class="cap"><span class="tag">הנמכרים ביותר</span><h2 class="d2" data-split>כל הקבוצות, <em>360°.</em></h2></div>
+    <div class="fb" aria-hidden="true" id="ringFb"></div>
+    <span class="hint">גררו כדי לסובב · לחצו על חולצה</span>
+  </div>
+</div></section>
+
+<section class="sec tt" id="shop" style="padding-bottom:0"><div class="w">
+  <div class="shead"><div><span class="tag">החנות</span><h2 class="d2" data-split>מה אתם <em>looking for?</em></h2></div></div>
+  <label class="search">{ICON['search']}<input id="q" type="search" placeholder="חיפוש קבוצה, נבחרת או שחקן…" aria-label="חיפוש"></label>
+  <nav class="chips" id="chips" aria-label="קטגוריות"></nav>
+  <div id="res" hidden style="margin-top:28px"><div class="shead" style="margin-bottom:18px"><h2 class="d3" id="resT"></h2><button class="btn lt sm" id="resX" type="button">ניקוי חיפוש</button></div><div class="results" id="resG"></div></div>
+</div></section>
+
+<div id="rails"></div>
+
+<section class="sec" id="happy" style="padding-top:clamp(40px,5vw,70px)"><div class="w">
+  <div class="shead"><div><span class="tag">לקוחות מרוצים</span><h2 class="d2" data-split>ככה זה נראה <em>in real life.</em></h2></div><span class="tag" style="margin:0">תמונות שלקוחות שלחו לנו</span></div>
+  <div class="grid ugc2" id="ugc"></div>
+</div></section>
+
+<section class="sec tt" style="padding-top:0"><div class="w"><ul class="perks">
+  <li data-rv><svg viewBox="0 0 32 32"><path d="M5 10h22v6H5zM7 16v11h18V16M16 10v17"/></svg><b>3+1 מתנה</b><span>בארבעה פריטים מהמבצע, הזול מביניהם עלינו</span></li>
+  <li data-rv><svg viewBox="0 0 32 32"><path d="M3 9h17v13H3zM20 13h5l4 4v5h-9"/><circle cx="9" cy="24" r="2.5"/><circle cx="24" cy="24" r="2.5"/></svg><b>משלוח חינם</b><span>לנקודת חלוקה של EPOST</span></li>
+  <li data-rv><svg viewBox="0 0 32 32"><path d="M10 4h12l5 5-4 4-2-2v17H11V11l-2 2-4-4z"/></svg><b>שם ומספר</b><span>מה שתרצו על הגב</span></li>
+  <li data-rv><svg viewBox="0 0 32 32"><path d="M16 4a12 12 0 0 0-10.4 18L4 28l6.2-1.6A12 12 0 1 0 16 4z"/></svg><b>הזמנה בוואטסאפ</b><span>תשלום בביט, פייבוקס או העברה</span></li>
+</ul></div></section>
+
+<section class="sec" style="padding-top:clamp(30px,4vw,60px)" id="faq"><div class="w fwrap">
+  <div><span class="tag">שאלות נפוצות</span><h2 class="d2" data-split style="margin-top:16px">לפני <em>שמזמינים.</em></h2></div>
+  <div class="faq">
+    <details><summary>איך מזמינים?</summary><p>מוסיפים חולצות לסל, ממלאים פרטים למשלוח ולוחצים "שליחת ההזמנה בוואטסאפ". נפתח וואטסאפ עם כל פרטי ההזמנה, שולחים, ואנחנו חוזרים אליכם עם פרטי התשלום.</p></details>
+    <details><summary>איך עובד 3+1 מתנה?</summary><p>כשיש בסל ארבעה פריטים או יותר מהקולקציות שבמבצע, הפריט הזול ביותר מביניהם במתנה. ההנחה מחושבת בסל אוטומטית.</p></details>
+    <details><summary>מה זמני המשלוח?</summary><p>אנו שולחים הזמנות בין 7–15 ימי עסקים. יכולים להיות עיכובים בעקבות המצב הביטחוני.</p></details>
+    <details><summary>מה מדיניות ההחזרות?</summary><p>ניתן להחזיר מוצרים תוך 30 יום מיום הקנייה, בתנאי שיש פגם או טעות במוצר.</p></details>
+    <details><summary>איך עוקבים אחרי ההזמנה?</summary><p>כל שאלה על המשלוח: בטיקטוק, באינסטגרם או במספרי הטלפון שלמטה.</p></details>
+  </div>
+</div></section>
+
+<section class="sec tt" style="padding-top:0"><div class="w"><div class="contact" id="contact"></div></div></section>
+</main>
+
+<footer><div class="ft-card">
+  <div class="ft">
+    <div><span class="logo"><i></i>primejersey</span><p style="max-width:36ch;margin-top:16px">חולצות כדורגל של קבוצות ונבחרות, עם שם ומספר לבחירה. 3+1 מתנה ומשלוח חינם.</p></div>
+    <div><h4>קולקציות</h4><ul id="fcol1"></ul></div>
+    <div><h4>ליגות</h4><ul id="fcol2"></ul></div>
+    <div><h4>עזרה</h4><ul><li><a href="#faq">שאלות נפוצות</a></li><li><a href="#faq">משלוחים</a></li><li><a href="#faq">החזרות</a></li><li><a id="fwa" href="#" target="_blank" rel="noopener">וואטסאפ</a></li></ul></div>
+  </div>
+  <div class="fine"><span>© primejersey.il</span><span>תמונת פתיחה להמחשה (Pexels)</span></div>
+  <div class="giant" aria-hidden="true">prime<em>jersey</em></div>
+</div></footer>
+
+<div class="scrim" id="scrim"></div>
+<aside class="drawer" id="drawer" aria-label="סל קניות" aria-hidden="true">
+  <div class="dh"><b style="font-weight:600">הסל שלך</b><button class="x" data-close aria-label="סגירה">{ICON['close']}</button></div>
+  <div class="ship" id="ship"></div>
+  <div class="items" id="items"></div>
+  <div class="df" id="df"></div>
+</aside>
+
+<div class="sheet" id="sheet" role="dialog" aria-modal="true" aria-label="מוצר"><div class="box" id="sbox"></div></div>
+<div class="lb" id="lb"><img alt=""></div>
+<div class="toast" id="toast" role="status"></div>
+
+<script src="../../assets/config.js"></script>
+<script>{open(os.path.join(HERE, 'app.js'), encoding='utf-8').read()}</script>
+<script type="module" src="ring3d.js"></script>
+</body>
+</html>
+'''
+# the giant footer word is long in latin; keep it inside the card
+html = html.replace('.giant{font:600 clamp(110px,22vw,340px)', '.giant{font:600 clamp(60px,15vw,240px)')
+open(os.path.join(HERE, 'index.html'), 'w', encoding='utf-8').write(html)
+print('built', len(html))
