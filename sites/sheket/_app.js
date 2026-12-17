@@ -24,15 +24,15 @@ fb.forEach(function(b){b.onclick=function(){filt(b.dataset.f)}});
 /* bag */
 var bag=[];try{bag=JSON.parse(localStorage.getItem(KEY))||[]}catch(e){}
 function save(){try{localStorage.setItem(KEY,JSON.stringify(bag))}catch(e){}}
-function money(n){return '₪'+Math.round(n).toLocaleString('he-IL')}
+function money(n){return '₪'+Math.round(n).toLocaleString('en-US')}
 function lineTotal(l){return l.price*l.q}
 function render(){
  var n=bag.reduce(function(s,l){return s+l.q},0),tot=bag.reduce(function(s,l){return s+lineTotal(l)},0);
  var bn=d.getElementById('bagN');bn.textContent=n;bn.classList.toggle('on',n>0);
  var left=FREE-tot,ship=d.getElementById('ship');
- ship.innerHTML=(left>0?'עוד <b>'+money(left)+'</b> למשלוח חינם':'<b>המשלוח עלינו</b> ✓')+'<div class="bar"><i style="width:'+Math.min(100,tot/FREE*100)+'%"></i></div>';
+ ship.innerHTML=(left>0?money(left)+' away from <b>free shipping</b>':'<b>Free shipping unlocked</b> ✓')+'<div class="bar"><i style="width:'+Math.min(100,tot/FREE*100)+'%"></i></div>';
  var it=d.getElementById('items');
- it.innerHTML=bag.length?bag.map(function(l,i){return '<div class="it"><img src="img/'+l.img+'.jpg" alt=""><div><b>'+l.n+'</b><small>מידה '+l.size+(l.set?' · בסט (15%-)':'')+'</small><div class="q"><button data-q="'+i+'" data-d="-1" aria-label="פחות">−</button><span>'+l.q+'</span><button data-q="'+i+'" data-d="1" aria-label="עוד">+</button></div></div><span>'+money(lineTotal(l))+'</span></div>'}).join(''):'<p class="empty">הסל ריק. אולי טישרט כבדה?</p>';
+ it.innerHTML=bag.length?bag.map(function(l,i){return '<div class="it"><img src="img/'+l.img+'.jpg" alt=""><div><b>'+l.n+'</b><small>Size '+l.size+(l.set?' · in a set (−15%)':'')+'</small><div class="q"><button data-q="'+i+'" data-d="-1" aria-label="Less">−</button><span>'+l.q+'</span><button data-q="'+i+'" data-d="1" aria-label="More">+</button></div></div><span>'+money(lineTotal(l))+'</span></div>'}).join(''):'<p class="empty">Your bag is empty. A heavyweight tee, maybe?</p>';
  d.getElementById('total').textContent=money(tot);
 }
 function add(id,size,opts){opts=opts||{};var c=CAT[id];var price=opts.set?c.p*0.85:c.p;
@@ -40,7 +40,7 @@ function add(id,size,opts){opts=opts||{};var c=CAT[id];var price=opts.set?c.p*0.
  if(ex)ex.q++;else bag.push({id:id,n:c.n,img:c.img,price:price,size:size,q:1,set:!!opts.set});
  save();render();}
 d.addEventListener('click',function(e){
- var a=e.target.closest('[data-add]');if(a){add(a.dataset.add,a.dataset.size);toast(CAT[a.dataset.add].n+' · '+a.dataset.size+' נוסף לסל');}
+ var a=e.target.closest('[data-add]');if(a){add(a.dataset.add,a.dataset.size);toast(CAT[a.dataset.add].n+' · '+a.dataset.size+' added to bag');}
  var q=e.target.closest('[data-q]');if(q){var l=bag[+q.dataset.q];l.q+=+q.dataset.d;if(l.q<1)bag.splice(+q.dataset.q,1);save();render();}
  if(e.target.closest('[data-close]'))closeD();
 });
@@ -48,8 +48,8 @@ var dr=d.getElementById('drawer'),sc=d.getElementById('scrim');
 function openD(){render();dr.classList.add('open');sc.classList.add('on');dr.setAttribute('aria-hidden','false')}
 function closeD(){dr.classList.remove('open');sc.classList.remove('on');dr.setAttribute('aria-hidden','true');menu.classList.remove('open')}
 d.getElementById('bagBtn').onclick=openD;sc.onclick=closeD;addEventListener('keydown',function(e){if(e.key==='Escape')closeD()});
-d.getElementById('checkout').onclick=function(){toast(bag.length?'זה אתר תצוגה, ההזמנה לא נשלחה. ככה זה ייראה באתר אמיתי.':'הסל ריק')};
-d.getElementById('news').addEventListener('submit',function(e){e.preventDefault();toast('נרשמת! (אתר תצוגה) קוד ההנחה היה מגיע למייל.');e.target.reset()});
+d.getElementById('checkout').onclick=function(){toast(bag.length?'This is a demo store, so no order was placed.':'Your bag is empty')};
+d.getElementById('news').addEventListener('submit',function(e){e.preventDefault();toast('You are in! (Demo) Your code would arrive by email.');e.target.reset()});
 
 /* set builder */
 var top='tee-heavy',bot='linen-wide',size='M';
@@ -63,7 +63,7 @@ function upd(){var a=CAT[top],b=CAT[bot],full=a.p+b.p;
  d.getElementById('sTot').textContent=money(full*0.85);d.getElementById('sWas').textContent=money(full);}
 [d.getElementById('sTop'),d.getElementById('sBot')].forEach(function(i){i.style.transition='opacity .18s'});
 upd();
-d.getElementById('sAdd').onclick=function(){add(top,size,{set:true});add(bot,size,{set:true});toast('הסט נכנס לסל · חסכת '+money((CAT[top].p+CAT[bot].p)*0.15));setTimeout(openD,500)};
+d.getElementById('sAdd').onclick=function(){add(top,size,{set:true});add(bot,size,{set:true});toast('Set added to bag · you saved '+money((CAT[top].p+CAT[bot].p)*0.15));setTimeout(openD,500)};
 render();
 })();
 /* split headings into words and reveal on scroll */
@@ -85,4 +85,15 @@ function loop(){raf=0;x+=(tx-x)*.08;y+=(ty-y)*.08;var p=Math.min(1,scrollY/inner
  if(h.getAnimations&&h.getAnimations().some(function(a){return a.playState==='running'})){raf=requestAnimationFrame(loop);return}
  h.style.animation='none';h.style.transform='scale('+(1-p*.06)+')';h.style.borderRadius=(26+p*20)+'px';
  if(Math.abs(tx-x)>.002||Math.abs(ty-y)>.002)raf=requestAnimationFrame(loop)}
+})();
+/* product rail: arrows, drag to scroll, progress */
+(function(){var g=document.getElementById('grid'),pv=document.getElementById('rPrev'),nx=document.getElementById('rNext'),pr=document.getElementById('prog');if(!g)return;
+function step(){var c=g.querySelector('.card:not([hidden])');return c?c.getBoundingClientRect().width+18:300}
+pv.onclick=function(){g.scrollBy({left:-step(),behavior:'smooth'})};nx.onclick=function(){g.scrollBy({left:step(),behavior:'smooth'})};
+function upd(){var m=g.scrollWidth-g.clientWidth;var f=m>0?g.scrollLeft/m:0;var w=g.clientWidth/g.scrollWidth;pr.style.width=Math.min(100,w*100)+'%';pr.style.transform='translateX('+(f*(1/w-1)*100)+'%)';pv.disabled=g.scrollLeft<4;nx.disabled=g.scrollLeft>m-4}
+g.addEventListener('scroll',upd,{passive:true});addEventListener('resize',upd);new MutationObserver(function(){g.scrollLeft=0;upd()}).observe(g,{subtree:true,attributes:true,attributeFilter:['hidden']});upd();
+var down=false,sx=0,sl=0,moved=0;
+g.addEventListener('pointerdown',function(e){if(e.pointerType!=='mouse')return;down=true;moved=0;sx=e.clientX;sl=g.scrollLeft});
+addEventListener('pointermove',function(e){if(!down)return;var dx=e.clientX-sx;if(Math.abs(dx)>5){moved=1;g.classList.add('drag')}g.scrollLeft=sl-dx});
+addEventListener('pointerup',function(){if(!down)return;down=false;if(moved){var c=step();g.classList.remove('drag');g.scrollTo({left:Math.round(g.scrollLeft/c)*c,behavior:'smooth'})}});
 })();
