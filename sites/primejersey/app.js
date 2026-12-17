@@ -132,9 +132,9 @@ function build(cat){
  function fl(a){return a.filter(function(h){return COLS[h]}).map(function(h){return '<li><a href="#/c/'+esc(h)+'">'+esc(COLS[h].t)+'</a></li>'}).join('')}
  d.getElementById('fcol1').innerHTML=fl(f1);d.getElementById('fcol2').innerHTML=fl(f2);
  // category tiles with photos
- TILE=function(o){var c=COLS[o[0]],n=items(o[0]).length,b=isBan(o[0]);return '<a class="cat'+(b?' ban':'')+'" href="#/c/'+esc(o[0])+'"><img src="img/'+CI[o[0]]+'.jpg" alt="'+esc(c.t)+'" loading="lazy"><span>'+(b?'':esc(c.t)+' ')+'<small>'+n+' חולצות</small><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></span></a>'};
+ TILE=function(o){var c=COLS[o[0]],n=items(o[0]).length,b=isBan(o[0]);return '<a class="cat'+(b?' ban':'')+'" href="#/c/'+esc(o[0])+'"><img src="img/'+CI[o[0]]+'.jpg" alt="'+esc(c.t)+'" loading="lazy"><span>'+(b?'':esc(o[0]==='winter'?'חורף ❄️':c.t)+' ')+'<small>'+n+' חולצות</small><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></span></a>'};
  ALLC=ALL.filter(function(o){return CI[o[0]]});ITEMS=items;
- d.getElementById('catGrid').innerHTML=ALLC.map(TILE).join('');
+ d.getElementById('catGrid').innerHTML=ALLC.map(TILE).join('');railNav(d.getElementById('catGrid'),d.getElementById('cPrev'),d.getElementById('cNext'),d.getElementById('cProg'));
  // customer photos
  var base=cfg.customerPhotoBase||'';var u=d.getElementById('ugc');
  u.innerHTML=(cfg.customerPhotos||[]).map(function(n){return '<figure><img src="'+esc(im(base+n,600))+'" alt="לקוח עם חולצה מ־primejersey" loading="lazy"></figure>'}).join('');

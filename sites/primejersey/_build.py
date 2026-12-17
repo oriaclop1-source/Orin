@@ -138,6 +138,12 @@ EXTRA = r"""
 .ctitle{display:grid;gap:12px;justify-items:start;padding-top:clamp(20px,3vw,36px)}
 .back.dk{background:#fff;box-shadow:inset 0 0 0 1px var(--ln)}
 @media(max-width:760px){.cban{margin-top:64px}}
+.crail{grid-auto-columns:clamp(260px,27vw,380px)}
+.crail .cat{aspect-ratio:1672/941!important;scroll-snap-align:start}
+.crail .cat span{padding:5px 11px;font-size:12.5px;bottom:8px;inset-inline-start:8px}
+.crail .cat span svg{display:none}
+.crail .cat span{white-space:nowrap}
+@media(max-width:760px){.crail{grid-auto-columns:62%}#cats .rnav{display:none}}
 .ugc2{grid-auto-columns:clamp(200px,20vw,280px)}
 .ugc2 figure{border-radius:var(--rs);overflow:hidden;aspect-ratio:3/4;scroll-snap-align:start}
 .ugc2 img{width:100%;height:100%;object-fit:cover}
@@ -197,8 +203,8 @@ html = f'''<!DOCTYPE html>
 </div></section>
 
 <section class="sec tt" id="cats" style="padding-top:0"><div class="w">
-  <div class="shead"><div><span class="tag">קטגוריות</span><h2 class="d2" data-split>מה בא לכם <em>today?</em></h2></div></div>
-  <div class="cats" id="catGrid"></div>
+  <div class="shead"><div><span class="tag">קטגוריות</span><h2 class="d2" data-split>מה בא לכם <em>today?</em></h2></div><div class="rnav"><button type="button" id="cPrev" aria-label="הקודם"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button><button type="button" id="cNext" aria-label="הבא"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button></div></div>
+  <div class="grid crail" id="catGrid"></div><div class="prog"><i id="cProg"></i></div>
 </div></section>
 
 <section class="sec tt" id="ring" style="padding-top:0"><div class="w">
