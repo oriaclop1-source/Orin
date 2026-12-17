@@ -24,8 +24,18 @@ async function analyze(page) {
     const header = document.querySelector('header') || document.querySelector('[class*=header]');
     // sections = direct big blocks of main (or body)
     const root = document.querySelector('main') || document.body;
+    // split any block taller than ~1.3 screens into its children, until sections look like sections
+    const tall = innerHeight * 1.3;
     let blocks = [...root.children].filter(vis);
-    if (blocks.length < 4) blocks = [...root.querySelectorAll(':scope > * > *')].filter(vis);
+    for (let pass = 0; pass < 8; pass++) {
+      let changed = false;
+      blocks = blocks.flatMap(b => {
+        const kids = [...b.children].filter(vis).filter(k => k.getBoundingClientRect().height > 40);
+        if (b.getBoundingClientRect().height > tall && kids.length > 1) { changed = true; return kids; }
+        return [b];
+      });
+      if (!changed) break;
+    }
     const sections = blocks.filter(b => b.getBoundingClientRect().height > 80).map(b => {
       const r = b.getBoundingClientRect();
       const h = b.querySelector('h1,h2,h3');

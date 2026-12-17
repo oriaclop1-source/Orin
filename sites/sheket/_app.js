@@ -1,0 +1,68 @@
+(function(){
+var d=document,H=d.documentElement;H.classList.add('js');
+var FREE=300,KEY='sheket-bag';
+var hdr=d.getElementById('hdr');
+function onS(){hdr.classList.toggle('sc',scrollY>10)}addEventListener('scroll',onS,{passive:true});onS();
+var els=[].slice.call(d.querySelectorAll('[data-rv]'));
+if('IntersectionObserver' in window){var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){var el=e.target,sib=[].slice.call(el.parentNode.children).filter(function(x){return x.hasAttribute('data-rv')});el.style.transitionDelay=Math.min(6,Math.max(0,sib.indexOf(el)))*80+'ms';el.classList.add('in');io.unobserve(el)}})},{rootMargin:'0px 0px -8% 0px'});els.forEach(function(el){io.observe(el)})}else els.forEach(function(el){el.classList.add('in')});
+
+var menu=d.getElementById('menu');
+d.getElementById('burger').onclick=function(){menu.classList.add('open')};
+[].forEach.call(menu.querySelectorAll('nav a'),function(a){a.addEventListener('click',function(){menu.classList.remove('open')})});
+
+/* toast */
+var toastEl=d.getElementById('toast'),tt;
+function toast(m){toastEl.textContent=m;toastEl.classList.add('on');clearTimeout(tt);tt=setTimeout(function(){toastEl.classList.remove('on')},2600)}
+
+/* filters */
+var fb=[].slice.call(d.querySelectorAll('#filters button')),cards=[].slice.call(d.querySelectorAll('#grid .card'));
+function filt(f){fb.forEach(function(b){b.setAttribute('aria-pressed',b.dataset.f===f)});
+ var any=false;cards.forEach(function(c){var on=f==='all'||c.dataset.cat===f;c.hidden=!on;if(on){any=true;c.classList.add('in')}});}
+fb.forEach(function(b){b.onclick=function(){filt(b.dataset.f)}});
+[].forEach.call(d.querySelectorAll('[data-filter-go]'),function(a){a.addEventListener('click',function(){var f=a.dataset.filterGo;filt(fb.some(function(b){return b.dataset.f===f})?f:'all')})});
+
+/* bag */
+var bag=[];try{bag=JSON.parse(localStorage.getItem(KEY))||[]}catch(e){}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(bag))}catch(e){}}
+function money(n){return '₪'+Math.round(n).toLocaleString('he-IL')}
+function lineTotal(l){return l.price*l.q}
+function render(){
+ var n=bag.reduce(function(s,l){return s+l.q},0),tot=bag.reduce(function(s,l){return s+lineTotal(l)},0);
+ var bn=d.getElementById('bagN');bn.textContent=n;bn.classList.toggle('on',n>0);
+ var left=FREE-tot,ship=d.getElementById('ship');
+ ship.innerHTML=(left>0?'עוד <b>'+money(left)+'</b> למשלוח חינם':'<b>המשלוח עלינו</b> ✓')+'<div class="bar"><i style="width:'+Math.min(100,tot/FREE*100)+'%"></i></div>';
+ var it=d.getElementById('items');
+ it.innerHTML=bag.length?bag.map(function(l,i){return '<div class="it"><img src="img/'+l.img+'.jpg" alt=""><div><b>'+l.n+'</b><small>מידה '+l.size+(l.set?' · בסט (15%-)':'')+'</small><div class="q"><button data-q="'+i+'" data-d="-1" aria-label="פחות">−</button><span>'+l.q+'</span><button data-q="'+i+'" data-d="1" aria-label="עוד">+</button></div></div><span>'+money(lineTotal(l))+'</span></div>'}).join(''):'<p class="empty">הסל ריק. אולי טישרט כבדה?</p>';
+ d.getElementById('total').textContent=money(tot);
+}
+function add(id,size,opts){opts=opts||{};var c=CAT[id];var price=opts.set?c.p*0.85:c.p;
+ var ex=bag.filter(function(l){return l.id===id&&l.size===size&&!!l.set===!!opts.set})[0];
+ if(ex)ex.q++;else bag.push({id:id,n:c.n,img:c.img,price:price,size:size,q:1,set:!!opts.set});
+ save();render();}
+d.addEventListener('click',function(e){
+ var a=e.target.closest('[data-add]');if(a){add(a.dataset.add,a.dataset.size);toast(CAT[a.dataset.add].n+' · '+a.dataset.size+' נוסף לסל');}
+ var q=e.target.closest('[data-q]');if(q){var l=bag[+q.dataset.q];l.q+=+q.dataset.d;if(l.q<1)bag.splice(+q.dataset.q,1);save();render();}
+ if(e.target.closest('[data-close]'))closeD();
+});
+var dr=d.getElementById('drawer'),sc=d.getElementById('scrim');
+function openD(){render();dr.classList.add('open');sc.classList.add('on');dr.setAttribute('aria-hidden','false')}
+function closeD(){dr.classList.remove('open');sc.classList.remove('on');dr.setAttribute('aria-hidden','true');menu.classList.remove('open')}
+d.getElementById('bagBtn').onclick=openD;sc.onclick=closeD;addEventListener('keydown',function(e){if(e.key==='Escape')closeD()});
+d.getElementById('checkout').onclick=function(){toast(bag.length?'זה אתר תצוגה, ההזמנה לא נשלחה. ככה זה ייראה באתר אמיתי.':'הסל ריק')};
+d.getElementById('news').addEventListener('submit',function(e){e.preventDefault();toast('נרשמת! (אתר תצוגה) קוד ההנחה היה מגיע למייל.');e.target.reset()});
+
+/* set builder */
+var top='tee-heavy',bot='linen-wide',size='M';
+function pick(group,attr,cb){[].forEach.call(d.querySelectorAll('#'+group+' .opt'),function(b){b.onclick=function(){[].forEach.call(d.querySelectorAll('#'+group+' .opt'),function(x){x.setAttribute('aria-pressed',x===b)});cb(b.getAttribute(attr));upd()}})}
+pick('tops','data-top',function(v){top=v});pick('bots','data-bot',function(v){bot=v});
+[].forEach.call(d.querySelectorAll('#sSize button'),function(b){b.onclick=function(){[].forEach.call(d.querySelectorAll('#sSize button'),function(x){x.setAttribute('aria-pressed',x===b)});size=b.textContent}});
+function swap(el,src){if(el.getAttribute('src')===src)return;el.style.opacity=0;setTimeout(function(){el.src=src;el.style.opacity=1},180)}
+function upd(){var a=CAT[top],b=CAT[bot],full=a.p+b.p;
+ swap(d.getElementById('sTop'),'img/'+a.img+'.jpg');swap(d.getElementById('sBot'),'img/'+b.img+'.jpg');
+ d.getElementById('sNames').textContent=a.n+' + '+b.n;
+ d.getElementById('sTot').textContent=money(full*0.85);d.getElementById('sWas').textContent=money(full);}
+[d.getElementById('sTop'),d.getElementById('sBot')].forEach(function(i){i.style.transition='opacity .18s'});
+upd();
+d.getElementById('sAdd').onclick=function(){add(top,size,{set:true});add(bot,size,{set:true});toast('הסט נכנס לסל · חסכת '+money((CAT[top].p+CAT[bot].p)*0.15));setTimeout(openD,500)};
+render();
+})();

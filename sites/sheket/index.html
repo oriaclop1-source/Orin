@@ -1,0 +1,510 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>שֶׁקֶט — בגדים בסיסיים שנשארים</title>
+<meta name="description" content="שקט: טישרטים כבדים, סריגים, פשתן ומעילים בגזרות נקיות. בונים סט ומקבלים 15%.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#f3f0ea">
+<meta property="og:title" content="שֶׁקֶט — בגדים בסיסיים שנשארים"><meta property="og:image" content="img/hero-d.jpg">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%23151412'/%3E%3Cpath d='M14 36h36' stroke='%23f3f0ea' stroke-width='6'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Frank+Ruhl+Libre:wght@400;500&family=Heebo:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f3f0ea;--paper:#faf8f4;--card:#e9e4da;--ink:#151412;--mu:#6d685f;--ln:#d8d2c6;--ac:#a8482a;--w:1440px;--g:clamp(18px,3vw,40px);--ease:cubic-bezier(.2,.7,.2,1);--sans:'Heebo',system-ui,sans-serif;--serif:'Frank Ruhl Libre',Georgia,serif}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{font:400 16px/1.6 var(--sans);background:var(--bg);color:var(--ink);-webkit-font-smoothing:antialiased;overflow-x:hidden}
+img{display:block;max-width:100%;height:auto}
+a{color:inherit;text-decoration:none}
+button,input,select{font:inherit;color:inherit}
+button{cursor:pointer;background:none;border:0}
+ul,ol{list-style:none}
+:focus-visible{outline:2px solid var(--ac);outline-offset:3px}
+.w{max-width:var(--w);margin-inline:auto;padding-inline:var(--g)}
+.t{direction:ltr;unicode-bidi:isolate;display:inline-block}
+.eyebrow{font:500 13px/1 var(--sans);letter-spacing:.14em;color:var(--mu)}
+.h-xl{font:800 clamp(46px,7.4vw,112px)/.98 var(--sans);letter-spacing:-.035em}
+.h-l{font:800 clamp(32px,4.6vw,64px)/1.02 var(--sans);letter-spacing:-.03em}
+.h-m{font:700 clamp(24px,2.6vw,34px)/1.12 var(--sans);letter-spacing:-.02em}
+.lead{font-size:clamp(17px,1.5vw,19px);color:var(--mu);max-width:52ch}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:54px;padding:0 30px;background:var(--ink);color:#fff;font:500 16px var(--sans);border:1.5px solid var(--ink);transition:background .25s var(--ease),color .25s,border-color .25s}
+.btn:hover{background:var(--ac);border-color:var(--ac)}
+.btn.line{background:transparent;color:var(--ink)}.btn.line:hover{background:var(--ink);color:#fff}
+.btn.white{background:#fff;color:var(--ink);border-color:#fff}.btn.white:hover{background:var(--ac);color:#fff;border-color:var(--ac)}
+.btn.ghost-w{background:transparent;color:#fff;border-color:rgba(255,255,255,.8)}.btn.ghost-w:hover{background:#fff;color:var(--ink)}
+.btn svg{width:20px;height:20px;stroke:currentColor;fill:none;stroke-width:1.6}
+.link{font-weight:500;padding-bottom:3px;background:linear-gradient(currentColor,currentColor) 100% 100%/100% 1.5px no-repeat;transition:background-size .35s var(--ease)}
+.link:hover{background-size:0 1.5px}
+
+.demo{background:var(--ac);color:#fff;text-align:center;font-size:13px;padding:6px 12px}
+.ann{background:var(--ink);color:#e9e5dd;font-size:13px;overflow:hidden;white-space:nowrap}
+.ann .track{display:inline-flex;gap:56px;padding:9px 0;animation:marq 40s linear infinite}
+.ann .track>span::after{content:"✦";margin-inline-start:56px;opacity:.5}
+@keyframes marq{to{transform:translateX(50%)}}
+
+.hdr{position:sticky;top:0;z-index:40;background:rgba(243,240,234,.92);backdrop-filter:saturate(1.4) blur(10px);border-bottom:1px solid transparent;transition:border-color .3s}
+.hdr.sc{border-color:var(--ln)}
+.hdr .w{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;height:68px}
+.logo{font:800 22px/1 var(--sans);letter-spacing:.14em;justify-self:center;text-align:center}
+.logo small{display:block;font:500 10px/1 var(--sans);letter-spacing:.3em;color:var(--mu);margin-top:5px}
+.nav{display:flex;gap:28px;font-size:15px}
+.nav a{position:relative;padding:6px 0}
+.nav a::after{content:"";position:absolute;inset-inline:0;bottom:0;height:1.5px;background:currentColor;transform:scaleX(0);transform-origin:right;transition:transform .3s var(--ease)}
+.nav a:hover::after{transform:scaleX(1)}
+.tools{display:flex;gap:6px;justify-content:flex-end;align-items:center}
+.ic{display:grid;place-items:center;width:44px;height:44px}
+.ic svg{width:22px;height:22px;stroke:currentColor;fill:none;stroke-width:1.6}
+.tel{font-weight:600;font-size:15px;padding-inline:6px}
+.burger{display:none}
+@media(max-width:1100px){.nav{gap:18px;font-size:14px}}
+@media(max-width:900px){.nav,.tel{display:none}.burger{display:grid}.hdr .w{height:60px}.logo{font-size:19px}}
+.menu{position:fixed;inset:0;z-index:60;background:var(--bg);padding:24px var(--g);transform:translateX(100%);transition:transform .45s var(--ease);display:flex;flex-direction:column;visibility:hidden}
+.menu.open{transform:none;visibility:visible}
+.menu .top{display:flex;justify-content:space-between;align-items:center;margin-bottom:36px}
+.menu nav a{display:block;font:700 34px/1.25 var(--sans);letter-spacing:-.02em;padding:6px 0;border-bottom:1px solid var(--ln)}
+.menu .foot{margin-top:auto;color:var(--mu);font-size:14px}
+
+.hero{position:relative;height:min(90svh,900px);min-height:560px;color:#fff;overflow:hidden;isolation:isolate;display:flex;align-items:flex-end}
+.hero>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:58% 40%;z-index:-2;animation:zoom 2.8s var(--ease) both}
+.hero::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(0deg,rgba(15,12,10,.78) 0%,rgba(15,12,10,.3) 48%,rgba(15,12,10,0) 72%)}
+.hero .w{width:100%;padding-bottom:clamp(36px,6vw,80px);display:grid;gap:28px;align-items:end}
+@media(min-width:900px){.hero .w{grid-template-columns:1fr auto}}
+.hero .eyebrow{color:rgba(255,255,255,.82)}
+.hero h1{margin-top:16px;max-width:11ch}
+.hero .acts{display:flex;gap:12px;flex-wrap:wrap}
+.hero .in>*,.hero .acts{animation:up 1s var(--ease) both}
+.hero .in>:nth-child(2){animation-delay:.12s}.hero .acts{animation-delay:.25s}
+.hero .rate{display:flex;gap:10px;align-items:center;margin-top:18px;font-size:15px;color:rgba(255,255,255,.88)}
+.hero .rate b{font-size:20px;color:#fff}
+@keyframes zoom{from{transform:scale(1.08)}}
+@keyframes up{from{opacity:0;transform:translateY(24px)}}
+
+.sec{padding-block:clamp(64px,9vw,128px)}
+.sec.tight{padding-block:clamp(48px,6vw,80px)}
+.shead{display:flex;justify-content:space-between;align-items:flex-end;gap:20px;margin-bottom:clamp(26px,3.4vw,44px)}
+.shead .eyebrow{display:block;margin-bottom:12px}
+
+.cats{display:grid;grid-template-columns:repeat(5,1fr);gap:12px}
+.cat{position:relative;aspect-ratio:3/4;overflow:hidden;background:var(--card);color:#fff;display:flex;align-items:flex-end;padding:18px;text-align:start}
+.cat img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform 1s var(--ease)}
+.cat::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(0,0,0,.6),rgba(0,0,0,0) 55%)}
+.cat:hover img{transform:scale(1.06)}
+.cat span{position:relative;z-index:1;display:flex;justify-content:space-between;align-items:center;width:100%;font:700 20px var(--sans)}
+.cat span svg{width:22px;height:22px;stroke:#fff;fill:none;stroke-width:1.8;transition:transform .3s var(--ease)}
+.cat:hover span svg{transform:translateX(-6px)}
+.more{margin-top:16px;color:var(--mu);font-size:15px}
+.more button{text-decoration:underline;text-underline-offset:3px;color:var(--ink);min-height:36px}
+
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:clamp(14px,2vw,26px)}
+.card{display:block;text-align:start;width:100%}
+.card .im{position:relative;aspect-ratio:4/5;overflow:hidden;background:var(--card)}
+.card .im img{width:100%;height:100%;object-fit:cover;transition:transform 1s var(--ease)}
+.card:hover .im img{transform:scale(1.05)}
+.card .tag{position:absolute;top:12px;inset-inline-end:12px;background:var(--paper);font-size:12px;padding:4px 10px;z-index:1}
+.card .cta{position:absolute;inset-inline:12px;bottom:12px;background:var(--ink);color:#fff;font-size:14px;font-weight:500;min-height:44px;display:flex;align-items:center;justify-content:center;transform:translateY(calc(100% + 14px));transition:transform .35s var(--ease)}
+.card:hover .cta,.card:focus-visible .cta{transform:none}
+.card .meta{display:flex;justify-content:space-between;gap:12px;margin-top:14px;font-size:16px}
+.card .meta b{font-weight:500}
+.card .sub{font-size:14px;color:var(--mu);margin-top:2px}
+
+.split{display:grid;grid-template-columns:1fr 1fr;gap:clamp(28px,6vw,96px);align-items:center}
+.split figure img{width:100%;aspect-ratio:4/5;object-fit:cover}
+.split .txt{display:grid;gap:22px;justify-items:start}
+.split blockquote{font:400 clamp(22px,2.2vw,28px)/1.35 var(--serif);border-inline-start:2px solid var(--ac);padding-inline-start:16px}
+.nums{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;width:100%;border-top:1px solid var(--ln);padding-top:22px}
+.nums b{display:block;font:800 40px/1 var(--sans);letter-spacing:-.03em}
+.nums span{font-size:13px;color:var(--mu)}
+
+.statement{background:var(--ink);color:#f3f0ea;text-align:center}
+.statement p{font:400 clamp(30px,4.6vw,64px)/1.2 var(--serif);max-width:20ch;margin-inline:auto}
+.statement em{font-style:normal;color:#e39a78}
+.statement small{display:block;font:400 15px/1.6 var(--sans);color:#a9a397;margin-top:22px}
+
+.qq{background:var(--card);padding:clamp(24px,5vw,72px);display:grid;grid-template-columns:1fr 1.2fr;gap:clamp(24px,5vw,72px);align-items:start}
+.qq .lab{font-weight:600;margin:0 0 10px;display:block}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:24px}
+.chips button{min-height:44px;padding:0 18px;border:1.5px solid var(--ink);font-size:15px;transition:.2s}
+.chips button[aria-pressed=true]{background:var(--ink);color:#fff}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:24px}
+select{width:100%;min-height:52px;border:0;border-bottom:1.5px solid var(--ink);background:transparent;padding:0 4px;font-size:16px;appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23151412' stroke-width='1.6'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:left 4px center;background-size:18px}
+.qq .note{font-size:14px;color:var(--mu);margin-top:12px}
+
+.look{display:grid;grid-template-columns:1.2fr 1fr 1fr;gap:12px;align-items:start}
+.look figure{position:relative;overflow:hidden}
+.look img{width:100%;aspect-ratio:4/5;object-fit:cover}
+.look figure:nth-child(2){margin-top:clamp(40px,8vw,120px)}
+.look figcaption{position:absolute;bottom:14px;inset-inline-start:14px;background:var(--paper);font-size:13px;padding:6px 12px}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(20px,3vw,40px);margin-top:clamp(36px,5vw,64px);border-top:1px solid var(--ln);padding-top:28px}
+.steps b{font:800 48px/1 var(--sans);letter-spacing:-.04em;color:var(--ac)}
+.steps h3{font:700 20px/1.3 var(--sans);margin:10px 0 6px}
+.steps p{color:var(--mu);font-size:15px}
+
+.perks{display:grid;grid-template-columns:repeat(4,1fr);border-block:1px solid var(--ln)}
+.perks li{display:flex;gap:16px;align-items:flex-start;padding:30px 24px}
+.perks li+li{border-inline-start:1px solid var(--ln)}
+.perks svg{width:30px;height:30px;flex:none;stroke:var(--ink);fill:none;stroke-width:1.4}
+.perks b{display:block;font-weight:600}
+.perks span{font-size:14px;color:var(--mu)}
+
+.area{display:grid;grid-template-columns:1fr 1fr;gap:clamp(28px,5vw,72px)}
+.cities{display:flex;flex-wrap:wrap;gap:8px;margin:22px 0 30px}
+.cities li{border:1.5px solid var(--ink);padding:8px 16px;font-size:15px}
+.hours{border-top:1px solid var(--ln)}
+.hours div{display:flex;justify-content:space-between;align-items:center;padding:14px 0;border-bottom:1px solid var(--ln)}
+.hours div.now{font-weight:700}
+.hours div.now span:first-child::after{content:"היום";font-size:11px;font-weight:500;background:var(--ac);color:#fff;padding:2px 8px;margin-inline-start:10px;vertical-align:2px}
+.openst{margin-top:16px;font-weight:600}
+.openst i{display:inline-block;width:9px;height:9px;border-radius:50%;background:#2f6b4a;margin-inline-end:8px}
+.openst.off i{background:var(--mu)}
+.map{min-height:420px;background:var(--card)}
+.map iframe{width:100%;height:100%;min-height:420px;border:0;filter:grayscale(1) contrast(1.05)}
+
+.faq{max-width:900px}
+.faq details{border-bottom:1px solid var(--ln)}
+.faq summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;gap:20px;padding:22px 0;font:600 18px/1.4 var(--sans)}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";font:300 28px/1 var(--sans);transition:transform .3s}
+.faq details[open] summary::after{transform:rotate(45deg)}
+.faq details p{padding-bottom:22px;color:var(--mu);max-width:65ch}
+
+footer{background:var(--ink);color:#bdb7ac;padding-top:72px;overflow:hidden}
+.ft{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:32px}
+footer h4{color:#fff;font-size:15px;margin-bottom:14px}
+footer li{margin-bottom:8px;font-size:15px}
+footer a:hover{color:#fff}
+footer .logo{color:#fff;display:block;text-align:start}
+.fine{border-top:1px solid #2c2a26;margin-top:48px;padding:22px 0;font-size:13px;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.giant{font:800 clamp(120px,24vw,360px)/.8 var(--sans);letter-spacing:-.04em;color:#22201d;text-align:center;user-select:none;margin-top:10px;transform:translateY(12%)}
+
+.drawer{position:fixed;inset-block:0;inset-inline-end:0;width:min(480px,100%);background:var(--paper);z-index:70;transform:translateX(-105%);transition:transform .45s var(--ease);display:flex;flex-direction:column}
+.drawer.open{transform:none}
+.scrim{position:fixed;inset:0;background:rgba(21,20,18,.45);z-index:65;opacity:0;pointer-events:none;transition:.3s}
+.scrim.on{opacity:1;pointer-events:auto}
+.dh{display:flex;justify-content:space-between;align-items:center;padding:10px 22px;border-bottom:1px solid var(--ln)}
+.dtabs{display:flex;gap:6px;overflow-x:auto;padding:14px 22px;border-bottom:1px solid var(--ln);scrollbar-width:none}
+.dtabs button{flex:none;min-height:38px;padding:0 14px;border:1px solid var(--ln);font-size:14px}
+.dtabs button[aria-selected=true]{background:var(--ink);color:#fff;border-color:var(--ink)}
+.dbody{flex:1;overflow:auto}
+.dbody img{width:100%;aspect-ratio:16/10;object-fit:cover}
+.dbody .in{padding:22px}
+.dbody h3{font:800 32px/1.05 var(--sans);letter-spacing:-.02em;margin:8px 0 12px}
+.dbody p{color:var(--mu)}
+.dbody ul{margin-top:18px;border-top:1px solid var(--ln)}
+.dbody li{padding:12px 0;border-bottom:1px solid var(--ln);display:flex;gap:10px}
+.dbody li::before{content:"";width:6px;height:6px;background:var(--ac);margin-top:10px;flex:none}
+.df{padding:18px 22px;border-top:1px solid var(--ln);display:grid;gap:10px}
+
+.mbar{position:fixed;inset-inline:0;bottom:0;z-index:50;display:none;grid-template-columns:1fr 1fr;background:var(--ink);transform:translateY(100%);transition:transform .35s var(--ease);padding-bottom:env(safe-area-inset-bottom)}
+.mbar.on{transform:none}
+.mbar a{min-height:56px;display:flex;align-items:center;justify-content:center;gap:8px;color:#fff;font-weight:500}
+.mbar a+a{background:var(--ac)}
+.mbar svg{width:20px;height:20px;stroke:currentColor;fill:none;stroke-width:1.6}
+
+[data-rv]{opacity:0;transform:translateY(26px);transition:opacity .9s var(--ease),transform .9s var(--ease)}
+[data-rv].in{opacity:1;transform:none}
+html:not(.js) [data-rv]{opacity:1;transform:none}
+
+@media(max-width:1000px){
+ .cats{grid-template-columns:repeat(5,40%);overflow-x:auto;scroll-snap-type:x mandatory;margin-inline:calc(var(--g)*-1);padding-inline:var(--g);scrollbar-width:none}
+ .cat{scroll-snap-align:start}
+ .grid{grid-template-columns:repeat(2,1fr)}
+ .split,.qq,.area{grid-template-columns:1fr}
+ .look{grid-template-columns:1fr 1fr}.look figure:first-child{grid-column:1/-1}.look figure:nth-child(2){margin-top:0}
+ .perks{grid-template-columns:1fr 1fr}.perks li:nth-child(3){border-inline-start:0}.perks li:nth-child(n+3){border-top:1px solid var(--ln)}
+ .ft{grid-template-columns:1fr 1fr}.ft>div:first-child{grid-column:1/-1}
+ .mbar{display:grid}
+ footer{padding-bottom:56px}
+}
+@media(max-width:600px){
+ .cats{grid-template-columns:repeat(5,64%)}
+ .card .cta{display:none}
+ .steps{grid-template-columns:1fr}
+ .perks{grid-template-columns:1fr}.perks li+li{border-inline-start:0;border-top:1px solid var(--ln)}
+ .row2{grid-template-columns:1fr}
+ .shead{flex-direction:column;align-items:flex-start}
+ .nums b{font-size:30px}
+ .hero .acts .btn{flex:1;padding:0 18px}
+ .card .meta{font-size:15px}
+}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}[data-rv]{opacity:1;transform:none}html{scroll-behavior:auto}}
+
+.hdr .bag{position:relative}
+.hdr .bag b{position:absolute;top:6px;inset-inline-end:4px;min-width:18px;height:18px;border-radius:9px;background:var(--ac);color:#fff;font:600 11px/18px var(--sans);text-align:center;transform:scale(0);transition:transform .3s var(--ease)}
+.hdr .bag b.on{transform:scale(1)}
+.hero picture{position:absolute;inset:0;z-index:-2}
+.hero picture img{width:100%;height:100%;object-fit:cover;object-position:60% 40%;animation:zoom 2.8s var(--ease) both}
+.promise{background:var(--paper);text-align:center;border-bottom:1px solid var(--ln)}
+.promise p{font:400 clamp(24px,3vw,40px)/1.35 var(--serif);max-width:28ch;margin-inline:auto}
+.promise small{display:block;margin-top:16px;color:var(--mu);font-size:15px}
+.camp{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.camp a{position:relative;aspect-ratio:4/5;overflow:hidden;color:#fff;display:flex;align-items:flex-end;padding:clamp(20px,3vw,40px)}
+.camp img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform 1.2s var(--ease)}
+.camp a:hover img{transform:scale(1.04)}
+.camp a::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(0,0,0,.55),rgba(0,0,0,0) 50%)}
+.camp div{position:relative;z-index:1;display:grid;gap:14px;justify-items:start}
+.camp h3{font:800 clamp(30px,4vw,56px)/1 var(--sans);letter-spacing:-.03em}
+.filters{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:22px}
+.filters button{min-height:40px;padding:0 16px;border:1px solid var(--ln);font-size:14px}
+.filters button[aria-pressed=true]{background:var(--ink);color:#fff;border-color:var(--ink)}
+.card[hidden]{display:none}
+.card .qa{position:absolute;inset-inline:12px;bottom:12px;background:var(--paper);display:grid;grid-template-columns:repeat(4,1fr);transform:translateY(calc(100% + 14px));transition:transform .35s var(--ease);z-index:1}
+.card:hover .qa,.card:focus-within .qa{transform:none}
+.card .qa span{grid-column:1/-1;font-size:12px;color:var(--mu);padding:8px 10px 0}
+.card .qa button{min-height:42px;font-weight:600;font-size:14px}
+.card .qa button:hover{background:var(--ink);color:#fff}
+.sw{display:flex;gap:6px;margin-top:8px}
+.sw i{width:14px;height:14px;border-radius:50%;border:1px solid rgba(0,0,0,.18)}
+.sw small{font-size:12px;color:var(--mu);margin-inline-start:4px}
+.qm{display:none;gap:6px;margin-top:10px}
+.qm button{flex:1;min-height:40px;border:1px solid var(--ink);font-size:14px;font-weight:600}
+.setb{background:var(--card);padding:clamp(22px,4vw,56px);display:grid;grid-template-columns:1fr 1fr 1fr;gap:clamp(18px,3vw,40px);align-items:start}
+.setb h2{margin:10px 0 12px}
+.opts{display:grid;gap:10px}
+.opt{display:grid;grid-template-columns:64px 1fr auto;gap:12px;align-items:center;padding:8px;border:1.5px solid transparent;background:var(--paper);text-align:start;width:100%;transition:border-color .2s}
+.opt img{width:64px;height:80px;object-fit:cover}
+.opt b{font-weight:600}
+.opt[aria-pressed=true]{border-color:var(--ink)}
+.lab2{font-weight:600;margin-bottom:10px;display:block}
+.sum{background:var(--paper);padding:22px;display:grid;gap:14px}
+.sum .pair{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.sum .pair img{width:100%;aspect-ratio:4/5;object-fit:cover}
+.sum .row{display:flex;justify-content:space-between;font-size:15px}
+.sum .tot{font:800 28px var(--sans);letter-spacing:-.02em}
+.sum s{color:var(--mu);font-size:16px;font-weight:400;margin-inline-start:8px}
+.sum .sizes{display:flex;gap:6px}
+.sum .sizes button{flex:1;min-height:42px;border:1.5px solid var(--ink);font-weight:600}
+.sum .sizes button[aria-pressed=true]{background:var(--ink);color:#fff}
+.ugc{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.ugc img{width:100%;aspect-ratio:3/4;object-fit:cover}
+.news{display:flex;border-bottom:1px solid #4a463f;margin-top:16px;max-width:380px}
+.news input{flex:1;min-height:48px;background:transparent;border:0;color:#fff;font-size:15px}
+.news input::placeholder{color:#8f897e}
+.news button{color:#fff;font-weight:600;padding-inline:8px}
+.bagd .items{flex:1;overflow:auto;padding:8px 22px}
+.it{display:grid;grid-template-columns:72px 1fr auto;gap:14px;padding:14px 0;border-bottom:1px solid var(--ln);align-items:start}
+.it img{width:72px;height:90px;object-fit:cover}
+.it small{color:var(--mu);display:block}
+.it .q{display:flex;gap:4px;margin-top:8px;align-items:center}
+.it .q button{width:30px;height:30px;border:1px solid var(--ln)}
+.ship{padding:14px 22px;border-bottom:1px solid var(--ln);font-size:14px}
+.ship .bar{height:4px;background:var(--ln);margin-top:8px}
+.ship .bar i{display:block;height:100%;background:var(--ac);transition:width .4s var(--ease)}
+.empty{padding:40px 22px;color:var(--mu);text-align:center}
+.toast{position:fixed;bottom:110px;left:50%;transform:translate(-50%,140%);background:var(--ink);color:#fff;padding:14px 22px;z-index:90;transition:transform .4s var(--ease);font-size:15px;max-width:90vw;text-align:center}
+.toast.on{transform:translate(-50%,0)}
+.cats.six{grid-template-columns:repeat(6,1fr)}
+@media(max-width:1000px){.cats.six{grid-template-columns:repeat(6,40%)}.camp{grid-template-columns:1fr 1fr}.setb{grid-template-columns:1fr}.ugc{grid-template-columns:1fr 1fr}}
+@media(max-width:600px){.cats.six{grid-template-columns:repeat(6,64%)}.camp{grid-template-columns:1fr}.camp a{aspect-ratio:4/5}.qm{display:flex}.card .qa{display:none}}
+@media(hover:none){.qm{display:flex}.card .qa{display:none}}
+</style>
+</head>
+<body>
+<div class="demo">הצעה לעיצוב מחדש · זה עדיין לא האתר הרשמי</div>
+<div class="ann" aria-label="הודעות"><div class="track">
+<span>משלוח חינם מעל ₪300</span><span>החזרות עד 30 יום</span><span>בונים סט ומקבלים 15%</span><span>10% להזמנה ראשונה בהרשמה</span><span>משלוח חינם מעל ₪300</span><span>החזרות עד 30 יום</span><span>בונים סט ומקבלים 15%</span><span>10% להזמנה ראשונה בהרשמה</span>
+</div></div>
+
+<header class="hdr" id="hdr"><div class="w">
+  <nav class="nav" aria-label="ראשי"><a href="#shop">חנות</a><a href="#set">בונים סט</a><a href="#fiber">חומרים</a><a href="#faq">משלוחים והחזרות</a></nav>
+  <button class="ic burger" id="burger" aria-label="תפריט"><svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h10"/></svg></button>
+  <a class="logo" href="#top">שֶׁקֶט<small>בגדים בסיסיים</small></a>
+  <div class="tools"><button class="ic bag" id="bagBtn" aria-label="סל קניות"><svg viewBox="0 0 24 24"><path d="M5 8h14l-1 13H6zM9 8V6a3 3 0 0 1 6 0v2"/></svg><b id="bagN">0</b></button></div>
+</div></header>
+
+<div class="menu" id="menu" aria-label="תפריט נייד">
+  <div class="top"><span class="logo" style="justify-self:start;text-align:start">שֶׁקֶט</span><button class="ic" data-close aria-label="סגירה"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
+  <nav><a href="#shop">חנות</a><a href="#set">בונים סט</a><a href="#fiber">חומרים</a><a href="#street">#שקט_ברחוב</a><a href="#faq">משלוחים והחזרות</a></nav>
+  <div class="foot">אתר תצוגה · המותג והמחירים להמחשה</div>
+</div>
+
+<main id="top">
+<section class="hero">
+  <picture><source media="(max-width:700px)" srcset="img/hero.jpg"><img src="img/hero-d.jpg" alt="שתי דוגמניות בבגדים שחורים בסטודיו" width="2000" height="1334" fetchpriority="high"></picture>
+  <div class="w">
+    <div class="in">
+      <span class="eyebrow">קולקציית חורף · בסיסים</span>
+      <h1 class="h-xl">פחות בגדים. יותר שקט.</h1>
+      <p class="rate">גזרות נקיות, בדים כבדים, צבעים שמתאימים אחד לשני.</p>
+    </div>
+    <div class="acts"><a class="btn white" href="#shop">לקנות עכשיו</a><a class="btn ghost-w" href="#set">לבנות סט · 15%</a></div>
+  </div>
+</section>
+
+<section class="sec tight promise"><div class="w">
+  <p data-rv>קונים פחות פריטים, אבל כאלה שנלבשים כל שבוע.</p>
+  <small>כל פריט בקולקציה מתאים לכל פריט אחר. ככה ארון קטן עושה הרבה לוקים.</small>
+</div></section>
+
+<section class="sec tight"><div class="w camp">
+  <a href="#shop" data-filter-go="all" data-rv><img src="img/camp1.jpg" alt="אישה בחולצה לבנה" loading="lazy" width="1400" height="2100"><div><span class="eyebrow" style="color:#eee">לה</span><h3>הלבן שלא נגמר.</h3><span class="btn white">לקולקציה</span></div></a>
+  <a href="#shop" data-filter-go="knit" data-rv><img src="img/camp2.jpg" alt="גבר בסוודר סרוג" loading="lazy" width="1400" height="2100"><div><span class="eyebrow" style="color:#eee">לו</span><h3>סריגים לחורף.</h3><span class="btn white">לסריגים</span></div></a>
+</div></section>
+
+<section class="sec tight" style="padding-top:0"><div class="w">
+  <div class="shead"><div><span class="eyebrow">לפי קטגוריה</span><h2 class="h-m">מה חסר בארון?</h2></div></div>
+  <div class="cats six">
+  <a class="cat" href="#shop" data-filter-go="knit"><img src="img/c-knit.jpg" alt="" loading="lazy" width="1400" height="2100"><span>סריגים<svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></span></a><a class="cat" href="#shop" data-filter-go="shirt"><img src="img/c-shirt.jpg" alt="" loading="lazy" width="1400" height="2100"><span>חולצות<svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></span></a><a class="cat" href="#shop" data-filter-go="tee"><img src="img/c-tee.jpg" alt="" loading="lazy" width="1400" height="2061"><span>טישרטים<svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></span></a><a class="cat" href="#shop" data-filter-go="pants"><img src="img/c-pants.jpg" alt="" loading="lazy" width="1400" height="2100"><span>מכנסיים<svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></span></a><a class="cat" href="#shop" data-filter-go="outer"><img src="img/c-coat.jpg" alt="" loading="lazy" width="1400" height="2100"><span>מעילים<svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></span></a><a class="cat" href="#shop" data-filter-go="pants"><img src="img/c-denim.jpg" alt="" loading="lazy" width="1400" height="933"><span>ג׳ינס<svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></span></a>
+  </div>
+</div></section>
+
+<section class="sec" style="padding-top:clamp(30px,4vw,60px)" id="shop"><div class="w">
+  <div class="shead"><div><span class="eyebrow">כולם לובשים</span><h2 class="h-l">רבי המכר.</h2></div><a class="link" href="#set">או לבנות סט ב־15% הנחה</a></div>
+  <div class="filters" id="filters" role="group" aria-label="סינון">
+    <button aria-pressed="true" data-f="all">הכול</button><button aria-pressed="false" data-f="tee">טישרטים</button><button aria-pressed="false" data-f="knit">סריגים</button><button aria-pressed="false" data-f="pants">מכנסיים</button><button aria-pressed="false" data-f="outer">מעילים</button>
+  </div>
+  <div class="grid" id="grid"><div class="card" data-rv data-cat="tee"><div class="im"><img src="img/p1.jpg" alt="טישרט כבדה 240 גר׳" loading="lazy" width="1400" height="2100"><div class="qa"><span>הוספה מהירה · מידה</span><button type="button" data-add="tee-heavy" data-size="S">S</button><button type="button" data-add="tee-heavy" data-size="M">M</button><button type="button" data-add="tee-heavy" data-size="L">L</button><button type="button" data-add="tee-heavy" data-size="XL">XL</button></div></div><div class="meta"><b>טישרט כבדה 240 גר׳</b><span>₪89</span></div><div class="sw"><i style="background:#f4f1ea" title="לבן"></i><i style="background:#1a1918" title="שחור"></i><i style="background:#d8c9ad" title="חול"></i><small>3 צבעים</small></div><div class="qm"><button type="button" data-add="tee-heavy" data-size="S">S</button><button type="button" data-add="tee-heavy" data-size="M">M</button><button type="button" data-add="tee-heavy" data-size="L">L</button></div></div><div class="card" data-rv data-cat="tee"><div class="im"><img src="img/p2.jpg" alt="טישרט אוברסייז" loading="lazy" width="1400" height="933"><div class="qa"><span>הוספה מהירה · מידה</span><button type="button" data-add="tee-over" data-size="S">S</button><button type="button" data-add="tee-over" data-size="M">M</button><button type="button" data-add="tee-over" data-size="L">L</button><button type="button" data-add="tee-over" data-size="XL">XL</button></div></div><div class="meta"><b>טישרט אוברסייז</b><span>₪99</span></div><div class="sw"><i style="background:#f4f1ea" title="לבן"></i><i style="background:#9a978f" title="אפור"></i><small>2 צבעים</small></div><div class="qm"><button type="button" data-add="tee-over" data-size="S">S</button><button type="button" data-add="tee-over" data-size="M">M</button><button type="button" data-add="tee-over" data-size="L">L</button></div></div><div class="card" data-rv data-cat="knit"><div class="im"><img src="img/p3.jpg" alt="סוודר מרינו דק" loading="lazy" width="1400" height="2100"><div class="qa"><span>הוספה מהירה · מידה</span><button type="button" data-add="merino" data-size="S">S</button><button type="button" data-add="merino" data-size="M">M</button><button type="button" data-add="merino" data-size="L">L</button><button type="button" data-add="merino" data-size="XL">XL</button></div></div><div class="meta"><b>סוודר מרינו דק</b><span>₪289</span></div><div class="sw"><i style="background:#eee6d6" title="שמנת"></i><i style="background:#1a1918" title="שחור"></i><i style="background:#b48a5a" title="קאמל"></i><small>3 צבעים</small></div><div class="qm"><button type="button" data-add="merino" data-size="S">S</button><button type="button" data-add="merino" data-size="M">M</button><button type="button" data-add="merino" data-size="L">L</button></div></div><div class="card" data-rv data-cat="knit"><div class="im"><img src="img/p4.jpg" alt="סוודר כותנה עבה" loading="lazy" width="1400" height="2488"><div class="qa"><span>הוספה מהירה · מידה</span><button type="button" data-add="cotton-knit" data-size="S">S</button><button type="button" data-add="cotton-knit" data-size="M">M</button><button type="button" data-add="cotton-knit" data-size="L">L</button><button type="button" data-add="cotton-knit" data-size="XL">XL</button></div></div><div class="meta"><b>סוודר כותנה עבה</b><span>₪249</span></div><div class="sw"><i style="background:#b9b5ad" title="אפור"></i><i style="background:#6b6b45" title="זית"></i><small>2 צבעים</small></div><div class="qm"><button type="button" data-add="cotton-knit" data-size="S">S</button><button type="button" data-add="cotton-knit" data-size="M">M</button><button type="button" data-add="cotton-knit" data-size="L">L</button></div></div><div class="card" data-rv data-cat="pants"><div class="im"><img src="img/p5.jpg" alt="מכנסי פשתן רחבים" loading="lazy" width="1400" height="2488"><div class="qa"><span>הוספה מהירה · מידה</span><button type="button" data-add="linen-wide" data-size="S">S</button><button type="button" data-add="linen-wide" data-size="M">M</button><button type="button" data-add="linen-wide" data-size="L">L</button><button type="button" data-add="linen-wide" data-size="XL">XL</button></div></div><div class="meta"><b>מכנסי פשתן רחבים</b><span>₪219</span></div><div class="sw"><i style="background:#d8c9ad" title="חול"></i><i style="background:#f4f1ea" title="לבן"></i><small>2 צבעים</small></div><div class="qm"><button type="button" data-add="linen-wide" data-size="S">S</button><button type="button" data-add="linen-wide" data-size="M">M</button><button type="button" data-add="linen-wide" data-size="L">L</button></div></div><div class="card" data-rv data-cat="outer"><div class="im"><img src="img/p6.jpg" alt="ז׳קט צמר" loading="lazy" width="1400" height="2097"><div class="qa"><span>הוספה מהירה · מידה</span><button type="button" data-add="wool-jacket" data-size="S">S</button><button type="button" data-add="wool-jacket" data-size="M">M</button><button type="button" data-add="wool-jacket" data-size="L">L</button><button type="button" data-add="wool-jacket" data-size="XL">XL</button></div></div><div class="meta"><b>ז׳קט צמר</b><span>₪449</span></div><div class="sw"><i style="background:#c39a3a" title="חרדל"></i><i style="background:#b48a5a" title="קאמל"></i><small>2 צבעים</small></div><div class="qm"><button type="button" data-add="wool-jacket" data-size="S">S</button><button type="button" data-add="wool-jacket" data-size="M">M</button><button type="button" data-add="wool-jacket" data-size="L">L</button></div></div><div class="card" data-rv data-cat="pants"><div class="im"><img src="img/p7.jpg" alt="ג׳ינס בלון" loading="lazy" width="1400" height="2100"><div class="qa"><span>הוספה מהירה · מידה</span><button type="button" data-add="balloon" data-size="S">S</button><button type="button" data-add="balloon" data-size="M">M</button><button type="button" data-add="balloon" data-size="L">L</button><button type="button" data-add="balloon" data-size="XL">XL</button></div></div><div class="meta"><b>ג׳ינס בלון</b><span>₪259</span></div><div class="sw"><i style="background:#9db4c8" title="כחול בהיר"></i><i style="background:#3e5a78" title="כחול"></i><small>2 צבעים</small></div><div class="qm"><button type="button" data-add="balloon" data-size="S">S</button><button type="button" data-add="balloon" data-size="M">M</button><button type="button" data-add="balloon" data-size="L">L</button></div></div><div class="card" data-rv data-cat="outer"><div class="im"><img src="img/p8.jpg" alt="בלייזר אוברסייז" loading="lazy" width="1400" height="2106"><div class="qa"><span>הוספה מהירה · מידה</span><button type="button" data-add="blazer" data-size="S">S</button><button type="button" data-add="blazer" data-size="M">M</button><button type="button" data-add="blazer" data-size="L">L</button><button type="button" data-add="blazer" data-size="XL">XL</button></div></div><div class="meta"><b>בלייזר אוברסייז</b><span>₪389</span></div><div class="sw"><i style="background:#cdbb9c" title="בז׳"></i><i style="background:#8d8a84" title="אפור"></i><small>2 צבעים</small></div><div class="qm"><button type="button" data-add="blazer" data-size="S">S</button><button type="button" data-add="blazer" data-size="M">M</button><button type="button" data-add="blazer" data-size="L">L</button></div></div></div>
+</div></section>
+
+<section class="sec" style="padding-top:0" id="set"><div class="w">
+  <div class="setb" data-rv>
+    <div><span class="eyebrow">בונים סט</span><h2 class="h-l">עליון + תחתון = 15% הנחה.</h2><p class="lead">בוחרים חלק עליון ומכנס, רואים איך הם נראים ביחד, ומכניסים את שניהם לסל במחיר של סט.</p>
+      <span class="lab2" style="margin-top:22px">1. חלק עליון</span><div class="opts" id="tops"><button type="button" class="opt" data-top="tee-heavy" aria-pressed="true"><img src="img/p1.jpg" alt="טישרט כבדה" loading="lazy" width="1400" height="2100"><b>טישרט כבדה</b><span>₪89</span></button><button type="button" class="opt" data-top="merino" aria-pressed="false"><img src="img/p3.jpg" alt="סוודר מרינו" loading="lazy" width="1400" height="2100"><b>סוודר מרינו</b><span>₪289</span></button><button type="button" class="opt" data-top="crew" aria-pressed="false"><img src="img/set2.jpg" alt="סווטשירט קרו" loading="lazy" width="1400" height="2100"><b>סווטשירט קרו</b><span>₪199</span></button></div></div>
+    <div><span class="lab2">2. תחתון</span><div class="opts" id="bots"><button type="button" class="opt" data-bot="linen-wide" aria-pressed="true"><img src="img/p5.jpg" alt="מכנסי פשתן" loading="lazy" width="1400" height="2488"><b>מכנסי פשתן</b><span>₪219</span></button><button type="button" class="opt" data-bot="balloon" aria-pressed="false"><img src="img/p7.jpg" alt="ג׳ינס בלון" loading="lazy" width="1400" height="2100"><b>ג׳ינס בלון</b><span>₪259</span></button><button type="button" class="opt" data-bot="tailored" aria-pressed="false"><img src="img/set1.jpg" alt="מכנס מחויט רחב" loading="lazy" width="1400" height="1750"><b>מכנס מחויט רחב</b><span>₪239</span></button></div></div>
+    <div class="sum" aria-live="polite">
+      <div class="pair"><img id="sTop" alt="" src="img/p1.jpg"><img id="sBot" alt="" src="img/p5.jpg"></div>
+      <div class="row"><span id="sNames"></span></div>
+      <div class="row"><span>מחיר הסט</span><span><b class="tot" id="sTot"></b><s id="sWas"></s></span></div>
+      <span class="lab2" style="margin:0">מידה</span>
+      <div class="sizes" id="sSize"><button type="button" aria-pressed="false">S</button><button type="button" aria-pressed="true">M</button><button type="button" aria-pressed="false">L</button><button type="button" aria-pressed="false">XL</button></div>
+      <button class="btn" id="sAdd" type="button">הסט לסל</button>
+    </div>
+  </div>
+</div></section>
+
+<section class="sec" style="padding-top:0" id="fiber"><div class="w split">
+  <figure data-rv><img src="img/fold.jpg" alt="ידיים מחזיקות ערימת סריגים מקופלים" loading="lazy" width="1400" height="934"></figure>
+  <div class="txt" data-rv>
+    <span class="eyebrow">מהסיב ועד התפר</span>
+    <h2 class="h-l">בד כבד. תפר כפול. כביסה אחרי כביסה.</h2>
+    <blockquote>״בגד בסיסי טוב הוא כזה ששוכחים שהוא שם.״</blockquote>
+    <p class="lead">טישרטים בכותנה 240 גרם שלא מתעוותים, סריגי מרינו דקים שלא עוקצים, ופשתן שנעשה רך יותר עם כל כביסה. פלטה של שבעה צבעים, כדי שהכול יתאים להכול.</p>
+    <a class="btn line" href="#shop">לכל הבסיסים</a>
+    <div class="nums"><div><b><span class="t">240</span></b><span>גרם לטישרט</span></div><div><b>7</b><span>צבעים בפלטה</span></div><div><b><span class="t">30</span></b><span>יום להחזרה</span></div></div>
+  </div>
+</div></section>
+
+<section class="sec statement"><div class="w">
+  <p data-rv>שבעה צבעים. <em>אינסוף שילובים.</em></p>
+  <small>שחור, לבן, חול, שמנת, קאמל, זית ואפור. כל אחד עובד עם כל אחד.</small>
+</div></section>
+
+<section class="sec" id="street"><div class="w">
+  <div class="shead"><div><span class="eyebrow">#שקט_ברחוב</span><h2 class="h-l">ככה לובשים את זה.</h2></div><span class="link" style="background:none;color:var(--mu)">תמונות להמחשה</span></div>
+  <div class="ugc"><figure data-rv><img src="img/u1.jpg" alt="סטייל רחוב בצבעים ניטרליים" loading="lazy" width="1400" height="1750"></figure><figure data-rv><img src="img/u2.jpg" alt="סטייל רחוב בצבעים ניטרליים" loading="lazy" width="1400" height="2494"></figure><figure data-rv><img src="img/u3.jpg" alt="סטייל רחוב בצבעים ניטרליים" loading="lazy" width="1400" height="2100"></figure><figure data-rv><img src="img/set2.jpg" alt="סטייל רחוב בצבעים ניטרליים" loading="lazy" width="1400" height="2100"></figure></div>
+</div></section>
+
+<section class="sec tight" style="padding-top:0"><div class="w"><ul class="perks">
+  <li><svg viewBox="0 0 32 32"><path d="M3 9h17v13H3zM20 13h5l4 4v5h-9"/><circle cx="9" cy="24" r="2.5"/><circle cx="24" cy="24" r="2.5"/></svg><div><b>משלוח חינם מעל ₪300</b><span>עד הבית, 2–4 ימי עסקים</span></div></li>
+  <li><svg viewBox="0 0 32 32"><path d="M6 12a10 10 0 1 1 1 9"/><path d="M6 5v7h7"/></svg><div><b>החזרות עד 30 יום</b><span>בלי שאלות</span></div></li>
+  <li><svg viewBox="0 0 32 32"><path d="M5 10h22v6H5zM7 16v11h18V16M16 10v17M16 10c-3 0-6-1-6-4 0-2 3-2 6 4 3-6 6-6 6-4 0 3-3 4-6 4"/></svg><div><b>אריזת מתנה</b><span>בכל הזמנה, בלי תוספת</span></div></li>
+  <li><svg viewBox="0 0 32 32"><path d="M10 4h12l5 5-4 4-2-2v17H11V11l-2 2-4-4z"/></svg><div><b>מדריך מידות</b><span>מדידות לכל פריט</span></div></li>
+</ul></div></section>
+
+<section class="sec" style="padding-top:0" id="faq"><div class="w">
+  <div class="shead"><div><span class="eyebrow">שאלות נפוצות</span><h2 class="h-l">לפני שמזמינים.</h2></div></div>
+  <div class="faq">
+    <details><summary>איך עובד "בונים סט"?</summary><p>בוחרים חלק עליון ומכנס מהרשימה. ההנחה של 15% מחושבת אוטומטית על שני הפריטים ונכנסת לסל כסט.</p></details>
+    <details><summary>כמה עולה משלוח?</summary><p>חינם בהזמנה מעל ₪300. מתחת לזה, משלוח עד הבית ב־₪25.</p></details>
+    <details><summary>אפשר להחזיר?</summary><p>כן, עד 30 יום מקבלת ההזמנה, כשהפריט לא נלבש ועם התווית.</p></details>
+    <details><summary>איך יודעים איזו מידה לקחת?</summary><p>הגזרות רחבות מעט. אם אתם בין שתי מידות, קחו את הקטנה.</p></details>
+  </div>
+</div></section>
+</main>
+
+<footer><div class="w">
+  <div class="ft">
+    <div><span class="logo">שֶׁקֶט<small>בגדים בסיסיים</small></span><p style="max-width:34ch;margin-top:16px">10% להזמנה הראשונה, כשנרשמים לעדכונים. בלי ספאם, רק קולקציות חדשות.</p>
+      <form class="news" id="news"><input type="email" placeholder="כתובת מייל" aria-label="מייל" required><button>הרשמה</button></form></div>
+    <div><h4>חנות</h4><ul><li><a href="#shop">טישרטים</a></li><li><a href="#shop">סריגים</a></li><li><a href="#shop">מכנסיים</a></li><li><a href="#shop">מעילים</a></li></ul></div>
+    <div><h4>עזרה</h4><ul><li><a href="#faq">משלוחים</a></li><li><a href="#faq">החזרות</a></li><li><a href="#faq">מדריך מידות</a></li></ul></div>
+    <div><h4>שקט</h4><ul><li><a href="#fiber">החומרים</a></li><li><a href="#street">#שקט_ברחוב</a></li><li><a href="#set">בונים סט</a></li></ul></div>
+  </div>
+  <div class="fine"><span>אתר תצוגה · המותג, הפריטים והמחירים להמחשה</span><span>עיצוב: אורי · סטודיו לאתרים · תמונות להמחשה (Pexels)</span></div>
+  <div class="giant" aria-hidden="true">שקט</div>
+</div></footer>
+
+<div class="scrim" id="scrim"></div>
+<aside class="drawer bagd" id="drawer" aria-label="סל קניות" aria-hidden="true">
+  <div class="dh"><b>הסל שלך</b><button class="ic" data-close aria-label="סגירה"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
+  <div class="ship" id="ship"></div>
+  <div class="items" id="items"></div>
+  <div class="df"><div class="row" style="display:flex;justify-content:space-between;font-weight:600"><span>סה״כ</span><span id="total">₪0</span></div><button class="btn" id="checkout" type="button">לתשלום</button></div>
+</aside>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+var CAT={"tee-heavy": {"n": "טישרט כבדה 240 גר׳", "p": 89, "img": "p1"}, "tee-over": {"n": "טישרט אוברסייז", "p": 99, "img": "p2"}, "merino": {"n": "סוודר מרינו דק", "p": 289, "img": "p3"}, "cotton-knit": {"n": "סוודר כותנה עבה", "p": 249, "img": "p4"}, "linen-wide": {"n": "מכנסי פשתן רחבים", "p": 219, "img": "p5"}, "wool-jacket": {"n": "ז׳קט צמר", "p": 449, "img": "p6"}, "balloon": {"n": "ג׳ינס בלון", "p": 259, "img": "p7"}, "blazer": {"n": "בלייזר אוברסייז", "p": 389, "img": "p8"}, "crew": {"n": "סווטשירט קרו", "p": 199, "img": "set2"}, "tailored": {"n": "מכנס מחויט רחב", "p": 239, "img": "set1"}};
+(function(){
+var d=document,H=d.documentElement;H.classList.add('js');
+var FREE=300,KEY='sheket-bag';
+var hdr=d.getElementById('hdr');
+function onS(){hdr.classList.toggle('sc',scrollY>10)}addEventListener('scroll',onS,{passive:true});onS();
+var els=[].slice.call(d.querySelectorAll('[data-rv]'));
+if('IntersectionObserver' in window){var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){var el=e.target,sib=[].slice.call(el.parentNode.children).filter(function(x){return x.hasAttribute('data-rv')});el.style.transitionDelay=Math.min(6,Math.max(0,sib.indexOf(el)))*80+'ms';el.classList.add('in');io.unobserve(el)}})},{rootMargin:'0px 0px -8% 0px'});els.forEach(function(el){io.observe(el)})}else els.forEach(function(el){el.classList.add('in')});
+
+var menu=d.getElementById('menu');
+d.getElementById('burger').onclick=function(){menu.classList.add('open')};
+[].forEach.call(menu.querySelectorAll('nav a'),function(a){a.addEventListener('click',function(){menu.classList.remove('open')})});
+
+/* toast */
+var toastEl=d.getElementById('toast'),tt;
+function toast(m){toastEl.textContent=m;toastEl.classList.add('on');clearTimeout(tt);tt=setTimeout(function(){toastEl.classList.remove('on')},2600)}
+
+/* filters */
+var fb=[].slice.call(d.querySelectorAll('#filters button')),cards=[].slice.call(d.querySelectorAll('#grid .card'));
+function filt(f){fb.forEach(function(b){b.setAttribute('aria-pressed',b.dataset.f===f)});
+ var any=false;cards.forEach(function(c){var on=f==='all'||c.dataset.cat===f;c.hidden=!on;if(on){any=true;c.classList.add('in')}});}
+fb.forEach(function(b){b.onclick=function(){filt(b.dataset.f)}});
+[].forEach.call(d.querySelectorAll('[data-filter-go]'),function(a){a.addEventListener('click',function(){var f=a.dataset.filterGo;filt(fb.some(function(b){return b.dataset.f===f})?f:'all')})});
+
+/* bag */
+var bag=[];try{bag=JSON.parse(localStorage.getItem(KEY))||[]}catch(e){}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(bag))}catch(e){}}
+function money(n){return '₪'+Math.round(n).toLocaleString('he-IL')}
+function lineTotal(l){return l.price*l.q}
+function render(){
+ var n=bag.reduce(function(s,l){return s+l.q},0),tot=bag.reduce(function(s,l){return s+lineTotal(l)},0);
+ var bn=d.getElementById('bagN');bn.textContent=n;bn.classList.toggle('on',n>0);
+ var left=FREE-tot,ship=d.getElementById('ship');
+ ship.innerHTML=(left>0?'עוד <b>'+money(left)+'</b> למשלוח חינם':'<b>המשלוח עלינו</b> ✓')+'<div class="bar"><i style="width:'+Math.min(100,tot/FREE*100)+'%"></i></div>';
+ var it=d.getElementById('items');
+ it.innerHTML=bag.length?bag.map(function(l,i){return '<div class="it"><img src="img/'+l.img+'.jpg" alt=""><div><b>'+l.n+'</b><small>מידה '+l.size+(l.set?' · בסט (15%-)':'')+'</small><div class="q"><button data-q="'+i+'" data-d="-1" aria-label="פחות">−</button><span>'+l.q+'</span><button data-q="'+i+'" data-d="1" aria-label="עוד">+</button></div></div><span>'+money(lineTotal(l))+'</span></div>'}).join(''):'<p class="empty">הסל ריק. אולי טישרט כבדה?</p>';
+ d.getElementById('total').textContent=money(tot);
+}
+function add(id,size,opts){opts=opts||{};var c=CAT[id];var price=opts.set?c.p*0.85:c.p;
+ var ex=bag.filter(function(l){return l.id===id&&l.size===size&&!!l.set===!!opts.set})[0];
+ if(ex)ex.q++;else bag.push({id:id,n:c.n,img:c.img,price:price,size:size,q:1,set:!!opts.set});
+ save();render();}
+d.addEventListener('click',function(e){
+ var a=e.target.closest('[data-add]');if(a){add(a.dataset.add,a.dataset.size);toast(CAT[a.dataset.add].n+' · '+a.dataset.size+' נוסף לסל');}
+ var q=e.target.closest('[data-q]');if(q){var l=bag[+q.dataset.q];l.q+=+q.dataset.d;if(l.q<1)bag.splice(+q.dataset.q,1);save();render();}
+ if(e.target.closest('[data-close]'))closeD();
+});
+var dr=d.getElementById('drawer'),sc=d.getElementById('scrim');
+function openD(){render();dr.classList.add('open');sc.classList.add('on');dr.setAttribute('aria-hidden','false')}
+function closeD(){dr.classList.remove('open');sc.classList.remove('on');dr.setAttribute('aria-hidden','true');menu.classList.remove('open')}
+d.getElementById('bagBtn').onclick=openD;sc.onclick=closeD;addEventListener('keydown',function(e){if(e.key==='Escape')closeD()});
+d.getElementById('checkout').onclick=function(){toast(bag.length?'זה אתר תצוגה, ההזמנה לא נשלחה. ככה זה ייראה באתר אמיתי.':'הסל ריק')};
+d.getElementById('news').addEventListener('submit',function(e){e.preventDefault();toast('נרשמת! (אתר תצוגה) קוד ההנחה היה מגיע למייל.');e.target.reset()});
+
+/* set builder */
+var top='tee-heavy',bot='linen-wide',size='M';
+function pick(group,attr,cb){[].forEach.call(d.querySelectorAll('#'+group+' .opt'),function(b){b.onclick=function(){[].forEach.call(d.querySelectorAll('#'+group+' .opt'),function(x){x.setAttribute('aria-pressed',x===b)});cb(b.getAttribute(attr));upd()}})}
+pick('tops','data-top',function(v){top=v});pick('bots','data-bot',function(v){bot=v});
+[].forEach.call(d.querySelectorAll('#sSize button'),function(b){b.onclick=function(){[].forEach.call(d.querySelectorAll('#sSize button'),function(x){x.setAttribute('aria-pressed',x===b)});size=b.textContent}});
+function swap(el,src){if(el.getAttribute('src')===src)return;el.style.opacity=0;setTimeout(function(){el.src=src;el.style.opacity=1},180)}
+function upd(){var a=CAT[top],b=CAT[bot],full=a.p+b.p;
+ swap(d.getElementById('sTop'),'img/'+a.img+'.jpg');swap(d.getElementById('sBot'),'img/'+b.img+'.jpg');
+ d.getElementById('sNames').textContent=a.n+' + '+b.n;
+ d.getElementById('sTot').textContent=money(full*0.85);d.getElementById('sWas').textContent=money(full);}
+[d.getElementById('sTop'),d.getElementById('sBot')].forEach(function(i){i.style.transition='opacity .18s'});
+upd();
+d.getElementById('sAdd').onclick=function(){add(top,size,{set:true});add(bot,size,{set:true});toast('הסט נכנס לסל · חסכת '+money((CAT[top].p+CAT[bot].p)*0.15));setTimeout(openD,500)};
+render();
+})();
+
+</script>
+</body>
+</html>
