@@ -1,0 +1,8 @@
+{%- doc -%}Product card in the PRIME design. @param {product} p{%- enddoc -%}
+<a class="card" href="{{ p.url }}" data-t="{{ p.title | escape }}">
+  <div class="im">
+    {%- if p.featured_image -%}{{ p.featured_image | image_url: width: 600 | image_tag: loading: 'lazy', widths: '300,450,600', sizes: '(max-width: 760px) 50vw, 300px', alt: p.title }}{%- endif -%}
+    {%- if p.compare_at_price_min > p.price_min -%}<span class="new">מבצע</span>{%- endif -%}
+  </div>
+  <div class="meta"><b>{{ p.title }}</b><span>{%- if p.price_varies -%}<small>החל מ־</small>{%- endif -%}{{ p.price_min | money }}</span></div>
+</a>

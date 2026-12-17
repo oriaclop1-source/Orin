@@ -1,0 +1,12 @@
+<div class="pj"><section class="sec intro"><div class="w row">
+  <span class="tag" data-rv>{{ section.settings.tag }}</span>
+  <p data-rv>{{ section.settings.text }} <em>{{ section.settings.accent }}</em> <span class="mu">{{ section.settings.sub }}</span></p>
+</div></section></div>
+{% schema %}
+{"name":"PRIME — פתיח קצר","settings":[
+ {"type":"text","id":"tag","label":"תגית","default":"primejersey.il"},
+ {"type":"text","id":"text","label":"טקסט","default":"כל הקבוצות, כל העונות,"},
+ {"type":"text","id":"accent","label":"מודגש","default":"one place."},
+ {"type":"textarea","id":"sub","label":"המשך","default":"מהחולצה החדשה של העונה ועד הרטרו שגדלתם עליו, עם שם ומספר לבחירה."}
+],"presets":[{"name":"PRIME — פתיח קצר"}]}
+{% endschema %}

@@ -1,0 +1,11 @@
+<div class="pj"><section class="sec tt" style="padding-top:0"><div class="w"><div class="contact" id="contact">
+  {%- for block in section.blocks -%}<a {{ block.shopify_attributes }} href="{{ block.settings.link }}"{% if block.settings.link contains 'http' %} target="_blank" rel="noopener"{% endif %}><span>{{ block.settings.label }}</span><b>{{ block.settings.value }}</b><span>{{ block.settings.note }}</span></a>{%- endfor -%}
+</div></div></section></div>
+{% schema %}
+{"name":"PRIME — יצירת קשר","blocks":[{"type":"c","name":"כרטיס","settings":[
+ {"type":"text","id":"label","label":"כותרת","default":"וואטסאפ"},
+ {"type":"text","id":"value","label":"ערך","default":"050-2174441"},
+ {"type":"text","id":"note","label":"הערה","default":"לחצו לשיחה"},
+ {"type":"url","id":"link","label":"קישור"}]}],
+"presets":[{"name":"PRIME — יצירת קשר"}]}
+{% endschema %}

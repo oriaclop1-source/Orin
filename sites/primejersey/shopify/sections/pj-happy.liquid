@@ -1,0 +1,15 @@
+<div class="pj"><section class="sec" id="happy" data-rail style="padding-top:clamp(40px,5vw,70px)"><div class="w">
+  <div class="shead"><div><span class="tag">{{ section.settings.tag }}</span><h2 class="d2" data-split>{{ section.settings.heading }} <em>{{ section.settings.accent }}</em></h2></div><span class="tag" style="margin:0">{{ section.settings.note }}</span></div>
+  <div class="grid ugc2">
+    {%- for block in section.blocks -%}{%- if block.settings.image != blank -%}<figure {{ block.shopify_attributes }}>{{ block.settings.image | image_url: width: 700 | image_tag: loading: 'lazy', widths: '350,500,700', sizes: '(max-width: 760px) 80vw, 30vw', alt: 'לקוח עם חולצה מ־primejersey' }}</figure>{%- endif -%}{%- endfor -%}
+  </div>
+</div></section></div>
+{% schema %}
+{"name":"PRIME — לקוחות מרוצים","settings":[
+ {"type":"text","id":"tag","label":"תגית","default":"לקוחות מרוצים"},
+ {"type":"text","id":"heading","label":"כותרת","default":"ככה זה נראה"},
+ {"type":"text","id":"accent","label":"מודגש","default":"in real life."},
+ {"type":"text","id":"note","label":"הערה","default":"תמונות שלקוחות שלחו לנו"}
+],"blocks":[{"type":"photo","name":"תמונה","settings":[{"type":"image_picker","id":"image","label":"תמונה"}]}],
+"presets":[{"name":"PRIME — לקוחות מרוצים"}]}
+{% endschema %}

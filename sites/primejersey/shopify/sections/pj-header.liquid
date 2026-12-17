@@ -1,0 +1,38 @@
+<div class="pj pj-top">
+  {%- if section.blocks.size > 0 -%}
+  <div class="ann" aria-label="הודעות"><div>
+    {%- for i in (1..4) -%}{%- for block in section.blocks -%}<span {{ block.shopify_attributes }}>{{ block.settings.text }}</span>{%- endfor -%}{%- endfor -%}
+  </div></div>
+  {%- endif -%}
+  <header class="hdr" id="hdr"><div class="bar">
+    <a class="logo" href="{{ routes.root_url }}"><i></i>{{ section.settings.logo_text }}<small>{{ section.settings.logo_small }}</small></a>
+    <nav class="nav" aria-label="ראשי">
+      {%- for c in section.settings.nav -%}<a href="{{ c.url }}">{{ c.title }}</a>{%- endfor -%}
+    </nav>
+    <div class="tools"><a class="btn sm bag" href="{{ routes.cart_url }}" aria-label="סל קניות">הסל <b>{{ cart.item_count }}</b></a></div>
+    <button class="burger" id="burger" type="button" aria-label="תפריט"><svg viewBox="0 0 24 24"><path d="M4 8h16M4 16h16"/></svg></button>
+  </div></header>
+  <div class="menu" id="menu" aria-label="תפריט נייד">
+    <div class="top"><span class="logo"><i></i>{{ section.settings.logo_text }}</span><button class="x" type="button" data-close aria-label="סגירה"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
+    <nav>
+      <a href="{{ routes.search_url }}">חיפוש</a>
+      {%- for c in section.settings.nav -%}<a href="{{ c.url }}">{{ c.title }}</a>{%- endfor -%}
+      <a href="{{ routes.collections_url }}">כל הקטגוריות</a>
+    </nav>
+    <div class="foot">{{ section.settings.menu_note }}</div>
+  </div>
+  {%- unless template.name == 'index' or template.name == 'collection' -%}<div class="pj-spacer" aria-hidden="true"></div>{%- endunless -%}
+</div>
+{% schema %}
+{
+  "name": "PRIME — כותרת עליונה",
+  "class": "pj-header-section",
+  "settings": [
+    {"type":"text","id":"logo_text","label":"שם החנות","default":"primejersey"},
+    {"type":"text","id":"logo_small","label":"סיומת","default":".il"},
+    {"type":"collection_list","id":"nav","label":"קטגוריות בתפריט","limit":8},
+    {"type":"text","id":"menu_note","label":"שורה בתחתית התפריט בטלפון","default":"משלוח חינם מעל 300 ₪ · 3+1 מתנה"}
+  ],
+  "blocks": [{"type":"msg","name":"הודעה בפס העליון","settings":[{"type":"text","id":"text","label":"טקסט","default":"3+1 מתנה"}]}]
+}
+{% endschema %}

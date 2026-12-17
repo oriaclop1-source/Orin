@@ -1,0 +1,43 @@
+<div class="pj">
+{%- assign img = collection.image | default: section.settings.fallback -%}
+<div class="hero-wrap"><section class="chero">
+  {%- if img != blank -%}{{ img | image_url: width: 2000 | image_tag: widths: '800,1200,2000', sizes: '100vw', alt: collection.title }}{%- endif -%}
+  <div class="ctxt">
+    <a class="back" href="{{ routes.root_url }}#cats">→ {{ section.settings.back }}</a>
+    <h1 class="d1">{{ collection.title }}</h1>
+    {%- if collection.description != blank -%}<p>{{ collection.description | strip_html | truncate: 180 }}</p>{%- endif -%}
+    <div class="cmeta"><span>{{ collection.products_count }} מוצרים</span>{%- if section.settings.chip1 != blank -%}<span>{{ section.settings.chip1 }}</span>{%- endif -%}{%- if section.settings.chip2 != blank -%}<span>{{ section.settings.chip2 }}</span>{%- endif -%}</div>
+  </div>
+</section></div>
+<section class="sec tt"><div class="w">
+  <div class="ctools">
+    <div class="filters" role="group" aria-label="מיון">
+      {%- assign sb = collection.sort_by | default: collection.default_sort_by -%}
+      <a href="?sort_by=manual" class="fb" aria-pressed="{% if sb == 'manual' or sb == collection.default_sort_by and sb != 'price-ascending' and sb != 'price-descending' %}true{% else %}false{% endif %}">מומלץ</a>
+      <a href="?sort_by=price-ascending" class="fb" aria-pressed="{% if sb == 'price-ascending' %}true{% else %}false{% endif %}">מחיר: מהזול</a>
+      <a href="?sort_by=price-descending" class="fb" aria-pressed="{% if sb == 'price-descending' %}true{% else %}false{% endif %}">מחיר: מהיקר</a>
+    </div>
+    <label class="search sm2"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg><input id="cq" type="search" placeholder="חיפוש בקטגוריה…" aria-label="חיפוש בקטגוריה"></label>
+  </div>
+  {%- paginate collection.products by 48 -%}
+  <div class="results cgrid" id="cgrid">
+    {%- for p in collection.products -%}{% render 'pj-card', p: p %}{%- else -%}<p>אין מוצרים בקטגוריה הזו כרגע.</p>{%- endfor -%}
+  </div>
+  {%- if paginate.pages > 1 -%}
+  <nav class="pj-pag" aria-label="עמודים">
+    {%- if paginate.previous -%}<a class="btn lt sm" href="{{ paginate.previous.url }}">→ הקודם</a>{%- endif -%}
+    <span>עמוד {{ paginate.current_page }} מתוך {{ paginate.pages }}</span>
+    {%- if paginate.next -%}<a class="btn sm" href="{{ paginate.next.url }}">הבא ←</a>{%- endif -%}
+  </nav>
+  {%- endif -%}
+  {%- endpaginate -%}
+</div></section>
+</div>
+{% schema %}
+{"name":"PRIME — עמוד קטגוריה","settings":[
+ {"type":"image_picker","id":"fallback","label":"תמונת כותרת אם לקטגוריה אין תמונה"},
+ {"type":"text","id":"back","label":"קישור חזרה","default":"כל הקטגוריות"},
+ {"type":"text","id":"chip1","label":"תגית 1","default":"3+1 מתנה"},
+ {"type":"text","id":"chip2","label":"תגית 2","default":"משלוח חינם מעל 300 ₪"}
+]}
+{% endschema %}
