@@ -40,3 +40,8 @@
 **מימושים חיים:**
 - החנות primejersey.il (תבנית "האתר החדש PRIME");
 - `sites/store-kit/` (מחולל חנויות בגדים).
+
+## Video refs (Dec 2026) — "next level 3D", English sites
+- 9RiV-_MUiCI (Claude + 3D animations): giant word BEHIND a real 3D object, word changes per scroll scene, dark bg + warm glow, pill buttons. → used in `sites/demo/orbit/` (scroll-scrubbed GLB shoe, hotspots, live colorways).
+- PtVfbU9ZHp4: glassy floating panels → glass call-out cards over the 3D.
+- Keep Ori's base: floating pill nav, mono "+" labels, dark pill bar with colored checks, cream dot-grid light section, serif-italic accent word.
