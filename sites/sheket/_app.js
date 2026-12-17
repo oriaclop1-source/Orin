@@ -70,9 +70,19 @@ render();
 (function(){var d=document;
 function wrap(node){[].slice.call(node.childNodes).forEach(function(n){
  if(n.nodeType===3){var f=d.createDocumentFragment();n.textContent.split(/(\s+)/).forEach(function(w){if(!w)return;if(/^\s+$/.test(w)){f.appendChild(d.createTextNode(w));return}var o=d.createElement('span');o.className='wd';var i=d.createElement('span');i.textContent=w;o.appendChild(i);f.appendChild(o)});n.parentNode.replaceChild(f,n)}
- else if(n.nodeType===1&&n.tagName==='EM'){var t=n.textContent;n.textContent='';var o=d.createElement('span');o.className='wd';var i=d.createElement('span');i.textContent=t;o.appendChild(i);n.appendChild(o)}})}
+ else if(n.nodeType===1){wrap(n)}})}
 var hs=[].slice.call(d.querySelectorAll('[data-split]'));hs.forEach(function(h){wrap(h);[].forEach.call(h.querySelectorAll('.wd>span'),function(s,k){s.style.transitionDelay=k*70+'ms'})});
 if('IntersectionObserver' in window){var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('go');io.unobserve(e.target)}})},{rootMargin:'0px 0px -10% 0px'});hs.forEach(function(h){io.observe(h)})}else hs.forEach(function(h){h.classList.add('go')});
-setTimeout(function(){var l=d.getElementById('loader');if(l)l.remove()},2300);
 })();
 setTimeout(function(){var H=document.documentElement;if(!H.classList.contains('has3d'))H.classList.add('no3d')},3500);
+/* hero: mouse parallax + card shrinks a little on scroll */
+(function(){var h=document.getElementById('hero'),ph=document.getElementById('ph');if(!h||matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+var tx=0,ty=0,x=0,y=0,raf;
+addEventListener('pointermove',function(e){tx=(e.clientX/innerWidth-.5);ty=(e.clientY/innerHeight-.5);if(!raf)raf=requestAnimationFrame(loop)},{passive:true});
+addEventListener('scroll',function(){if(!raf)raf=requestAnimationFrame(loop)},{passive:true});
+function loop(){raf=0;x+=(tx-x)*.08;y+=(ty-y)*.08;var p=Math.min(1,scrollY/innerHeight);
+ ph.style.transform='translate3d('+(x*-18)+'px,'+(y*-12+p*60)+'px,0)';
+ if(h.getAnimations&&h.getAnimations().some(function(a){return a.playState==='running'})){raf=requestAnimationFrame(loop);return}
+ h.style.animation='none';h.style.transform='scale('+(1-p*.06)+')';h.style.borderRadius=(26+p*20)+'px';
+ if(Math.abs(tx-x)>.002||Math.abs(ty-y)>.002)raf=requestAnimationFrame(loop)}
+})();
