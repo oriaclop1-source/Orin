@@ -12,7 +12,7 @@ Out:  sites/demo/<slug>/index.html + img/
 Image paths in the JSON are relative to sites/ (e.g. "hamsin/img/tee-olive.jpg")
 or absolute. Images are resized to max 1400px and copied into <slug>/img/.
 """
-import json, os, re, sys
+import json, os, re, shutil, sys
 from html import escape as E
 from PIL import Image
 
@@ -126,7 +126,8 @@ def build(path):
                  f'<div class="lk">' + ''.join(f'<figure class="rv">{I(x)}</figure>' for x in look) + '</div></div></section>')
 
     free = c.get('free_ship', 0)
-    cfg = dict(P=pj, cur=cur, wa=c.get('wa', ''), brand=c['brand'], free=free)
+    cfg = dict(P=pj, cur=cur, wa=c.get('wa', ''), brand=c['brand'], free=free, hero=img_copy(hero['img'], slug, cache)[0],
+               floats=[x['i'] for x in pj[:3]], ring=[dict(u=x['i'], id=x['id']) for x in pj])
     demo = c.get('demo_note', 'סקיצה לדוגמה · מוצרים, מחירים ותמונות להמחשה')
     T = th
     css = CSS.replace('/*VARS*/', f"--bg:{T['bg']};--bg2:{T['bg2']};--ink:{T['ink']};--mu:{T['mu']};--ln:{T['ln']};--ac:{T['ac']};--acink:{T['acink']};"
@@ -150,12 +151,14 @@ def build(path):
 <aside class="dr dl" id="menu" aria-label="תפריט"><div class="dh"><b>{E(c['brand'])}</b><button class="ib" data-x>{IC['x']}</button></div>
  <nav class="mn"><a href="#shop" data-f="all">כל המוצרים</a>{nav}<a href="#reviews">ביקורות</a><a href="#faq">שאלות</a></nav></aside>
 <main id="top">
-<section class="hero"><div class="hcard">{I(hero['img'], hero.get('alt', ''), lazy=False)}
+<section class="hero"><div class="hcard" data-depth>{I(hero['img'], hero.get('alt', ''), lazy=False)}<canvas id="hgl" aria-hidden="true"></canvas>
  <div class="hx"><span class="lab">{E(hero.get('label', ''))}</span><h1 class="h1">{E(hero['h1'])}</h1></div>
  <div class="hbar"><p>{E(hero.get('sub', ''))}</p><a class="btn" href="#shop">{E(hero.get('cta', 'לחנות'))} <span class="ar">↗</span></a></div></div></section>
 {pbar}
 <section class="sec" id="cats"><div class="w"><div class="sh"><div><span class="lab">קטגוריות</span><h2 class="h2">{E(c.get('cats_h', 'מה בוחרים היום?'))}</h2></div></div>
  <div class="tiles n{len(cats)}">{cat_tiles}</div></div></section>
+<section class="sec ringsec" id="r360"><div class="w"><div class="sh"><div><span class="lab">360°</span><h2 class="h2">{E(c.get('ring_h', 'סובבו את הקולקציה'))}</h2></div><p class="hint">גוררים לסובב · לוחצים על פריט</p></div>
+ <div class="ringbox" id="ringBox"><canvas id="gl" aria-label="הקולקציה בתלת־ממד"></canvas></div></div></section>
 <section class="sec" id="shop"><div class="w"><div class="sh"><div><span class="lab">{E(c.get('shop_label', 'חדש'))}</span><h2 class="h2">{E(c.get('shop_h', 'הקולקציה'))}</h2></div>
  <div class="chips">{chips}</div></div><div class="grid" id="grid">{grid}</div></div></section>
 {lookh}
@@ -170,16 +173,18 @@ def build(path):
  <p class="fine">{E(demo)}</p><div class="giant">{E(c['brand'])}</div></div></footer>
 
 <aside class="dr dp" id="pd" aria-label="מוצר"><div class="dh"><b id="pdn"></b><button class="ib" data-x>{IC['x']}</button></div>
- <div class="pdb"><div class="pdi" id="pdi"></div><div class="pdt"><span class="lab" id="pdc"></span><div class="pdp" id="pdp"></div><p id="pdd"></p>
+ <div class="pdb"><div class="flip" id="flip"><div class="fin" id="pdi"></div><span class="fh">גוררים לסובב ⟲</span></div><div class="pdt"><span class="lab" id="pdc"></span><div class="pdp" id="pdp"></div><p id="pdd"></p>
  <span class="lab">מידה</span><div class="sz" id="pds"></div><button class="btn wide" id="pda">להוסיף לסל</button><p class="mini" id="pdm"></p></div></div></aside>
 <aside class="dr dp" id="cart" aria-label="סל"><div class="dh"><b>הסל שלך</b><button class="ib" data-x>{IC['x']}</button></div>
  <div class="fs" id="fs"></div><div class="cl" id="cl"></div>
  <div class="cf"><div class="tot"><span>סה״כ</span><b id="ct">0</b></div><button class="btn wide" id="co">להזמנה</button><p class="mini">בחנות האמיתית: תשלום מאובטח בקופה.</p></div></aside>
 <div class="scr" id="scr"></div><div class="toast" id="toast"></div>
 <script>var C={json.dumps(cfg, ensure_ascii=False)};{JS}</script>
+<script type="module" src="fx3d.js"></script>
 </body></html>'''
     out = os.path.join(OUT_ROOT, slug); os.makedirs(out, exist_ok=True)
     open(os.path.join(out, 'index.html'), 'w', encoding='utf-8').write(html)
+    shutil.copy(os.path.join(KIT, 'fx3d.js'), os.path.join(out, 'fx3d.js'))
     print('built', slug, len(html), 'imgs', len(cache))
 
 
@@ -302,9 +307,35 @@ body::before{content:"";position:fixed;inset:-20% -10% auto;height:70vh;backgrou
 .tile.rv{transform:translateY(40px) scale(.96)}.tile.rv.in{transform:none}
 .ft{border-radius:var(--r) var(--r) 0 0;margin-inline:var(--g)}
 .perks ul{border:0;gap:10px}.perks li{background:#fffaf2;border:1px solid var(--ln)!important;border-radius:18px}
+
+.hcard{perspective:1200px}
+#hgl{position:absolute;inset:0;width:100%;height:100%;z-index:-2;pointer-events:none}
+.hcard.gl-on>img{opacity:0;transition:opacity .6s}
+.hx,.hbar{transform-style:preserve-3d;transition:transform .2s linear}
+.hx{transform:translate3d(calc(var(--mx,0)*-14px),calc(var(--my,0)*-10px),0)}
+.hbar{transform:translate3d(calc(var(--mx,0)*8px),calc(var(--my,0)*6px),0)}
+.ringsec{padding-top:0}.hint{color:var(--mu);font:500 12px var(--lf);text-transform:uppercase;letter-spacing:.08em}
+.ringbox{position:relative;height:clamp(380px,52vw,620px);border-radius:var(--r);background:radial-gradient(ellipse at 50% 60%,#fffaf2,transparent 70%);cursor:grab;touch-action:pan-y}
+.ringbox:active{cursor:grabbing}.ringbox canvas{position:absolute;inset:0;width:100%;height:100%}
+.ringbox.no3d{display:none}
+[data-tilt]{transform-style:preserve-3d;transform:perspective(900px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg)) translateZ(0);transition:transform .5s var(--e)}
+[data-tilt].tl-on{transition:transform .08s linear}
+[data-tilt]::before{content:"";position:absolute;inset:0;z-index:3;pointer-events:none;border-radius:inherit;background:radial-gradient(circle at var(--gx,50%) var(--gy,50%),rgba(255,255,255,.35),transparent 45%);opacity:0;transition:opacity .3s}
+[data-tilt].tl-on::before{opacity:1}
+.tile .tl{transform:translateZ(40px)}.ph .badge{transform:translateZ(30px)}
+.rv{transform:perspective(900px) translateY(40px) rotateX(14deg);transform-origin:50% 100%}
+.h2.rv,.sh .rv{transform:perspective(600px) rotateX(70deg)}
+.tile.rv{transform:perspective(900px) translateY(50px) rotateX(18deg) scale(.95)}
+.flip{position:relative;perspective:1400px;padding:18px 18px 0;cursor:grab;touch-action:pan-y}
+.fin{position:relative;transform-style:preserve-3d;aspect-ratio:4/5;transition:transform .6s var(--e)}
+.fin.drag{transition:none}
+.fin img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;border-radius:18px;backface-visibility:hidden;box-shadow:0 30px 60px -30px rgba(0,0,0,.45)}
+.fin img+img{transform:rotateY(180deg)}
+.fh{display:block;text-align:center;color:var(--mu);font:500 11px var(--lf);letter-spacing:.08em;margin-top:10px}
+.pdi{display:block}
 @media(max-width:1000px){.grid{grid-template-columns:repeat(3,1fr)}.nav{display:none}#mbtn{display:inline-grid}.perks ul{grid-template-columns:1fr 1fr}.perks li:nth-child(3){border:0}.revs{grid-template-columns:1fr 1fr}}
 @media(max-width:700px){.grid{grid-template-columns:1fr 1fr;gap:22px 10px}.tiles{grid-template-columns:1fr 1fr;grid-auto-rows:150px;gap:10px}.tiles.n4 .t0{grid-column:span 2;grid-row:span 2}.tiles.n4 .t1{grid-column:span 1;grid-row:span 2}.tiles.n4 .t2,.tiles.n4 .t3{grid-column:span 1;grid-row:span 1}
- .tiles:not(.n4) .tile{grid-column:span 1}.hl{display:none}.hbar{border-radius:22px;flex-direction:column;align-items:stretch;padding:14px;text-align:center}.hbar .btn{width:100%}.hcard{min-height:76vh}.pbar ul{border-radius:20px;padding:12px 16px;gap:8px 14px;font-size:12px}.hdr{top:8px;margin-top:8px}.hin{height:56px}.split,.fg{grid-template-columns:1fr}.lk{grid-template-columns:1fr 1fr}.lk figure:nth-child(2){margin-top:0}.lk figure:nth-child(3){display:none}
+ .tiles:not(.n4) .tile{grid-column:span 1}.hl{display:none}.hbar{border-radius:22px;flex-direction:column;align-items:stretch;padding:14px;text-align:center}.hbar .btn{width:100%}.hcard{min-height:76vh}.ringbox{height:330px}.pbar ul{border-radius:20px;padding:12px 16px;gap:8px 14px;font-size:12px}.hdr{top:8px;margin-top:8px}.hin{height:56px}.split,.fg{grid-template-columns:1fr}.lk{grid-template-columns:1fr 1fr}.lk figure:nth-child(2){margin-top:0}.lk figure:nth-child(3){display:none}
  .revs{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;margin-inline:calc(-1*var(--g));padding-inline:var(--g)}.rev{flex:0 0 82%;scroll-snap-align:start}
  .qa{opacity:1;transform:none;width:34px;height:34px}.ci{flex-direction:column;gap:2px;font-size:14px}.chips{flex-wrap:nowrap;overflow-x:auto;width:100%;scrollbar-width:none}.chip{white-space:nowrap}
  .perks li{padding:20px 14px}}
@@ -324,11 +355,23 @@ $$('[data-f]').forEach(function(a){a.addEventListener('click',function(){filt(a.
 var cur=null,size=null;
 function pd(id){var p=P[id];cur=p;size=null;$('#pdn').textContent=p.n;$('#pdc').textContent=p.cn+(p.col?' · '+p.col:'');
  $('#pdp').innerHTML=(p.cp?'<s>'+m(p.cp)+'</s>':'')+m(p.p);$('#pdd').textContent=p.d;
- $('#pdi').innerHTML='<img src="'+p.i+'" alt="">'+(p.i2?'<img src="'+p.i2+'" alt="">':'');
+ $('#pdi').innerHTML='<img src="'+p.i+'" alt="">'+(p.i2?'<img src="'+p.i2+'" alt="">':'<img src="'+p.i+'" alt="" style="filter:grayscale(.2) brightness(.95)">');fa=0;fset();
  $('#pds').innerHTML=p.s.map(function(s){return '<button>'+s+'</button>'}).join('');$('#pdm').textContent='';
  $$('#pds button').forEach(function(b){b.onclick=function(){size=b.textContent;$$('#pds button').forEach(function(x){x.classList.toggle('on',x===b)});$('#pdm').textContent=''}});
  if(p.s.length===1){size=p.s[0];$('#pds button').classList.add('on')}open($('#pd'))}
-$$('[data-open]').forEach(function(b){b.onclick=function(){pd(b.dataset.open)}});
+$$('[data-open]').forEach(function(b){b.onclick=function(){pd(b.dataset.open)}});window.SK_OPEN=pd;
+var fin=$('#pdi'),fa=0,fd=null;function fset(){fin.style.transform='rotateY('+fa+'deg)'}
+$('#flip').addEventListener('pointerdown',function(e){fd={x:e.clientX,a:fa};fin.classList.add('drag')});
+addEventListener('pointermove',function(e){if(fd){fa=fd.a+(e.clientX-fd.x)*-.6;fset()}});
+addEventListener('pointerup',function(e){if(!fd)return;fin.classList.remove('drag');var moved=Math.abs(e.clientX-fd.x)>5;fd=null;
+ if(!moved)fa+=180;fa=Math.round(fa/180)*180;fset()});
+var fine=matchMedia('(hover:hover)').matches;
+$$('.ph,.tile').forEach(function(el){el.setAttribute('data-tilt','');if(!fine)return;
+ el.addEventListener('pointermove',function(e){var r=el.getBoundingClientRect(),x=(e.clientX-r.left)/r.width,y=(e.clientY-r.top)/r.height;
+  el.classList.add('tl-on');el.style.setProperty('--ry',((x-.5)*14)+'deg');el.style.setProperty('--rx',((.5-y)*12)+'deg');el.style.setProperty('--gx',x*100+'%');el.style.setProperty('--gy',y*100+'%')});
+ el.addEventListener('pointerleave',function(){el.classList.remove('tl-on');el.style.setProperty('--rx','0deg');el.style.setProperty('--ry','0deg')})});
+var hc=$('.hcard'),hx=0,hy=0,tx=0,ty=0;addEventListener('pointermove',function(e){tx=e.clientX/innerWidth*2-1;ty=e.clientY/innerHeight*2-1},{passive:true});
+(function hl(){hx+=(tx-hx)*.08;hy+=(ty-hy)*.08;hc.style.setProperty('--mx',hx.toFixed(3));hc.style.setProperty('--my',hy.toFixed(3));requestAnimationFrame(hl)})();
 function save(){localStorage.setItem(K,JSON.stringify(cart));var n=cart.reduce(function(a,b){return a+b.q},0);$('#cn').textContent=n}
 $('#pda').onclick=function(){if(!size){$('#pdm').textContent='בחרו מידה';return}
  var f=cart.filter(function(x){return x.id===cur.id&&x.s===size})[0];if(f)f.q++;else cart.push({id:cur.id,s:size,q:1});save();close();toast('נוסף לסל · '+cur.n)};
