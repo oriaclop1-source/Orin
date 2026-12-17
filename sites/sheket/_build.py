@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Builds sites/sheket/index.html.
+"""Builds sites/sheket/index.html (English, LTR since v4).
 v3 (17.12.2026): calm editorial style after Ori's reference video (Metics Media):
 one clean grotesk (Heebo 600, tight), rounded photo hero with floating pill nav and
 a bottom pill bar, 3D entrance, a draggable 3D ring of the collection, and
@@ -19,23 +19,8 @@ def img(n, alt='', lazy=True, pos=None, cls=''):
     return (f'<img src="img/{n}.jpg" alt="{E(alt)}"{" loading=\"lazy\"" if lazy else ""}'
             f' width="{w}" height="{h}"{st}{f" class=\"{cls}\"" if cls else ""}>')
 
-# id, name, price, img, colors, category, focal point for the wide crop
-PRODUCTS = [
- ('tee-heavy', 'טישרט כבדה 240 גר׳', 89, 'p1', [('לבן', '#f4f1ea'), ('שחור', '#1a1918'), ('חול', '#d8c9ad')], 'tee', '50% 38%'),
- ('tee-over', 'טישרט אוברסייז', 99, 'p2', [('לבן', '#f4f1ea'), ('אפור', '#9a978f')], 'tee', '50% 30%'),
- ('merino', 'סוודר מרינו דק', 289, 'p3', [('שמנת', '#eee6d6'), ('שחור', '#1a1918'), ('קאמל', '#b48a5a')], 'knit', '50% 35%'),
- ('cotton-knit', 'סוודר כותנה עבה', 249, 'p4', [('אפור', '#b9b5ad'), ('זית', '#6b6b45')], 'knit', '50% 40%'),
- ('linen-wide', 'מכנסי פשתן רחבים', 219, 'p5', [('חול', '#d8c9ad'), ('לבן', '#f4f1ea')], 'pants', '50% 72%'),
- ('wool-jacket', 'ז׳קט צמר', 449, 'p6', [('חרדל', '#c39a3a'), ('קאמל', '#b48a5a')], 'outer', '50% 40%'),
- ('balloon', 'ג׳ינס בלון', 259, 'p7', [('כחול בהיר', '#9db4c8'), ('כחול', '#3e5a78')], 'pants', '50% 78%'),
- ('blazer', 'בלייזר אוברסייז', 389, 'p8', [('בז׳', '#cdbb9c'), ('אפור', '#8d8a84')], 'outer', '50% 45%'),
-]
-TOPS = [('tee-heavy', 'טישרט כבדה', 89, 'p1'), ('merino', 'סוודר מרינו', 289, 'p3'), ('crew', 'סווטשירט קרו', 199, 'set2')]
-BOTTOMS = [('linen-wide', 'מכנסי פשתן', 219, 'p5'), ('balloon', 'ג׳ינס בלון', 259, 'p7'), ('tailored', 'מכנס מחויט רחב', 239, 'set1')]
-CATS = [('סריגים', 'c-knit', 'knit'), ('חולצות', 'c-shirt', 'shirt'), ('טישרטים', 'c-tee', 'tee'), ('מכנסיים', 'c-pants', 'pants'), ('מעילים', 'c-coat', 'outer'), ('ג׳ינס', 'c-denim', 'pants')]
-
 CSS = """
-:root{--bg:#f4f2ee;--card:#fff;--soft:#ebe8e2;--ink:#141414;--mu:#77736b;--ln:#e2ded6;--ac:#141414;--r:26px;--rs:18px;--w:1320px;--g:clamp(16px,2.6vw,36px);--ease:cubic-bezier(.2,.75,.2,1);--f:'Heebo',system-ui,sans-serif}
+:root{--bg:#f4f2ee;--card:#fff;--soft:#ebe8e2;--ink:#141414;--mu:#77736b;--ln:#e2ded6;--ac:#141414;--r:26px;--rs:18px;--w:1320px;--g:clamp(16px,2.6vw,36px);--ease:cubic-bezier(.2,.75,.2,1);--f:'Inter',system-ui,sans-serif;--d:'Inter Tight','Inter',sans-serif;--s:'Instrument Serif',Georgia,serif}
 *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
 body{font:400 16px/1.6 var(--f);background:var(--bg);color:var(--ink);-webkit-font-smoothing:antialiased;overflow-x:hidden}
@@ -48,7 +33,8 @@ ul{list-style:none}
 .w{max-width:var(--w);margin-inline:auto;padding-inline:var(--g)}
 .t{direction:ltr;unicode-bidi:isolate;display:inline-block}
 /* type: one grotesk, tight, semibold. second phrase in muted grey */
-.d1,.d2,.d3{font-family:var(--f);font-weight:600;letter-spacing:-.045em;line-height:1}
+.d1,.d2,.d3{font-family:var(--d);font-weight:600;letter-spacing:-.045em;line-height:1}
+.d1 em,.d2 em,.d3 em,.intro em,.giant em{font-family:var(--s);font-style:italic;font-weight:400;letter-spacing:-.02em;font-size:1.1em;line-height:.9}
 .d1{font-size:clamp(48px,7vw,104px);line-height:.98}
 .d2{font-size:clamp(34px,4.4vw,64px)}
 .d3{font-size:clamp(22px,2.2vw,30px);letter-spacing:-.03em;line-height:1.15}
@@ -74,7 +60,7 @@ html:not(.js) [data-rv]{opacity:1;transform:none}
 .hdr .bar{pointer-events:auto;max-width:1180px;margin-inline:auto;width:calc(100% - 28px);display:grid;grid-template-columns:1fr auto 1fr;align-items:center;height:58px;padding-inline:10px 22px;background:rgba(255,255,255,.88);backdrop-filter:blur(14px) saturate(1.4);-webkit-backdrop-filter:blur(14px) saturate(1.4);border-radius:999px;box-shadow:0 1px 0 rgba(0,0,0,.04),0 10px 30px -14px rgba(0,0,0,.18);opacity:0;transform:translateY(-20px);animation:hin .9s .9s var(--ease) forwards}
 .hdr.sc{top:12px}
 @keyframes hin{to{opacity:1;transform:none}}
-.logo{display:flex;align-items:center;gap:9px;font:700 19px/1 var(--f);letter-spacing:-.03em}
+.logo{display:flex;align-items:center;gap:9px;font:700 19px/1 var(--d);letter-spacing:-.04em}
 .logo i{width:22px;height:22px;border-radius:50%;background:var(--ink);position:relative}
 .logo i::after{content:"";position:absolute;inset:9px 5px;background:#fff;border-radius:2px}
 .logo small{font:400 14px var(--f);color:var(--mu);letter-spacing:0}
@@ -88,7 +74,7 @@ html:not(.js) [data-rv]{opacity:1;transform:none}
 .menu{position:fixed;inset:0;z-index:60;background:var(--bg);padding:22px var(--g);transform:translateY(-100%);transition:transform .5s var(--ease);visibility:hidden;display:flex;flex-direction:column}
 .menu.open{transform:none;visibility:visible}
 .menu .top{display:flex;justify-content:space-between;align-items:center;margin-bottom:30px}
-.menu nav a{display:block;font:600 36px/1.3 var(--f);letter-spacing:-.04em;padding:6px 0;border-bottom:1px solid var(--ln)}
+.menu nav a{display:block;font:600 36px/1.3 var(--d);letter-spacing:-.04em;padding:6px 0;border-bottom:1px solid var(--ln)}
 .menu .foot{margin-top:auto;color:var(--mu);font-size:14px}
 .x{width:44px;height:44px;display:grid;place-items:center;border-radius:50%;background:#fff}
 .x svg{width:20px;height:20px;stroke:currentColor;fill:none;stroke-width:1.7}
@@ -98,10 +84,10 @@ html:not(.js) [data-rv]{opacity:1;transform:none}
 .hero{position:relative;height:calc(100svh - 54px);min-height:600px;max-height:960px;border-radius:var(--r);overflow:hidden;isolation:isolate;transform-origin:50% 100%;animation:enter3d 1.6s .1s var(--ease) both;will-change:transform}
 @keyframes enter3d{from{transform:rotateX(16deg) translateY(80px) scale(.9);opacity:0;border-radius:60px}}
 .hero .ph{position:absolute;inset:-4%;z-index:-1}
-.hero .ph img{width:100%;height:100%;object-fit:cover;object-position:50% 70%;animation:hz 2.4s .1s var(--ease) both}
-@keyframes hz{from{transform:scale(1.18)}}
+.hero .ph img{width:100%;height:100%;object-fit:cover;object-position:50% 70%;transform:scaleX(-1);animation:hz 2.4s .1s var(--ease) both}
+@keyframes hz{from{transform:scaleX(-1) scale(1.18)}}
 .hero .ph::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(244,242,238,.35),rgba(244,242,238,0) 38%)}
-.hero h1{position:absolute;top:clamp(110px,15vh,150px);inset-inline-start:clamp(24px,5vw,72px);max-width:13ch}
+.hero h1{position:absolute;top:clamp(120px,16vh,160px);inset-inline-start:clamp(24px,5vw,72px);max-width:14ch}
 .hero h1 .ln{display:block;overflow:hidden;padding-bottom:.08em;margin-bottom:-.04em}
 .hero h1 .ln>span{display:block;transform:translateY(110%);animation:rise 1.1s var(--ease) forwards}
 .hero h1 .ln:nth-child(1)>span{animation-delay:.75s}.hero h1 .ln:nth-child(2)>span{animation-delay:.88s}
@@ -114,7 +100,7 @@ html:not(.js) [data-rv]{opacity:1;transform:none}
 @media(max-width:760px){
  .hero{height:calc(100svh - 70px);min-height:560px}
  .hero .ph img{object-position:30% 70%}
- .hero h1{top:96px;inset-inline:22px;max-width:none}
+ .hero h1{top:92px;inset-inline:22px;max-width:none;font-size:42px}
  .pill{flex-direction:column;align-items:stretch;gap:12px;border-radius:22px;padding:16px;inset-inline:12px;max-width:none}
  .pill .btn{width:100%}
  .hmeta{display:none}
@@ -128,7 +114,7 @@ html:not(.js) [data-rv]{opacity:1;transform:none}
 @media(max-width:600px){.shead{flex-direction:column;align-items:flex-start}}
 
 /* intro statement */
-.intro p{font:500 clamp(26px,3.2vw,46px)/1.22 var(--f);letter-spacing:-.035em;max-width:24ch}
+.intro p{font:500 clamp(26px,3.2vw,46px)/1.2 var(--d);letter-spacing:-.04em;max-width:26ch}
 .intro .row{display:grid;grid-template-columns:1fr 1.6fr;gap:40px;align-items:start}
 @media(max-width:760px){.intro .row{grid-template-columns:1fr;gap:18px}}
 
@@ -157,9 +143,21 @@ html:not(.js) [data-rv]{opacity:1;transform:none}
 .filters{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:24px}
 .filters button{min-height:40px;padding:0 18px;border-radius:999px;background:#fff;font-size:14px;box-shadow:inset 0 0 0 1px var(--ln)}
 .filters button[aria-pressed=true]{background:var(--ink);color:#fff;box-shadow:none}
-.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(14px,1.6vw,22px)}
-@media(max-width:1000px){.grid{grid-template-columns:repeat(2,1fr)}}
-@media(max-width:600px){.grid{grid-template-columns:1fr}}
+.grid{display:grid;grid-auto-flow:column;grid-auto-columns:clamp(270px,31vw,440px);gap:clamp(12px,1.4vw,20px);overflow-x:auto;scroll-snap-type:x mandatory;--bl:calc(max(0px,(100vw - var(--w))/2) + var(--g));scroll-padding-inline:var(--bl);padding-inline:var(--bl);margin-inline:calc(var(--bl)*-1);padding-bottom:8px;scrollbar-width:none;cursor:grab;overscroll-behavior-x:contain}
+.grid::-webkit-scrollbar{display:none}
+.grid.drag{cursor:grabbing;scroll-snap-type:none}.grid.drag *{pointer-events:none}
+.grid .card{scroll-snap-align:start}
+@media(max-width:600px){.grid{grid-auto-columns:82%}}
+.rnav{display:flex;gap:8px;align-items:center}
+.rnav button{width:46px;height:46px;border-radius:50%;background:#fff;box-shadow:inset 0 0 0 1px var(--ln);display:grid;place-items:center;transition:background .2s,color .2s}
+.rnav button:hover{background:var(--ink);color:#fff}
+.rnav button:disabled{opacity:.35;pointer-events:none}
+.rnav svg{width:18px;height:18px;stroke:currentColor;fill:none;stroke-width:1.8}
+.prog{height:2px;background:var(--ln);border-radius:2px;margin-top:22px;overflow:hidden}
+.prog i{display:block;height:100%;width:30%;background:var(--ink);border-radius:2px;transition:transform .15s linear;transform-origin:left}
+.row2{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;margin-bottom:22px}
+.row2 .filters{margin:0}
+@media(max-width:600px){.rnav,.row2 .btn{display:none}.row2 .filters{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin-inline:calc(var(--g)*-1);padding-inline:var(--g)}.row2 .filters button{flex:none}.row2{margin-bottom:16px}}
 .card[hidden]{display:none}
 .card .im{position:relative;aspect-ratio:4/3;border-radius:var(--rs);overflow:hidden;background:var(--soft)}
 .card .im img{width:100%;height:100%;object-fit:cover;transition:transform 1.1s var(--ease)}
@@ -203,7 +201,7 @@ html:not(.js) [data-rv]{opacity:1;transform:none}
 .sum .pair{display:grid;grid-template-columns:1fr 1fr;gap:8px}
 .sum .pair img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:12px}
 .sum .row{display:flex;justify-content:space-between;align-items:baseline;font-size:15px;gap:10px}
-.sum .tot{font:600 28px var(--f);letter-spacing:-.03em}
+.sum .tot{font:600 28px var(--d);letter-spacing:-.03em}
 .sum s{color:var(--mu);font-size:15px;margin-inline-start:8px}
 .sum .sizes{display:flex;gap:6px}
 .sum .sizes button{flex:1;min-height:42px;border-radius:999px;background:#fff;box-shadow:inset 0 0 0 1px var(--ln);font-weight:500}
@@ -217,7 +215,7 @@ html:not(.js) [data-rv]{opacity:1;transform:none}
 .split .d2{margin:16px 0 18px}
 .nums{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:34px}
 .nums div{background:#fff;border-radius:18px;padding:18px}
-.nums b{display:block;font:600 clamp(30px,3vw,40px)/1 var(--f);letter-spacing:-.04em}
+.nums b{display:block;font:600 clamp(30px,3vw,40px)/1 var(--d);letter-spacing:-.04em}
 .nums span{font-size:13.5px;color:var(--mu)}
 @media(max-width:860px){.split{grid-template-columns:1fr}}
 
@@ -264,13 +262,13 @@ footer{padding:12px}
 .news input::placeholder{color:#8f897e}
 .news button{background:#fff;color:#141414;border-radius:999px;padding:0 18px;font-weight:500}
 .fine{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-top:40px;padding-top:20px;border-top:1px solid #2c2b28;font-size:13px;color:#8f897e}
-.giant{font:600 clamp(120px,26vw,380px)/.8 var(--f);letter-spacing:-.06em;color:#f4f2ee;margin-top:30px;margin-bottom:-.12em;text-align:center}
+.giant{font:600 clamp(110px,22vw,340px)/.8 var(--d);letter-spacing:-.07em;color:#f4f2ee;margin-top:30px;margin-bottom:-.12em;text-align:center}
 @media(max-width:860px){.ft{grid-template-columns:1fr 1fr}.ft>div:first-child{grid-column:1/-1}}
 
 /* bag drawer */
 .scrim{position:fixed;inset:0;background:rgba(20,20,20,.35);z-index:70;opacity:0;visibility:hidden;transition:opacity .3s}
 .scrim.on{opacity:1;visibility:visible}
-.drawer{position:fixed;top:10px;bottom:10px;inset-inline-end:10px;width:min(420px,calc(100% - 20px));background:var(--bg);border-radius:var(--r);z-index:80;display:flex;flex-direction:column;transform:translateX(-110%);transition:transform .5s var(--ease);visibility:hidden;overflow:hidden}
+.drawer{position:fixed;top:10px;bottom:10px;inset-inline-end:10px;width:min(420px,calc(100% - 20px));background:var(--bg);border-radius:var(--r);z-index:80;display:flex;flex-direction:column;transform:translateX(110%);transition:transform .5s var(--ease);visibility:hidden;overflow:hidden}
 .drawer.open{transform:none;visibility:visible}
 .dh{display:flex;justify-content:space-between;align-items:center;padding:16px 22px;font-size:18px}
 .ship{padding:0 22px 14px;font-size:14px}
@@ -290,11 +288,28 @@ footer{padding:12px}
 @media(prefers-reduced-motion:reduce){*{animation-duration:.01s!important;animation-delay:0s!important}[data-split] .wd>span,[data-rv]{transform:none;opacity:1}}
 """
 
-ARROW = '<svg viewBox="0 0 24 24"><path d="M17 7 7 17M8 7h9v9"/></svg>'
+# id, name, price, img, colors, category, focal point for the wide crop
+PRODUCTS = [
+ ('tee-heavy', 'Heavyweight Tee 240g', 89, 'p1', [('White', '#f4f1ea'), ('Black', '#1a1918'), ('Sand', '#d8c9ad')], 'tee', '50% 38%'),
+ ('tee-over', 'Oversized Tee', 99, 'p2', [('White', '#f4f1ea'), ('Grey', '#9a978f')], 'tee', '50% 30%'),
+ ('merino', 'Fine Merino Sweater', 289, 'p3', [('Cream', '#eee6d6'), ('Black', '#1a1918'), ('Camel', '#b48a5a')], 'knit', '50% 35%'),
+ ('cotton-knit', 'Chunky Cotton Knit', 249, 'p4', [('Grey', '#b9b5ad'), ('Olive', '#6b6b45')], 'knit', '50% 40%'),
+ ('linen-wide', 'Wide Linen Trousers', 219, 'p5', [('Sand', '#d8c9ad'), ('White', '#f4f1ea')], 'pants', '50% 72%'),
+ ('wool-jacket', 'Wool Jacket', 449, 'p6', [('Mustard', '#c39a3a'), ('Camel', '#b48a5a')], 'outer', '50% 40%'),
+ ('balloon', 'Balloon Jeans', 259, 'p7', [('Light Blue', '#9db4c8'), ('Indigo', '#3e5a78')], 'pants', '50% 78%'),
+ ('blazer', 'Oversized Blazer', 389, 'p8', [('Beige', '#cdbb9c'), ('Grey', '#8d8a84')], 'outer', '50% 45%'),
+]
+TOPS = [('tee-heavy', 'Heavyweight Tee', 89, 'p1'), ('merino', 'Merino Sweater', 289, 'p3'), ('crew', 'Crew Sweatshirt', 199, 'set2')]
+BOTTOMS = [('linen-wide', 'Linen Trousers', 219, 'p5'), ('balloon', 'Balloon Jeans', 259, 'p7'), ('tailored', 'Wide Tailored Pant', 239, 'set1')]
+CATS = [('Knitwear', 'c-knit', 'knit'), ('Shirts', 'c-shirt', 'shirt'), ('Tees', 'c-tee', 'tee'), ('Trousers', 'c-pants', 'pants'), ('Outerwear', 'c-coat', 'outer'), ('Denim', 'c-denim', 'pants')]
+PALETTE = [('Black', '#1a1918'), ('White', '#f4f1ea'), ('Sand', '#d8c9ad'), ('Cream', '#eee6d6'), ('Camel', '#b48a5a'), ('Olive', '#6b6b45'), ('Grey', '#9a978f')]
+
+ARROW = '<svg viewBox="0 0 24 24"><path d="M7 17 17 7M8 7h9v9"/></svg>'
 ICON = {
  'close': '<svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg>',
  'burger': '<svg viewBox="0 0 24 24"><path d="M4 8h16M4 16h16"/></svg>',
- 'go': '<svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg>',
+ 'go': '<svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg>',
+ 'prev': '<svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg>',
 }
 
 def card(p, i):
@@ -302,11 +317,11 @@ def card(p, i):
     sw = ''.join(f'<i style="background:{h}" title="{E(c)}"></i>' for c, h in cols)
     sizes = ''.join(f'<button type="button" data-add="{pid}" data-size="{s}">{s}</button>' for s in ['S', 'M', 'L', 'XL'])
     msz = ''.join(f'<button type="button" data-add="{pid}" data-size="{s}">{s}</button>' for s in ['S', 'M', 'L'])
-    new = '<span class="new">חדש</span>' if i in (2, 5) else ''
-    return (f'<div class="card" data-rv data-cat="{cat}"><div class="im">{img(im, n, pos=pos)}{new}'
-            f'<div class="qa"><span>הוספה מהירה</span>{sizes}</div></div>'
+    new = '<span class="new">New</span>' if i in (2, 5) else ''
+    return (f'<div class="card" data-cat="{cat}"><div class="im">{img(im, n, pos=pos)}{new}'
+            f'<div class="qa"><span>Quick add</span>{sizes}</div></div>'
             f'<div class="meta"><b>{E(n)}</b><span>₪{price}</span></div>'
-            f'<div class="sw">{sw}<small>{len(cols)} צבעים</small></div><div class="qm">{msz}</div></div>')
+            f'<div class="sw">{sw}<small>{len(cols)} colours</small></div><div class="qm">{msz}</div></div>')
 
 def opt(kind, o, i):
     oid, n, price, im = o
@@ -316,154 +331,154 @@ CATALOG = {p[0]: {'n': p[1], 'p': p[2], 'img': p[3]} for p in PRODUCTS}
 for o in TOPS + BOTTOMS:
     CATALOG.setdefault(o[0], {'n': o[1], 'p': o[2], 'img': o[3]})
 
-PALETTE = [('שחור', '#1a1918'), ('לבן', '#f4f1ea'), ('חול', '#d8c9ad'), ('שמנת', '#eee6d6'), ('קאמל', '#b48a5a'), ('זית', '#6b6b45'), ('אפור', '#9a978f')]
-
 html = f'''<!DOCTYPE html>
-<html lang="he" dir="rtl">
+<html lang="en" dir="ltr">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>שֶׁקֶט — בגדים בסיסיים, בלי רעש</title>
-<meta name="description" content="שקט: טישרטים כבדים, סריגים, פשתן ומעילים בגזרות נקיות. בונים סט ומקבלים 15%.">
+<title>SHEKET — Everyday basics, quietly made</title>
+<meta name="description" content="SHEKET: heavyweight tees, knitwear, linen and outerwear in clean cuts. Build a set and save 15%.">
 <meta name="robots" content="noindex">
 <meta name="theme-color" content="#f4f2ee">
-<meta property="og:title" content="שֶׁקֶט — בגדים בסיסיים, בלי רעש"><meta property="og:image" content="img/hero-w.jpg">
+<meta property="og:title" content="SHEKET — Everyday basics, quietly made"><meta property="og:image" content="img/hero-w.jpg">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='30' fill='%23141414'/%3E%3Crect x='16' y='28' width='32' height='8' rx='2' fill='%23fff'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Inter+Tight:wght@500;600;700&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
 <link rel="preload" as="image" href="img/hero-w.jpg">
 <style>{CSS}</style>
 </head>
 <body>
-<div class="demo">הצעה לעיצוב מחדש · זה עדיין לא האתר הרשמי</div>
+<div class="demo">Design concept · not an official store · images for illustration</div>
 
 <header class="hdr" id="hdr"><div class="bar">
-  <a class="logo" href="#top"><i></i>שקט<small>· בגדים בסיסיים</small></a>
-  <nav class="nav" aria-label="ראשי"><a href="#shop">חנות</a><a href="#ring">הקולקציה</a><a href="#set">בונים סט</a><a href="#fiber">חומרים</a><a href="#faq">משלוחים</a></nav>
-  <div class="tools"><button class="btn sm bag" id="bagBtn" aria-label="סל קניות">הסל <b id="bagN">0</b></button></div>
-  <button class="burger" id="burger" aria-label="תפריט">{ICON['burger']}</button>
+  <a class="logo" href="#top"><i></i>Sheket<small>· everyday basics</small></a>
+  <nav class="nav" aria-label="Main"><a href="#shop">Shop</a><a href="#ring">Collection</a><a href="#set">Build a set</a><a href="#fiber">Materials</a><a href="#faq">Shipping</a></nav>
+  <div class="tools"><button class="btn sm bag" id="bagBtn" aria-label="Bag">Bag <b id="bagN">0</b></button></div>
+  <button class="burger" id="burger" aria-label="Menu">{ICON['burger']}</button>
 </div></header>
 
-<div class="menu" id="menu" aria-label="תפריט נייד">
-  <div class="top"><span class="logo"><i></i>שקט</span><button class="x" data-close aria-label="סגירה">{ICON['close']}</button></div>
-  <nav><a href="#shop">חנות</a><a href="#ring">הקולקציה</a><a href="#set">בונים סט</a><a href="#fiber">חומרים</a><a href="#faq">משלוחים והחזרות</a></nav>
-  <div class="foot">אתר תצוגה · המותג והמחירים להמחשה</div>
+<div class="menu" id="menu" aria-label="Mobile menu">
+  <div class="top"><span class="logo"><i></i>Sheket</span><button class="x" data-close aria-label="Close">{ICON['close']}</button></div>
+  <nav><a href="#shop">Shop</a><a href="#ring">Collection</a><a href="#set">Build a set</a><a href="#fiber">Materials</a><a href="#faq">Shipping &amp; returns</a></nav>
+  <div class="foot">Demo store · brand and prices for illustration</div>
 </div>
 
 <main id="top">
 <div class="hero-wrap"><section class="hero" id="hero">
-  <div class="ph" id="ph">{img('hero-w', 'שלושה אנשים במעילים בהירים במדבר', lazy=False)}</div>
-  <h1 class="d1"><span class="ln"><span>בגדים בסיסיים,</span></span><span class="ln"><span>בלי רעש.</span></span></h1>
-  <div class="pill"><p>בדים כבדים, גזרות נקיות ושבעה צבעים שמתאימים אחד לשני.</p><a class="btn" href="#shop">לקנות עכשיו {ARROW}</a></div>
-  <div class="hmeta"><span>קולקציית חורף 2026</span><span>משלוח חינם מעל ₪300</span></div>
+  <div class="ph" id="ph">{img('hero-w', 'Three people in light trench coats standing in the desert', lazy=False)}</div>
+  <h1 class="d1"><span class="ln"><span>Everyday basics,</span></span><span class="ln"><span><em>quietly</em> made.</span></span></h1>
+  <div class="pill"><p>Heavy fabrics, clean cuts and seven colours that all work together.</p><a class="btn" href="#shop">Shop the collection {ARROW}</a></div>
+  <div class="hmeta"><span>Winter 2026</span><span>Free shipping over ₪300</span></div>
 </section></div>
 
 <section class="sec intro"><div class="w row">
-  <span class="tag" data-rv>על שקט</span>
-  <p data-rv>ארון קטן, הרבה לוקים. <span class="mu">כל פריט בקולקציה מתאים לכל פריט אחר, אז קונים פחות ולובשים יותר.</span></p>
+  <span class="tag" data-rv>About Sheket</span>
+  <p data-rv>A small wardrobe, <em>endless</em> outfits. <span class="mu">Every piece in the collection works with every other piece, so you buy less and wear more.</span></p>
 </div></section>
 
 <section class="sec tt" id="ring" style="padding-top:0"><div class="w">
   <div class="ring" id="ringBox">
     <canvas id="gl" data-imgs="p1,p3,camp1,p6,p8,salt,p4,p2,camp2,p5,field,p7" aria-hidden="true"></canvas>
-    <div class="cap"><span class="tag">הקולקציה</span><h2 class="d2" data-split>מכל <span class="mu">זווית.</span></h2></div>
+    <div class="cap"><span class="tag">The collection</span><h2 class="d2" data-split>From every <em>angle.</em></h2></div>
     <div class="fb" aria-hidden="true">{img('p3', '', pos='50% 35%')}{img('p6', '', pos='50% 40%')}{img('p1', '', pos='50% 38%')}</div>
-    <span class="hint">גררו כדי לסובב</span>
+    <span class="hint">Drag to spin</span>
   </div>
 </div></section>
 
-<section class="sec tt"><div class="w">
-  <div class="shead"><div><span class="tag">לפי קטגוריה</span><h2 class="d2" data-split>מה חסר <span class="mu">בארון?</span></h2></div></div>
+<section class="sec" id="shop" style="padding-top:clamp(40px,5vw,70px)"><div class="w">
+  <div class="shead"><div><span class="tag">Best sellers</span><h2 class="d2" data-split>What everyone is <em>wearing.</em></h2></div>
+    <div class="rnav"><button type="button" id="rPrev" aria-label="Previous">{ICON['prev']}</button><button type="button" id="rNext" aria-label="Next">{ICON['go']}</button></div></div>
+  <div class="row2"><div class="filters" id="filters" role="group" aria-label="Filter">
+    <button aria-pressed="true" data-f="all">All</button><button aria-pressed="false" data-f="tee">Tees</button><button aria-pressed="false" data-f="knit">Knitwear</button><button aria-pressed="false" data-f="pants">Trousers</button><button aria-pressed="false" data-f="outer">Outerwear</button>
+  </div><a class="btn lt sm" href="#set">Build a set, save 15%</a></div>
+  <div class="grid" id="grid">{"".join(card(p, i) for i, p in enumerate(PRODUCTS))}</div>
+  <div class="prog"><i id="prog"></i></div>
+</div></section>
+
+<section class="sec tt" style="padding-top:0"><div class="w">
+  <div class="shead"><div><span class="tag">Shop by category</span><h2 class="d2" data-split>What's missing from your <em>closet?</em></h2></div></div>
   <div class="cats">
   {"".join(f'<a class="cat" href="#shop" data-filter-go="{k}">{img(im, "", pos="50% 40%")}<span>{E(n)}{ICON["go"]}</span></a>' for n, im, k in CATS)}
   </div>
 </div></section>
 
-<section class="sec" id="shop"><div class="w">
-  <div class="shead"><div><span class="tag">רבי המכר</span><h2 class="d2" data-split>מה שכולם <span class="mu">לובשים.</span></h2></div><a class="btn lt sm" href="#set">לבנות סט ב־15% הנחה</a></div>
-  <div class="filters" id="filters" role="group" aria-label="סינון">
-    <button aria-pressed="true" data-f="all">הכול</button><button aria-pressed="false" data-f="tee">טישרטים</button><button aria-pressed="false" data-f="knit">סריגים</button><button aria-pressed="false" data-f="pants">מכנסיים</button><button aria-pressed="false" data-f="outer">מעילים</button>
-  </div>
-  <div class="grid" id="grid">{"".join(card(p, i) for i, p in enumerate(PRODUCTS))}</div>
-</div></section>
-
-<section class="sec tt" style="padding-top:0"><div class="w camp">
-  <a href="#shop" data-filter-go="all" data-rv>{img('salt', 'אישה בצעיף בהיר על משטח מלח', pos='50% 60%')}<div><h3 class="d2" style="color:#fff">הבהירים <span style="opacity:.75">של החורף.</span></h3><span class="btn sm">לקולקציה {ARROW}</span></div></a>
-  <a href="#shop" data-filter-go="knit" data-rv>{img('camp2', 'גבר בסוודר סרוג', pos='50% 30%')}<div><h3 class="d2" style="color:#fff">סריגים.</h3><span class="btn sm">לסריגים {ARROW}</span></div></a>
+<section class="sec tt"><div class="w camp">
+  <a href="#shop" data-filter-go="all" data-rv>{img('salt', 'Woman in a light wrap on a salt flat', pos='50% 60%')}<div><h3 class="d2" style="color:#fff">Winter <em>whites.</em></h3><span class="btn sm">Shop now {ARROW}</span></div></a>
+  <a href="#shop" data-filter-go="knit" data-rv>{img('camp2', 'Man in a knitted sweater', pos='50% 30%')}<div><h3 class="d2" style="color:#fff">The <em>knits.</em></h3><span class="btn sm">Shop knitwear {ARROW}</span></div></a>
 </div></section>
 
 <section class="sec" id="set"><div class="w">
   <div class="setb" data-rv>
-    <div><span class="tag">בונים סט</span><h2 class="d2">עליון ותחתון, <span class="mu">15% הנחה.</span></h2><p class="lead">בוחרים חלק עליון ומכנס, רואים אותם ביחד ומכניסים את שניהם לסל במחיר של סט.</p>
-      <span class="lab2" style="margin-top:26px">1. חלק עליון</span><div class="opts" id="tops">{"".join(opt("top", o, i) for i, o in enumerate(TOPS))}</div></div>
-    <div><span class="lab2">2. תחתון</span><div class="opts" id="bots">{"".join(opt("bot", o, i) for i, o in enumerate(BOTTOMS))}</div></div>
+    <div><span class="tag">Build a set</span><h2 class="d2">Top and bottom, <em>15% off.</em></h2><p class="lead">Pick a top and a pair of trousers, see them together, and add both to your bag at the set price.</p>
+      <span class="lab2" style="margin-top:26px">1. Top</span><div class="opts" id="tops">{"".join(opt("top", o, i) for i, o in enumerate(TOPS))}</div></div>
+    <div><span class="lab2">2. Bottom</span><div class="opts" id="bots">{"".join(opt("bot", o, i) for i, o in enumerate(BOTTOMS))}</div></div>
     <div class="sum" aria-live="polite">
       <div class="pair"><img id="sTop" alt="" src="img/p1.jpg" style="object-position:50% 35%"><img id="sBot" alt="" src="img/p5.jpg" style="object-position:50% 70%"></div>
       <div class="row"><span id="sNames"></span></div>
-      <div class="row"><span>מחיר הסט</span><span><b class="tot" id="sTot"></b><s id="sWas"></s></span></div>
-      <span class="lab2" style="margin:0">מידה</span>
+      <div class="row"><span>Set price</span><span><b class="tot" id="sTot"></b><s id="sWas"></s></span></div>
+      <span class="lab2" style="margin:0">Size</span>
       <div class="sizes" id="sSize"><button type="button" aria-pressed="false">S</button><button type="button" aria-pressed="true">M</button><button type="button" aria-pressed="false">L</button><button type="button" aria-pressed="false">XL</button></div>
-      <button class="btn" id="sAdd" type="button">הסט לסל</button>
+      <button class="btn" id="sAdd" type="button">Add set to bag</button>
     </div>
   </div>
 </div></section>
 
 <section class="sec" style="padding-top:0" id="fiber"><div class="w split">
-  <figure data-rv>{img('fold', 'ידיים מחזיקות ערימת סריגים מקופלים')}</figure>
+  <figure data-rv>{img('fold', 'Hands holding a stack of folded knits')}</figure>
   <div data-rv>
-    <span class="tag">החומרים</span>
-    <h2 class="d2" data-split>בד כבד, תפר כפול. <span class="mu">כביסה אחרי כביסה.</span></h2>
-    <p class="lead">טישרטים בכותנה 240 גרם שלא מתעוותים, סריגי מרינו דקים שלא עוקצים, ופשתן שנעשה רך יותר עם כל כביסה.</p>
-    <div class="nums"><div><b><span class="t">240</span></b><span>גרם לטישרט</span></div><div><b>7</b><span>צבעים בפלטה</span></div><div><b><span class="t">30</span></b><span>יום להחזרה</span></div></div>
+    <span class="tag">Materials</span>
+    <h2 class="d2" data-split>Heavy cloth, double stitched. <em>Wash after wash.</em></h2>
+    <p class="lead">240g cotton tees that keep their shape, fine merino that never itches, and linen that softens with every wash.</p>
+    <div class="nums"><div><b>240g</b><span>tee weight</span></div><div><b>7</b><span>colour palette</span></div><div><b>30</b><span>day returns</span></div></div>
   </div>
 </div></section>
 
 <section class="sec palette" style="padding-top:0"><div class="w">
-  <h2 class="d1" data-split>שבעה צבעים. <span class="mu">אינסוף שילובים.</span></h2>
+  <h2 class="d1" data-split>Seven colours. <em>Endless</em> outfits.</h2>
   <div class="dots" data-rv>{"".join(f'<span><i style="background:{h}"></i>{n}</span>' for n, h in PALETTE)}</div>
 </div></section>
 
 <section class="sec" style="padding-top:0" id="street"><div class="w">
-  <div class="shead"><div><span class="tag">#שקט_ברחוב</span><h2 class="d2" data-split>ככה לובשים <span class="mu">את זה.</span></h2></div><span class="tag" style="margin:0">תמונות להמחשה</span></div>
-  <div class="ugc">{"".join(f'<figure data-rv>{img(n, "סטייל רחוב בצבעים ניטרליים", pos=p)}</figure>' for n, p in [('field', '50% 60%'), ('u1', '50% 35%'), ('u2', '50% 30%'), ('u3', '50% 40%'), ('set2', '50% 40%')])}</div>
+  <div class="shead"><div><span class="tag">#sheketonthestreet</span><h2 class="d2" data-split>How it's <em>worn.</em></h2></div><span class="tag" style="margin:0">Images for illustration</span></div>
+  <div class="ugc">{"".join(f'<figure data-rv>{img(n, "Street style in neutral colours", pos=p)}</figure>' for n, p in [('field', '50% 60%'), ('u1', '50% 35%'), ('u2', '50% 30%'), ('u3', '50% 40%'), ('set2', '50% 40%')])}</div>
 </div></section>
 
 <section class="sec tt" style="padding-top:0"><div class="w"><ul class="perks">
-  <li data-rv><svg viewBox="0 0 32 32"><path d="M3 9h17v13H3zM20 13h5l4 4v5h-9"/><circle cx="9" cy="24" r="2.5"/><circle cx="24" cy="24" r="2.5"/></svg><b>משלוח חינם מעל ₪300</b><span>עד הבית, 2–4 ימי עסקים</span></li>
-  <li data-rv><svg viewBox="0 0 32 32"><path d="M6 12a10 10 0 1 1 1 9"/><path d="M6 5v7h7"/></svg><b>החזרות עד 30 יום</b><span>בלי שאלות</span></li>
-  <li data-rv><svg viewBox="0 0 32 32"><path d="M5 10h22v6H5zM7 16v11h18V16M16 10v17"/></svg><b>אריזת מתנה</b><span>בכל הזמנה, בלי תוספת</span></li>
-  <li data-rv><svg viewBox="0 0 32 32"><path d="M10 4h12l5 5-4 4-2-2v17H11V11l-2 2-4-4z"/></svg><b>מדריך מידות</b><span>מדידות לכל פריט</span></li>
+  <li data-rv><svg viewBox="0 0 32 32"><path d="M3 9h17v13H3zM20 13h5l4 4v5h-9"/><circle cx="9" cy="24" r="2.5"/><circle cx="24" cy="24" r="2.5"/></svg><b>Free shipping over ₪300</b><span>To your door in 2–4 business days</span></li>
+  <li data-rv><svg viewBox="0 0 32 32"><path d="M6 12a10 10 0 1 1 1 9"/><path d="M6 5v7h7"/></svg><b>30-day returns</b><span>No questions asked</span></li>
+  <li data-rv><svg viewBox="0 0 32 32"><path d="M5 10h22v6H5zM7 16v11h18V16M16 10v17"/></svg><b>Gift wrapping</b><span>On every order, free</span></li>
+  <li data-rv><svg viewBox="0 0 32 32"><path d="M10 4h12l5 5-4 4-2-2v17H11V11l-2 2-4-4z"/></svg><b>Size guide</b><span>Measurements for every piece</span></li>
 </ul></div></section>
 
 <section class="sec" style="padding-top:clamp(30px,4vw,60px)" id="faq"><div class="w fwrap">
-  <div><span class="tag">שאלות נפוצות</span><h2 class="d2" data-split style="margin-top:16px">לפני <span class="mu">שמזמינים.</span></h2></div>
+  <div><span class="tag">FAQ</span><h2 class="d2" data-split style="margin-top:16px">Before you <em>order.</em></h2></div>
   <div class="faq">
-    <details><summary>איך עובד "בונים סט"?</summary><p>בוחרים חלק עליון ומכנס מהרשימה. ההנחה של 15% מחושבת אוטומטית על שני הפריטים ונכנסת לסל כסט.</p></details>
-    <details><summary>כמה עולה משלוח?</summary><p>חינם בהזמנה מעל ₪300. מתחת לזה, משלוח עד הבית ב־₪25.</p></details>
-    <details><summary>אפשר להחזיר?</summary><p>כן, עד 30 יום מקבלת ההזמנה, כשהפריט לא נלבש ועם התווית.</p></details>
-    <details><summary>איך יודעים איזו מידה לקחת?</summary><p>הגזרות רחבות מעט. אם אתם בין שתי מידות, קחו את הקטנה.</p></details>
+    <details><summary>How does "Build a set" work?</summary><p>Choose a top and a pair of trousers. The 15% discount is applied automatically to both pieces and they go into your bag as a set.</p></details>
+    <details><summary>How much is shipping?</summary><p>Free on orders over ₪300. Below that, home delivery is ₪25.</p></details>
+    <details><summary>Can I return items?</summary><p>Yes, within 30 days of delivery, unworn and with the tag still on.</p></details>
+    <details><summary>Which size should I take?</summary><p>Our cuts run slightly relaxed. If you're between two sizes, go for the smaller one.</p></details>
   </div>
 </div></section>
 </main>
 
 <footer><div class="ft-card">
   <div class="ft">
-    <div><span class="logo"><i></i>שקט</span><p style="max-width:34ch;margin-top:16px">10% להזמנה הראשונה, כשנרשמים לעדכונים. בלי ספאם, רק קולקציות חדשות.</p>
-      <form class="news" id="news"><input type="email" placeholder="כתובת מייל" aria-label="מייל" required><button>הרשמה</button></form></div>
-    <div><h4>חנות</h4><ul><li><a href="#shop">טישרטים</a></li><li><a href="#shop">סריגים</a></li><li><a href="#shop">מכנסיים</a></li><li><a href="#shop">מעילים</a></li></ul></div>
-    <div><h4>עזרה</h4><ul><li><a href="#faq">משלוחים</a></li><li><a href="#faq">החזרות</a></li><li><a href="#faq">מדריך מידות</a></li></ul></div>
-    <div><h4>שקט</h4><ul><li><a href="#fiber">החומרים</a></li><li><a href="#street">#שקט_ברחוב</a></li><li><a href="#set">בונים סט</a></li></ul></div>
+    <div><span class="logo"><i></i>Sheket</span><p style="max-width:34ch;margin-top:16px">10% off your first order when you sign up. No spam, just new collections.</p>
+      <form class="news" id="news"><input type="email" placeholder="Email address" aria-label="Email" required><button>Sign up</button></form></div>
+    <div><h4>Shop</h4><ul><li><a href="#shop">Tees</a></li><li><a href="#shop">Knitwear</a></li><li><a href="#shop">Trousers</a></li><li><a href="#shop">Outerwear</a></li></ul></div>
+    <div><h4>Help</h4><ul><li><a href="#faq">Shipping</a></li><li><a href="#faq">Returns</a></li><li><a href="#faq">Size guide</a></li></ul></div>
+    <div><h4>Sheket</h4><ul><li><a href="#fiber">Materials</a></li><li><a href="#street">On the street</a></li><li><a href="#set">Build a set</a></li></ul></div>
   </div>
-  <div class="fine"><span>אתר תצוגה · המותג, הפריטים והמחירים להמחשה</span><span>תמונות להמחשה (Pexels)</span></div>
-  <div class="giant" aria-hidden="true">שקט</div>
+  <div class="fine"><span>Demo store · brand, products and prices for illustration</span><span>Images for illustration (Pexels)</span></div>
+  <div class="giant" aria-hidden="true">sheket<em>.</em></div>
 </div></footer>
 
 <div class="scrim" id="scrim"></div>
-<aside class="drawer" id="drawer" aria-label="סל קניות" aria-hidden="true">
-  <div class="dh"><b style="font-weight:600">הסל שלך</b><button class="x" data-close aria-label="סגירה">{ICON['close']}</button></div>
+<aside class="drawer" id="drawer" aria-label="Bag" aria-hidden="true">
+  <div class="dh"><b style="font-weight:600">Your bag</b><button class="x" data-close aria-label="Close">{ICON['close']}</button></div>
   <div class="ship" id="ship"></div>
   <div class="items" id="items"></div>
-  <div class="df"><div style="display:flex;justify-content:space-between;font-weight:600"><span>סה״כ</span><span id="total">₪0</span></div><button class="btn" id="checkout" type="button">לתשלום</button></div>
+  <div class="df"><div style="display:flex;justify-content:space-between;font-weight:600"><span>Total</span><span id="total">₪0</span></div><button class="btn" id="checkout" type="button">Checkout</button></div>
 </aside>
 <div class="toast" id="toast" role="status"></div>
 
