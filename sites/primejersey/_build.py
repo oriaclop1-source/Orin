@@ -149,6 +149,34 @@ EXTRA = r"""
 .ugc2 img{width:100%;height:100%;object-fit:cover}
 
 .cat.ph img{object-position:50% 6%}
+
+/* GoalFit-style category grid */
+.gfh{align-items:center!important;text-align:center;justify-content:center}
+.gfg{display:grid;grid-template-columns:repeat(4,1fr);grid-auto-flow:dense;gap:clamp(10px,1.2vw,16px)}
+.gt{position:relative;aspect-ratio:1/1;border-radius:6px;overflow:hidden;isolation:isolate;display:block;background:radial-gradient(120% 90% at 50% 100%,hsla(var(--h),80%,45%,.6),transparent 62%),radial-gradient(70% 50% at 50% 0%,#2a2a2a,transparent 70%),#121212}
+.gt.wd{grid-column:span 2;aspect-ratio:2/1}
+.gt>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .7s var(--ease)}
+.gt:hover>img{transform:scale(1.04)}
+.gt b{position:absolute;top:clamp(12px,1.8vw,24px);inset-inline:10px;text-align:center;font:900 clamp(32px,3.6vw,56px)/.95 'Rubik','Heebo',sans-serif;letter-spacing:-.02em;color:#fff;text-shadow:0 4px 20px rgba(0,0,0,.6);z-index:3}
+.gt.wd b{font-size:clamp(40px,5vw,76px)}
+.gt small{position:absolute;bottom:10px;inset-inline-start:10px;z-index:4;background:rgba(255,255,255,.92);color:#141414;font-weight:600;font-size:12px;border-radius:999px;padding:4px 10px}
+.gt .fan{position:absolute;inset:0}
+.gt .fan img{position:absolute;bottom:-4%;left:50%;width:56%;aspect-ratio:1/1;object-fit:cover;border-radius:10px;background:#eee;box-shadow:0 18px 30px -8px rgba(0,0,0,.7);transition:transform .5s var(--ease)}
+.gt .fan img:nth-child(1){z-index:3;transform:translateX(-50%) translateY(-6%)}
+.gt .fan img:nth-child(2){z-index:2;transform:translateX(-102%) rotate(-12deg) scale(.88)}
+.gt .fan img:nth-child(3){z-index:2;transform:translateX(2%) rotate(12deg) scale(.88)}
+.gt .fan img:nth-child(n+4){display:none}
+.gt.wd .fan img{width:28%}
+.gt.wd .fan img:nth-child(n+4){display:block}
+.gt.wd .fan img:nth-child(2){transform:translateX(-98%) rotate(-8deg) scale(.92)}
+.gt.wd .fan img:nth-child(3){transform:translateX(-2%) rotate(8deg) scale(.92)}
+.gt.wd .fan img:nth-child(4){z-index:1;transform:translateX(-178%) rotate(-16deg) scale(.82) translateY(4%)}
+.gt.wd .fan img:nth-child(5){z-index:1;transform:translateX(78%) rotate(16deg) scale(.82) translateY(4%)}
+.ctiles .gt{aspect-ratio:1/1;grid-column:auto}
+@media(max-width:760px){.gfg{grid-template-columns:1fr 1fr;gap:10px}.gt b{font-size:34px}.gt.wd b{font-size:46px}.gt .fan img{width:60%}.gt.wd .fan img{width:30%}}
+
+.chero.ph .ctxt .d1{display:none}
+.chero.ph>img{object-position:50% 20%}
 """
 
 ICON = {
@@ -170,7 +198,7 @@ html = f'''<!DOCTYPE html>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='30' fill='%23141414'/%3E%3Ctext x='32' y='42' font-size='30' text-anchor='middle' fill='%23fff' font-family='Arial' font-weight='700'%3EP%3C/text%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="preconnect" href="https://cdn.shopify.com">
-<link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;600&family=Inter:wght@400;500;600&family=Inter+Tight:wght@500;600;700&family=Instrument+Serif:ital@0;1&family=Rubik:wght@500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;600&family=Inter:wght@400;500;600&family=Inter+Tight:wght@500;600;700&family=Instrument+Serif:ital@0;1&family=Rubik:wght@500;600;700;800;900&display=swap" rel="stylesheet">
 <link rel="preload" as="image" href="img/stadium.jpg">
 <style>{BASE}{EXTRA}</style>
 </head>
@@ -205,8 +233,8 @@ html = f'''<!DOCTYPE html>
 </div></section>
 
 <section class="sec tt" id="cats" style="padding-top:0"><div class="w">
-  <div class="shead"><div><span class="tag">קטגוריות</span><h2 class="d2" data-split>מה בא לכם <em>today?</em></h2></div><div class="rnav"><button type="button" id="cPrev" aria-label="הקודם"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button><button type="button" id="cNext" aria-label="הבא"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button></div></div>
-  <div class="grid crail" id="catGrid"></div><div class="prog"><i id="cProg"></i></div>
+  <div class="shead gfh"><h2 class="d2" data-split>מה לובשים <em>today?</em></h2></div>
+  <div class="gfg" id="catGrid"></div>
 </div></section>
 
 <section class="sec tt" id="ring" style="padding-top:0"><div class="w">
