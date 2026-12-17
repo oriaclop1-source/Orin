@@ -234,6 +234,10 @@ body{background:var(--bg);color:var(--ink)}
 .shead.ctr{position:relative;flex-direction:column;align-items:center;text-align:center}
 .shead.ctr .rnav{position:absolute;inset-inline-end:0;bottom:0}
 .shead.ctr h2{padding-bottom:14px}
+
+.ft2.ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .7s var(--ease)}
+.ft2.ph:hover img{transform:scale(1.04)}
+.ft2.ph.wd img{object-position:50% 30%}
 """
 
 ICON = {
