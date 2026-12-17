@@ -1,0 +1,19 @@
+<div class="pj"><div class="hero-wrap"><section class="hero" id="hero">
+  <div class="ph" id="ph">{%- if section.settings.image != blank -%}{{ section.settings.image | image_url: width: 2400 | image_tag: widths: '800,1200,1800,2400', sizes: '100vw', fetchpriority: 'high', alt: section.settings.image.alt }}{%- endif -%}</div>
+  <h1 class="d1"><span class="ln"><span>{{ section.settings.line1 }}</span></span><span class="ln"><span><em>{{ section.settings.accent }}</em> {{ section.settings.line2 }}</span></span></h1>
+  <div class="pill"><p>{{ section.settings.text }}</p>{%- if section.settings.btn != blank -%}<a class="btn" href="{{ section.settings.link }}">{{ section.settings.btn }} <svg viewBox="0 0 24 24"><path d="M17 17 7 7M7 16V7h9"/></svg></a>{%- endif -%}</div>
+  <div class="hmeta">{%- if section.settings.m1 != blank -%}<span>{{ section.settings.m1 }}</span>{%- endif -%}{%- if section.settings.m2 != blank -%}<span>{{ section.settings.m2 }}</span>{%- endif -%}</div>
+</section></div></div>
+{% schema %}
+{"name":"PRIME — פתיחה","settings":[
+ {"type":"image_picker","id":"image","label":"תמונה"},
+ {"type":"text","id":"line1","label":"שורה 1","default":"החולצות של העונה,"},
+ {"type":"text","id":"accent","label":"מילה מודגשת","default":"26/27"},
+ {"type":"text","id":"line2","label":"המשך שורה 2","default":"כבר כאן."},
+ {"type":"textarea","id":"text","label":"טקסט","default":"מעל 400 חולצות של קבוצות ונבחרות. 3+1 מתנה ושם ומספר לבחירה."},
+ {"type":"text","id":"btn","label":"כפתור","default":"לעונה החדשה"},
+ {"type":"url","id":"link","label":"קישור"},
+ {"type":"text","id":"m1","label":"תגית 1","default":"3+1 מתנה"},
+ {"type":"text","id":"m2","label":"תגית 2","default":"משלוח חינם מעל 300 ₪"}
+],"presets":[{"name":"PRIME — פתיחה"}]}
+{% endschema %}

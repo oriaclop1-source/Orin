@@ -1,0 +1,29 @@
+<div class="pj"><section class="sec tt" id="ring" style="padding-top:0"><div class="w">
+  <div class="ring" id="ringBox">
+    <canvas id="gl" aria-hidden="true"></canvas>
+    <div class="cap"><span class="tag">{{ section.settings.tag }}</span><h2 class="d2" data-split>{{ section.settings.heading }} <em>{{ section.settings.accent }}</em></h2></div>
+    <div class="fb" aria-hidden="true">
+      {%- for p in section.settings.products limit: 3 -%}{{ p.featured_image | image_url: width: 500 | image_tag: alt: '' }}{%- endfor -%}
+    </div>
+    <span class="hint">{{ section.settings.hint }}</span>
+  </div>
+</div></section></div>
+{%- liquid
+  assign n = 0
+-%}
+<script>
+window.PJ_RING=[{%- for p in section.settings.products limit: 14 -%}{%- if p.featured_image -%}{% if n > 0 %},{% endif %}{"h":{{ p.handle | json }},"u":{{ p.featured_image | image_url: width: 600 | prepend: 'https:' | json }}}{%- assign n = n | plus: 1 -%}{%- endif -%}{%- endfor -%}
+{%- if n < 14 and section.settings.collection != blank -%}{%- for p in section.settings.collection.products limit: 30 -%}{%- if n < 14 and p.featured_image -%}{% if n > 0 %},{% endif %}{"h":{{ p.handle | json }},"u":{{ p.featured_image | image_url: width: 600 | prepend: 'https:' | json }}}{%- assign n = n | plus: 1 -%}{%- endif -%}{%- endfor -%}{%- endif -%}];
+window.PJ_OPEN=function(h){location.href='{{ routes.root_url | remove_last: '/' }}/products/'+encodeURIComponent(h)};
+</script>
+<script type="module" src="{{ 'pj-ring.js' | asset_url }}"></script>
+{% schema %}
+{"name":"PRIME — טבעת תלת מימד","settings":[
+ {"type":"text","id":"tag","label":"תגית","default":"הנמכרים ביותר"},
+ {"type":"text","id":"heading","label":"כותרת","default":"כל הקבוצות,"},
+ {"type":"text","id":"accent","label":"מודגש","default":"360°."},
+ {"type":"text","id":"hint","label":"רמז","default":"גררו כדי לסובב · לחצו על חולצה"},
+ {"type":"product_list","id":"products","label":"מוצרים בטבעת","limit":14},
+ {"type":"collection","id":"collection","label":"השלמה מקולקציה"}
+],"presets":[{"name":"PRIME — טבעת תלת מימד"}]}
+{% endschema %}

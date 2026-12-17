@@ -1,0 +1,27 @@
+<div class="pj pj-foot"><footer><div class="ft-card">
+  <div class="ft">
+    <div><span class="logo"><i></i>{{ section.settings.logo_text }}</span><p style="max-width:36ch;margin-top:16px">{{ section.settings.about }}</p></div>
+    <div><h4>{{ section.settings.col1_title }}</h4><ul>{%- for c in section.settings.col1 -%}<li><a href="{{ c.url }}">{{ c.title }}</a></li>{%- endfor -%}</ul></div>
+    <div><h4>{{ section.settings.col2_title }}</h4><ul>{%- for c in section.settings.col2 -%}<li><a href="{{ c.url }}">{{ c.title }}</a></li>{%- endfor -%}</ul></div>
+    <div><h4>{{ section.settings.col3_title }}</h4><ul>{%- for l in section.settings.menu.links -%}<li><a href="{{ l.url }}">{{ l.title }}</a></li>{%- endfor -%}{%- if section.settings.wa != blank -%}<li><a href="https://wa.me/{{ section.settings.wa }}" target="_blank" rel="noopener">וואטסאפ</a></li>{%- endif -%}</ul></div>
+  </div>
+  <div class="fine"><span>© {{ 'now' | date: '%Y' }} {{ shop.name }}</span><span>{{ section.settings.fine }}</span></div>
+  <div class="giant" aria-hidden="true">prime<em>jersey</em></div>
+</div></footer></div>
+{% schema %}
+{
+  "name": "PRIME — פוטר",
+  "settings": [
+    {"type":"text","id":"logo_text","label":"שם","default":"primejersey"},
+    {"type":"textarea","id":"about","label":"תיאור","default":"חולצות כדורגל של קבוצות ונבחרות, עם שם ומספר לבחירה. 3+1 מתנה ומשלוח חינם מעל 300 ₪."},
+    {"type":"text","id":"col1_title","label":"כותרת טור 1","default":"קולקציות"},
+    {"type":"collection_list","id":"col1","label":"טור 1","limit":10},
+    {"type":"text","id":"col2_title","label":"כותרת טור 2","default":"ליגות"},
+    {"type":"collection_list","id":"col2","label":"טור 2","limit":10},
+    {"type":"text","id":"col3_title","label":"כותרת טור 3","default":"עזרה"},
+    {"type":"link_list","id":"menu","label":"תפריט טור 3","default":"footer"},
+    {"type":"text","id":"wa","label":"מספר וואטסאפ (972...)","default":"972502174441"},
+    {"type":"text","id":"fine","label":"שורה קטנה","default":"תמונת פתיחה להמחשה"}
+  ]
+}
+{% endschema %}
