@@ -236,7 +236,40 @@ html:not(.js) [data-rv]{opacity:1;transform:none}
 .brands{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px}
 .brands li{border:1px solid rgba(255,255,255,.35);padding:6px 14px;font-size:14px;color:#e9e5dd}
 .hero>img{object-position:50% 45%}</style>
-</head>
+<link id="v2f" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&family=Inter+Tight:wght@700;800&display=swap" rel="stylesheet"><style id="v2">
+:root{--bg:#f3ece0;--paper:#fbf7f0;--card:#ebe3d5;--ink:#1d1a17;--mu:#6f675d;--ln:#ddd3c3;--mono:'JetBrains Mono','Heebo',monospace;--c1:#8b7cf6;--c2:#f0506e;--c3:#3b6cf6;--r:22px}
+body{background:var(--bg);background-image:radial-gradient(rgba(29,26,23,.13) 1px,transparent 1.4px);background-size:24px 24px}
+body::before{content:"";position:fixed;inset:-20% -10% auto;height:70vh;background:radial-gradient(closest-side,rgba(255,196,140,.35),transparent);pointer-events:none;z-index:-1}
+.eyebrow{font:500 12px/1.2 var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--mu);display:inline-flex;align-items:center;gap:8px}
+.eyebrow::before{content:"+";color:var(--c2);font-weight:700}
+.h-xl,.h-l,.h-m{font-family:'Inter Tight','Heebo',sans-serif}
+.demo{background:var(--ink);font:500 13px/1.4 'Heebo',sans-serif}
+.ann{background:transparent;color:var(--mu);font-family:var(--mono);font-size:12px;border-bottom:1px dashed var(--ln)}
+.hdr{background:transparent!important;border:0!important;padding-top:10px}
+.hdr>.w{width:calc(100% - 2*var(--g));background:var(--ink);color:#f3ece0;border-radius:999px;padding-inline:22px;box-shadow:0 10px 30px -14px rgba(0,0,0,.5)}
+.hdr .logo,.hdr .nav a,.hdr .tel,.hdr .ic{color:#f3ece0}.hdr .logo small{color:#bdb3a4}
+.hdr .ic svg{stroke:#f3ece0}
+.btn{border-radius:999px}
+.btn:not(.white):not(.ghost-w):not(.line){background:var(--ink)}
+.hero{margin:14px var(--g) 0;border-radius:var(--r);overflow:hidden}
+.hero .rate{font-family:var(--mono);font-size:13px}
+.pbar{display:flex;justify-content:center;margin:22px auto 6px;padding:0 var(--g)}
+.pbar ul{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:6px 18px;background:var(--ink);color:#f3ece0;border-radius:999px;padding:12px 22px;font:500 13px/1.3 var(--mono)}
+.pbar li{display:inline-flex;align-items:center;gap:7px;white-space:nowrap}
+.pbar .pl{color:#bdb3a4;font-weight:700}
+.pbar .ck{display:inline-grid;place-items:center;width:18px;height:18px;border-radius:5px;color:#fff;font-size:11px;font-weight:700}
+.pbar li:nth-child(2) .ck{background:var(--c1)}.pbar li:nth-child(3) .ck{background:var(--c2)}.pbar li:nth-child(4) .ck{background:var(--c3)}
+.cat,.card .im,.split figure,.split figure img,.look img,.map,.drawer .dbody img{border-radius:var(--r);overflow:hidden}
+.cat span{font-family:'Heebo',sans-serif}
+.card .tag,.card .cta{border-radius:999px;font-family:var(--mono);font-size:11px;letter-spacing:.06em}
+.sec.statement{background:var(--ink);border-radius:var(--r);margin-inline:var(--g)}
+.chips button,.chips label,.chips span{border-radius:999px}
+.faq details,.hours,.perks>*{border-radius:14px}
+.nums b{font-family:'Inter Tight','Heebo',sans-serif}
+.ft,.giant{font-family:'Inter Tight','Heebo',sans-serif}
+.mbar a{border-radius:999px}
+@media(max-width:700px){.hdr>.w{width:calc(100% - 20px);padding-inline:14px}.hero{margin:10px 10px 0}.pbar ul{border-radius:20px;padding:12px 16px;gap:8px 14px;font-size:12px}}
+</style></head>
 <body>
 <div class="demo">הצעה לעיצוב מחדש · זה עדיין לא האתר הרשמי</div>
 <div class="ann" aria-label="הודעות"><div class="track">
@@ -273,6 +306,9 @@ html:not(.js) [data-rv]{opacity:1;transform:none}
     <div class="acts"><a class="btn white" href="tel:0532749984">להתקשר</a><a class="btn ghost-w" href="#quote">הודעה בוואטסאפ</a></div>
   </div>
 </section>
+<div class="pbar" aria-label="בקצרה"><ul><li class="pl">+</li><li>קבלן רשום 35193 <span class="ck">✓</span></li><li>5.0 בדפי זהב <span class="ck">✓</span></li><li>תו תקן ישראלי <span class="ck">✓</span></li></ul></div>
+
+
 
 <section class="sec tight" id="what"><div class="w">
   <div class="shead"><div><span class="eyebrow">לפי מקום</span><h2 class="h-m">איפה רואים רטיבות?</h2></div><a class="link" href="#quote">לא בטוחים? תשלחו הודעה</a></div>
