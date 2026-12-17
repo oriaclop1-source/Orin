@@ -126,6 +126,18 @@ EXTRA = r"""
 .more-card small{font:400 14px var(--f);color:#bbb}
 .rnav .btn{margin-inline-end:6px}
 @media(max-width:760px){.chero{margin-top:64px;min-height:420px}}
+
+.cats{grid-template-columns:repeat(2,1fr)}
+.cat.ban{aspect-ratio:1672/941}
+.cat.ban::after{display:none}
+.cat.ban span{padding:6px 12px;font-size:13px;background:rgba(255,255,255,.92)}
+.cat:not(.ban){aspect-ratio:1672/941}
+@media(max-width:760px){.cats{display:grid!important;grid-template-columns:1fr!important;gap:10px!important}.cat,.cat.ban,.cat:not(.ban){aspect-ratio:1672/941!important}.cat span svg{display:inline!important}}
+.cban{border-radius:var(--r);overflow:hidden;margin-top:70px;animation:enter3d 1.1s var(--ease) both}
+.cban img{width:100%;display:block}
+.ctitle{display:grid;gap:12px;justify-items:start;padding-top:clamp(20px,3vw,36px)}
+.back.dk{background:#fff;box-shadow:inset 0 0 0 1px var(--ln)}
+@media(max-width:760px){.cban{margin-top:64px}}
 .ugc2{grid-auto-columns:clamp(200px,20vw,280px)}
 .ugc2 figure{border-radius:var(--rs);overflow:hidden;aspect-ratio:3/4;scroll-snap-align:start}
 .ugc2 img{width:100%;height:100%;object-fit:cover}
@@ -159,7 +171,7 @@ html = f'''<!DOCTYPE html>
 
 <header class="hdr" id="hdr"><div class="bar">
   <a class="logo" href="#top"><i></i>primejersey<small>.il</small></a>
-  <nav class="nav" aria-label="ראשי"><a href="#cats">קטגוריות</a><a href="#/c/season-26-27">עונה 26/27</a><a href="#/c/מונדיאל-2026">מונדיאל 2026</a><a href="#/c/רטרו">רטרו</a><a href="#/c/נבחרות">נבחרות</a><a href="#/c/חליפות-ילדים">ילדים</a><a href="#faq">שאלות</a></nav>
+  <nav class="nav" aria-label="ראשי"><a href="#cats">קטגוריות</a><a href="#/c/winter">חורף</a><a href="#/c/עונת-2026-2027">עונה 26/27</a><a href="#/c/מונדיאל-2026">מונדיאל 2026</a><a href="#/c/רטרו">רטרו</a><a href="#/c/נבחרות">נבחרות</a><a href="#faq">שאלות</a></nav>
   <div class="tools"><button class="btn sm bag" id="bagBtn" aria-label="סל קניות">הסל <b id="bagN">0</b></button></div>
   <button class="burger" id="burger" aria-label="תפריט">{ICON['burger']}</button>
 </div></header>
@@ -175,7 +187,7 @@ html = f'''<!DOCTYPE html>
 <div class="hero-wrap"><section class="hero" id="hero">
   <div class="ph" id="ph"><img src="img/stadium.jpg" alt="אצטדיון כדורגל ריק תחת שמיים כחולים" width="2000" height="1333"></div>
   <h1 class="d1"><span class="ln"><span>החולצות של העונה,</span></span><span class="ln"><span><em>26/27</em> כבר כאן.</span></span></h1>
-  <div class="pill"><p>380 חולצות של קבוצות ונבחרות. 3+1 מתנה, משלוח חינם, ומזמינים בוואטסאפ בדקה.</p><a class="btn" href="#/c/season-26-27">לעונה החדשה {ICON['arrow']}</a></div>
+  <div class="pill"><p>מעל 400 חולצות של קבוצות ונבחרות. 3+1 מתנה, משלוח חינם, ומזמינים בוואטסאפ בדקה.</p><a class="btn" href="#/c/עונת-2026-2027">לעונה החדשה {ICON['arrow']}</a></div>
   <div class="hmeta"><span>3+1 מתנה</span><span>משלוח חינם לכל הארץ</span></div>
 </section></div>
 
