@@ -1,0 +1,36 @@
+{
+ "slug": "store-sade", "brand": "SADE", "theme": "light", "title_sub": "בייסיק מכותנה",
+ "desc": "סקיצה לחנות בגדים: טישרטים, קפוצ׳ונים ומכנסיים מכותנה.",
+ "currency": "₪", "wa": "", "free_ship": 300,
+ "announce": ["משלוח חינם מעל 300 ₪", "החלפה ראשונה עלינו", "כותנה 100%"],
+ "hero": {"img": "hamsin/img/life-white.jpg", "alt": "דוגמנית בטישרט לבנה", "label": "קולקציית קיץ", "h1": "בייסיק שנשאר בארון.", "sub": "טישרטים, קפוצ׳ונים ומכנסיים מכותנה עבה.", "cta": "לקולקציה", "cta2": "לפי קטגוריה"},
+ "cats_h": "מה מחפשים?",
+ "categories": [
+  {"id": "tee", "name": "טישרטים", "img": "hamsin/img/tee-stone.jpg"},
+  {"id": "hood", "name": "קפוצ׳ונים", "img": "hamsin/img/hoodie-dune-1.jpg"},
+  {"id": "pants", "name": "מכנסיים", "img": "hamsin/img/chino.jpg"},
+  {"id": "shirt", "name": "חולצות מכופתרות", "img": "hamsin/img/shirt-white-2.jpg"}
+ ],
+ "shop_label": "חדש באתר", "shop_h": "הנמכרים השבוע",
+ "products": [
+  {"id": "t1", "name": "טישרט אבן", "cat": "tee", "price": 89, "img": "hamsin/img/tee-stone.jpg", "img2": "hamsin/img/life-white.jpg", "color": "בז׳", "badge": "חדש", "desc": "כותנה 220 גרם. גזרה ישרה, צווארון שלא נמתח."},
+  {"id": "t2", "name": "טישרט זית", "cat": "tee", "price": 89, "img": "hamsin/img/tee-olive.jpg", "color": "זית", "desc": "כותנה 220 גרם. גזרה ישרה."},
+  {"id": "t3", "name": "טישרט פסים", "cat": "tee", "price": 109, "compare": 129, "img": "hamsin/img/stripe-1.jpg", "img2": "hamsin/img/stripe-2.jpg", "color": "שחור/לבן", "badge": "‎-15%", "desc": "פסים ארוגים, לא מודפסים."},
+  {"id": "h1", "name": "קפוצ׳ון דיונה", "cat": "hood", "price": 229, "img": "hamsin/img/hoodie-dune-1.jpg", "img2": "hamsin/img/hoodie-dune-2.jpg", "color": "חול", "desc": "פליז מבפנים, כיס קנגורו, שרוולים ארוכים במיוחד."},
+  {"id": "h2", "name": "קפוצ׳ון ענן", "cat": "hood", "price": 229, "img": "hamsin/img/hoodie-cloud-1.jpg", "img2": "hamsin/img/set-ash-1.jpg", "color": "אפור בהיר", "desc": "פליז מבפנים, גזרה רחבה."},
+  {"id": "p1", "name": "צ׳ינו בז׳", "cat": "pants", "price": 199, "img": "hamsin/img/chino.jpg", "color": "בז׳", "sizes": ["28", "30", "32", "34", "36"], "desc": "כותנה עם 2% גמישות."},
+  {"id": "p2", "name": "מכנסי טרנינג", "cat": "pants", "price": 179, "img": "hamsin/img/pants-cloud.jpg", "color": "אפור", "desc": "גומי במותן, שרוך פנימי."},
+  {"id": "s1", "name": "מכופתרת פשתן", "cat": "shirt", "price": 249, "img": "hamsin/img/shirt-linen.jpg", "img2": "hamsin/img/shirt-white-1.jpg", "color": "לבן", "badge": "פשתן", "desc": "פשתן 100%. נושם בקיץ."}
+ ],
+ "lookbook": ["hamsin/img/life-rooftop.jpg", "hamsin/img/life-sweater.jpg", "hamsin/img/life-urban.jpg"], "look_h": "שלושה לוקים, בסיס אחד",
+ "story": {"img": "hamsin/img/life-rack.jpg", "label": "הסיפור", "h": "פחות דגמים. בד טוב יותר.", "p": "מכינים מעט פריטים, בכמה צבעים, מכותנה עבה. כדי שתלבשו אותם שנים.", "cta": "לכל המוצרים"},
+ "reviews_h": "מה לקוחות אומרים",
+ "reviews": [
+  {"name": "נועה", "item": "טישרט אבן", "text": "עבר 20 כביסות ועדיין נראה חדש."},
+  {"name": "איתי", "item": "קפוצ׳ון דיונה", "text": "שרוולים ארוכים סוף סוף. מזמין עוד צבע."},
+  {"name": "מאיה", "item": "צ׳ינו בז׳", "text": "המידה מדויקת לפי הטבלה."}
+ ],
+ "perks": [["משלוח חינם", "מעל 300 ₪"], ["החלפה חינם", "בתוך 14 יום"], ["מענה בוואטסאפ", "א׳–ה׳ עד 18:00"], ["3+1", "על כל הטישרטים"]],
+ "faq": [["כמה זמן לוקח משלוח?", "2–5 ימי עסקים."], ["איך יודעים מה המידה?", "יש טבלת מידות בכל מוצר. בספק? כתבו לנו."], ["אפשר להחליף?", "כן, בתוך 14 יום, אם הפריט לא נלבש."]],
+ "footer": "בייסיק מכותנה. סקיצה לדוגמה."
+}

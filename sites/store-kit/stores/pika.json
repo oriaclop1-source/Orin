@@ -1,0 +1,36 @@
+{
+ "slug": "store-pika", "brand": "פִּיקָה", "theme": "cream", "title_sub": "סריגים ושכבות",
+ "desc": "סקיצה לחנות בגדי נשים: סריגים, מעילים ומכנסיים רחבים.",
+ "currency": "₪", "wa": "", "free_ship": 400,
+ "announce": ["משלוח חינם מעל 400 ₪", "החלפה חינם", "קולקציית חורף"],
+ "hero": {"img": "sheket/img/u1.jpg", "alt": "אישה במעיל בהיר ברחוב", "label": "חורף 26", "h1": "שכבות רכות לחורף.", "sub": "סריגים, מעילים ומכנסיים רחבים.", "cta": "לקולקציה", "cta2": "קטגוריות"},
+ "cats_h": "מה בא לך?",
+ "categories": [
+  {"id": "knit", "name": "סריגים", "img": "sheket/img/p3.jpg"},
+  {"id": "coat", "name": "מעילים", "img": "sheket/img/p6.jpg"},
+  {"id": "pants", "name": "מכנסיים", "img": "sheket/img/set1.jpg"},
+  {"id": "top", "name": "חולצות", "img": "sheket/img/p1.jpg"}
+ ],
+ "shop_label": "חדש", "shop_h": "פריטים לחורף",
+ "products": [
+  {"id": "k1", "name": "סריג שמנת", "cat": "knit", "price": 259, "img": "sheket/img/p3.jpg", "img2": "hamsin/img/sweater-salt-1.jpg", "color": "שמנת", "badge": "חדש", "desc": "צמר ממוחזר. רך, לא מגרד."},
+  {"id": "k2", "name": "סריג מלח", "cat": "knit", "price": 239, "img": "hamsin/img/sweater-salt-2.jpg", "img2": "hamsin/img/sweater-salt-3.jpg", "color": "לבן שבור", "desc": "צווארון עגול, גזרה רפויה."},
+  {"id": "c1", "name": "מעיל חרדל", "cat": "coat", "price": 549, "img": "sheket/img/p6.jpg", "color": "חרדל", "badge": "נשארו 4", "desc": "צמר מעורב, בטנה מלאה."},
+  {"id": "c2", "name": "טרנץ׳ אבן", "cat": "coat", "price": 589, "compare": 690, "img": "sheket/img/u1.jpg", "img2": "sheket/img/u4.jpg", "color": "אבן", "desc": "חגורה במותן, כפתורים כפולים."},
+  {"id": "p1", "name": "מכנסיים רחבים", "cat": "pants", "price": 279, "img": "sheket/img/set1.jpg", "img2": "sheket/img/set2.jpg", "color": "לבן", "desc": "מותן גבוה, קפלים מקדימה."},
+  {"id": "p2", "name": "ג׳ינס בהיר", "cat": "pants", "price": 249, "img": "sheket/img/p7.jpg", "color": "כחול בהיר", "sizes": ["24", "26", "28", "30", "32"], "desc": "גזרת מום, כותנה 100%."},
+  {"id": "t1", "name": "טי לבנה", "cat": "top", "price": 99, "img": "sheket/img/p1.jpg", "img2": "sheket/img/p2.jpg", "color": "לבן", "desc": "כותנה סרוקה, גזרה ישרה."},
+  {"id": "t2", "name": "חולצת פשתן", "cat": "top", "price": 219, "img": "sheket/img/camp1.jpg", "color": "לבן", "desc": "פשתן 100%, שרוול מתקפל."}
+ ],
+ "lookbook": ["sheket/img/u2.jpg", "sheket/img/p5.jpg", "sheket/img/hero.jpg"], "look_h": "שלוש דרכים לשכבות",
+ "story": {"img": "sheket/img/stack.jpg", "label": "הבדים", "h": "בוחרים בד לפני שבוחרים דגם.", "p": "צמר ממוחזר, כותנה סרוקה ופשתן. נעים על הגוף, מחזיק חורף שלם.", "cta": "לכל הפריטים"},
+ "reviews_h": "לקוחות מספרות",
+ "reviews": [
+  {"name": "תמר", "item": "סריג שמנת", "text": "באמת לא מגרד. לובשת כל יום."},
+  {"name": "הדס", "item": "מכנסיים רחבים", "text": "יושבים מושלם, גם בגובה 1.60."},
+  {"name": "ליה", "item": "מעיל חרדל", "text": "הצבע בדיוק כמו בתמונה."}
+ ],
+ "perks": [["משלוח חינם", "מעל 400 ₪"], ["החלפה חינם", "בתוך 14 יום"], ["ייעוץ מידות", "בוואטסאפ"], ["אריזה מתנה", "בלי תוספת"]],
+ "faq": [["איך בוחרים מידה?", "בכל מוצר יש מידות בס״מ. אפשר לשלוח לנו גובה ומשקל ונמליץ."], ["כמה זמן משלוח?", "2–5 ימי עסקים."], ["אפשר להחליף?", "כן, בתוך 14 יום, עם התווית."]],
+ "footer": "סריגים ושכבות לחורף. סקיצה לדוגמה."
+}
