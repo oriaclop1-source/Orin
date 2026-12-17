@@ -1,0 +1,347 @@
+#!/usr/bin/env python3
+"""Clothing-store demo kit.
+
+One JSON file (brand, products, prices, images) -> a full one-page store:
+announcement bar, header + hamburger drawer, hero, shop-by-category, product
+grid with filters, product drawer (sizes), cart drawer (WhatsApp checkout),
+reviews, story, perks, FAQ, footer, fade-in on scroll.
+Structure follows the "Shopify Horizon + inspiration" flow (see SKILL.md).
+
+Run:  python3 sites/store-kit/build.py sites/store-kit/stores/sade.json [...]
+Out:  sites/demo/<slug>/index.html + img/
+Image paths in the JSON are relative to sites/ (e.g. "hamsin/img/tee-olive.jpg")
+or absolute. Images are resized to max 1400px and copied into <slug>/img/.
+"""
+import json, os, re, sys
+from html import escape as E
+from PIL import Image
+
+KIT = os.path.dirname(os.path.abspath(__file__))
+SITES = os.path.dirname(KIT)
+OUT_ROOT = os.path.join(SITES, 'demo')
+
+THEMES = {
+ 'light': dict(bg='#ffffff', bg2='#f5f4f1', ink='#121212', mu='#6b6965', ln='#e7e5e0', ac='#121212', acink='#fff', r='6px', rb='6px',
+               hfont="'Inter Tight','Heebo',sans-serif", hw='700', hcase='none', hls='-.03em', label="'Heebo',sans-serif", lcase='none', lls='0', dots=False),
+ 'dark':  dict(bg='#0d0d0d', bg2='#171717', ink='#f1efe9', mu='#9a968e', ln='#2a2927', ac='#d8ff3c', acink='#0d0d0d', r='0px', rb='0px',
+               hfont="'Archivo Black','Heebo',sans-serif", hw='900', hcase='uppercase', hls='-.01em', label="'JetBrains Mono','Heebo',monospace", lcase='uppercase', lls='.08em', dots=False),
+ 'cream': dict(bg='#f3ece0', bg2='#ebe2d3', ink='#1d1a17', mu='#6f675d', ln='#dcd2c1', ac='#1d1a17', acink='#f3ece0', r='22px', rb='999px',
+               hfont="'Inter Tight','Heebo',sans-serif", hw='800', hcase='none', hls='-.035em', label="'JetBrains Mono','Heebo',monospace", lcase='uppercase', lls='.1em', dots=True),
+}
+
+FONTS = ('<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>'
+         '<link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;700;800;900&family=Inter+Tight:wght@600;700;800'
+         '&family=Archivo+Black&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">')
+
+IC = {
+ 'menu': '<svg viewBox="0 0 24 24"><path d="M3 7h18M3 12h18M3 17h12"/></svg>',
+ 'bag': '<svg viewBox="0 0 24 24"><path d="M5 8h14l-1 13H6L5 8z"/><path d="M9 8a3 3 0 0 1 6 0"/></svg>',
+ 'x': '<svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg>',
+ 'plus': '<svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>',
+ 'arrow': '<svg viewBox="0 0 24 24"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>',
+ 'truck': '<svg viewBox="0 0 24 24"><path d="M3 6h11v10H3zM14 10h4l3 3v3h-7"/><circle cx="7" cy="18" r="1.6"/><circle cx="17" cy="18" r="1.6"/></svg>',
+ 'swap': '<svg viewBox="0 0 24 24"><path d="M4 9h14l-4-4M20 15H6l4 4"/></svg>',
+ 'chat': '<svg viewBox="0 0 24 24"><path d="M4 5h16v11H9l-5 4z"/></svg>',
+ 'tag': '<svg viewBox="0 0 24 24"><path d="M3 12V4h8l10 10-8 8z"/><circle cx="7.5" cy="8.5" r="1.2"/></svg>',
+}
+
+
+def img_copy(src, slug, cache):
+    if src in cache:
+        return cache[src]
+    p = src if os.path.isabs(src) else os.path.join(SITES, src)
+    name = re.sub(r'[^a-z0-9-]', '-', os.path.splitext(src.replace('/img/', '-').replace('/', '-').lower())[0]) + '.jpg'
+    dst_dir = os.path.join(OUT_ROOT, slug, 'img'); os.makedirs(dst_dir, exist_ok=True)
+    im = Image.open(p).convert('RGB'); im.thumbnail((1400, 1400))
+    im.save(os.path.join(dst_dir, name), quality=82, optimize=True, progressive=True)
+    cache[src] = ('img/' + name, im.size)
+    return cache[src]
+
+
+def money(v, cur):
+    return f'<bdi>{v:g} {cur}</bdi>'
+
+
+def build(path):
+    c = json.load(open(path, encoding='utf-8'))
+    slug = c['slug']; cur = c.get('currency', '₪'); th = THEMES[c.get('theme', 'light')]
+    if c.get('accent'):
+        th = dict(th, ac=c['accent'], acink=c.get('accent_ink', th['acink']))
+    cache = {}
+    def I(src, alt='', lazy=True, cls=''):
+        u, (w, h) = img_copy(src, slug, cache)
+        return f'<img src="{u}" alt="{E(alt)}" width="{w}" height="{h}"{" loading=\"lazy\"" if lazy else " fetchpriority=\"high\""}{f" class=\"{cls}\"" if cls else ""}>'
+
+    cats = c['categories']; prods = c['products']
+    catname = {k['id']: k['name'] for k in cats}
+    # product data for JS
+    pj = []
+    for p in prods:
+        u1 = img_copy(p['img'], slug, cache)[0]
+        u2 = img_copy(p['img2'], slug, cache)[0] if p.get('img2') else ''
+        pj.append(dict(id=p['id'], n=p['name'], c=p['cat'], cn=catname.get(p['cat'], ''), p=p['price'], cp=p.get('compare', 0),
+                       i=u1, i2=u2, s=p.get('sizes', ['S', 'M', 'L', 'XL']), d=p.get('desc', ''), col=p.get('color', '')))
+
+    ann = ''.join(f'<span>{E(a)}</span>' for a in c.get('announce', []))
+    nav = ''.join(f'<a href="#shop" data-f="{k["id"]}">{E(k["name"])}</a>' for k in cats)
+    hero = c['hero']
+    cat_tiles = ''.join(
+        f'<a class="tile rv" href="#shop" data-f="{k["id"]}">{I(k["img"], k["name"])}<span class="tl"><b>{E(k["name"])}</b>{IC["arrow"]}</span></a>'
+        for k in cats)
+    chips = '<button class="chip on" data-f="all">הכול</button>' + ''.join(f'<button class="chip" data-f="{k["id"]}">{E(k["name"])}</button>' for k in cats)
+
+    def card(p):
+        badge = f'<span class="badge">{E(p["badge"])}</span>' if p.get('badge') else ''
+        alt = I(p['img2'], p['name'], cls='alt') if p.get('img2') else ''
+        cp = f'<s>{money(p["compare"], cur)}</s>' if p.get('compare') else ''
+        return (f'<article class="card rv" data-c="{p["cat"]}" data-id="{p["id"]}"><button class="ph" data-open="{p["id"]}" aria-label="{E(p["name"])}">'
+                f'{I(p["img"], p["name"])}{alt}{badge}</button>'
+                f'<button class="qa" data-open="{p["id"]}" aria-label="הוספה מהירה">{IC["plus"]}</button>'
+                f'<div class="ci"><b>{E(p["name"])}</b><span class="pr">{cp}{money(p["price"], cur)}</span></div>'
+                + (f'<small>{E(p["color"])}</small>' if p.get('color') else '') + '</article>')
+    grid = ''.join(card(p) for p in prods)
+
+    rv = c.get('reviews', [])
+    reviews = ''
+    if rv:
+        note = '<p class="note">ביקורות לדוגמה. יוחלפו בביקורות אמיתיות של לקוחות.</p>' if c.get('reviews_placeholder', True) else ''
+        reviews = (f'<section class="sec" id="reviews"><div class="w"><div class="sh"><div><span class="lab">{E(c.get("reviews_label", "לקוחות"))}</span>'
+                   f'<h2 class="h2">{E(c.get("reviews_h", "מה אומרים עלינו"))}</h2></div></div>{note}<div class="revs">'
+                   + ''.join(f'<figure class="rev rv"><div class="st">{"★" * r.get("stars", 5)}</div><blockquote>{E(r["text"])}</blockquote>'
+                             f'<figcaption>{E(r["name"])}{(" · " + E(r["item"])) if r.get("item") else ""}</figcaption></figure>' for r in rv)
+                   + '</div></div></section>')
+
+    st = c.get('story')
+    story = ''
+    if st:
+        story = (f'<section class="sec"><div class="w split"><figure class="rv">{I(st["img"], st.get("alt", ""))}</figure>'
+                 f'<div class="txt rv"><span class="lab">{E(st.get("label", "הסיפור"))}</span><h2 class="h2">{E(st["h"])}</h2>'
+                 f'<p>{E(st["p"])}</p><a class="btn line" href="#shop">{E(st.get("cta", "לקולקציה"))}</a></div></div></section>')
+
+    perk_ic = ['truck', 'swap', 'chat', 'tag']
+    perks = ''.join(f'<li>{IC[perk_ic[i % 4]]}<b>{E(a)}</b><span>{E(b)}</span></li>' for i, (a, b) in enumerate(c.get('perks', [])))
+    faq = ''.join(f'<details><summary>{E(q)}<i></i></summary><p>{E(a)}</p></details>' for q, a in c.get('faq', []))
+    look = c.get('lookbook', [])
+    lookh = ''
+    if look:
+        lookh = (f'<section class="sec look"><div class="w"><div class="sh"><div><span class="lab">לוקבוק</span><h2 class="h2">{E(c.get("look_h", "איך לובשים"))}</h2></div></div>'
+                 f'<div class="lk">' + ''.join(f'<figure class="rv">{I(x)}</figure>' for x in look) + '</div></div></section>')
+
+    free = c.get('free_ship', 0)
+    cfg = dict(P=pj, cur=cur, wa=c.get('wa', ''), brand=c['brand'], free=free)
+    demo = c.get('demo_note', 'סקיצה לדוגמה · מוצרים, מחירים ותמונות להמחשה')
+    T = th
+    css = CSS.replace('/*VARS*/', f"--bg:{T['bg']};--bg2:{T['bg2']};--ink:{T['ink']};--mu:{T['mu']};--ln:{T['ln']};--ac:{T['ac']};--acink:{T['acink']};"
+                      f"--r:{T['r']};--rb:{T['rb']};--hf:{T['hfont']};--hw:{T['hw']};--hc:{T['hcase']};--hls:{T['hls']};--lf:{T['label']};--lc:{T['lcase']};--lls:{T['lls']}")
+    if T['dots']:
+        css += 'body{background-image:radial-gradient(rgba(29,26,23,.12) 1px,transparent 1.4px);background-size:24px 24px}'
+    css += c.get('css', '')
+
+    html = f'''<!doctype html>
+<html lang="he" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow"><title>{E(c['brand'])} · {E(c.get('title_sub', 'חנות בגדים'))}</title>
+<meta name="description" content="{E(c.get('desc', ''))}">
+{FONTS}<style>{css}</style></head>
+<body class="t-{c.get('theme', 'light')}">
+<div class="demo">{E(demo)}</div>
+{f'<div class="ann"><div class="trk">{ann}{ann}</div></div>' if ann else ''}
+<header class="hdr" id="hdr"><div class="w hin">
+ <button class="ib" id="mbtn" aria-label="תפריט">{IC['menu']}</button>
+ <nav class="nav">{nav}</nav>
+ <a class="logo" href="#top">{E(c['brand'])}</a>
+ <div class="hr"><a class="hl" href="#shop">חנות</a><button class="ib cartb" id="cbtn" aria-label="סל">{IC['bag']}<i id="cn">0</i></button></div>
+</div></header>
+<aside class="dr dl" id="menu" aria-label="תפריט"><div class="dh"><b>{E(c['brand'])}</b><button class="ib" data-x>{IC['x']}</button></div>
+ <nav class="mn"><a href="#shop" data-f="all">כל המוצרים</a>{nav}<a href="#reviews">ביקורות</a><a href="#faq">שאלות</a></nav></aside>
+<main id="top">
+<section class="hero">{I(hero['img'], hero.get('alt', ''), lazy=False)}
+ <div class="w hin2"><div class="hx"><span class="lab">{E(hero.get('label', ''))}</span><h1 class="h1">{E(hero['h1'])}</h1>
+ {f'<p>{E(hero["sub"])}</p>' if hero.get('sub') else ''}<div class="acts"><a class="btn" href="#shop">{E(hero.get('cta', 'לחנות'))}</a>
+ {f'<a class="btn ghost" href="#cats">{E(hero["cta2"])}</a>' if hero.get('cta2') else ''}</div></div></div></section>
+<section class="sec" id="cats"><div class="w"><div class="sh"><div><span class="lab">קטגוריות</span><h2 class="h2">{E(c.get('cats_h', 'לפי קטגוריה'))}</h2></div></div>
+ <div class="tiles">{cat_tiles}</div></div></section>
+<section class="sec" id="shop"><div class="w"><div class="sh"><div><span class="lab">{E(c.get('shop_label', 'חדש'))}</span><h2 class="h2">{E(c.get('shop_h', 'הקולקציה'))}</h2></div>
+ <div class="chips">{chips}</div></div><div class="grid" id="grid">{grid}</div></div></section>
+{lookh}
+{story}
+{reviews}
+<section class="sec perks"><div class="w"><ul>{perks}</ul></div></section>
+{f'<section class="sec" id="faq"><div class="w nar"><span class="lab">שאלות</span><h2 class="h2">{E(c.get("faq_h", "לפני שמזמינים"))}</h2><div class="faq">{faq}</div></div></section>' if faq else ''}
+</main>
+<footer class="ft"><div class="w"><div class="fg"><div><b class="logo">{E(c['brand'])}</b><p>{E(c.get('footer', ''))}</p></div>
+ <div><b>חנות</b>{''.join(f'<a href="#shop" data-f="{k["id"]}">{E(k["name"])}</a>' for k in cats)}</div>
+ <div><b>מידע</b><a href="#faq">משלוחים והחזרות</a><a href="#faq">טבלת מידות</a>{f'<a href="https://wa.me/{c["wa"]}" target="_blank" rel="noopener">וואטסאפ</a>' if c.get('wa') else ''}</div></div>
+ <p class="fine">{E(demo)}</p><div class="giant">{E(c['brand'])}</div></div></footer>
+
+<aside class="dr dp" id="pd" aria-label="מוצר"><div class="dh"><b id="pdn"></b><button class="ib" data-x>{IC['x']}</button></div>
+ <div class="pdb"><div class="pdi" id="pdi"></div><div class="pdt"><span class="lab" id="pdc"></span><div class="pdp" id="pdp"></div><p id="pdd"></p>
+ <span class="lab">מידה</span><div class="sz" id="pds"></div><button class="btn wide" id="pda">להוסיף לסל</button><p class="mini" id="pdm"></p></div></div></aside>
+<aside class="dr dp" id="cart" aria-label="סל"><div class="dh"><b>הסל שלך</b><button class="ib" data-x>{IC['x']}</button></div>
+ <div class="fs" id="fs"></div><div class="cl" id="cl"></div>
+ <div class="cf"><div class="tot"><span>סה״כ</span><b id="ct">0</b></div><button class="btn wide" id="co">להזמנה</button><p class="mini">בחנות האמיתית: תשלום מאובטח בקופה.</p></div></aside>
+<div class="scr" id="scr"></div><div class="toast" id="toast"></div>
+<script>var C={json.dumps(cfg, ensure_ascii=False)};{JS}</script>
+</body></html>'''
+    out = os.path.join(OUT_ROOT, slug); os.makedirs(out, exist_ok=True)
+    open(os.path.join(out, 'index.html'), 'w', encoding='utf-8').write(html)
+    print('built', slug, len(html), 'imgs', len(cache))
+
+
+CSS = r""":root{/*VARS*/;--w:1360px;--g:clamp(16px,3vw,40px);--e:cubic-bezier(.2,.7,.2,1)}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{font:400 16px/1.55 'Heebo',system-ui,sans-serif;background:var(--bg);color:var(--ink);-webkit-font-smoothing:antialiased;overflow-x:hidden}
+img{display:block;max-width:100%;height:auto}a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.w{max-width:var(--w);margin-inline:auto;padding-inline:var(--g)}.nar{max-width:860px}
+.lab{display:inline-block;font:500 12px/1.3 var(--lf);text-transform:var(--lc);letter-spacing:var(--lls);color:var(--mu);margin-bottom:10px}
+.h1{font:var(--hw) clamp(44px,7.6vw,118px)/.95 var(--hf);text-transform:var(--hc);letter-spacing:var(--hls)}
+.h2{font:var(--hw) clamp(28px,3.6vw,52px)/1.02 var(--hf);text-transform:var(--hc);letter-spacing:var(--hls)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:52px;padding:0 28px;border-radius:var(--rb);background:var(--ac);color:var(--acink);font-weight:600;border:1.5px solid var(--ac);transition:transform .2s var(--e),opacity .2s}
+.btn:hover{transform:translateY(-2px)}.btn.wide{width:100%}
+.btn.line{background:transparent;color:var(--ink);border-color:var(--ink)}
+.btn.ghost{background:transparent;color:#fff;border-color:rgba(255,255,255,.8)}
+.demo{background:var(--ink);color:var(--bg);text-align:center;font-size:13px;padding:6px 12px}
+.ann{border-bottom:1px solid var(--ln);overflow:hidden;white-space:nowrap;font:500 12px var(--lf);text-transform:var(--lc);letter-spacing:var(--lls);color:var(--mu)}
+.ann .trk{display:inline-flex;gap:60px;padding:9px 0;animation:mq 36s linear infinite}
+@keyframes mq{to{transform:translateX(50%)}}
+.hdr{position:sticky;top:0;z-index:30;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(12px);border-bottom:1px solid var(--ln)}
+.hin{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;height:66px;gap:16px}
+.nav{display:flex;gap:22px;font-size:15px}.nav a:hover{opacity:.6}
+.logo{font:var(--hw) 24px/1 var(--hf);text-transform:var(--hc);letter-spacing:.04em;text-align:center}
+.hr{display:flex;justify-content:flex-end;align-items:center;gap:14px}
+.ib{display:inline-grid;place-items:center;width:42px;height:42px;border-radius:50%;position:relative}
+.ib:hover{background:var(--bg2)}#mbtn{display:none}
+.cartb i{position:absolute;top:3px;left:2px;min-width:18px;height:18px;border-radius:9px;background:var(--ac);color:var(--acink);font:700 11px/18px 'Heebo';font-style:normal;text-align:center;padding:0 4px}
+.hero{position:relative;min-height:min(88vh,860px);display:flex;align-items:flex-end;color:#fff;overflow:hidden}
+.hero>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;animation:zm 1.6s var(--e) both}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(0,0,0,.6),rgba(0,0,0,0) 60%)}
+@keyframes zm{from{transform:scale(1.08)}}
+.hin2{position:relative;z-index:1;width:100%;padding-block:clamp(36px,7vw,90px)}
+.hx{max-width:760px;animation:up 1s .2s var(--e) both}.hx .lab{color:rgba(255,255,255,.8)}
+.hx p{font-size:clamp(17px,1.5vw,20px);margin-top:14px;opacity:.9;max-width:44ch}
+.acts{display:flex;gap:12px;flex-wrap:wrap;margin-top:26px}
+@keyframes up{from{opacity:0;transform:translateY(28px)}}
+.sec{padding-block:clamp(56px,8vw,112px)}
+.sh{display:flex;justify-content:space-between;align-items:flex-end;gap:20px;flex-wrap:wrap;margin-bottom:30px}
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px}
+.tile{position:relative;border-radius:var(--r);overflow:hidden;aspect-ratio:3/4;background:var(--bg2)}
+.tile img{width:100%;height:100%;object-fit:cover;transition:transform .8s var(--e)}.tile:hover img{transform:scale(1.05)}
+.tl{position:absolute;inset:auto 0 0;display:flex;justify-content:space-between;align-items:center;padding:16px 18px;color:#fff;background:linear-gradient(0deg,rgba(0,0,0,.55),transparent)}
+.tl b{font:var(--hw) 22px/1 var(--hf);text-transform:var(--hc)}
+.chips{display:flex;gap:8px;flex-wrap:wrap}
+.chip{border:1px solid var(--ln);border-radius:999px;padding:8px 16px;font-size:14px;transition:background .2s,color .2s}
+.chip.on,.chip:hover{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:28px 16px}
+.card{position:relative}.card.hide{display:none}
+.ph{display:block;width:100%;position:relative;aspect-ratio:4/5;border-radius:var(--r);overflow:hidden;background:var(--bg2)}
+.ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:opacity .5s,transform .8s var(--e)}
+.ph .alt{opacity:0}.card:hover .ph .alt{opacity:1}.card:hover .ph img:first-child{transform:scale(1.03)}
+.badge{position:absolute;top:12px;right:12px;background:var(--bg);color:var(--ink);font:600 12px/1 var(--lf);text-transform:var(--lc);letter-spacing:var(--lls);padding:7px 10px;border-radius:var(--rb)}
+.qa{position:absolute;left:12px;top:12px;width:38px;height:38px;border-radius:50%;background:var(--bg);color:var(--ink);display:grid;place-items:center;opacity:0;transform:scale(.8);transition:.25s var(--e)}
+.card:hover .qa{opacity:1;transform:none}
+.ci{display:flex;justify-content:space-between;gap:10px;margin-top:12px;font-size:15px}.ci b{font-weight:500}
+.pr{white-space:nowrap;font-weight:600}.pr s{color:var(--mu);font-weight:400;margin-inline-end:6px}
+.card small{color:var(--mu);font-size:13px}
+.lk{display:grid;grid-template-columns:1.2fr 1fr 1fr;gap:14px;align-items:start}
+.lk figure{border-radius:var(--r);overflow:hidden}.lk figure:nth-child(2){margin-top:60px}
+.lk img{width:100%;aspect-ratio:3/4;object-fit:cover}
+.split{display:grid;grid-template-columns:1fr 1fr;gap:clamp(24px,5vw,80px);align-items:center}
+.split figure{border-radius:var(--r);overflow:hidden}.split img{width:100%;aspect-ratio:4/5;object-fit:cover}
+.txt p{color:var(--mu);font-size:18px;margin:18px 0 26px;max-width:46ch}
+.note{color:var(--mu);font-size:13px;margin:-14px 0 22px}
+.revs{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.rev{background:var(--bg2);border-radius:var(--r);padding:26px}
+.st{color:var(--ink);letter-spacing:2px;font-size:14px}
+.rev blockquote{font-size:18px;line-height:1.45;margin:12px 0 16px}
+.rev figcaption{color:var(--mu);font-size:14px}
+.perks{padding-block:0}.perks ul{list-style:none;display:grid;grid-template-columns:repeat(4,1fr);border-block:1px solid var(--ln)}
+.perks li{display:grid;gap:4px;padding:28px 22px;border-inline-start:1px solid var(--ln)}.perks li:first-child{border:0}
+.perks b{font-weight:700;margin-top:8px}.perks span{color:var(--mu);font-size:14px}
+.faq{margin-top:20px;border-top:1px solid var(--ln)}
+.faq details{border-bottom:1px solid var(--ln)}
+.faq summary{list-style:none;display:flex;justify-content:space-between;align-items:center;padding:20px 0;font-size:18px;font-weight:500;cursor:pointer}
+.faq summary::-webkit-details-marker{display:none}
+.faq i{width:14px;height:14px;position:relative}.faq i::before,.faq i::after{content:"";position:absolute;inset:6px 0 auto;height:1.6px;background:currentColor;transition:transform .3s}
+.faq i::after{transform:rotate(90deg)}.faq details[open] i::after{transform:none}
+.faq p{color:var(--mu);padding-bottom:20px;max-width:60ch}
+.ft{background:var(--ink);color:var(--bg);padding-top:64px;overflow:hidden}
+.fg{display:grid;grid-template-columns:2fr 1fr 1fr;gap:30px}.fg>div{display:grid;gap:8px;align-content:start}
+.fg p,.fg a{opacity:.7;font-size:15px}.fg a:hover{opacity:1}.ft .logo{text-align:start;font-size:28px}
+.fine{opacity:.5;font-size:12px;margin-top:40px}
+.giant{font:var(--hw) clamp(80px,20vw,300px)/.8 var(--hf);text-transform:var(--hc);opacity:.12;margin-top:20px;white-space:nowrap;letter-spacing:-.04em}
+.dr{position:fixed;top:0;bottom:0;z-index:60;width:min(440px,100%);background:var(--bg);display:flex;flex-direction:column;transition:transform .45s var(--e);box-shadow:0 0 60px rgba(0,0,0,.2)}
+.dl{right:0;transform:translateX(105%)}.dp{left:0;transform:translateX(-105%)}.dr.on{transform:none}
+.dh{display:flex;justify-content:space-between;align-items:center;padding:14px 20px;border-bottom:1px solid var(--ln);font-size:18px}
+.mn{display:grid;padding:10px 20px}.mn a{padding:16px 0;border-bottom:1px solid var(--ln);font:var(--hw) 24px var(--hf);text-transform:var(--hc)}
+.pdb{overflow:auto;flex:1}.pdi{display:grid;grid-template-columns:1fr 1fr;gap:4px}.pdi img{width:100%;aspect-ratio:4/5;object-fit:cover}
+.pdi img:only-child{grid-column:1/-1}
+.pdt{padding:22px}.pdp{font-size:24px;font-weight:700;margin:-4px 0 10px}.pdp s{font-size:16px;color:var(--mu);font-weight:400;margin-inline-end:8px}
+.pdt p{color:var(--mu);margin-bottom:20px}
+.sz{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:20px}
+.sz button{min-width:52px;height:46px;border:1px solid var(--ln);border-radius:var(--rb);font-weight:500}
+.sz button.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.mini{color:var(--mu);font-size:13px;margin-top:10px;text-align:center}
+.fs{padding:14px 20px;font-size:14px;border-bottom:1px solid var(--ln)}
+.fs .bar{height:4px;background:var(--bg2);border-radius:2px;margin-top:8px;overflow:hidden}.fs .bar i{display:block;height:100%;background:var(--ac);transition:width .4s}
+.cl{flex:1;overflow:auto;padding:0 20px}
+.it{display:grid;grid-template-columns:76px 1fr auto;gap:14px;padding:16px 0;border-bottom:1px solid var(--ln);align-items:center}
+.it img{width:76px;aspect-ratio:4/5;object-fit:cover;border-radius:calc(var(--r)/2)}
+.it small{display:block;color:var(--mu)}
+.q{display:inline-flex;align-items:center;border:1px solid var(--ln);border-radius:999px;margin-top:6px}.q button{width:30px;height:30px}
+.empty{padding:40px 0;color:var(--mu);text-align:center}
+.cf{padding:18px 20px;border-top:1px solid var(--ln)}.tot{display:flex;justify-content:space-between;font-size:18px;margin-bottom:14px}
+.scr{position:fixed;inset:0;background:rgba(0,0,0,.4);z-index:50;opacity:0;pointer-events:none;transition:opacity .3s}.scr.on{opacity:1;pointer-events:auto}
+.toast{position:fixed;bottom:22px;left:50%;transform:translate(-50%,120px);background:var(--ink);color:var(--bg);padding:12px 22px;border-radius:999px;z-index:70;transition:transform .4s var(--e);font-size:15px}
+.toast.on{transform:translate(-50%,0)}
+.rv{opacity:0;transform:translateY(26px);transition:opacity .9s var(--e),transform .9s var(--e)}.rv.in{opacity:1;transform:none}
+@media(max-width:1000px){.grid{grid-template-columns:repeat(3,1fr)}.nav{display:none}#mbtn{display:inline-grid}.hl{display:none}
+ .hin{grid-template-columns:auto 1fr auto}.perks ul{grid-template-columns:1fr 1fr}.perks li:nth-child(3){border:0}.revs{grid-template-columns:1fr 1fr}}
+@media(max-width:700px){.grid{grid-template-columns:1fr 1fr;gap:22px 10px}.tiles{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;margin-inline:calc(-1*var(--g));padding-inline:var(--g);scrollbar-width:none}
+ .tile{flex:0 0 64%;scroll-snap-align:start}.split,.fg{grid-template-columns:1fr}.lk{grid-template-columns:1fr 1fr}.lk figure:nth-child(2){margin-top:0}.lk figure:nth-child(3){display:none}
+ .revs{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;margin-inline:calc(-1*var(--g));padding-inline:var(--g)}.rev{flex:0 0 82%;scroll-snap-align:start}
+ .qa{opacity:1;transform:none;width:34px;height:34px}.ci{flex-direction:column;gap:2px;font-size:14px}.chips{flex-wrap:nowrap;overflow-x:auto;width:100%;scrollbar-width:none}.chip{white-space:nowrap}
+ .hero{min-height:78vh}.perks li{padding:20px 14px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}}
+"""
+
+JS = r"""
+(function(){var d=document,$=function(s){return d.querySelector(s)},$$=function(s){return [].slice.call(d.querySelectorAll(s))};
+var P={};C.P.forEach(function(p){P[p.id]=p});var K='cart_'+C.brand,cart=[];try{cart=JSON.parse(localStorage.getItem(K))||[]}catch(e){}
+function m(v){return '<bdi>'+v.toLocaleString('he-IL')+' '+C.cur+'</bdi>'}
+var scr=$('#scr');function open(el){$$('.dr.on').forEach(function(x){x.classList.remove('on')});el.classList.add('on');scr.classList.add('on')}
+function close(){$$('.dr.on').forEach(function(x){x.classList.remove('on')});scr.classList.remove('on')}
+scr.onclick=close;$$('[data-x]').forEach(function(b){b.onclick=close});d.addEventListener('keydown',function(e){if(e.key==='Escape')close()});
+$('#mbtn').onclick=function(){open($('#menu'))};$('#cbtn').onclick=function(){render();open($('#cart'))};
+function filt(f){$$('.chip').forEach(function(c){c.classList.toggle('on',c.dataset.f===f)});$$('.card').forEach(function(c){c.classList.toggle('hide',f!=='all'&&c.dataset.c!==f);if(f!=='all'||1)c.classList.add('in')})}
+$$('[data-f]').forEach(function(a){a.addEventListener('click',function(){filt(a.dataset.f);if(!a.classList.contains('chip'))close()})});
+var cur=null,size=null;
+function pd(id){var p=P[id];cur=p;size=null;$('#pdn').textContent=p.n;$('#pdc').textContent=p.cn+(p.col?' · '+p.col:'');
+ $('#pdp').innerHTML=(p.cp?'<s>'+m(p.cp)+'</s>':'')+m(p.p);$('#pdd').textContent=p.d;
+ $('#pdi').innerHTML='<img src="'+p.i+'" alt="">'+(p.i2?'<img src="'+p.i2+'" alt="">':'');
+ $('#pds').innerHTML=p.s.map(function(s){return '<button>'+s+'</button>'}).join('');$('#pdm').textContent='';
+ $$('#pds button').forEach(function(b){b.onclick=function(){size=b.textContent;$$('#pds button').forEach(function(x){x.classList.toggle('on',x===b)});$('#pdm').textContent=''}});
+ if(p.s.length===1){size=p.s[0];$('#pds button').classList.add('on')}open($('#pd'))}
+$$('[data-open]').forEach(function(b){b.onclick=function(){pd(b.dataset.open)}});
+function save(){localStorage.setItem(K,JSON.stringify(cart));var n=cart.reduce(function(a,b){return a+b.q},0);$('#cn').textContent=n}
+$('#pda').onclick=function(){if(!size){$('#pdm').textContent='בחרו מידה';return}
+ var f=cart.filter(function(x){return x.id===cur.id&&x.s===size})[0];if(f)f.q++;else cart.push({id:cur.id,s:size,q:1});save();close();toast('נוסף לסל · '+cur.n)};
+function toast(t){var el=$('#toast');el.textContent=t;el.classList.add('on');clearTimeout(el._t);el._t=setTimeout(function(){el.classList.remove('on')},2200)}
+function render(){var tot=0,h='';cart.forEach(function(x,i){var p=P[x.id];if(!p)return;tot+=p.p*x.q;
+ h+='<div class="it"><img src="'+p.i+'" alt=""><div><b>'+p.n+'</b><small>מידה '+x.s+'</small><span class="q"><button data-q="'+i+'" data-d="1">+</button><span>'+x.q+'</span><button data-q="'+i+'" data-d="-1">−</button></span></div><b>'+m(p.p*x.q)+'</b></div>'});
+ $('#cl').innerHTML=h||'<p class="empty">הסל ריק</p>';$('#ct').innerHTML=m(tot);
+ if(C.free){var left=C.free-tot;$('#fs').innerHTML=(left>0?'עוד <b>'+m(left)+'</b> למשלוח חינם':'יש לך משלוח חינם')+'<div class="bar"><i style="width:'+Math.min(100,tot/C.free*100)+'%"></i></div>'}else $('#fs').style.display='none';
+ $$('[data-q]').forEach(function(b){b.onclick=function(){var x=cart[b.dataset.q];x.q+=+b.dataset.d;if(x.q<1)cart.splice(b.dataset.q,1);save();render()}})}
+$('#co').onclick=function(){if(!cart.length)return;var t='היי, אני רוצה להזמין:\n'+cart.map(function(x){var p=P[x.id];return '• '+p.n+' · מידה '+x.s+' · '+x.q+' יח׳'}).join('\n');
+ if(C.wa)window.open('https://wa.me/'+C.wa+'?text='+encodeURIComponent(t),'_blank');else toast('בחנות האמיתית: מעבר לקופה')};
+save();
+var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{rootMargin:'0px 0px -8% 0px'});
+$$('.rv').forEach(function(el,i){el.style.transitionDelay=(i%4)*70+'ms';io.observe(el)});
+})();
+"""
+
+if __name__ == '__main__':
+    files = sys.argv[1:] or [os.path.join(KIT, 'stores', f) for f in sorted(os.listdir(os.path.join(KIT, 'stores'))) if f.endswith('.json')]
+    for f in files:
+        build(f)

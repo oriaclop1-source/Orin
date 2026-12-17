@@ -1,0 +1,36 @@
+{
+ "slug": "store-asfalt", "brand": "ASFALT", "theme": "dark", "title_sub": "סטריטוור",
+ "desc": "סקיצה לחנות סטריטוור: קפוצ׳ונים, בומברים, ג׳ינסים וכובעים.",
+ "currency": "₪", "wa": "", "free_ship": 350,
+ "announce": ["דרופ 04 באוויר", "משלוח חינם מעל 350 ₪", "כמות מוגבלת לכל דגם"],
+ "hero": {"img": "hamsin/img/bomber.jpg", "alt": "בחור בבומבר שחור ליד קיר לבנים", "label": "דרופ 04", "h1": "נולד ברחוב.", "sub": "בומברים, קפוצ׳ונים וג׳ינסים. כמות מוגבלת.", "cta": "לדרופ", "cta2": "קטגוריות"},
+ "cats_h": "לפי סוג",
+ "categories": [
+  {"id": "outer", "name": "ג׳קטים", "img": "kav/img/denim-jacket.jpg"},
+  {"id": "hood", "name": "קפוצ׳ונים", "img": "kav/img/hoodie.jpg"},
+  {"id": "denim", "name": "ג׳ינס", "img": "kav/img/jeans-wide.jpg"},
+  {"id": "acc", "name": "אקססוריז", "img": "kav/img/cap.jpg"}
+ ],
+ "shop_label": "דרופ 04", "shop_h": "מה יש עכשיו",
+ "products": [
+  {"id": "b1", "name": "בומבר לילה", "cat": "outer", "price": 389, "img": "hamsin/img/bomber.jpg", "img2": "kav/img/biker.jpg", "color": "שחור", "badge": "נשארו 6", "desc": "ניילון מט, בטנה כתומה, רוכסן כפול."},
+  {"id": "b2", "name": "ג׳קט ג׳ינס כהה", "cat": "outer", "price": 349, "img": "kav/img/denim-jacket.jpg", "color": "אינדיגו", "desc": "דנים 14 אונקיות, צווארון קורדרוי."},
+  {"id": "b3", "name": "בומבר חלודה", "cat": "outer", "price": 389, "compare": 449, "img": "kav/img/bomber.jpg", "color": "חלודה", "badge": "‎-13%", "desc": "גזרה קצרה, צלעות בשרוולים."},
+  {"id": "h1", "name": "קפוצ׳ון אפור", "cat": "hood", "price": 249, "img": "kav/img/hoodie.jpg", "img2": "hamsin/img/set-ash-2.jpg", "color": "אפור מלאנז׳", "desc": "500 גרם. גזרה רחבה וכתפיים נמוכות."},
+  {"id": "h2", "name": "רוח כחולה", "cat": "hood", "price": 299, "img": "hamsin/img/wind-3.jpg", "img2": "hamsin/img/wind-1.jpg", "color": "כחול/שחור", "badge": "חדש", "desc": "מעיל רוח קל, נקפל לכיס."},
+  {"id": "j1", "name": "ג׳ינס רחב", "cat": "denim", "price": 279, "img": "kav/img/jeans-wide.jpg", "color": "כחול כהה", "sizes": ["28", "30", "32", "34", "36"], "desc": "גזרה רחבה, כיווץ מוקדם."},
+  {"id": "a1", "name": "כובע טראקר", "cat": "acc", "price": 99, "img": "kav/img/cap.jpg", "color": "לבן", "sizes": ["מידה אחת"], "desc": "רשת מאחור, סגירה מתכווננת."},
+  {"id": "a2", "name": "תיק גב", "cat": "acc", "price": 229, "img": "kav/img/backpack.jpg", "color": "נייבי", "sizes": ["מידה אחת"], "desc": "תא ללפטופ 15״, בד עמיד למים."}
+ ],
+ "lookbook": ["hamsin/img/life-urban.jpg", "kav/img/look-yellow.jpg", "hamsin/img/life-stairs.jpg"], "look_h": "מהרחוב",
+ "story": {"img": "hamsin/img/life-steps.jpg", "label": "מי אנחנו", "h": "דרופ קטן כל חודש.", "p": "כל דגם יוצא בכמות קטנה ולא חוזר. מי שתפס, תפס.", "cta": "לדרופ"},
+ "reviews_label": "מהקהילה", "reviews_h": "מה אומרים",
+ "reviews": [
+  {"name": "דניאל", "item": "בומבר לילה", "text": "תפסתי ברגע האחרון. שווה כל שקל."},
+  {"name": "רון", "item": "ג׳ינס רחב", "text": "הגזרה בדיוק כמו בתמונה."},
+  {"name": "שירה", "item": "קפוצ׳ון אפור", "text": "עבה, רחב, מושלם לחורף."}
+ ],
+ "perks": [["משלוח חינם", "מעל 350 ₪"], ["החלפה", "בתוך 14 יום"], ["דרופ חודשי", "עדכון בוואטסאפ"], ["כמות מוגבלת", "לכל דגם"]],
+ "faq": [["מתי הדרופ הבא?", "בתחילת כל חודש. מעדכנים בוואטסאפ ובאינסטגרם."], ["דגם נגמר, יחזור?", "בדרך כלל לא. כל דרופ יוצא פעם אחת."], ["כמה זמן משלוח?", "2–5 ימי עסקים."]],
+ "footer": "סטריטוור בדרופים קטנים. סקיצה לדוגמה."
+}
