@@ -132,13 +132,12 @@ function build(cat){
  function fl(a){return a.filter(function(h){return COLS[h]}).map(function(h){return '<li><a href="#/c/'+esc(h)+'">'+esc(COLS[h].t)+'</a></li>'}).join('')}
  d.getElementById('fcol1').innerHTML=fl(f1);d.getElementById('fcol2').innerHTML=fl(f2);
  // category tiles with photos
- var WIDE={'מיסטרי-בוקס':1,'מוצרים-נוספים':1,'nike-mind':1};
- TILE=function(o,k){var h=o[0],c=COLS[h],L=items(h),n=L.length,wd=k>=0&&WIDE[h];var cl='gt'+(wd?' wd':'');
-  if(isPh(h))return '<a class="'+cl+'" href="#/c/'+esc(h)+'"><img src="img/'+CI[h]+'.jpg" alt="'+esc(c.t)+'" loading="lazy"><small>'+n+' פריטים</small></a>';
-  var pick=[0,1,2,3,4].map(function(i){return L[Math.floor(i*L.length/5)]}).filter(function(x,i,a){return x&&a.indexOf(x)===i});
-  return '<a class="'+cl+'" style="--h:'+((k<0?7:k)*47%360)+'" href="#/c/'+esc(h)+'"><b>'+esc(SHORT[h]||c.t)+'</b><span class="fan">'+pick.map(function(x){return '<img src="'+esc(im(P[x].img[0],wd?360:300))+'" alt="" loading="lazy">'}).join('')+'</span><small>'+n+' פריטים</small></a>'};
+ var AR={'עונת-2026-2027':'a','רטרו':'b','nba':'c','stussy':'d','חליפות-ילדים':'e','ספיישל':'f','winter':'g','מיסטרי-בוקס':'h'};
+ TILE=function(o,k){var h=o[0],c=COLS[h],n=items(h).length;
+  return '<a class="gt" style="grid-area:'+(k>=0&&AR[h]||'auto')+';--i:'+Math.max(k,0)+'" href="#/c/'+esc(h)+'"><img src="img/'+CI[h]+'.jpg" alt="'+esc(c.t)+'" loading="lazy"><small>'+n+' פריטים</small></a>'};
  ALLC=ALL.filter(function(o){return CI[o[0]]});ITEMS=items;
- ALLC=ALL;var HO=ALL.filter(function(o){return o[0]!=='מיסטרי-בוקס'}),mb=ALL.filter(function(o){return o[0]==='מיסטרי-בוקס'});HO.splice(2,0,mb[0]);HO=HO.filter(Boolean);d.getElementById('catGrid').innerHTML=HO.map(function(o,k){return TILE(o,k)}).join('');
+ ALLC=ALL.filter(function(o){return isPh(o[0])});var rest=ALL.length-ALLC.length;d.getElementById('catGrid').innerHTML=ALLC.map(function(o,k){return TILE(o,k)}).join('')+'<a class="gt more" style="grid-area:i;--i:8" href="#shop"><span>עוד '+rest+'<br>קטגוריות</span><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></a>';
+ var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{threshold:.15});[].forEach.call(d.querySelectorAll('#catGrid .gt'),function(t){io.observe(t)});
  // customer photos
  var base=cfg.customerPhotoBase||'';var u=d.getElementById('ugc');
  u.innerHTML=(cfg.customerPhotos||[]).map(function(n){return '<figure><img src="'+esc(im(base+n,600))+'" alt="לקוח עם חולצה מ־primejersey" loading="lazy"></figure>'}).join('');

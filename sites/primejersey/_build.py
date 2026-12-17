@@ -150,30 +150,26 @@ EXTRA = r"""
 
 .cat.ph img{object-position:50% 6%}
 
-/* GoalFit-style category grid */
-.gfh{align-items:center!important;text-align:center;justify-content:center}
-.gfg{display:grid;grid-template-columns:repeat(4,1fr);grid-auto-flow:dense;gap:clamp(10px,1.2vw,16px)}
-.gt{position:relative;aspect-ratio:1/1;border-radius:6px;overflow:hidden;isolation:isolate;display:block;background:radial-gradient(120% 90% at 50% 100%,hsla(var(--h),80%,45%,.6),transparent 62%),radial-gradient(70% 50% at 50% 0%,#2a2a2a,transparent 70%),#121212}
-.gt.wd{grid-column:span 2;aspect-ratio:2/1}
-.gt>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .7s var(--ease)}
-.gt:hover>img{transform:scale(1.04)}
-.gt b{position:absolute;top:clamp(12px,1.8vw,24px);inset-inline:10px;text-align:center;font:900 clamp(32px,3.6vw,56px)/.95 'Rubik','Heebo',sans-serif;letter-spacing:-.02em;color:#fff;text-shadow:0 4px 20px rgba(0,0,0,.6);z-index:3}
-.gt.wd b{font-size:clamp(40px,5vw,76px)}
+/* free bento category grid */
+.gfwrap{container-type:inline-size}
+.gfg{--gp:clamp(8px,1.1vw,16px);--u:calc((100cqw - 5*var(--gp))/6);display:grid;grid-template-columns:repeat(6,1fr);grid-auto-rows:var(--u);gap:var(--gp);
+ grid-template-areas:"a a a b b c" "a a a b b d" "a a a e f i" "h h h h g g" "h h h h g g"}
+.gt{position:relative;border-radius:clamp(12px,1.4vw,22px);overflow:hidden;isolation:isolate;display:block;background:#1a1a1a;
+ opacity:0;transform:translateY(60px) scale(.92) rotate(var(--rt,0deg));transition:opacity .9s var(--ease),transform 1.1s var(--ease),box-shadow .4s;transition-delay:calc(var(--i)*90ms)}
+.gt:nth-child(odd){--rt:-2deg}.gt:nth-child(even){--rt:2deg}
+.gt.in{opacity:1;transform:none}
+.gt>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 20%;transform:scale(1.15);transition:transform 1.4s var(--ease);transition-delay:calc(var(--i)*90ms)}
+.gt.in>img{transform:scale(1)}
+.gt.in:hover>img{transform:scale(1.05);transition-delay:0s}
+.gt.in:hover{box-shadow:0 24px 50px -20px rgba(0,0,0,.5);transform:translateY(-4px);transition-delay:0s}
 .gt small{position:absolute;bottom:10px;inset-inline-start:10px;z-index:4;background:rgba(255,255,255,.92);color:#141414;font-weight:600;font-size:12px;border-radius:999px;padding:4px 10px}
-.gt .fan{position:absolute;inset:0}
-.gt .fan img{position:absolute;bottom:-4%;left:50%;width:56%;aspect-ratio:1/1;object-fit:cover;border-radius:10px;background:#eee;box-shadow:0 18px 30px -8px rgba(0,0,0,.7);transition:transform .5s var(--ease)}
-.gt .fan img:nth-child(1){z-index:3;transform:translateX(-50%) translateY(-6%)}
-.gt .fan img:nth-child(2){z-index:2;transform:translateX(-102%) rotate(-12deg) scale(.88)}
-.gt .fan img:nth-child(3){z-index:2;transform:translateX(2%) rotate(12deg) scale(.88)}
-.gt .fan img:nth-child(n+4){display:none}
-.gt.wd .fan img{width:28%}
-.gt.wd .fan img:nth-child(n+4){display:block}
-.gt.wd .fan img:nth-child(2){transform:translateX(-98%) rotate(-8deg) scale(.92)}
-.gt.wd .fan img:nth-child(3){transform:translateX(-2%) rotate(8deg) scale(.92)}
-.gt.wd .fan img:nth-child(4){z-index:1;transform:translateX(-178%) rotate(-16deg) scale(.82) translateY(4%)}
-.gt.wd .fan img:nth-child(5){z-index:1;transform:translateX(78%) rotate(16deg) scale(.82) translateY(4%)}
-.ctiles .gt{aspect-ratio:1/1;grid-column:auto}
-@media(max-width:760px){.gfg{grid-template-columns:1fr 1fr;gap:10px}.gt b{font-size:34px}.gt.wd b{font-size:46px}.gt .fan img{width:60%}.gt.wd .fan img{width:30%}}
+.gt.more{background:#141414;color:#fff;display:flex;flex-direction:column;justify-content:space-between;padding:clamp(10px,1.4vw,18px)}
+.gt.more span{font:700 clamp(14px,1.6vw,22px)/1.1 var(--d)}
+.gt.more svg{width:22px;height:22px;stroke:#fff;fill:none;stroke-width:2;align-self:flex-end}
+.ctiles .gt{opacity:1;transform:none;aspect-ratio:1/1}
+@media(max-width:760px){.gfg{--u:calc((100cqw - 3*var(--gp))/4);grid-template-columns:repeat(4,1fr);
+ grid-template-areas:"a a a c" "a a a d" "a a a e" "b b f f" "b b f f" "h h h h" "h h h h" "g g i i" "g g i i"}
+ .gt small{font-size:11px;padding:3px 8px;bottom:6px;inset-inline-start:6px}.gt.more span{font-size:20px}}
 
 .chero.ph .ctxt .d1{display:none}
 .chero.ph>img{object-position:50% 20%}
@@ -234,7 +230,7 @@ html = f'''<!DOCTYPE html>
 
 <section class="sec tt" id="cats" style="padding-top:0"><div class="w">
   <div class="shead gfh"><h2 class="d2" data-split>מה לובשים <em>today?</em></h2></div>
-  <div class="gfg" id="catGrid"></div>
+  <div class="gfwrap"><div class="gfg" id="catGrid"></div></div>
 </div></section>
 
 <section class="sec tt" id="ring" style="padding-top:0"><div class="w">
