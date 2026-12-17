@@ -20,18 +20,16 @@ KIT = os.path.dirname(os.path.abspath(__file__))
 SITES = os.path.dirname(KIT)
 OUT_ROOT = os.path.join(SITES, 'demo')
 
+# ONE style only: Ori's own designs (see design-refs/README.md in the repo root).
+# Do not add other themes unless Ori sends a new design.
 THEMES = {
- 'light': dict(bg='#ffffff', bg2='#f5f4f1', ink='#121212', mu='#6b6965', ln='#e7e5e0', ac='#121212', acink='#fff', r='6px', rb='6px',
-               hfont="'Inter Tight','Heebo',sans-serif", hw='700', hcase='none', hls='-.03em', label="'Heebo',sans-serif", lcase='none', lls='0', dots=False),
- 'dark':  dict(bg='#0d0d0d', bg2='#171717', ink='#f1efe9', mu='#9a968e', ln='#2a2927', ac='#d8ff3c', acink='#0d0d0d', r='0px', rb='0px',
-               hfont="'Archivo Black','Heebo',sans-serif", hw='900', hcase='uppercase', hls='-.01em', label="'JetBrains Mono','Heebo',monospace", lcase='uppercase', lls='.08em', dots=False),
- 'cream': dict(bg='#f3ece0', bg2='#ebe2d3', ink='#1d1a17', mu='#6f675d', ln='#dcd2c1', ac='#1d1a17', acink='#f3ece0', r='22px', rb='999px',
-               hfont="'Inter Tight','Heebo',sans-serif", hw='800', hcase='none', hls='-.035em', label="'JetBrains Mono','Heebo',monospace", lcase='uppercase', lls='.1em', dots=True),
+ 'ori': dict(bg='#f3ece0', bg2='#ebe2d3', ink='#1d1a17', mu='#6f675d', ln='#dcd2c1', ac='#1d1a17', acink='#f7f2e9', r='24px', rb='999px',
+             hfont="'Inter Tight','Heebo',sans-serif", hw='800', hcase='none', hls='-.035em', label="'JetBrains Mono','Heebo',monospace", lcase='uppercase', lls='.1em', dots=True),
 }
 
 FONTS = ('<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>'
          '<link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;700;800;900&family=Inter+Tight:wght@600;700;800'
-         '&family=Archivo+Black&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">')
+         '&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">')
 
 IC = {
  'menu': '<svg viewBox="0 0 24 24"><path d="M3 7h18M3 12h18M3 17h12"/></svg>',
@@ -64,7 +62,7 @@ def money(v, cur):
 
 def build(path):
     c = json.load(open(path, encoding='utf-8'))
-    slug = c['slug']; cur = c.get('currency', '₪'); th = THEMES[c.get('theme', 'light')]
+    slug = c['slug']; cur = c.get('currency', '₪'); th = THEMES['ori']
     if c.get('accent'):
         th = dict(th, ac=c['accent'], acink=c.get('accent_ink', th['acink']))
     cache = {}
@@ -82,12 +80,12 @@ def build(path):
         pj.append(dict(id=p['id'], n=p['name'], c=p['cat'], cn=catname.get(p['cat'], ''), p=p['price'], cp=p.get('compare', 0),
                        i=u1, i2=u2, s=p.get('sizes', ['S', 'M', 'L', 'XL']), d=p.get('desc', ''), col=p.get('color', '')))
 
-    ann = ''.join(f'<span>{E(a)}</span>' for a in c.get('announce', []))
+    pbar = ('<div class="pbar"><ul><li class="pl">+</li>' + ''.join(f'<li>{E(a)} <span class="ck">✓</span></li>' for a in c.get('announce', [])[:3]) + '</ul></div>') if c.get('announce') else ''
     nav = ''.join(f'<a href="#shop" data-f="{k["id"]}">{E(k["name"])}</a>' for k in cats)
     hero = c['hero']
     cat_tiles = ''.join(
-        f'<a class="tile rv" href="#shop" data-f="{k["id"]}">{I(k["img"], k["name"])}<span class="tl"><b>{E(k["name"])}</b>{IC["arrow"]}</span></a>'
-        for k in cats)
+        f'<a class="tile rv t{i}" href="#shop" data-f="{k["id"]}">{I(k["img"], k["name"])}<span class="tl"><b>{E(k["name"])}</b>{IC["arrow"]}</span></a>'
+        for i, k in enumerate(cats))
     chips = '<button class="chip on" data-f="all">הכול</button>' + ''.join(f'<button class="chip" data-f="{k["id"]}">{E(k["name"])}</button>' for k in cats)
 
     def card(p):
@@ -142,24 +140,22 @@ def build(path):
 <meta name="robots" content="noindex,nofollow"><title>{E(c['brand'])} · {E(c.get('title_sub', 'חנות בגדים'))}</title>
 <meta name="description" content="{E(c.get('desc', ''))}">
 {FONTS}<style>{css}</style></head>
-<body class="t-{c.get('theme', 'light')}">
+<body>
 <div class="demo">{E(demo)}</div>
-{f'<div class="ann"><div class="trk">{ann}{ann}</div></div>' if ann else ''}
-<header class="hdr" id="hdr"><div class="w hin">
- <button class="ib" id="mbtn" aria-label="תפריט">{IC['menu']}</button>
- <nav class="nav">{nav}</nav>
+<header class="hdr" id="hdr"><div class="hin">
  <a class="logo" href="#top">{E(c['brand'])}</a>
- <div class="hr"><a class="hl" href="#shop">חנות</a><button class="ib cartb" id="cbtn" aria-label="סל">{IC['bag']}<i id="cn">0</i></button></div>
+ <nav class="nav">{nav}</nav>
+ <div class="hr"><button class="ib cartb" id="cbtn" aria-label="סל">{IC['bag']}<i id="cn">0</i></button><a class="btn sm hl" href="#shop">{E(hero.get('cta', 'לחנות'))}</a><button class="ib" id="mbtn" aria-label="תפריט">{IC['menu']}</button></div>
 </div></header>
 <aside class="dr dl" id="menu" aria-label="תפריט"><div class="dh"><b>{E(c['brand'])}</b><button class="ib" data-x>{IC['x']}</button></div>
  <nav class="mn"><a href="#shop" data-f="all">כל המוצרים</a>{nav}<a href="#reviews">ביקורות</a><a href="#faq">שאלות</a></nav></aside>
 <main id="top">
-<section class="hero">{I(hero['img'], hero.get('alt', ''), lazy=False)}
- <div class="w hin2"><div class="hx"><span class="lab">{E(hero.get('label', ''))}</span><h1 class="h1">{E(hero['h1'])}</h1>
- {f'<p>{E(hero["sub"])}</p>' if hero.get('sub') else ''}<div class="acts"><a class="btn" href="#shop">{E(hero.get('cta', 'לחנות'))}</a>
- {f'<a class="btn ghost" href="#cats">{E(hero["cta2"])}</a>' if hero.get('cta2') else ''}</div></div></div></section>
-<section class="sec" id="cats"><div class="w"><div class="sh"><div><span class="lab">קטגוריות</span><h2 class="h2">{E(c.get('cats_h', 'לפי קטגוריה'))}</h2></div></div>
- <div class="tiles">{cat_tiles}</div></div></section>
+<section class="hero"><div class="hcard">{I(hero['img'], hero.get('alt', ''), lazy=False)}
+ <div class="hx"><span class="lab">{E(hero.get('label', ''))}</span><h1 class="h1">{E(hero['h1'])}</h1></div>
+ <div class="hbar"><p>{E(hero.get('sub', ''))}</p><a class="btn" href="#shop">{E(hero.get('cta', 'לחנות'))} <span class="ar">↗</span></a></div></div></section>
+{pbar}
+<section class="sec" id="cats"><div class="w"><div class="sh"><div><span class="lab">קטגוריות</span><h2 class="h2">{E(c.get('cats_h', 'מה בוחרים היום?'))}</h2></div></div>
+ <div class="tiles n{len(cats)}">{cat_tiles}</div></div></section>
 <section class="sec" id="shop"><div class="w"><div class="sh"><div><span class="lab">{E(c.get('shop_label', 'חדש'))}</span><h2 class="h2">{E(c.get('shop_h', 'הקולקציה'))}</h2></div>
  <div class="chips">{chips}</div></div><div class="grid" id="grid">{grid}</div></div></section>
 {lookh}
@@ -202,34 +198,10 @@ svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.6;stroke
 .btn:hover{transform:translateY(-2px)}.btn.wide{width:100%}
 .btn.line{background:transparent;color:var(--ink);border-color:var(--ink)}
 .btn.ghost{background:transparent;color:#fff;border-color:rgba(255,255,255,.8)}
-.demo{background:var(--ink);color:var(--bg);text-align:center;font-size:13px;padding:6px 12px}
-.ann{border-bottom:1px solid var(--ln);overflow:hidden;white-space:nowrap;font:500 12px var(--lf);text-transform:var(--lc);letter-spacing:var(--lls);color:var(--mu)}
-.ann .trk{display:inline-flex;gap:60px;padding:9px 0;animation:mq 36s linear infinite}
 @keyframes mq{to{transform:translateX(50%)}}
-.hdr{position:sticky;top:0;z-index:30;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(12px);border-bottom:1px solid var(--ln)}
-.hin{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;height:66px;gap:16px}
-.nav{display:flex;gap:22px;font-size:15px}.nav a:hover{opacity:.6}
-.logo{font:var(--hw) 24px/1 var(--hf);text-transform:var(--hc);letter-spacing:.04em;text-align:center}
-.hr{display:flex;justify-content:flex-end;align-items:center;gap:14px}
-.ib{display:inline-grid;place-items:center;width:42px;height:42px;border-radius:50%;position:relative}
-.ib:hover{background:var(--bg2)}#mbtn{display:none}
-.cartb i{position:absolute;top:3px;left:2px;min-width:18px;height:18px;border-radius:9px;background:var(--ac);color:var(--acink);font:700 11px/18px 'Heebo';font-style:normal;text-align:center;padding:0 4px}
-.hero{position:relative;min-height:min(88vh,860px);display:flex;align-items:flex-end;color:#fff;overflow:hidden}
-.hero>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;animation:zm 1.6s var(--e) both}
-.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(0,0,0,.6),rgba(0,0,0,0) 60%)}
-@keyframes zm{from{transform:scale(1.08)}}
-.hin2{position:relative;z-index:1;width:100%;padding-block:clamp(36px,7vw,90px)}
-.hx{max-width:760px;animation:up 1s .2s var(--e) both}.hx .lab{color:rgba(255,255,255,.8)}
-.hx p{font-size:clamp(17px,1.5vw,20px);margin-top:14px;opacity:.9;max-width:44ch}
-.acts{display:flex;gap:12px;flex-wrap:wrap;margin-top:26px}
 @keyframes up{from{opacity:0;transform:translateY(28px)}}
 .sec{padding-block:clamp(56px,8vw,112px)}
 .sh{display:flex;justify-content:space-between;align-items:flex-end;gap:20px;flex-wrap:wrap;margin-bottom:30px}
-.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px}
-.tile{position:relative;border-radius:var(--r);overflow:hidden;aspect-ratio:3/4;background:var(--bg2)}
-.tile img{width:100%;height:100%;object-fit:cover;transition:transform .8s var(--e)}.tile:hover img{transform:scale(1.05)}
-.tl{position:absolute;inset:auto 0 0;display:flex;justify-content:space-between;align-items:center;padding:16px 18px;color:#fff;background:linear-gradient(0deg,rgba(0,0,0,.55),transparent)}
-.tl b{font:var(--hw) 22px/1 var(--hf);text-transform:var(--hc)}
 .chips{display:flex;gap:8px;flex-wrap:wrap}
 .chip{border:1px solid var(--ln);border-radius:999px;padding:8px 16px;font-size:14px;transition:background .2s,color .2s}
 .chip.on,.chip:hover{background:var(--ink);color:var(--bg);border-color:var(--ink)}
@@ -296,13 +268,46 @@ svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.6;stroke
 .toast{position:fixed;bottom:22px;left:50%;transform:translate(-50%,120px);background:var(--ink);color:var(--bg);padding:12px 22px;border-radius:999px;z-index:70;transition:transform .4s var(--e);font-size:15px}
 .toast.on{transform:translate(-50%,0)}
 .rv{opacity:0;transform:translateY(26px);transition:opacity .9s var(--e),transform .9s var(--e)}.rv.in{opacity:1;transform:none}
-@media(max-width:1000px){.grid{grid-template-columns:repeat(3,1fr)}.nav{display:none}#mbtn{display:inline-grid}.hl{display:none}
- .hin{grid-template-columns:auto 1fr auto}.perks ul{grid-template-columns:1fr 1fr}.perks li:nth-child(3){border:0}.revs{grid-template-columns:1fr 1fr}}
-@media(max-width:700px){.grid{grid-template-columns:1fr 1fr;gap:22px 10px}.tiles{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;margin-inline:calc(-1*var(--g));padding-inline:var(--g);scrollbar-width:none}
- .tile{flex:0 0 64%;scroll-snap-align:start}.split,.fg{grid-template-columns:1fr}.lk{grid-template-columns:1fr 1fr}.lk figure:nth-child(2){margin-top:0}.lk figure:nth-child(3){display:none}
+.demo{background:var(--ink);color:#f3ece0;text-align:center;font-size:13px;padding:6px 12px}
+body::before{content:"";position:fixed;inset:-20% -10% auto;height:70vh;background:radial-gradient(closest-side,rgba(255,190,130,.32),transparent);pointer-events:none;z-index:-1}
+.btn.sm{min-height:42px;padding:0 20px;font-size:14px}
+.hdr{position:sticky;top:12px;z-index:30;padding-inline:var(--g);margin-top:12px}
+.hin{max-width:var(--w);margin-inline:auto;display:flex;align-items:center;justify-content:space-between;gap:16px;height:62px;padding:0 10px 0 22px;padding-inline-start:24px;padding-inline-end:10px;background:rgba(255,255,255,.88);backdrop-filter:blur(14px);border-radius:999px;box-shadow:0 8px 30px -18px rgba(0,0,0,.35)}
+.logo{font:800 21px/1 var(--hf);letter-spacing:-.02em}
+.nav{display:flex;gap:24px;font-size:14px;color:var(--mu)}.nav a:hover{color:var(--ink)}
+.hr{display:flex;align-items:center;gap:6px}
+.ib{display:inline-grid;place-items:center;width:42px;height:42px;border-radius:50%;position:relative}.ib:hover{background:var(--bg2)}#mbtn{display:none}
+.cartb i{position:absolute;top:3px;left:2px;min-width:18px;height:18px;border-radius:9px;background:var(--c2,#f0506e);color:#fff;font:700 11px/18px 'Heebo';font-style:normal;text-align:center;padding:0 4px}
+.hero{padding:14px var(--g) 0}
+.hcard{position:relative;max-width:var(--w);margin-inline:auto;border-radius:var(--r);overflow:hidden;min-height:min(84vh,820px);display:flex;flex-direction:column;justify-content:space-between;color:#fff;isolation:isolate}
+.hcard>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2;animation:zm 1.8s var(--e) both}
+.hcard::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(0,0,0,.42),rgba(0,0,0,0) 45%)}
+@keyframes zm{from{transform:scale(1.07)}}
+.hx{padding:clamp(28px,5vw,64px);max-width:900px;animation:up 1s .2s var(--e) both}.hx .lab{color:rgba(255,255,255,.85)}
+.hbar{display:flex;align-items:center;justify-content:space-between;gap:16px;margin:0 clamp(14px,3vw,28px) clamp(14px,3vw,28px);background:#fff;color:var(--ink);border-radius:999px;padding:8px 8px 8px 8px;padding-inline-start:24px;animation:up 1s .45s var(--e) both}
+.hbar p{font-size:15px;color:var(--ink)}.ar{font-size:15px}
+.pbar{display:flex;justify-content:center;margin:24px auto 0;padding:0 var(--g)}
+.pbar ul{list-style:none;display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:8px 20px;background:var(--ink);color:#f3ece0;border-radius:999px;padding:13px 24px;font:500 13px/1.3 var(--lf)}
+.pbar li{display:inline-flex;align-items:center;gap:8px;white-space:nowrap}.pbar .pl{color:#3ecf8e;font-weight:700;font-size:16px}
+.pbar .ck{display:inline-grid;place-items:center;width:19px;height:19px;border-radius:6px;color:#fff;font-size:11px;font-weight:700}
+.pbar li:nth-child(2) .ck{background:#8b7cf6}.pbar li:nth-child(3) .ck{background:#f0506e}.pbar li:nth-child(4) .ck{background:#3b6cf6}
+.tiles{display:grid;grid-template-columns:repeat(6,1fr);grid-auto-rows:clamp(170px,17vw,250px);gap:14px}
+.tiles.n4 .t0{grid-column:span 4;grid-row:span 2}.tiles.n4 .t1{grid-column:span 2;grid-row:span 2}.tiles.n4 .t2{grid-column:span 3}.tiles.n4 .t3{grid-column:span 3}
+.tiles:not(.n4) .tile{grid-column:span 2;grid-row:span 2}
+.tile{position:relative;border-radius:var(--r);overflow:hidden;background:var(--bg2)}
+.tile img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .9s var(--e)}.tile:hover img{transform:scale(1.05)}
+.tile::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(0,0,0,.5),rgba(0,0,0,0) 55%)}
+.tl{position:absolute;inset:auto 0 0;z-index:1;display:flex;justify-content:space-between;align-items:flex-end;padding:18px 22px;color:#fff}
+.tl b{font:900 clamp(26px,3.4vw,48px)/.95 'Heebo',sans-serif;letter-spacing:-.03em}
+.tile.rv{transform:translateY(40px) scale(.96)}.tile.rv.in{transform:none}
+.ft{border-radius:var(--r) var(--r) 0 0;margin-inline:var(--g)}
+.perks ul{border:0;gap:10px}.perks li{background:#fffaf2;border:1px solid var(--ln)!important;border-radius:18px}
+@media(max-width:1000px){.grid{grid-template-columns:repeat(3,1fr)}.nav{display:none}#mbtn{display:inline-grid}.perks ul{grid-template-columns:1fr 1fr}.perks li:nth-child(3){border:0}.revs{grid-template-columns:1fr 1fr}}
+@media(max-width:700px){.grid{grid-template-columns:1fr 1fr;gap:22px 10px}.tiles{grid-template-columns:1fr 1fr;grid-auto-rows:150px;gap:10px}.tiles.n4 .t0{grid-column:span 2;grid-row:span 2}.tiles.n4 .t1{grid-column:span 1;grid-row:span 2}.tiles.n4 .t2,.tiles.n4 .t3{grid-column:span 1;grid-row:span 1}
+ .tiles:not(.n4) .tile{grid-column:span 1}.hl{display:none}.hbar{border-radius:22px;flex-direction:column;align-items:stretch;padding:14px;text-align:center}.hbar .btn{width:100%}.hcard{min-height:76vh}.pbar ul{border-radius:20px;padding:12px 16px;gap:8px 14px;font-size:12px}.hdr{top:8px;margin-top:8px}.hin{height:56px}.split,.fg{grid-template-columns:1fr}.lk{grid-template-columns:1fr 1fr}.lk figure:nth-child(2){margin-top:0}.lk figure:nth-child(3){display:none}
  .revs{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;margin-inline:calc(-1*var(--g));padding-inline:var(--g)}.rev{flex:0 0 82%;scroll-snap-align:start}
  .qa{opacity:1;transform:none;width:34px;height:34px}.ci{flex-direction:column;gap:2px;font-size:14px}.chips{flex-wrap:nowrap;overflow-x:auto;width:100%;scrollbar-width:none}.chip{white-space:nowrap}
- .hero{min-height:78vh}.perks li{padding:20px 14px}}
+ .perks li{padding:20px 14px}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}}
 """
 
