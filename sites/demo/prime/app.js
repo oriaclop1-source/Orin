@@ -44,6 +44,12 @@ function showCol(i) {
   $$('#grid [data-tilt]').forEach(tilt);
 }
 $('#chips').innerHTML = D.cols.map((c, i) => `<button>${c.t}</button>`).join('');
+const CATS = D.cols.map((c, i) => ({ ...c, i })).filter(c => c.img);
+$('#cbento').innerHTML = CATS.map((c, k) => `<div class="cb rv${k < 2 ? ' big' : ''}" data-ci="${c.i}"><img src="${c.img}" alt="${c.t}" loading="lazy" width="900" height="506"><span>${c.n} חולצות</span></div>`).join('');
+$$('#cbento .cb').forEach(tilt);
+function goCat(i) { showCol(i); const el = $('#shop'); lenis ? lenis.scrollTo(el, { duration: 1.4 }) : el.scrollIntoView({ behavior: 'smooth' }); }
+window.goCat = goCat;
+$('#cbento').addEventListener('click', e => { const c = e.target.closest('[data-ci]'); if (c) goCat(+c.dataset.ci); });
 $$('#chips button').forEach((b, i) => b.onclick = () => showCol(i));
 $('#grid').addEventListener('click', e => { const c = e.target.closest('[data-h]'); if (c) openPD(c.dataset.h); });
 showCol(0);
@@ -101,12 +107,12 @@ if (renderer) {
   const tl = new THREE.TextureLoader(); tl.setCrossOrigin('anonymous');
   let loaded = 0;
   const geo = new THREE.PlaneGeometry(A, 1, 16, 16);
-  const mkMat = () => {
+  const mkMat = (AA = A) => {
     const u = { map: { value: null }, uImg: { value: 1 }, uO: { value: 0 }, uBend: { value: 0 }, uHi: { value: 0 } };
     const m = new THREE.ShaderMaterial({ uniforms: u, transparent: true, side: THREE.DoubleSide, depthWrite: true,
       vertexShader: `uniform float uBend;varying vec2 vUv;void main(){vUv=uv;vec3 p=position;p.z-=uBend*p.x*p.x;gl_Position=projectionMatrix*modelViewMatrix*vec4(p,1.);}`,
       fragmentShader: `uniform sampler2D map;uniform float uImg,uO,uHi;varying vec2 vUv;
-        void main(){float A=${A.toFixed(2)};vec2 uv=vUv;float s=A/uImg;if(s<1.){uv.x=(uv.x-.5)*s+.5;}else{uv.y=(uv.y-.5)/s+.5;}
+        void main(){float A=${AA.toFixed(3)};vec2 uv=vUv;float s=A/uImg;if(s<1.){uv.x=(uv.x-.5)*s+.5;}else{uv.y=(uv.y-.5)/s+.5;}
         vec2 p=(vUv-.5)*vec2(A,1.);vec2 b=vec2(A,1.)*.5-.06;float d=length(max(abs(p)-b,0.))-.06;
         float a=1.-smoothstep(0.,.005,d);vec3 c=texture2D(map,uv).rgb;if(!gl_FrontFacing)c=vec3(.08,.075,.07);
         float edge=1.-smoothstep(0.,.012,abs(d+.004));c=mix(c,vec3(1.),edge*.35*uHi);
@@ -122,6 +128,17 @@ if (renderer) {
     scene.add(mesh); return mesh;
   });
   target = 20;
+  // category banners (16:9) live in their own ring for scene 1
+  const CB = .62 * 16 / 9; // width for height .62
+  const catGeo = new THREE.PlaneGeometry(1, 1, 16, 8);
+  const cats = CATS.map((c, j) => {
+    const { m, u } = mkMat(16 / 9);
+    tl.load(c.img, t => { t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 4; u.map.value = t; u.uImg.value = t.image.width / t.image.height; });
+    const mesh = new THREE.Mesh(catGeo, m); mesh.scale.set(CB, .62, 1);
+    mesh.userData = { ci: c.i, j, u, hov: 0, c: { x: 0, y: 0, z: -12, ry: 0, s: 0, o: 0 } };
+    scene.add(mesh); return mesh;
+  });
+  const NC = cats.length;
   // gift badge for the 4th card in the 3+1 row
   const gc = document.createElement('canvas'); gc.width = 512; gc.height = 200; const g = gc.getContext('2d');
   g.fillStyle = '#f0506e'; g.beginPath(); g.roundRect(6, 6, 500, 188, 94); g.fill();
@@ -144,9 +161,8 @@ if (renderer) {
       const cx = M ? 0 : -vw * .27, sx = M ? vw * .45 : vw * .2, sy = M ? vh * .16 : vh * .32;
       return { x: cx + (rnd(i, 1) - .5) * 2 * sx, y: (M ? vh * .17 : -vh * .03) + (rnd(i, 2) - .5) * 2 * sy + Math.sin(t * .6 + i) * .06, z: -3.2 + rnd(i, 3) * 4.6, rx: (rnd(i, 4) - .5) * .5, ry: (rnd(i, 5) - .5) * .9 + Math.sin(t * .4 + i) * .08, rz: (rnd(i, 6) - .5) * .35, s: M ? .9 : 1.25, o: 1, bend: .08 };
     }
-    if (scn === 1) { // ring
-      const R = M ? 2.1 : 3.1, a = i / N * TAU + spin;
-      return { x: Math.sin(a) * R + (M ? 0 : -vw * .16), y: (M ? vh * .2 : .1) + Math.sin(a * 2 + t * .5) * .05, z: Math.cos(a) * R - R - .4, rx: 0, ry: a, rz: 0, s: M ? .95 : 1.25, o: 1, bend: .12 };
+    if (scn === 1) { // products drift back while the category ring takes over
+      return { x: (rnd(i, 12) - .5) * vw * 1.4, y: (rnd(i, 13) - .5) * vh * 1.2, z: -12, rx: 0, ry: 0, rz: 0, s: 1, o: 0, bend: 0 };
     }
     if (scn === 2) { // 3+1 row
       if (i < 4) { const sp = M ? .5 : 1.25; return { x: (1.5 - i) * sp + (M ? 0 : vw * .16), y: M ? vh * .2 : 0, z: .6, rx: 0, ry: i === 3 ? Math.sin(t * 1.6) * .08 : 0, rz: 0, s: M ? .55 : 1.35, o: 1, bend: .02 }; }
@@ -165,8 +181,8 @@ if (renderer) {
     const moved = Math.hypot(e.clientX - downAt[0], e.clientY - downAt[1]) > 8; down = null;
     if (moved || e.target.closest('a,button,#pd,.light,footer') || $('#pd').classList.contains('on')) return;
     pt.set(e.clientX / W * 2 - 1, -(e.clientY / H) * 2 + 1); ray.setFromCamera(pt, cam);
-    const hit = ray.intersectObjects(cards.filter(c => c.material.uniforms.uO.value > .5))[0];
-    if (hit && cv.style.opacity !== '0') openPD(hit.object.userData.h);
+    const hit = ray.intersectObjects(cards.concat(cats).filter(c => c.material.uniforms.uO.value > .5))[0];
+    if (hit && cv.style.opacity !== '0') { const d = hit.object.userData; d.h ? openPD(d.h) : goCat(d.ci); }
   });
 
   const clock = new THREE.Clock(), o = {};
@@ -179,7 +195,7 @@ if (renderer) {
     spin = progress * 2.4 + t * .12 + extra; if (down === null) { extra += vel; vel *= .94; }
     const i0 = Math.floor(progress), f = progress - i0, i1 = Math.min(i0 + 1, 3);
     ray.setFromCamera(pt, cam);
-    const h = ray.intersectObjects(cards.filter(c => c.material.uniforms.uO.value > .5))[0];
+    const h = ray.intersectObjects(cards.concat(cats).filter(c => c.material.uniforms.uO.value > .5))[0];
     hover = h && !$('#pd').classList.contains('on') && progress < 3.3 ? h.object : null;
     cv.style.cursor = hover ? 'pointer' : ''; document.body.style.cursor = hover ? 'pointer' : '';
     for (const c of cards) {
@@ -193,6 +209,20 @@ if (renderer) {
       c.scale.setScalar(d.c.s * (1 + d.hov * .06));
       d.u.uO.value = d.c.o * (d.u.map.value ? 1 : 0);
       d.u.uBend.value = d.c.bend; d.u.uHi.value = d.hov;
+    }
+    const cw = clamp(1 - Math.abs(progress - 1) * 1.25, 0, 1); // category ring weight
+    for (const c of cats) {
+      const d = c.userData, M = mob(), R = M ? 2.2 : 3.9, a = d.j / NC * TAU + spin;
+      const tx2 = Math.sin(a) * R + (M ? 0 : -vw * .16), ty2 = (M ? vh * .2 : .15) + Math.sin(a * 2 + t * .5) * .05, tz2 = Math.cos(a) * R - R - .6;
+      const k = ease(cw);
+      d.c.x = lerp(d.c.x, lerp((d.j % 2 ? 1 : -1) * vw, tx2, k), sm(.12)); d.c.y = lerp(d.c.y, ty2, sm(.12)); d.c.z = lerp(d.c.z, lerp(-14, tz2, k), sm(.12));
+      d.c.o = lerp(d.c.o, k, sm(.12));
+      d.hov = lerp(d.hov, hover === c ? 1 : 0, sm(.15));
+      const sc = (M ? 1.05 : 1.75) * (1 + d.hov * .06);
+      c.position.set(d.c.x, d.c.y, d.c.z + d.hov * .3); c.rotation.set(my * .1, a + mx * .2, 0);
+      c.scale.set(CB * sc, .62 * sc, 1);
+      d.u.uO.value = d.c.o * (d.u.map.value ? 1 : 0); d.u.uBend.value = .1; d.u.uHi.value = d.hov;
+      c.visible = d.c.o > .01;
     }
     // gift badge rides on card #4 during the 3+1 scene
     const c4 = cards[3], gw = clamp(1 - Math.abs(progress - 2) * 2.2, 0, 1);
