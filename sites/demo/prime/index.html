@@ -205,6 +205,13 @@ body{font-family:var(--sans)}
 #pd .ft .btn{justify-content:center;width:100%}
 .btn.wa{background:#25d366;color:#06240f}
 #pd .x{position:absolute;top:12px;right:12px;width:40px;height:40px;border-radius:50%;background:rgba(255,255,255,.9);color:var(--ink);font-size:16px;z-index:2}
+.cbento{display:grid;grid-template-columns:repeat(6,1fr);gap:14px}
+.cb{position:relative;border-radius:24px;overflow:hidden;aspect-ratio:16/9;grid-column:span 2;background:#222;cursor:pointer;transform:perspective(900px) rotateX(var(--rx,0)) rotateY(var(--ry,0));transition:transform .5s var(--e)}
+.cb.t{transition:transform .08s linear}
+.cb.big{grid-column:span 3}
+.cb img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform 1s var(--e)}.cb:hover img{transform:scale(1.05)}
+.cb span{position:absolute;bottom:12px;left:12px;background:var(--paper);color:var(--ink);font:600 11px/1 var(--mono);padding:8px 11px;border-radius:999px;letter-spacing:.04em}
+@media(max-width:900px){.cbento{grid-template-columns:1fr 1fr;gap:10px}.cb,.cb.big{grid-column:span 1;border-radius:16px}.cb.big{grid-column:span 2}.cb span{font-size:10px;padding:6px 8px;bottom:8px;left:8px}}
 .note2{font:500 12px var(--mono);color:#6f675d;margin-top:18px}
 @media(max-width:900px){.grid{grid-template-columns:1fr 1fr}}
 </style>
@@ -216,12 +223,12 @@ body{font-family:var(--sans)}
 
 <header class="nav" id="nav"><div class="in">
  <a class="logo" href="#top">PRIME<sup>JERSEY</sup></a>
- <nav class="links"><a href="#s1">הקולקציה</a><a href="#s2">3+1</a><a href="#shop">חנות</a><a href="#faq">שאלות</a></nav>
+ <nav class="links"><a href="#s1">קטגוריות</a><a href="#s2">3+1</a><a href="#shop">חנות</a><a href="#faq">שאלות</a></nav>
  <a class="bagb" id="wa" href="#" target="_blank" rel="noopener">וואטסאפ <i>↗</i></a>
 </div></header>
 
 <div id="glow"></div>
-<div id="big" aria-hidden="true"><span data-k="0">PRIME</span><span data-k="1" class="hide">26/27</span><span data-k="2" class="hide">3+1</span><span data-k="3" class="hide">ORDER</span></div>
+<div id="big" aria-hidden="true"><span data-k="0">PRIME</span><span data-k="1" class="hide">TEAMS</span><span data-k="2" class="hide">3+1</span><span data-k="3" class="hide">ORDER</span></div>
 <canvas id="gl" aria-label="חולצות בתלת מימד"></canvas>
 <svg id="hs" aria-hidden="true"><g id="h1"><line/></g><g id="h2"><line/></g><g id="h3"><line/></g></svg>
 <div class="grain"></div>
@@ -242,8 +249,8 @@ body{font-family:var(--sans)}
  </div></section>
 
  <section class="sc" id="s1" data-s="1"><div class="w"><div class="call">
-  <span class="num">01</span><span class="lab">הקולקציה</span><h2>הכול <em class="s">מסתובב.</em></h2>
-  <p>גוללים, והחולצות מסתובבות. לוחצים על חולצה כדי לפתוח אותה.</p>
+  <span class="num">01</span><span class="lab">הקטגוריות</span><h2>כל הקטגוריות. <em class="s">בסיבוב אחד.</em></h2>
+  <p>גוללים או גוררים כדי לסובב. לוחצים על קטגוריה כדי לראות את החולצות.</p>
   <div class="spec"><div><b>19</b><small>קטגוריות</small></div><div><b>₪75</b><small>החל מ־</small></div></div>
  </div></div></section>
 
@@ -260,7 +267,11 @@ body{font-family:var(--sans)}
 </div>
 
 <div class="light">
- <section class="sec" id="shop"><div class="w">
+ <section class="sec" id="cats"><div class="w">
+  <div class="sh"><div><span class="lab">קטגוריות</span><h2 class="h2l rv">מאיפה <em class="s">מתחילים?</em></h2></div><span class="lab">לוחצים על קטגוריה</span></div>
+  <div class="cbento" id="cbento"></div>
+ </div></section>
+ <section class="sec" id="shop" style="padding-top:0"><div class="w">
   <div class="sh"><div><span class="lab">החנות</span><h2 class="h2l rv">בוחרים <em class="s">חולצה.</em></h2></div><span class="lab">מחירים אמיתיים מהחנות</span></div>
   <div class="chips" id="chips"></div>
   <div class="grid" id="grid"></div>

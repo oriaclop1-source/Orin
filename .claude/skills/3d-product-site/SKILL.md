@@ -43,6 +43,7 @@ Start a new one by copying the closest folder. Then change: the model, the produ
 | I | Camera fly-around (camera moves, object stays) + `setViewOffset` to shift it on screen | KESTREL |
 | J | Moving parts on scroll: doors open, wheels spin with scroll speed | KESTREL |
 | K | Night mode / lights toggle (emissive boost + dark overlay) | KESTREL |
+| L | Real product photos as 3D cards that change formation per scene: floating explosion, rotating ring, 3+1 row with a gift badge, stack. Click a card to open the product | PRIME (sites/demo/prime, Hebrew RTL, real catalog + WhatsApp) |
 | H | Ideas not built yet: particle swarm that forms the product; product on a rotating podium with reflections; 3D product ring/carousel (store-kit `fx3d.js`); cloth shader hero (store-kit) | — |
 
 ## Real brands
