@@ -7,6 +7,7 @@ description: Build a next-level English product site with a REAL 3D model (GLB) 
 
 Live references (both approved by Ori):
 - `sites/demo/orbit/`: sneaker. Scroll turntable, hotspot lines, colorways.
+- `sites/demo/kestrel/`: car. The camera orbits a fixed car on a glowing podium, wheels spin with scroll speed, scissor doors open, night mode with lights, paint + wheel configurator.
 - `sites/demo/meridian/`: watch. Macro dolly into the dial, exploded view, hands showing live time, set-to-city.
 
 Start a new one by copying the closest folder. Then change: the model, the products, the copy, the keyframes `KD` (desktop) and `KM` (mobile), and the glow colors.
@@ -39,7 +40,13 @@ Start a new one by copying the closest folder. Then change: the model, the produ
 | E | Macro dolly: camera pushes in close to a detail | MERIDIAN |
 | F | Functional 3D: the product *works* (live clock hands, city buttons) | MERIDIAN |
 | G | Drag-to-spin with inertia in the hero and colors scenes | both |
+| I | Camera fly-around (camera moves, object stays) + `setViewOffset` to shift it on screen | KESTREL |
+| J | Moving parts on scroll: doors open, wheels spin with scroll speed | KESTREL |
+| K | Night mode / lights toggle (emissive boost + dark overlay) | KESTREL |
 | H | Ideas not built yet: particle swarm that forms the product; product on a rotating podium with reflections; 3D product ring/carousel (store-kit `fx3d.js`); cloth shader hero (store-kit) | — |
+
+## Real brands
+For a real branded product (for example a Porsche photo), do not use the brand name, logo or model name. Build a fictional name in the same look (color, wheels, details), and say so to Ori in one line.
 
 ## Models
 - **Sources:** Khronos glTF-Sample-Assets via raw.githubusercontent.com, which works from here. Check the README "Legal" section.
