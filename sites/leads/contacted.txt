@@ -1,0 +1,33 @@
+# Businesses already contacted (one email only). Never contact again.
+# Format: email | slug | note
+gasanrafol64@gmail.com | rafol | replied yes, got demo link
+l.jerome007@gmail.com | kl-electric |
+russky@netvision.net.il | russky |
+gini1104@gmail.com | gini |
+asyg5@zahav.net.il | asyag |
+sunmotor@netvision.net.il | sun-motors |
+newgilram@gmail.com | gil-ram |
+aviezra88@gmail.com | girim-2000 |
+yosigez1@walla.com | hamania |
+ronipahima@walla.com | auto-fix |
+itoomzafririm@gmail.com | zafririm |
+gold1951@walla.co.il | goldraych |
+ahimlevihovalot@gmail.com | ahim-levi |
+tanamikeys@gmail.com | tanami |
+aviak@inter.net.il | key-man |
+12100aviv@gmail.com | zohar-express |
+elipahima60@gmail.com | moran-itum |
+dudi-gag@bezeqint.net | dudi-gag |
+Office@ziput10.co.il | ziput10 |
+ranos11@gmail.com | or-experts |
+contact@elad-h.co.il | elad-hadbara |
+toma121177@gmail.com | alex-ac |
+halabi.aml@gmail.com | halabi |
+hazvi-ma@014.net.il | hazvi |
+Kfir_Mizug_Darom@Hotmail.com | kfir-ac |
+pablozibert@gmail.com | pablo |
+meir.shemtov51@gmail.com | shemesh |
+avitaldanny@gmail.com | donlock |
+bengolan777@gmail.com | bengolan |
+info@haim-mazganim.co.il | haim-ac |
+mirit515@gmail.com | alush-plumbing | bounced (address does not exist)
