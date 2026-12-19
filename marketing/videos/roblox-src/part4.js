@@ -29,6 +29,9 @@ const HX = 3, DX = 7.7, DZ = -10.9;
 const wAt = (word, li) => { for (const w of WORDS) if (w[0] >= S[li] - 0.01 && w[2].startsWith(word)) return w[0]; return S[li]; };
 
 // ---------- helpers ----------
+function cap(s, x, y, size, fill, scale) {
+  const o = document.getElementById('out').getContext('2d'); o.save(); o.translate(x, y); o.scale(scale, scale); o.font = `900 ${size}px R`; o.textAlign = 'center'; o.textBaseline = 'middle'; o.direction = 'rtl'; o.lineJoin = 'round'; o.miterLimit = 2;
+  o.fillStyle = 'rgba(0,0,0,.55)'; o.fillText(s, 0, size * 0.07); o.lineWidth = size * 0.24; o.strokeStyle = '#000'; o.strokeText(s, 0, 0); o.fillStyle = fill; o.fillText(s, 0, 0); o.restore(); }
 const out = document.getElementById('out'), ctx = out.getContext('2d');
 function txt(s, x, y, size, fill = '#fff', stroke = '#000', lw = 0.16, scale = 1, rot = 0) {
   ctx.save(); ctx.translate(x, y); ctx.rotate(rot); ctx.scale(scale, scale); ctx.font = `900 ${size}px R, "Noto Color Emoji"`; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.direction = 'rtl'; ctx.lineJoin = 'round';
@@ -179,7 +182,7 @@ window.renderAt = function (t) {
   // captions
   let cw = null; for (const w of WORDS) if (t >= w[0] && t < w[1]) cw = w;
   if (cw && t < END + 0.01) { const p = eo(seg(t, cw[0], cw[0] + 0.1)); const w0 = cw[2].replace(/[,.?:!]$/, m => m === '!' ? '!' : ''); const b = BRAND[cw[2]] || BRAND[w0]; const big = b && (b[0] === 'הוס!' || b[0] === 'גול!');
-    const y = PHONE ? 1640 : 1150; txt(b ? b[0] : w0, W / 2, y, big ? 130 : 96, b ? b[1] : '#fff', '#111', 0.12, 0.75 + 0.25 * p); }
+    const y = PHONE ? 1640 : 1180; const s = b ? b[0] : w0.replace(/[,.?:!…]/g, ''); cap(s, W / 2, y, big ? 150 : 112, b ? b[1] : '#fff', 0.9 + 0.1 * p); }
   // tiny lower-third during shopping lines
   if (t >= END) { const u = t - END, k = eo(seg(u, 0, 0.4)), k2 = eo(seg(u, 0.3, 0.7)), k3 = eo(seg(u, 0.7, 1.1)), k4 = eo(seg(u, 1.1, 1.5));
     const g2 = ctx.createLinearGradient(0, 0, 0, 900); g2.addColorStop(0, `rgba(0,0,0,${0.65 * k})`); g2.addColorStop(1, 'rgba(0,0,0,0)'); ctx.fillStyle = g2; ctx.fillRect(0, 0, W, 900);
