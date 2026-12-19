@@ -27,3 +27,16 @@ The visuals come only from design-refs:
 - bento tiles.
 
 Demo: the footer button "jump to tomorrow" simulates the next day.
+
+## Update 19 Dec 2026 (Ori's feedback)
+Ori: "hiding products is annoying, it doesn't make people come back. Just give a discount code to anyone who comes back tomorrow. Make it clean."
+
+Removed:
+- the blurred "tomorrow" card;
+- the locked vault;
+- the missed / gone / locked days in the calendar.
+
+Now:
+- hero ticket "Come back tomorrow → 10% off", with a calendar reminder (.ics);
+- a returning visitor gets the code BACK10, or BACK15 from a 3-day streak. It shows in the ticket and is applied in the bag automatically;
+- "This week" shows 7 daily picks, all visible and buyable.

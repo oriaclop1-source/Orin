@@ -1,5 +1,5 @@
 // OFFDAY — a store that changes every day. No 3D: daily drop, streaks, scratch perk,
-// daily question, vault, taste deck that builds your own shop, outfit mirror, calendar.
+// return code, daily question, taste deck that builds your own shop, outfit mirror, calendar.
 const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
 const I = n => 'img/' + n + '.jpg';
 const LS = k => { try { return JSON.parse(localStorage.getItem('od_' + k)) } catch (e) { return null } };
@@ -42,8 +42,7 @@ const P = [
   ['night-runner', 'Night Runner', 'Accessories', 140, 'sneaker', 'dark', 'extra'],
   ['knit-beanie', 'Knit Beanie Set', 'Accessories', 46, 'stack', 'color', 'extra'],
 ].map(([id, n, c, p, im, t, r]) => ({ id, n, c, p, im, t, r, one: c === 'Accessories' }));
-const VAULT = [{ id: 'v-leather', n: 'Vault Leather Coat', c: 'Vault', p: 420, im: 'leather-2' }, { id: 'v-coat', n: 'Vault Wool Coat', c: 'Vault', p: 390, im: 'life-coat-dark' }, { id: 'v-knit', n: 'Vault Salt Knit', c: 'Vault', p: 160, im: 'sweater-salt-2' }];
-const byId = Object.fromEntries([...P, ...VAULT].map(p => [p.id, p]));
+const byId = Object.fromEntries(P.map(p => [p.id, p]));
 const CATS = ['Outerwear', 'Knit', 'Tees', 'Shirts', 'Trousers', 'Accessories'];
 
 // ---------- time ----------
@@ -60,7 +59,6 @@ const pieceOf = d => P[((d * 7) % P.length + P.length) % P.length];
 const perkOf = d => PERKS[hash('perk' + d) % PERKS.length];
 const PERKS = [
   { k: 'ship', t: 'Free shipping today', c: 'CODE · SHIPFREE' },
-  { k: 'peek', t: 'Early look at tomorrow', c: 'TOMORROW IS UNLOCKED ↑' },
   { k: 'ten', t: '10% off today\'s piece', c: 'CODE · OFF10' },
   { k: 'wrap', t: 'Free gift wrap today', c: 'ADDED AT CHECKOUT' },
 ];
@@ -75,7 +73,9 @@ visits.sort((a, b) => a - b); SV('visits', visits);
 let streak = 0; for (let d = today; visits.includes(d); d--) streak++;
 const scratchedToday = () => !!LS('scr_' + today);
 const perkToday = () => scratchedToday() ? perkOf(today) : null;
-const peek = () => streak >= 2 || perkToday()?.k === 'peek';
+// return code: anyone who comes back on a later day gets one (15% from a 3-day streak)
+const returned = prevVisits.some(v => v < today);
+const retCode = () => returned ? (streak >= 3 ? { c: 'BACK15', pct: 15 } : { c: 'BACK10', pct: 10 }) : null;
 
 // ---------- mood: time of day + daily accent ----------
 const hr = new Date(now()).getHours();
@@ -98,16 +98,32 @@ $('#tImg').src = I(tp.im); $('#tImg').alt = tp.n;
 const [w1, ...wr] = tp.n.split(' ');
 $('#tName').innerHTML = wr.length ? `${w1} <em>${wr.join(' ')}.</em>` : `<em>${w1}.</em>`;
 const todayPrice = () => tp.p * (perkToday()?.k === 'ten' ? .9 : 1);
-function heroPrice() { $('#tPrice').innerHTML = perkToday()?.k === 'ten' ? `<s>${money(tp.p)}</s> ${money(todayPrice())} · TODAY ONLY` : `${money(tp.p)} · TODAY ONLY`; }
+function heroPrice() { $('#tPrice').innerHTML = perkToday()?.k === 'ten' ? `<s>${money(tp.p)}</s> ${money(todayPrice())} · TODAY\'S PICK` : `${money(tp.p)} · TODAY\'S PICK`; }
 heroPrice();
 $('#getToday').onclick = () => openSheet(tp.id);
-function renderNext() {
-  const o = peek(); $('#next').classList.toggle('open', o);
-  $('#nImg').src = I(np.im);
-  $('#nTag').textContent = o ? 'Tomorrow · early look' : 'Tomorrow · locked';
-  $('#nName').textContent = o ? np.n + ' · ' + money(np.p) : (streak >= 1 ? 'Keep a 2-day streak to peek.' : 'Come back tomorrow.');
+function renderTicket() {
+  const rc = retCode(), tm = fmtD(today + 1, { weekday: 'short', day: 'numeric', month: 'short' });
+  if (rc) {
+    $('#tkTag').textContent = 'Welcome back · today only';
+    $('#tkBig').innerHTML = rc.pct + '%<small>OFF</small>';
+    $('#tkP').textContent = rc.pct === 10 ? 'Already in your bag. Come back tomorrow too and it grows to 15%.' : 'Already in your bag. Thanks for coming back.';
+    $('#tkCode').textContent = rc.c; $('#tkCode').classList.add('live');
+    $('#tkBtn').textContent = 'Copy'; $('#tkBtn').onclick = () => { navigator.clipboard?.writeText(rc.c); toast('Code copied — ' + rc.c); };
+  } else {
+    $('#tkTag').textContent = 'Come back tomorrow';
+    $('#tkBig').innerHTML = '10%<small>OFF</small>';
+    $('#tkP').textContent = 'Visit again tomorrow and your code is waiting right here.';
+    $('#tkCode').textContent = 'READY ' + tm.toUpperCase();
+    $('#tkBtn').textContent = 'Remind me'; $('#tkBtn').onclick = remindICS;
+  }
 }
-renderNext();
+// calendar reminder for tomorrow 10:00
+function remindICS() {
+  const d = dateOf(today + 1), p = n => String(n).padStart(2, '0'), ds = `${d.getFullYear()}${p(d.getMonth() + 1)}${p(d.getDate())}`;
+  const ics = ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//OFFDAY//demo//EN', 'BEGIN:VEVENT', 'UID:offday-' + ds + '@demo', 'DTSTAMP:' + ds + 'T000000', 'DTSTART:' + ds + 'T100000', 'DTEND:' + ds + 'T101500', 'SUMMARY:OFFDAY — your 10% code is ready', 'DESCRIPTION:' + location.href.split('#')[0], 'BEGIN:VALARM', 'TRIGGER:PT0M', 'ACTION:DISPLAY', 'DESCRIPTION:OFFDAY code', 'END:VALARM', 'END:VEVENT', 'END:VCALENDAR'].join('\r\n');
+  const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([ics], { type: 'text/calendar' })); a.download = 'offday-reminder.ics'; a.click(); toast('Reminder added for tomorrow, 10:00');
+}
+renderTicket();
 function tick() {
   const t = now(), end = (today + 1) * DAY + new Date().getTimezoneOffset() * 6e4; let s = Math.max(0, (end - t) / 1e3 | 0);
   const h = s / 3600 | 0, m = (s % 3600) / 60 | 0; s %= 60;
@@ -120,16 +136,17 @@ tick(); setInterval(tick, 1000);
 (() => {
   const last = prevVisits.filter(v => v < today).pop(), same = prevVisits.includes(today);
   let msg;
-  if (same) msg = `<b>WELCOME BACK</b>${tp.n} is still here — for a few more hours.`;
-  else if (last != null) { const gap = today - last; msg = `<b>SINCE YOUR LAST VISIT · ${gap} DAY${gap > 1 ? 'S' : ''}</b>${gap > 1 ? `You missed ${gap - 1} piece${gap > 2 ? 's' : ''}. ` : ''}New today: ${tp.n}.${streak > 1 ? ` Streak: ${streak} 🔥` : ' Your streak restarts today.'}`; }
-  else msg = `<b>DAY ${dayNo(today)} · FIRST VISIT</b>One piece a day, a perk to scratch, and a shop that learns you.`;
+  const rc = retCode();
+  if (rc) msg = `<b>WELCOME BACK · CODE ${rc.c}</b>${rc.pct}% off — already applied to your bag. Today's pick: ${tp.n}.`;
+  else if (same) msg = `<b>WELCOME BACK</b>Come back tomorrow for your 10% code.`;
+  else msg = `<b>DAY ${dayNo(today)} · FIRST VISIT</b>Come back tomorrow and get a 10% code.`;
   $('#sinceT').innerHTML = msg; const el = $('#since'); el.classList.add('on'); requestAnimationFrame(() => requestAnimationFrame(() => el.classList.add('show')));
   const hide = () => { el.classList.remove('show'); setTimeout(() => el.classList.remove('on'), 600); };
   $('#sinceX').onclick = hide; setTimeout(hide, 6500);
 })();
 
 // ---------- streak tile ----------
-const MIL = [[2, 'Early look at tomorrow'], [3, 'The vault opens'], [5, 'Free shipping all week'], [7, 'A free tote with any order']];
+const MIL = [[2, '10% code'], [3, '15% code'], [5, 'Free shipping all week'], [7, 'A free tote with any order']];
 function renderStreak() {
   $('#stN').textContent = streak; $('#stBig').textContent = streak; $('#stWord').textContent = streak === 1 ? 'day' : 'days';
   $('#stDots').innerHTML = Array.from({ length: 7 }, (_, i) => `<i class="${i < Math.min(streak, 7) ? 'on' : ''}"></i>`).join('');
@@ -160,7 +177,7 @@ $('#streakBtn').onclick = () => $('#yourday').scrollIntoView({ behavior: 'smooth
   const pos = e => { const r = cv.getBoundingClientRect(); return [e.clientX - r.left, e.clientY - r.top]; };
   const scratch = (x, y) => { ctx.globalCompositeOperation = 'destination-out'; ctx.lineWidth = 38; ctx.lineCap = 'round'; ctx.beginPath(); if (last) ctx.moveTo(...last); else ctx.moveTo(x, y); ctx.lineTo(x, y); ctx.stroke(); last = [x, y]; };
   const check = () => { const d = ctx.getImageData(0, 0, cv.width, cv.height).data; let c = 0, n = 0; for (let i = 3; i < d.length; i += 64) { n++; if (d[i] === 0) c++; } if (c / n > .5) finish(); };
-  const finish = () => { if (done) return; done = true; cv.classList.add('gone'); SV('scr_' + today, 1); confetti(wrap); renderNext(); heroPrice(); renderBag(); renderCal(); toast(pk.k === 'peek' ? 'Tomorrow is unlocked — look up.' : pk.t + ' — it\'s yours.'); };
+  const finish = () => { if (done) return; done = true; cv.classList.add('gone'); SV('scr_' + today, 1); confetti(wrap); heroPrice(); renderBag(); toast(pk.t + ' — it\'s yours.'); };
   cv.addEventListener('pointerdown', e => { down = true; last = null; cv.setPointerCapture(e.pointerId); scratch(...pos(e)); });
   cv.addEventListener('pointermove', e => { if (down) scratch(...pos(e)); });
   cv.addEventListener('pointerup', () => { down = false; last = null; check(); });
@@ -175,16 +192,6 @@ $('#streakBtn').onclick = () => $('#yourday').scrollIntoView({ behavior: 'smooth
   $('#vote').onclick = e => { const bt = e.target.closest('button'); if (!bt || LS('vote_' + today)) return; SV('vote_' + today, bt.dataset.id); $$('#vote button').forEach(x => x.className = x === bt ? 'on' : 'off'); $('#qp').textContent = 'Locked in. New question tomorrow.'; taste(bt.dataset.id, 1, true); };
 })();
 
-// ---------- vault ----------
-function renderVault() {
-  const open = streak >= 3; $('#vault').classList.toggle('open', open);
-  $('#vH').textContent = open ? 'The vault is open.' : `Opens at a 3-day streak.`;
-  $('#vP').textContent = open ? 'Three pieces only streakers can buy. Tap one.' : `You're at ${streak}/3. Three pieces you won't find in the shop.`;
-  $('#vM').style.width = Math.min(1, streak / 3) * 100 + '%';
-  $('#vlt').innerHTML = VAULT.map(v => `<div data-id="${v.id}"><img src="${I(v.im)}" alt="" loading="lazy"></div>`).join('');
-  $('#vlt').onclick = e => { const d = e.target.closest('[data-id]'); if (!d) return; open ? openSheet(d.dataset.id) : toast(`Locked — ${3 - streak} more day${3 - streak > 1 ? 's' : ''} of streak.`); };
-}
-renderVault();
 
 // ---------- taste profile ----------
 let prof = LS('prof') || { c: {}, t: {}, n: 0 }, swiped = new Set(LS('swiped') || []);
@@ -266,24 +273,21 @@ addEventListener('resize', () => ROWS.forEach(([k]) => goTo(k, outfit[k], false)
 
 // ---------- calendar ----------
 function renderCal() {
-  const days = Array.from({ length: 8 }, (_, i) => today - 5 + i);
-  $('#cal').innerHTML = days.map(d => { const p = pieceOf(d), past = d < today, fut = d > today, open = d === today + 1 && peek();
-    const cls = past ? 'gone' : d === today ? 'now' : open ? '' : 'lock';
-    const bd = past ? (visits.includes(d) ? 'SEEN · GONE' : 'MISSED') : d === today ? 'TODAY' : open ? 'EARLY LOOK' : 'LOCKED';
-    return `<div class="cd ${cls}" data-d="${d}"><div class="im"><img src="${I(p.im)}" alt="" loading="lazy"><span class="bd">${bd}</span></div><div class="inf"><b>${fut && !open ? '???' : p.n}</b><span>DAY ${dayNo(d)} · ${fmtD(d, { day: 'numeric', month: 'short' }).toUpperCase()}</span></div></div>`; }).join('');
+  const days = Array.from({ length: 7 }, (_, i) => today - 3 + i);
+  $('#cal').innerHTML = days.map(d => { const p = pieceOf(d), now = d === today;
+    return `<div class="cd${now ? ' now' : ''}" data-id="${p.id}"><div class="im"><img src="${I(p.im)}" alt="" loading="lazy"><span class="bd">${now ? 'TODAY' : fmtD(d, { weekday: 'short' }).toUpperCase()}</span></div><div class="inf"><b>${p.n}</b><span>${fmtD(d, { day: 'numeric', month: 'short' }).toUpperCase()} · ${money(p.p)}</span></div></div>`; }).join('');
   $$('.cd').forEach((c, i) => { c.classList.add('rv'); c.style.transitionDelay = i * 50 + 'ms'; reveal(c); });
 }
 renderCal();
-$('#cal').onclick = e => { const c = e.target.closest('.cd'); if (!c) return; const d = +c.dataset.d, p = pieceOf(d);
-  if (d < today) toast(`Day ${dayNo(d)} was the ${p.n}. It's gone.`); else if (d === today) openSheet(p.id); else if (d === today + 1 && peek()) toast(`${p.n} lands at midnight.`); else toast('Locked. Keep your streak to peek.'); };
+$('#cal').onclick = e => { const c = e.target.closest('.cd'); if (c) openSheet(c.dataset.id); };
 
 // ---------- product sheet ----------
 function openSheet(id) {
   const p = byId[id], isToday = id === tp.id, price = isToday ? todayPrice() : p.p; let sel = p.one ? 'One size' : (LS('size') || null);
-  $('#sheet').innerHTML = `<div class="dh"><span class="label"><b>+</b> ${isToday ? 'Today only' : p.c}</span><button class="x" data-close>✕</button></div>
+  $('#sheet').innerHTML = `<div class="dh"><span class="label"><b>+</b> ${isToday ? 'Today\'s pick' : p.c}</span><button class="x" data-close>✕</button></div>
     <div class="sh-img"><img src="${I(p.im)}" alt="${p.n}"></div>
-    <div class="sh-b"><h2>${p.n}</h2><div class="p">${money(price)}${isToday ? ' · gone at midnight' : ''}</div>
-      ${p.one || p.c === 'Vault' && false ? '' : `<div class="label" style="margin-bottom:8px">Size</div><div class="sizes">${SZ.map(s => `<button class="${s === sel ? 'on' : ''}">${s}</button>`).join('')}</div>`}</div>
+    <div class="sh-b"><h2>${p.n}</h2><div class="p">${money(price)}</div>
+      ${p.one ? '' : `<div class="label" style="margin-bottom:8px">Size</div><div class="sizes">${SZ.map(s => `<button class="${s === sel ? 'on' : ''}">${s}</button>`).join('')}</div>`}</div>
     <div class="sh-f"><button class="pill dark" id="shAdd">Add to bag · ${money(price)}</button></div>`;
   $$('#sheet .sizes button').forEach(b => b.onclick = () => { sel = b.textContent; SV('size', sel); $$('#sheet .sizes button').forEach(x => x.classList.toggle('on', x === b)); });
   $('#shAdd').onclick = () => { if (!sel) return toast('Pick a size first'); addToBag(id, sel, $('#sheet .sh-img img')); closeAll(); };
@@ -301,8 +305,9 @@ const itemPrice = b => b.id === tp.id ? todayPrice() : byId[b.id].p;
 function renderBag() {
   $('#bc').textContent = bag.reduce((a, b) => a + b.q, 0);
   $('#items').innerHTML = bag.length ? bag.map(b => { const p = byId[b.id]; return `<div class="bi" data-k="${b.k}"><img src="${I(p.im)}" alt=""><div class="n"><b>${p.n}</b><span>${b.sz.toUpperCase()} · QTY ${b.q}</span></div><div class="r">${money(itemPrice(b) * b.q)}<button data-rm>Remove</button></div></div>`; }).join('') : '<div class="empty">Empty for now. Today\'s piece is waiting.</div>';
-  $('#sub').textContent = money(bag.reduce((a, b) => a + itemPrice(b) * b.q, 0));
-  const pk = perkToday(), perks = [pk && pk.k !== 'peek' ? '✦ ' + pk.t.toUpperCase() : '', streak >= 5 ? '✦ FREE SHIPPING ALL WEEK (STREAK)' : '', streak >= 7 ? '✦ FREE TOTE (STREAK)' : ''].filter(Boolean);
+  const sub = bag.reduce((a, b) => a + itemPrice(b) * b.q, 0), rc = retCode(), off2 = rc ? sub * rc.pct / 100 : 0;
+  $('#sub').textContent = money(sub - off2);
+  const pk = perkToday(), perks = [rc && sub ? `✦ CODE ${rc.c} · −${money(off2)}` : '', pk ? '✦ ' + pk.t.toUpperCase() : '', streak >= 5 ? '✦ FREE SHIPPING ALL WEEK (STREAK)' : '', streak >= 7 ? '✦ FREE TOTE (STREAK)' : ''].filter(Boolean);
   $('#bagPerk').innerHTML = perks.join('<br>');
 }
 $('#items').onclick = e => { if (!e.target.closest('[data-rm]')) return; const k = e.target.closest('.bi').dataset.k; bag = bag.filter(b => b.k !== k); SV('bag', bag); renderBag(); };
