@@ -95,14 +95,6 @@ body.night #since{background:#f3ece0;color:#1d1a17}
 .clock .bar{height:6px;border-radius:6px;background:rgba(127,127,127,.25);overflow:hidden}
 .clock .bar i{display:block;height:100%;background:var(--acc);border-radius:6px}
 .clock p{font-size:13px;opacity:.75;margin-top:10px}
-.next{position:relative;border-radius:30px;overflow:hidden;background:#cfc3ae;min-height:260px}
-.next img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:blur(22px) saturate(.9);transform:scale(1.2);transition:filter 1.2s var(--ease),transform 1.2s var(--ease)}
-.next.open img{filter:none;transform:none}
-.next .lk{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:space-between;padding:22px;color:#fff;z-index:2}
-.next .q{font-size:clamp(70px,8vw,120px);font-weight:900;letter-spacing:-.06em;line-height:.8;text-shadow:0 10px 40px rgba(0,0,0,.2)}
-.next .lk .mono{font-size:10px;background:rgba(0,0,0,.25);backdrop-filter:blur(8px);border-radius:999px;padding:6px 10px;align-self:flex-start}
-.next .lk h3{font-size:26px;letter-spacing:-.04em;font-weight:800;line-height:1}
-.next.open .q{display:none}
 
 /* fact pill */
 .facts{display:flex;justify-content:center;padding:22px 12px 0}
@@ -116,12 +108,11 @@ body.night #since{background:#f3ece0;color:#1d1a17}
 .rv.in{opacity:1;transform:none}
 
 /* your day bento */
-.day{display:grid;grid-template-columns:1.2fr 1fr 1fr;grid-template-rows:auto auto;gap:12px}
+.day{display:grid;grid-template-columns:1.2fr 1fr 1fr;gap:12px}
 .tile{background:var(--card);border-radius:26px;padding:26px;position:relative;overflow:hidden;min-height:300px;display:flex;flex-direction:column}
 .tile .label{margin-bottom:12px}
 .tile h3{font-size:30px;letter-spacing:-.045em;font-weight:800;line-height:.98}
 .tile p{color:var(--ink2);font-size:14px;margin-top:8px}
-.t-streak{grid-row:span 2}
 .week{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;margin-top:auto}
 .wd{height:78px;border-radius:14px;background:var(--card2);display:flex;flex-direction:column;align-items:center;justify-content:space-between;padding:8px 0;font-family:var(--mono);font-size:10px;color:var(--mute);position:relative}
 .wd b{font-family:var(--sans);font-size:18px;color:var(--ink);font-weight:800}
@@ -150,19 +141,21 @@ body.night #since{background:#f3ece0;color:#1d1a17}
 .vote span{position:absolute;left:10px;bottom:10px;background:#fff;color:#1d1a17;border-radius:999px;padding:6px 11px;font-size:13px;font-weight:600}
 .vote button.on{outline:3px solid var(--acc);outline-offset:3px}
 .vote button.off{opacity:.45}
-/* vault */
-.t-vault{background:var(--ink);color:var(--bg);grid-column:span 2}
-.t-vault p{color:color-mix(in srgb,var(--bg) 70%,transparent)}
-.t-vault .label{color:color-mix(in srgb,var(--bg) 70%,transparent)}
-.vlt{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:auto}
-.vlt div{position:relative;aspect-ratio:.8;border-radius:14px;overflow:hidden;cursor:pointer}
-.vlt img{width:100%;height:100%;object-fit:cover;filter:blur(10px) grayscale(.6);transform:scale(1.15);transition:.8s var(--ease)}
-.vlt div:after{content:"🔒";position:absolute;inset:0;display:grid;place-items:center;font-size:20px}
-.t-vault.open .vlt img{filter:none;transform:none}
-.t-vault.open .vlt div:after{display:none}
-.meter{height:6px;border-radius:6px;background:rgba(127,127,127,.3);margin:14px 0 0;overflow:hidden}
-.meter i{display:block;height:100%;background:var(--pink);border-radius:6px;transition:width 1s var(--ease)}
-
+/* return ticket */
+.ticket{position:relative;border-radius:30px;background:var(--card);display:flex;flex-direction:column;overflow:hidden;
+  -webkit-mask:radial-gradient(circle 16px at 0 62%,#0000 98%,#000) left/51% 100% no-repeat,radial-gradient(circle 16px at 100% 62%,#0000 98%,#000) right/51% 100% no-repeat;
+  mask:radial-gradient(circle 16px at 0 62%,#0000 98%,#000) left/51% 100% no-repeat,radial-gradient(circle 16px at 100% 62%,#0000 98%,#000) right/51% 100% no-repeat}
+.tk-t{padding:24px 26px 18px;flex:1;display:flex;flex-direction:column;position:relative}
+.tk-t:after{content:"";position:absolute;right:-30px;top:-30px;width:150px;height:150px;border-radius:50%;background:var(--acc);opacity:.18}
+.tk-t .mono{font-size:10px;color:var(--ink2);display:flex;gap:8px;align-items:center}
+.tk-t .mono i{width:8px;height:8px;border-radius:50%;background:var(--acc)}
+.tk-big{font-size:clamp(76px,7.6vw,118px);font-weight:900;letter-spacing:-.07em;line-height:.82;margin-top:auto;padding-top:14px}
+.tk-big small{font-size:.24em;letter-spacing:0;font-weight:700;margin-left:6px}
+.tk-t p{color:var(--ink2);font-size:14px;margin-top:10px;max-width:320px}
+.tk-b{border-top:2px dashed var(--line);margin:0 22px;padding:16px 0 20px;display:flex;gap:10px;align-items:center}
+.code{flex:1;height:48px;border-radius:14px;border:1.5px dashed color-mix(in srgb,var(--ink) 35%,transparent);display:flex;align-items:center;justify-content:center;font-family:var(--mono);font-size:15px;font-weight:700;letter-spacing:.16em;color:var(--ink2)}
+.code.live{border-style:solid;border-color:var(--ink);color:var(--ink);background:var(--card2)}
+.tk-b .pill{height:48px;padding:0 18px}
 /* taste deck */
 .taste{display:grid;grid-template-columns:.9fr 1.1fr;gap:16px;align-items:center}
 .deck{position:relative;height:610px;display:grid;place-items:start center}
@@ -230,7 +223,7 @@ body.night #since{background:#f3ece0;color:#1d1a17}
 .ot img{width:44px;height:72px;object-fit:cover}
 
 /* calendar */
-.cal{display:grid;grid-template-columns:repeat(8,1fr);gap:10px}
+.cal{display:grid;grid-template-columns:repeat(7,1fr);gap:10px}
 .cd{border-radius:20px;overflow:hidden;background:var(--card);cursor:pointer;position:relative}
 .cd .im{aspect-ratio:3/4;position:relative;overflow:hidden}
 .cd .im img{width:100%;height:100%;object-fit:cover;transition:transform 1s var(--ease)}
@@ -239,12 +232,8 @@ body.night #since{background:#f3ece0;color:#1d1a17}
 .cd .inf b{display:block;font-size:13px;font-weight:600;letter-spacing:-.02em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .cd .inf span{font-family:var(--mono);font-size:10px;letter-spacing:.08em;color:var(--mute)}
 .cd .bd{position:absolute;left:8px;top:8px;z-index:2;font-family:var(--mono);font-size:9px;letter-spacing:.1em;border-radius:999px;padding:4px 8px;background:#fff;color:#1d1a17}
-.cd.gone .im img{filter:grayscale(1) contrast(.9);opacity:.55}
-.cd.gone .bd{background:#1d1a17;color:#fff}
 .cd.now{outline:2px solid var(--ink);outline-offset:3px}
 .cd.now .bd{background:var(--green);color:#fff}
-.cd.lock .im img{filter:blur(14px);transform:scale(1.2)}
-.cd.lock .bd{background:var(--acc);color:#fff}
 
 /* footer */
 footer{margin:120px 12px 12px;background:#1d1a17;color:#efe7da;border-radius:30px;padding:50px clamp(22px,4vw,56px) 0;overflow:hidden}
@@ -312,11 +301,10 @@ footer{margin:120px 12px 12px;background:#1d1a17;color:#efe7da;border-radius:30p
   .tcard h1{font-size:15.5vw}
   .hbar{padding:6px 6px 6px 18px;bottom:12px}.hbar p{font-size:13px}.hbar p span{display:none}.hbar .pill{height:42px;padding:0 16px;font-size:14px}
   .side{grid-template-columns:1fr}
-  .clock,.next{border-radius:24px}
-  .next{min-height:220px}
+  .clock,.ticket{border-radius:24px}
   .fbar{border-radius:22px;gap:10px 16px;padding:14px 18px;font-size:10px}
   .day{grid-template-columns:1fr}
-  .t-streak,.t-vault{grid-column:auto}
+  .t-streak{grid-column:auto}
   .tile{border-radius:24px;padding:22px;min-height:0}
   .scr{height:140px;margin-top:16px}
   .vote,.vlt{margin-top:16px}
@@ -335,7 +323,7 @@ footer{margin:120px 12px 12px;background:#1d1a17;color:#efe7da;border-radius:30p
 <body>
 <header id="hdr">
   <a class="logo" href="#top">OFFDAY <span class="dayno" id="dayNo">DAY 001</span></a>
-  <nav><a href="#hero">Today</a><a href="#yourday">Your day</a><a href="#taste">Taste</a><a href="#mirror">Mirror</a><a href="#calendar">Calendar</a></nav>
+  <nav><a href="#hero">Today</a><a href="#yourday">Your day</a><a href="#taste">Taste</a><a href="#mirror">Mirror</a><a href="#calendar">This week</a></nav>
   <div class="hr">
     <button class="streak" id="streakBtn" aria-label="Your streak"><span>🔥</span><b id="stN">1</b><span class="dots" id="stDots"></span></button>
     <button id="bagBtn"><span class="t">Bag</span><span class="n" id="bc">0</span></button>
@@ -353,22 +341,22 @@ footer{margin:120px 12px 12px;background:#1d1a17;color:#efe7da;border-radius:30p
         <h1><span class="ln"><span>Today:</span></span><span class="ln"><span id="tName">Salt <em>Knit.</em></span></span></h1>
         <div class="pr" id="tPrice"></div>
       </div>
-      <div class="hbar"><p><b>One piece a day.</b> <span>Gone at midnight.</span></p><button class="pill dark" id="getToday">Get it <span class="ar">↗</span></button></div>
+      <div class="hbar"><p><b>Today's pick.</b> <span>A new one every morning.</span></p><button class="pill dark" id="getToday">Get it <span class="ar">↗</span></button></div>
     </div>
     <div class="side">
-      <div class="clock"><div class="mono">Today's piece leaves in</div><div class="t" id="clk"></div><div class="bar"><i id="clkBar"></i></div><p id="clkP">Tomorrow's piece lands at midnight.</p></div>
-      <div class="next" id="next"><img id="nImg" src="img/hero-w.jpg" alt=""><div class="lk"><span class="mono" id="nTag">Tomorrow · locked</span><div class="q">?</div><h3 id="nName">Come back tomorrow.</h3></div></div>
+      <div class="clock"><div class="mono">Next pick in</div><div class="t" id="clk"></div><div class="bar"><i id="clkBar"></i></div><p id="clkP">Every pick stays in the shop. Nothing disappears.</p></div>
+      <div class="ticket" id="ticket"><div class="tk-t"><span class="mono"><i></i><span id="tkTag">Come back tomorrow</span></span><div class="tk-big" id="tkBig">10%<small>OFF</small></div><p id="tkP">Visit again tomorrow and your code is waiting right here.</p></div><div class="tk-b"><div class="code" id="tkCode">UNLOCKS TOMORROW</div><button class="pill dark" id="tkBtn">Remind me</button></div></div>
     </div>
   </div>
 </section>
 
 <div class="facts rv"><div class="fbar"><span class="plus">+</span>
   <span>A new piece every day<i style="background:var(--pur)">✓</i></span>
-  <span>Streaks unlock the vault<i style="background:var(--pink)">✓</i></span>
+  <span>Come back, get a code<i style="background:var(--pink)">✓</i></span>
   <span>A shop that learns you<i style="background:var(--blue)">✓</i></span></div></div>
 
 <section class="sec wrap" id="yourday">
-  <div class="head"><div><div class="label"><b>+</b> Your day</div><h2 class="h">Four things.<br><em class="s">New every morning.</em></h2></div><p>Come back tomorrow and all four change.</p></div>
+  <div class="head"><div><div class="label"><b>+</b> Your day</div><h2 class="h">Three things.<br><em class="s">New every morning.</em></h2></div><p>Come back tomorrow and all three change.</p></div>
   <div class="day">
     <div class="tile t-streak rv">
       <div class="label"><b>+</b> Streak</div>
@@ -387,12 +375,6 @@ footer{margin:120px 12px 12px;background:#1d1a17;color:#efe7da;border-radius:30p
       <div class="label"><b>+</b> Question</div>
       <h3 id="qq">Coat or knit?</h3><p id="qp">Pick one. We restock the winner.</p>
       <div class="vote" id="vote"></div>
-    </div>
-    <div class="tile t-vault rv" id="vault">
-      <div class="label"><b>+</b> The vault</div>
-      <h3 id="vH">Opens at a 3-day streak.</h3><p id="vP">Three pieces you won't find in the shop.</p>
-      <div class="meter"><i id="vM"></i></div>
-      <div class="vlt" id="vlt"></div>
     </div>
   </div>
 </section>
@@ -432,7 +414,7 @@ footer{margin:120px 12px 12px;background:#1d1a17;color:#efe7da;border-radius:30p
 </section>
 
 <section class="sec wrap" id="calendar">
-  <div class="head"><div><div class="label"><b>+</b> Calendar</div><h2 class="h">Yesterday's gone.<br><em class="s">Tomorrow's close.</em></h2></div><p>Every day has its own piece. Miss it and it's gone.</p></div>
+  <div class="head"><div><div class="label"><b>+</b> This week</div><h2 class="h">A pick for<br><em class="s">every day.</em></h2></div><p>Each day gets its own pick. All of them stay in the shop.</p></div>
   <div class="cal" id="cal"></div>
 </section>
 </main>
