@@ -28,6 +28,8 @@ note.visible = false;
 const HX = 3, DX = 7.7, DZ = -10.9;
 const wAt = (word, li) => { for (const w of WORDS) if (w[0] >= S[li] - 0.01 && w[2].startsWith(word)) return w[0]; return S[li]; };
 
+const IMG = {}; await Promise.all([['logo', 'site/logo.png'], ['home', 'site/b_full.png'], ['prod', 'site/prod_full.png']].map(([k, s]) => new Promise(r => { const im = new Image(); im.onload = r; im.src = s; IMG[k] = im; })));
+function logoCircle(x, y, r) { const o = ctx; o.save(); o.beginPath(); o.arc(x, y, r, 0, 7); o.fillStyle = '#fff'; o.fill(); o.clip(); o.drawImage(IMG.logo, x - r * 1.05, y - r * 1.05, r * 2.1, r * 2.1); o.restore(); o.save(); o.lineWidth = r * 0.08; o.strokeStyle = '#fff'; o.beginPath(); o.arc(x, y, r, 0, 7); o.stroke(); o.restore(); }
 // ---------- helpers ----------
 function cap(s, x, y, size, fill, scale) {
   const o = document.getElementById('out').getContext('2d'); o.save(); o.translate(x, y); o.scale(scale, scale); o.font = `900 ${size}px R`; o.textAlign = 'center'; o.textBaseline = 'middle'; o.direction = 'rtl'; o.lineJoin = 'round'; o.miterLimit = 2;
@@ -68,23 +70,19 @@ function phone(mode, u, slide = 1) {
   ctx.save(); ctx.shadowColor = 'rgba(0,0,0,.6)'; ctx.shadowBlur = 50; ctx.fillStyle = '#0b0b0f'; ctx.beginPath(); ctx.roundRect(PX, PY, PW, PH, 80); ctx.fill(); ctx.restore();
   const sx = PX + 22, sy = PY + 22, sw = PW - 44, sh = PH - 44;
   ctx.save(); ctx.beginPath(); ctx.roundRect(sx, sy, sw, sh, 62); ctx.clip();
-  if (mode === 'chat') {
-    ctx.fillStyle = '#ece5dd'; ctx.fillRect(sx, sy, sw, sh);
-    ctx.fillStyle = '#1f7a5c'; ctx.fillRect(sx, sy, sw, 190); txt('PRIME JERSEY', sx + sw / 2 + 30, sy + 105, 44, '#fff', null);
-    ctx.fillStyle = '#ffd400'; ctx.beginPath(); ctx.arc(sx + 90, sy + 105, 40, 0, 7); ctx.fill(); txt('P', sx + 90, sy + 108, 46, '#111', null);
-    txt('מחובר/ת', sx + sw / 2 + 30, sy + 155, 26, '#cfe9de', null);
-    const t1 = u - 0.3, t2 = u - 1.4, t3 = u - 2.1;
-    bubble(sx + sw - 500, sy + 260, 470, 100, '#1f8f6a', true, 'אחי אני רוצה 4 חולצות 🔥', t1);
-    if (u > 1.0 && u < 1.4) { ctx.fillStyle = '#fff'; ctx.beginPath(); ctx.roundRect(sx + 30, sy + 400, 150, 80, 30); ctx.fill(); for (let i = 0; i < 3; i++) { ctx.fillStyle = '#999'; ctx.beginPath(); ctx.arc(sx + 75 + i * 30, sy + 440 + Math.sin(u * 20 + i) * 6, 9, 0, 7); ctx.fill(); } }
-    bubble(sx + 30, sy + 400, 440, 100, '#ffffff', false, 'יאללה! הרביעית מתנה 🎁', t2);
-    bubble(sx + 30, sy + 525, 440, 100, '#ffffff', false, 'משלוח חינם 🚚', t3);
-    if (t3 > 0.3) { const kk = eo(seg(t3, 0.3, 0.7)); ctx.save(); ctx.globalAlpha = kk; [['brazil', 0], ['arsenal', 1], ['juve', 2], ['united', 3]].forEach(([k, i]) => shirt2d(sx + 110 + i * 145, sy + 760, 0.62, k)); ctx.restore(); txt('✔✔ הזמנה התקבלה', sx + sw / 2, sy + 900, 38, '#1f7a5c', null, 0, kk || 0.01); }
+  if (mode === 'site') {
+    const img = u < 1.1 ? IMG.home : IMG.prod; const scr = u < 1.1 ? sm(seg(u, 0.2, 1.0)) * 300 : sm(seg(u, 1.2, 1.9)) * 520;
+    const sc = sw / img.width; ctx.drawImage(img, 0, scr / sc, img.width, sh / sc, sx, sy, sw, sh);
+    if (u > 1.9 && u < 2.7) { ctx.fillStyle = '#111'; ctx.beginPath(); ctx.roundRect(sx + 40, sy + sh - 200, sw - 80, 120, 60); ctx.fill(); txt('הוספה לסל 🛒', sx + sw / 2, sy + sh - 138, 50, '#fff', null); const tp = seg(u, 2.2, 2.5); if (tp > 0) { ctx.save(); ctx.globalAlpha = 1 - tp; ctx.fillStyle = 'rgba(255,255,255,.7)'; ctx.beginPath(); ctx.arc(sx + sw / 2, sy + sh - 140, 30 + tp * 90, 0, 7); ctx.fill(); ctx.restore(); } }
+    if (u >= 2.7) { const k = eo(seg(u, 2.7, 3.0)); ctx.fillStyle = `rgba(0,0,0,${0.6 * k})`; ctx.fillRect(sx, sy, sw, sh); ctx.save(); ctx.translate(sx + sw / 2, sy + sh / 2); ctx.scale(0.7 + 0.3 * k, 0.7 + 0.3 * k); ctx.fillStyle = '#fff'; ctx.beginPath(); ctx.roundRect(-270, -250, 540, 500, 50); ctx.fill(); ctx.fillStyle = '#22c55e'; ctx.beginPath(); ctx.arc(0, -120, 80, 0, 7); ctx.fill(); ctx.restore();
+      if (k > 0.3) { txt('✔', sx + sw / 2, sy + sh / 2 - 115, 90, '#fff', null); txt('ההזמנה התקבלה!', sx + sw / 2, sy + sh / 2 + 20, 54, '#111', null); txt('4 חולצות · הרביעית מתנה 🎁', sx + sw / 2, sy + sh / 2 + 100, 34, '#444', null); txt('משלוח חינם 🚚', sx + sw / 2, sy + sh / 2 + 160, 34, '#1f8f4a', null); } }
   } else {
     const g = ctx.createLinearGradient(0, sy, 0, sy + sh); g.addColorStop(0, '#1b2140'); g.addColorStop(1, '#07080f'); ctx.fillStyle = g; ctx.fillRect(sx, sy, sw, sh);
-    txt('PRIME JERSEY', sx + sw / 2, sy + 130, 70, '#fff', null);
+    logoCircle(sx + 95, sy + 125, 50); txt('PRIME JERSEY', sx + sw / 2 + 55, sy + 130, 52, '#fff', null);
     txt('חולצות כדורגל · עונת 26/27', sx + sw / 2, sy + 200, 32, '#9fb0d8', null);
     const kits = ['brazil', 'arsenal', 'juve', 'united', 'newc', 'psg'];
     kits.forEach((k, i) => { const cx = sx + sw / 2 + ((i % 2) ? -150 : 150), cy = sy + 360 + Math.floor(i / 2) * 230; ctx.fillStyle = 'rgba(255,255,255,.07)'; ctx.beginPath(); ctx.roundRect(cx - 135, cy - 100, 270, 205, 26); ctx.fill(); const bob = Math.sin(u * 3 + i) * 5; shirt2d(cx, cy + bob, 0.95, k); });
+    logoCircle(sx + sw - 60, sy + 430, 36); ctx.fillStyle = '#ff2d55'; ctx.beginPath(); ctx.arc(sx + sw - 60, sy + 468, 14, 0, 7); ctx.fill(); txt('+', sx + sw - 60, sy + 468, 24, '#fff', null);
     for (let i = 0; i < 3; i++) { const iy = sy + 520 + i * 130; ctx.fillStyle = 'rgba(255,255,255,.9)'; txt(['❤', '💬', '↗'][i], sx + sw - 60, iy, 52, '#fff', null); txt(['48K', '2.1K', '9K'][i], sx + sw - 60, iy + 52, 26, '#fff', null); }
     if (mode === 'deal') {
       const k = eo(seg(u, 0, 0.35)), pulse = 1 + Math.sin(u * 9) * 0.04;
@@ -128,7 +126,7 @@ const SH = [
   // 9 tiktok
   [S[9], (u, t) => { env(true, 0, false, 0.9); wear(hero, tornM); sitPhone(t, u > 1.5 ? 'surprised' : 'sad'); const k = sm(seg(u, 0, 1.5)); cam([DX + lerp(2.5, 0.8, k), lerp(2.0, 1.9, k), DZ + lerp(5, 3.2, k)], [DX, 1.45, DZ]); PHONE = ['tiktok', u, seg(u, 0.9, 1.5)]; }],
   [S[10], (u, t) => { env(true, 0, false, 0.9); wear(hero, tornM); sitPhone(t, 'surprised'); cam([DX + 0.8, 1.9, DZ + 3.2], [DX, 1.45, DZ]); PHONE = ['deal', u, 1]; }],
-  [S[11], (u, t) => { env(true, 0, false, 0.9); wear(hero, tornM); sitPhone(t, 'happy'); cam([DX + 0.8, 1.9, DZ + 3.2], [DX, 1.45, DZ]); PHONE = ['chat', u, 1]; }],
+  [S[11], (u, t) => { env(true, 0, false, 0.9); wear(hero, tornM); sitPhone(t, 'happy'); cam([DX + 0.8, 1.9, DZ + 3.2], [DX, 1.45, DZ]); PHONE = ['site', u, 1]; }],
   // 12 knock at the door (day)
   [S[12], (u, t) => { env(false, 0); const drop = seg(u, 0.2, 0.8); pkg.visible = true; pkg.position.set(DX, Math.max(0, 6 * (1 - drop * drop)) + (drop >= 1 ? Math.abs(Math.sin(seg(u, 0.8, 1.2) * Math.PI)) * 0.25 * (1 - seg(u, 0.8, 1.2)) : 0), DZ + 1.1); pkg.rotation.y = 0.3; lid.position.y = 1.08; lid.rotation.set(0, 0, 0);
     wear(hero, tornM); if (u > 1.3) put(hero, lerp(DX - 4, DX - 1.3, seg(u, 1.3, 2.6)), DZ + 1.3, Math.PI / 2, { walk: u < 2.6 ? 1 : 0, phase: t * 9, face: 'surprised' }); cam([DX - 0.8, 2.4, DZ + 7], [DX - 0.6, 1.0, DZ + 1]); }],
@@ -186,7 +184,8 @@ window.renderAt = function (t) {
   // tiny lower-third during shopping lines
   if (t >= END) { const u = t - END, k = eo(seg(u, 0, 0.4)), k2 = eo(seg(u, 0.3, 0.7)), k3 = eo(seg(u, 0.7, 1.1)), k4 = eo(seg(u, 1.1, 1.5));
     const g2 = ctx.createLinearGradient(0, 0, 0, 900); g2.addColorStop(0, `rgba(0,0,0,${0.65 * k})`); g2.addColorStop(1, 'rgba(0,0,0,0)'); ctx.fillStyle = g2; ctx.fillRect(0, 0, W, 900);
-    txt('PRIME JERSEY', W / 2, 300, 118, '#fff', '#000', 0.14, k);
+    if (k > 0) { ctx.save(); ctx.globalAlpha = k; ctx.drawImage(IMG.logo, W / 2 - 120, -10 + 0, 240, 240); ctx.restore(); }
+    txt('PRIME JERSEY', W / 2, 300, 104, '#fff', '#000', 0.14, k);
     ctx.save(); ctx.globalAlpha = k2; ctx.translate(W / 2, 450); ctx.scale(0.7 + 0.3 * k2, 0.7 + 0.3 * k2); ctx.fillStyle = '#ffd400'; ctx.beginPath(); ctx.roundRect(-330, -72, 660, 144, 72); ctx.fill(); ctx.restore();
     if (k2 > 0) txt('🎁 הרביעית מתנה 3+1', W / 2, 456, 76 * (0.7 + 0.3 * k2), '#111', null);
     if (k3 > 0) txt('משלוח חינם לכל הארץ 🚚', W / 2, 590, 62, '#fff', '#000', 0.16, 0.6 + 0.4 * k3);

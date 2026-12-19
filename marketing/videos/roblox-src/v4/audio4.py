@@ -126,8 +126,8 @@ add(sfx, kick(1.3, 1.0), S[19] - 0.05, 0.9); swish(S[19] + 0.1, 0.7)
 cheer(S[19], TOT - S[19], 0.55)
 
 # ---- RonTown background bed instead of synth music ----
-bx = np.frombuffer(subprocess.check_output(['ffmpeg','-loglevel','error','-i','sep/htdemucs/huss/no_vocals.wav','-f','f32le','-ac','1','-ar',str(SR),'-']),dtype=np.float32).astype(float)
-seg_ = bx[int(1.0*SR):int(49.0*SR)]; xf = int(1.0*SR)
+bx = np.frombuffer(subprocess.check_output(['ffmpeg','-loglevel','error','-i','ori/ori.wav','-af','silenceremove=start_periods=1:start_threshold=-40dB,areverse,silenceremove=start_periods=1:start_threshold=-40dB,areverse','-f','f32le','-ac','1','-ar',str(SR),'-']),dtype=np.float32).astype(float)
+seg_ = bx; xf = int(0.25*SR)
 loop = seg_.copy()
 while len(loop) < N + SR:
     fade = np.linspace(0,1,xf); loop[-xf:] = loop[-xf:]*(1-fade) + seg_[:xf]*fade; loop = np.concatenate([loop, seg_[xf:]])
