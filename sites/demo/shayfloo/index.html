@@ -1,0 +1,132 @@
+<!DOCTYPE html><html lang="he" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow"><title>שיפלו — שי שחר · צילום אירועים ומסחרי</title><meta name="description" content="צילום אירועים, סטודיו, צילום לעסקים ומוצרים, ליטוש ושחזור תמונות. 050-7423432">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Heebo:wght@400;500;700;800;900&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.169.0/build/three.module.min.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.169.0/examples/jsm/"}}</script>
+<style>:root{--acc:#3b6cf6}
+:root{--ink:#0e0d0c;--paper:#f3ece0;--mu:#8d857a;--c1:#8b7cf6;--c2:#f0506e;--c3:#3b6cf6;--grn:#3ecf8e;--e:cubic-bezier(.2,.7,.2,1);--g:clamp(18px,3.2vw,48px);
+--sans:'Heebo',system-ui,sans-serif;--mono:'JetBrains Mono',monospace;--serif:'Instrument Serif',serif;--big:'Anton',sans-serif}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+body{font:400 17px/1.6 var(--sans);background:var(--ink);color:var(--paper);overflow-x:hidden;-webkit-font-smoothing:antialiased}
+body:before{content:"";position:fixed;inset:0;z-index:0;pointer-events:none;background:radial-gradient(60% 50% at 50% 55%,var(--glow,rgba(240,120,80,.28)),transparent 70%);transition:background 1s}
+img{display:block;max-width:100%}a{color:inherit;text-decoration:none}button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+.w{max-width:1320px;margin-inline:auto;padding-inline:var(--g)}
+.lab{font:500 12px/1.3 var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--mu);display:inline-flex;gap:10px;align-items:center}
+.lab:before{content:"+";color:var(--grn);font-weight:700}
+em.s{font:italic 400 1.06em/1 var(--serif);color:var(--acc)}
+.btn{display:inline-flex;align-items:center;gap:10px;min-height:52px;padding:0 24px;border-radius:999px;font-weight:700;font-size:16px;background:var(--paper);color:var(--ink);transition:transform .3s var(--e)}
+.btn:hover{transform:translateY(-2px)}.btn.ghost{background:transparent;color:var(--paper);box-shadow:inset 0 0 0 1.5px rgba(243,236,224,.45)}.btn.dark{background:var(--ink);color:var(--paper)}
+.btn .ar{display:inline-grid;place-items:center;width:28px;height:28px;border-radius:50%;background:var(--acc);color:#fff;font-size:14px}
+.demo{position:relative;z-index:60;background:#000;color:#cfc6b8;text-align:center;font:500 11px/1.4 var(--mono);letter-spacing:.06em;padding:8px 12px}
+#ld{position:fixed;inset:0;z-index:100;background:var(--ink);display:flex;flex-direction:column;justify-content:space-between;padding:var(--g);transition:transform 1s cubic-bezier(.8,0,.2,1)}
+#ld.out{transform:translateY(-100%)}#ld .top{display:flex;justify-content:space-between;direction:ltr}
+#ld .n{font:400 clamp(90px,22vw,300px)/.8 var(--big);align-self:flex-start;direction:ltr;font-variant-numeric:tabular-nums}
+#ld .bar{height:2px;background:rgba(243,236,224,.12);position:relative}#ld .bar i{position:absolute;inset:0 0 0 auto;width:0;background:var(--paper);transition:width .2s}
+#nav{position:fixed;z-index:50;top:46px;left:50%;transform:translateX(-50%);width:min(1240px,calc(100% - 24px));display:flex;align-items:center;gap:20px;padding:8px 8px 8px 8px;padding-inline-start:22px;border-radius:999px;background:rgba(20,19,17,.55);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);box-shadow:inset 0 0 0 1px rgba(243,236,224,.1);transition:background .4s,color .4s,top .4s}
+#nav.scr{top:12px}#nav.lt{background:rgba(255,255,255,.85);color:var(--ink)}
+#nav .lg{font-weight:800;font-size:19px;letter-spacing:-.02em;white-space:nowrap}#nav .lg small{display:block;font:500 10px/1 var(--mono);letter-spacing:.14em;opacity:.6;margin-top:3px;direction:ltr;text-align:start}
+#nav nav{display:flex;gap:22px;margin-inline-start:auto;font-size:15px;opacity:.85}
+#nav .btn{min-height:44px;padding:0 18px;font-size:15px}
+#gl{position:fixed;inset:0;width:100%;height:100%;z-index:2;pointer-events:none;transition:opacity .4s}
+#big{position:fixed;inset:0;z-index:1;display:grid;place-items:center;pointer-events:none;transition:opacity .4s;direction:ltr}
+#big span{grid-area:1/1;font:400 clamp(110px,24vw,380px)/.8 var(--big);letter-spacing:-.01em;color:rgba(243,236,224,.07);-webkit-text-stroke:1px rgba(243,236,224,.16);transition:opacity .7s var(--e),transform .9s var(--e);white-space:nowrap}
+#big span.hide{opacity:0;transform:translateY(40px) scale(.96)}
+#story{position:relative;z-index:3}
+.sc{min-height:100vh;display:flex;align-items:center;padding:130px var(--g) 80px}
+.sc .tx{max-width:470px;opacity:.15;transform:translateY(30px);transition:opacity .8s var(--e),transform .8s var(--e)}
+.sc.on .tx{opacity:1;transform:none}
+.sc.l{justify-content:flex-end}
+.sc h2{font-weight:800;font-size:clamp(34px,4.4vw,62px);line-height:1.02;letter-spacing:-.035em;margin:14px 0}
+.sc p{color:#cfc6b8;font-size:18px}
+.sc ul{list-style:none;margin-top:18px;display:grid;gap:8px}.sc li{display:flex;gap:10px;align-items:center;font-size:16px}
+.ck{display:inline-grid;place-items:center;width:18px;height:18px;border-radius:5px;color:#fff;font-size:11px;flex:none}.k1{background:var(--c1)}.k2{background:var(--c2)}.k3{background:var(--c3)}
+.hero{flex-direction:column;justify-content:space-between;align-items:stretch;padding-top:150px}
+.hero .tx{max-width:none;opacity:1;transform:none}
+.hero h1{text-shadow:0 4px 30px rgba(0,0,0,.5);font-weight:900;font-size:clamp(46px,8vw,124px);line-height:.95;letter-spacing:-.045em;max-width:11ch;margin-top:14px}
+.hero .sub{display:flex;justify-content:space-between;align-items:end;gap:24px;flex-wrap:wrap}
+.hero .sub p{max-width:400px;color:#cfc6b8;font-size:18px}
+.hero .cta{display:flex;gap:10px;flex-wrap:wrap}
+.fbar{display:flex;flex-wrap:wrap;align-items:center;gap:8px 20px;background:#1d1a17;border-radius:999px;padding:13px 24px;font:500 13px/1.3 var(--mono);margin-top:26px;align-self:flex-start;box-shadow:inset 0 0 0 1px rgba(243,236,224,.08)}
+.fbar .pl{color:#7be08a;font-size:18px;font-weight:700}.fbar span{display:inline-flex;gap:9px;align-items:center}
+.hint{font:500 11px var(--mono);letter-spacing:.12em;color:var(--mu);margin-top:16px}
+/* light part */
+.light{position:relative;z-index:4;background:var(--paper);color:#1d1a17;border-radius:36px 36px 0 0;padding:100px 0 40px;
+background-image:radial-gradient(rgba(29,26,23,.13) 1px,transparent 1.2px);background-size:24px 24px}
+.light .lab{color:#6b6359}
+.h2{font-weight:800;font-size:clamp(32px,4.4vw,60px);line-height:1.04;letter-spacing:-.035em;margin-top:10px;max-width:16ch}
+.sh{display:flex;justify-content:space-between;align-items:end;gap:20px;flex-wrap:wrap;margin-bottom:28px}.sh p{color:#4a443d;max-width:46ch}
+.blk{margin-top:110px}.blk:first-child{margin-top:0}
+.bento{display:grid;grid-template-columns:repeat(4,1fr);grid-auto-rows:240px;gap:14px}
+.tile{position:relative;border-radius:26px;overflow:hidden;background:#d9cfbf;color:#fff}
+.tile img{width:100%;height:100%;object-fit:cover;transition:transform .9s var(--e)}.tile:hover img{transform:scale(1.05)}
+.tile:after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(0,0,0,.62),transparent 55%)}
+.tile .tt{position:absolute;inset:auto 20px 18px 20px;z-index:2}.tile b{display:block;font-size:clamp(20px,2vw,28px);font-weight:800;letter-spacing:-.02em;line-height:1.1}
+.tile small{font:500 11px var(--mono);letter-spacing:.12em;opacity:.85}
+.w2{grid-column:span 2}.t2{grid-row:span 2}
+.note{font:500 11px var(--mono);color:#6b6359;margin-top:12px}
+.bld{background:var(--ink);color:var(--paper);border-radius:34px;padding:44px;display:grid;grid-template-columns:1fr 1fr;gap:40px}
+.bld .h2{color:#fff}.bld p{color:#cfc6b8;margin-top:14px}
+.grp{margin-bottom:22px}.grp .lab{margin-bottom:10px;display:flex}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{border:1px solid #3a352f;border-radius:999px;padding:10px 18px;font-size:15px;min-height:44px;color:var(--paper)}
+.chip.on{background:var(--acc);border-color:var(--acc);color:#fff}
+.msg{background:#1d1a17;border-radius:22px;padding:22px;font-size:16px;min-height:120px;margin:18px 0;white-space:pre-line}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.step{background:#fff;border-radius:26px;padding:28px;min-height:210px;display:flex;flex-direction:column}
+.step .n{font:500 12px var(--mono);color:var(--acc);letter-spacing:.14em}.step b{font-size:24px;letter-spacing:-.02em;margin:auto 0 8px;line-height:1.15}.step p{color:#4a443d;font-size:16px}
+.quote{background:#fff;border-radius:34px;padding:50px;display:grid;grid-template-columns:auto 1fr;gap:30px}
+.quote .qm{font:400 130px/.7 var(--serif);color:var(--acc)}.quote blockquote{font-size:clamp(21px,2.2vw,28px);line-height:1.4;font-weight:500;letter-spacing:-.01em}
+.quote cite{display:block;margin-top:16px;font:500 12px var(--mono);color:#6b6359;font-style:normal}
+.quotes{display:grid;gap:14px}
+.cta2{background:var(--acc);color:#fff;border-radius:34px;padding:60px 46px;display:flex;justify-content:space-between;align-items:end;gap:30px;flex-wrap:wrap}
+.cta2 .lab{color:rgba(255,255,255,.8)}.cta2 .lab:before{color:#fff}.cta2 .h2{color:#fff}
+.cta2 .tel{font:400 clamp(44px,6vw,84px)/1 var(--big);direction:ltr;display:block}
+footer{position:relative;z-index:4;background:var(--ink);color:#c9bfb1;padding:60px 0 26px;overflow:hidden}
+.fg{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:30px}footer b{color:#fff;display:block;margin-bottom:10px}footer p{font-size:15px;line-height:1.9}
+.giant{font:400 clamp(80px,17vw,260px)/.85 var(--big);color:#22201d;margin-top:50px;white-space:nowrap;direction:ltr}
+.cred{border-top:1px solid #2f2a25;margin-top:20px;padding-top:18px;font:500 12px/1.6 var(--mono);color:#8a8074}
+.rv{opacity:0;transform:translateY(26px);transition:opacity .9s var(--e),transform .9s var(--e)}.rv.in{opacity:1;transform:none}
+.mbar{display:none}
+@media(max-width:900px){
+ #nav nav{display:none}#nav{gap:10px;padding-inline-start:16px}#nav .lg{font-size:16px;min-width:0}#nav .btn .ar{display:none}
+ .sc{align-items:flex-end;padding:110px 20px 60px}.sc.l{justify-content:flex-start}
+ .sc .tx{background:rgba(14,13,12,.72);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);padding:22px;border-radius:24px}
+ .hero .tx{background:none;backdrop-filter:none;padding:0}
+ .hero{padding-top:130px}.hero h1{font-size:clamp(44px,13vw,70px)}
+ .fbar{border-radius:22px}
+ .bento{grid-template-columns:1fr 1fr;grid-auto-rows:180px}.t2{grid-row:span 1}
+ .bld,.fg,.steps{grid-template-columns:1fr}.bld,.cta2{padding:30px 22px}
+ .quote{grid-template-columns:1fr;padding:28px;gap:4px}.quote .qm{font-size:80px}
+ .blk{margin-top:80px}
+ .mbar{display:flex;gap:8px;position:fixed;bottom:12px;left:12px;right:12px;z-index:60;background:#fff;border-radius:999px;padding:7px;box-shadow:0 10px 40px rgba(0,0,0,.3)}
+ .mbar a{flex:1;justify-content:center;min-height:48px}.mbar .btn{background:var(--ink);color:#fff}.mbar .btn.ghost{background:#fff;color:var(--ink);box-shadow:inset 0 0 0 1.5px #ddd}
+ footer{padding-bottom:96px}
+}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}.rv{opacity:1;transform:none}}
+</style></head><body>
+<div class="demo">הצעה לעיצוב מחדש · זה עדיין לא האתר הרשמי</div>
+<div id="ld"><div class="top"><span class="lab">SHAYFLOO</span><span class="lab">Loading</span></div><div class="n">000</div><div class="bar"><i></i></div></div>
+<header id="nav"><a class="lg" href="#top">שיפלו<small>SHAY SHAHAR · PHOTO & DESIGN</small></a><nav><a href="#work">עבודות</a><a href="#go">הצעה</a></nav><a class="btn" href="#go">לקבל הצעה <span class="ar">↗</span></a></header>
+<div id="big"><span>FRAME</span><span class=hide>EVENTS</span><span class=hide>BRANDS</span><span class=hide>SHAYFLOO</span></div><canvas id="gl" aria-hidden="true"></canvas>
+<main id="story">
+<section class="sc hero" id="top"><div class="tx"><div class="lab">צילום · אירועים · עסקים</div><h1>אירוע או מוצר? <em class="s">שי מצלם.</em></h1></div>
+<div><div class="sub"><p>שי שחר, צלם פרילנס: אירועים, סטודיו, מוצרים ויחסי ציבור. 96% ממליצים מתוך 20 המלצות.</p><div class="cta"><a class="btn" href="#go">לקבל הצעה <span class="ar">↗</span></a><a class="btn ghost" href="tel:0507423432">050-7423432</a></div></div>
+<div class="fbar"><span class="pl">+</span><span>96% ממליצים <i class="ck k1">✓</i></span><span>אירועים <i class="ck k2">✓</i></span><span>מוצרים ויח"צ <i class="ck k3">✓</i></span><span>שחזור תמונות <i class="ck k1">✓</i></span></div><div class="hint">גוללים · גוררים לסובב</div></div></section>
+<section class="sc l"><div class="tx"><div class="lab">אירועים</div><h2>הרגעים <em class="s">שלכם.</em></h2><p>אירועים משפחתיים ופרטיים, בצילום שמרגיש כמו שהיה.</p><ul><li><i class="ck k1">✓</i>אירועים</li><li><i class="ck k2">✓</i>משפחות</li><li><i class="ck k3">✓</i>סטודיו</li></ul></div></section><section class="sc"><div class="tx"><div class="lab">עסקים</div><h2>מוצר שנראה <em class="s">כמו שהוא שווה.</em></h2><p>צילום מוצרים, צילום מסחרי ויחסי ציבור לעסקים.</p><ul><li><i class="ck k1">✓</i>מוצרים</li><li><i class="ck k2">✓</i>מסחרי</li><li><i class="ck k3">✓</i>יחסי ציבור</li></ul></div></section><section class="sc l"><div class="tx"><div class="lab">שחזור</div><h2>תמונה ישנה, <em class="s">חיים חדשים.</em></h2><p>ליטוש ושחזור של תמונות ישנות.</p><ul><li><i class="ck k1">✓</i>ליטוש</li><li><i class="ck k2">✓</i>שחזור</li><li><i class="ck k3">✓</i>הדפסה</li></ul></div></section>
+</main>
+<div class="light"><div class="w">
+<section class="blk" id="work"><div class="sh"><div><div class="lab">שני מסלולים</div><h2 class="h2">אירועים <em class="s">ועסקים.</em></h2></div><p>התחומים מהפייסבוק ומדפי זהב של שיפלו.</p></div>
+<div class="bento"><div class="tile rv w2 t2"><img src="img/11711833.jpg" alt="מוצרים (להמחשה)" loading="lazy"><span class="tt"><small>PRODUCTS</small><b>מוצרים</b></span></div><div class="tile rv w2"><img src="img/169190.jpg" alt="אירועים (להמחשה)" loading="lazy"><span class="tt"><small>EVENTS</small><b>אירועים</b></span></div><div class="tile rv "><img src="img/17065356.jpg" alt="פורטרט (להמחשה)" loading="lazy"><span class="tt"><small>PORTRAIT</small><b>פורטרט</b></span></div><div class="tile rv "><img src="img/13779259.jpg" alt="מסחרי (להמחשה)" loading="lazy"><span class="tt"><small>COMMERCIAL</small><b>מסחרי</b></span></div><div class="tile rv w2"><img src="img/1581711.jpg" alt="שחזור תמונות (להמחשה)" loading="lazy"><span class="tt"><small>RESTORATION</small><b>שחזור תמונות</b></span></div><div class="tile rv "><img src="img/17911690.jpg" alt="יחסי ציבור (להמחשה)" loading="lazy"><span class="tt"><small>PR</small><b>יחסי ציבור</b></span></div></div><p class="note">התמונות להמחשה · כאן ייכנסו התמונות שלכם</p></section>
+<section class="blk" id="go"><div class="bld rv" data-link="https://wa.me/972507423432?text=" data-tpl="שלום שי, אשמח להצעה ל{t}.
+מתי: {w}."><div><div class="lab">הצעה</div><h2 class="h2">מה <em class="s">מצלמים?</em></h2><p>בוחרים, ונשלחת הודעה מוכנה לשי בוואטסאפ.</p></div>
+<div><div class="grp" data-k="t"><div class="lab">מה</div><div class="chips"><button class="chip on">אירוע</button><button class="chip">מוצרים לעסק</button><button class="chip">יחסי ציבור</button><button class="chip">סטודיו</button><button class="chip">שחזור תמונה</button></div></div><div class="grp" data-k="w"><div class="lab">מתי</div><div class="chips"><button class="chip on">החודש</button><button class="chip">בחודשים הקרובים</button><button class="chip">עוד לא יודע/ת</button></div></div><div class="msg"></div><a class="btn send" href="#" target="_blank" rel="noopener">לשלוח בוואטסאפ <span class="ar">↗</span></a></div></div></section>
+
+<section class="blk"><div class="sh"><div><div class="lab">איך זה עובד</div><h2 class="h2">שלושה צעדים, <em class="s">ותמונות מוכנות.</em></h2></div></div><div class="steps"><div class="step rv"><span class="n">01 / הודעה</span><b>מספרים מה צריך</b><p>אירוע או מוצר, מתי ואיפה.</p></div><div class="step rv"><span class="n">02 / צילום</span><b>שי מצלם</b><p>באירוע, בסטודיו או אצלכם.</p></div><div class="step rv"><span class="n">03 / עריכה</span><b>מקבלים תמונות</b><p>ערוכות ומוכנות.</p></div></div></section>
+<section class="blk"><div class="cta2 rv"><div><div class="lab">אבן יהודה · נתניה</div><h2 class="h2">יש מה <em class="s" style="color:#fff">לצלם?</em></h2></div><div><a class="tel" href="tel:0507423432">050-7423432</a><div style="margin-top:16px"><a class="btn" href="https://wa.me/972507423432?text=%D7%A9%D7%9C%D7%95%D7%9D%20%D7%A9%D7%99%2C%20%D7%94%D7%92%D7%A2%D7%AA%D7%99%20%D7%9E%D7%94%D7%90%D7%AA%D7%A8.">וואטסאפ <span class="ar">↗</span></a></div></div></div></section>
+</div></div>
+<footer><div class="w"><div class="fg"><div><b>שיפלו</b><p>שיפלו — שי שחר, צילום ועיצוב. אירועים, סטודיו, מוצרים ויחסי ציבור.</p></div><div><b>צור קשר</b><p><a href="tel:0507423432">050-7423432</a><br><a href=mailto:shayfloo@gmail.com>shayfloo@gmail.com</a><br>אבן יהודה · נתניה</p></div>
+<div><b>שירותים</b><p>צילום אירועים<br>סטודיו<br>צילום לעסקים ומוצרים<br>ליטוש ושחזור תמונות</p></div></div><div class="giant">SHAYFLOO</div>
+<div class="cred">הצעת עיצוב מאת אורי · סטודיו לאתרים · תמונות להמחשה (Pexels) · אובייקט התלת־ממד נבנה בקוד</div></div></footer>
+<div class="mbar"><a class="btn ghost" href="tel:0507423432">להתקשר</a><a class="btn" href="https://wa.me/972507423432?text=%D7%A9%D7%9C%D7%95%D7%9D%20%D7%A9%D7%99%2C%20%D7%94%D7%92%D7%A2%D7%AA%D7%99%20%D7%9E%D7%94%D7%90%D7%AA%D7%A8.">וואטסאפ</a></div>
+<script>window.CFG={"obj": "lens", "col": 3894518}</script><script type="module" src="../_orbit3d.js"></script>
+</body></html>
