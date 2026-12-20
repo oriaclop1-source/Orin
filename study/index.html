@@ -110,6 +110,29 @@ textarea{min-height:84px;resize:vertical}
 .ph img{width:100%;height:100%;object-fit:cover;display:block}
 .ph button{position:absolute;top:6px;left:6px;width:26px;height:26px;border-radius:50%;background:rgba(29,26,23,.75);color:#fff;font-size:16px;line-height:1}
 label.btn-dark,label.btn-light{cursor:pointer}
+/* chat */
+body.in-chat .nav{display:none}
+body.in-chat{padding-bottom:calc(150px + env(safe-area-inset-bottom))}
+.chat{display:flex;flex-direction:column;gap:10px;margin-top:14px}
+.msg{max-width:88%;padding:12px 14px;border-radius:20px;font-size:15.5px;line-height:1.55;word-wrap:break-word}
+.msg.user{align-self:flex-start;background:var(--ink);color:#fff;border-bottom-right-radius:6px}
+.msg.assistant{align-self:flex-end;background:var(--card);border:1px solid var(--line);border-bottom-left-radius:6px}
+.msg p{margin:0 0 8px}.msg p:last-child{margin:0}
+.msg h4{margin:10px 0 6px;font-size:16px;letter-spacing:-.02em}
+.msg ul,.msg ol{margin:4px 0 8px;padding-inline-start:20px}
+.msg li{margin:3px 0}
+.msg code{font-family:var(--mono);font-size:13px;background:#efe6d6;padding:1px 5px;border-radius:6px}
+.btn-dark.mini{margin-top:8px;padding:7px 12px;font-size:13px}
+.dots3{display:inline-flex;gap:4px}.dots3 i{width:7px;height:7px;border-radius:50%;background:var(--mute);animation:bl 1s infinite}
+.dots3 i:nth-child(2){animation-delay:.15s}.dots3 i:nth-child(3){animation-delay:.3s}
+@keyframes bl{50%{opacity:.25}}
+.chips{position:fixed;left:0;right:0;bottom:calc(70px + env(safe-area-inset-bottom));display:flex;gap:6px;overflow-x:auto;padding:0 14px;max-width:560px;margin:0 auto;scrollbar-width:none;z-index:30}
+.chips::-webkit-scrollbar{display:none}
+.chips button{flex:none;background:#fff;border:1px solid var(--line);border-radius:999px;padding:7px 12px;font-size:13px;font-weight:700}
+.composer{position:fixed;left:0;right:0;bottom:calc(10px + env(safe-area-inset-bottom));max-width:532px;margin:0 auto;display:flex;gap:6px;align-items:flex-end;background:#fff;border-radius:26px;padding:6px;box-shadow:0 8px 28px rgba(29,26,23,.14);z-index:30;width:calc(100% - 28px)}
+.composer textarea{border:0;min-height:0;padding:10px 6px;resize:none;background:none;border-radius:0}
+.composer .att{width:40px;height:40px;display:grid;place-items:center;font-size:19px;cursor:pointer;flex:none}
+.composer .send{width:42px;height:42px;border-radius:50%;background:var(--ink);color:#fff;font-size:20px;font-weight:900;flex:none}
 
 /* calendar */
 .cal{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;text-align:center}
