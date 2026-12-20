@@ -1,5 +1,5 @@
 /* Service worker: offline cache + background exam reminders (Android Chrome periodic sync). */
-const V = 'yud-v2';
+const V = 'yud-v4';
 const ASSETS = ['./', 'index.html', 'app.js', 'data.js', 'manifest.json', 'icon.svg', 'icon-192.png', 'icon-512.png'];
 
 self.addEventListener('install', e => { e.waitUntil(caches.open(V).then(c => c.addAll(ASSETS)).then(() => self.skipWaiting())); });
