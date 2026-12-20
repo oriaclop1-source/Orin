@@ -1,7 +1,7 @@
 /* מבחנים י׳ — study helper PWA. All state lives in localStorage on the phone. */
 (() => {
   const KEY = 'yud.v1';
-  const S = Object.assign({ hidden: {}, done: {}, notes: {}, plan: {}, cards: {}, custom: [], rename: {}, notified: {} },
+  const S = Object.assign({ hidden: {}, done: {}, notes: {}, plan: {}, cards: {}, custom: [], rename: {}, notified: {}, chat: {} },
     JSON.parse(localStorage.getItem(KEY) || '{}'));
   const save = () => { localStorage.setItem(KEY, JSON.stringify(S)); syncSW(); };
 
@@ -166,7 +166,8 @@
     <div class="row" style="margin-top:10px">
       <label class="btn-dark">📷 צלם<input type="file" accept="image/*" capture="environment" id="phCam" hidden></label>
       <label class="btn-light">🖼 מהגלריה<input type="file" accept="image/*" multiple id="phGal" hidden></label></div>
-    <p class="muted">דפי עבודה, מחברת, לוח. העוזר יקבל אותן עם כל כפתור למטה.</p>
+    <p class="muted">דפי עבודה, מחברת, לוח. המורה קורא אותן.</p>
+    <button class="btn-dark" id="extract" style="margin-top:4px;display:none">✨ הפוך את התמונות לסיכום</button>
 
     <h2>העוזר האישי</h2>
     <div class="grid2">
@@ -174,10 +175,10 @@
       <button class="ai" data-ai="quiz"><i style="background:var(--pink)">?</i><b>תבחן אותי</b><small>שאלה-שאלה, עם הסבר</small></button>
       <button class="ai" data-ai="summary"><i style="background:var(--blue)">≡</i><b>דף סיכום</b><small>כל מה שחשוב, בעמוד</small></button>
       <button class="ai" data-ai="exam"><i style="background:var(--orange)">✎</i><b>מבחן לדוגמה</b><small>עם פתרון מלא</small></button>
-      <button class="ai wide" data-ai="cards"><i style="background:var(--green)">⧉</i><span><b>צור כרטיסיות</b><br><small>מעתיקים את התשובה ומדביקים למטה</small></span></button>
+      <button class="ai wide" data-ai="cards"><i style="background:var(--green)">⧉</i><span><b>צור כרטיסיות</b><br><small>נכנסות לבד לכרטיסיות למטה</small></span></button>
     </div>
-    <div class="row" style="margin-top:10px"><input type="text" id="ask" placeholder="שאלה משלך על החומר..."><button class="btn-dark" id="askBtn">שאל ↗</button></div>
-    <p class="muted">נפתח ב־Claude. <label><input type="checkbox" id="useGpt" ${S.gpt ? 'checked' : ''}> להשתמש ב־ChatGPT במקום</label></p>
+    <div class="row" style="margin-top:10px"><input type="text" id="ask" placeholder="שאלה משלך על החומר..."><button class="btn-dark" id="askBtn">שאל</button></div>
+    <p class="muted">המורה עונה כאן באפליקציה.${(S.chat[id] || []).length ? ` <a href="#chat/${id}">להמשיך את השיחה ←</a>` : ''}</p>
 
     <h2>תוכנית למידה</h2>
     <div class="card"><div id="plan">${plan.map((s, i) => `<div class="step ${s.ok ? 'ok' : ''}" data-i="${i}"><span class="box">${s.ok ? '✓' : ''}</span>
@@ -203,9 +204,10 @@
 
     const $ = s => document.getElementById(s);
     $('notes').oninput = ev => { S.notes[id] = ev.target.value; save(); };
-    $('useGpt').onchange = ev => { S.gpt = ev.target.checked; save(); };
-    $app.querySelectorAll('[data-ai]').forEach(b => b.onclick = () => openAI(b.dataset.ai, e, S.gpt ? 'gpt' : 'claude'));
-    $('askBtn').onclick = () => { const q = $('ask').value.trim(); if (!q) return $('ask').focus(); openAI('free', e, S.gpt ? 'gpt' : 'claude', 'השאלה שלי: ' + q); };
+    $app.querySelectorAll('[data-ai]').forEach(b => b.onclick = () => { PENDING = QUICK[b.dataset.ai]; go('chat/' + id); });
+    const ask = () => { const q = $('ask').value.trim(); if (!q) return $('ask').focus(); PENDING = q; go('chat/' + id); };
+    $('askBtn').onclick = ask; $('ask').onkeydown = ev => ev.key === 'Enter' && ask();
+    $('extract').onclick = () => extract(e);
     $('doneBtn').onclick = () => { S.done[id] = !S.done[id]; save(); exam(id); if (S.done[id]) toast('יאללה, אתה מוכן 💪'); };
     $('plan').onclick = ev => { const st = ev.target.closest('.step'); if (!st) return; plan[+st.dataset.i].ok ^= 1; plan[+st.dataset.i].ok = !!plan[+st.dataset.i].ok; save(); exam(id); };
     $('addStep').onclick = () => { const t = prompt('מה השלב?'); if (t) { plan.push({ t, d: e.date < TODAY ? TODAY : iso(new Date(parse(e.date) - 864e5)), ok: false }); plan.sort((a, b) => a.d.localeCompare(b.d)); save(); exam(id); } };
@@ -269,6 +271,7 @@
     PHOTOS.list.forEach(p => p.url && URL.revokeObjectURL(p.url));
     PHOTOS.examId = id; PHOTOS.list = list.map(p => ({ ...p, url: URL.createObjectURL(p.blob) }));
     document.getElementById('phN').textContent = list.length ? `(${list.length})` : '';
+    const xb = document.getElementById('extract'); if (xb) xb.style.display = list.length ? '' : 'none';
     box.innerHTML = PHOTOS.list.map((p, i) => `<div class="ph"><img src="${p.url}" data-v="${i}" alt=""><button data-x="${p.id}" aria-label="מחק">×</button></div>`).join('');
     box.querySelectorAll('[data-x]').forEach(b => b.onclick = async () => { if (confirm('למחוק את התמונה?')) { await delPhoto(b.dataset.x); drawPhotos(id); } });
     box.querySelectorAll('[data-v]').forEach(im => im.onclick = () => {
@@ -276,6 +279,106 @@
       sh.innerHTML = `<img src="${PHOTOS.list[+im.dataset.v].url}" style="width:100%;border-radius:18px;max-height:75vh;object-fit:contain">`;
       sh.classList.add('on'); bg.classList.add('on'); bg.onclick = sh.onclick = () => { sh.classList.remove('on'); bg.classList.remove('on'); };
     });
+  }
+
+  /* ---------- in-app AI tutor ---------- */
+  const API = /netlify\.app$|^localhost$/.test(location.hostname) && location.port !== '8765' ? '/api/tutor' : 'https://mivchanim-yud.netlify.app/api/tutor';
+  let PENDING = null, BUSY = false;
+  const QUICK = {
+    explain: 'תסביר לי את החומר נושא אחרי נושא, מההתחלה.',
+    quiz: 'תבחן אותי על החומר. שאלה אחת בכל פעם.',
+    summary: 'תכין לי דף סיכום קצר וממוקד לפני המבחן.',
+    exam: 'תכין לי מבחן לדוגמה קצר (5 שאלות). פתרונות רק אחרי שאענה.',
+    cards: 'תכין 15 כרטיסיות לשינון. כל כרטיסיה בשורה אחת בפורמט: שאלה | תשובה. בלי מספור ובלי שום טקסט נוסף.',
+  };
+  function md(t) {
+    const lines = esc(t).split('\n'); let h = '', list = null;
+    const inl = s => s.replace(/\*\*(.+?)\*\*/g, '<b>$1</b>').replace(/`([^`]+)`/g, '<code>$1</code>');
+    const close = () => { if (list) { h += `</${list}>`; list = null; } };
+    for (const l of lines) {
+      let m;
+      if ((m = l.match(/^#{1,4}\s+(.*)/))) { close(); h += `<h4>${inl(m[1])}</h4>`; }
+      else if ((m = l.match(/^\s*[-*•]\s+(.*)/))) { if (list !== 'ul') { close(); h += '<ul>'; list = 'ul'; } h += `<li>${inl(m[1])}</li>`; }
+      else if ((m = l.match(/^\s*\d+[.)]\s+(.*)/))) { if (list !== 'ol') { close(); h += '<ol>'; list = 'ol'; } h += `<li>${inl(m[1])}</li>`; }
+      else if (!l.trim()) { close(); }
+      else { close(); h += `<p>${inl(l)}</p>`; }
+    }
+    close(); return h;
+  }
+  async function photoB64(max = 1280, limit = 5) {
+    const list = PHOTOS.list.slice(-limit), out = [];
+    for (const p of list) {
+      const b = await shrink(new File([p.blob], 'p.jpg', { type: 'image/jpeg' }), max);
+      out.push(await new Promise(r => { const fr = new FileReader(); fr.onload = () => r(String(fr.result).split(',')[1]); fr.readAsDataURL(b); }));
+    }
+    return out;
+  }
+  async function callTutor(e, payload, onText) {
+    const n = daysTo(e.date);
+    const res = await fetch(API, {
+      method: 'POST', headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ exam: { title: title(e), subject: subjName(e), date: fmt(e.date), when: n >= 0 ? when(n) : 'כבר עבר' }, notes: S.notes[e.id] || '', ...payload }),
+    });
+    if (res.status === 429) throw new Error('יותר מדי שאלות בדקה. חכה רגע ונסה שוב');
+    if (!res.ok || !res.body) throw new Error((await res.text().catch(() => '')) || 'המורה לא זמין כרגע');
+    const rd = res.body.getReader(), dec = new TextDecoder(); let all = '';
+    for (; ;) { const { done, value } = await rd.read(); if (done) break; all += dec.decode(value, { stream: true }); onText(all); }
+    return all;
+  }
+  async function extract(e) {
+    const btn = document.getElementById('extract'), ta = document.getElementById('notes');
+    if (BUSY) return; BUSY = true; btn.disabled = true; btn.textContent = 'קורא את התמונות...';
+    const before = (S.notes[e.id] || '').trim();
+    try {
+      const imgs = await photoB64(1600, 6);
+      const txt = await callTutor(e, { mode: 'extract', images: imgs }, t => { if (ta) ta.value = (before ? before + '\n\n' : '') + t; });
+      S.notes[e.id] = (before ? before + '\n\n' : '') + txt.trim(); save(); toast('הסיכום נכנס ל"מה החומר" ✓');
+    } catch (err) { toast(err.message); }
+    BUSY = false; btn.disabled = false; btn.textContent = '✨ הפוך את התמונות לסיכום';
+    if (ta) { ta.style.height = 'auto'; ta.style.height = Math.min(ta.scrollHeight, 600) + 'px'; }
+  }
+  const parseCards = t => t.split('\n').map(l => l.replace(/^\s*[\d\-•*.)]+\s*/, '').split(/\s*\|\s*/)).filter(x => x.length >= 2 && x[0] && x[1]).map(x => ({ q: x[0].replace(/\*\*/g, ''), a: x.slice(1).join(' | ').replace(/\*\*/g, '') }));
+
+  async function chat(id) {
+    const e = SCHED.find(x => x.id === id); if (!e) return go('home');
+    if (PHOTOS.examId !== id) await drawPhotos(id).catch(() => { });
+    const log = (S.chat[id] ||= []);
+    $app.innerHTML = `<div class="row" style="justify-content:space-between;margin-top:16px">
+        <a class="btn-light" href="#exam/${id}">→ ${esc(subjName(e))}</a>
+        <span class="row"><button class="btn-light" id="chNew">שיחה חדשה</button></span></div>
+      <div class="chat" id="chLog"></div>
+      <div class="chips" id="chips">${Object.entries({ explain: 'תסביר לי', quiz: 'תבחן אותי', summary: 'סיכום', exam: 'מבחן לדוגמה', cards: 'כרטיסיות' }).map(([k, v]) => `<button data-q="${k}">${v}</button>`).join('')}</div>
+      <div class="composer"><label class="att" title="צרף תמונה">📷<input type="file" accept="image/*" id="chImg" hidden></label>
+        <textarea id="chIn" rows="1" placeholder="תשאל את המורה..."></textarea><button class="send" id="chSend">↑</button></div>`;
+    const box = document.getElementById('chLog'), inp = document.getElementById('chIn');
+    const bubble = (m, i) => `<div class="msg ${m.role}">${m.role === 'assistant' ? md(m.text) : esc(m.text).replace(/\n/g, '<br>')}${m.role === 'assistant' && parseCards(m.text).length >= 3 ? `<button class="btn-dark mini" data-cards="${i}">+ ${parseCards(m.text).length} לכרטיסיות</button>` : ''}</div>`;
+    const draw = () => {
+      box.innerHTML = (log.length ? '' : `<div class="msg assistant"><p>היי! אני המורה ל<b>${esc(title(e))}</b>. ${PHOTOS.list.length ? `ראיתי ${PHOTOS.list.length} תמונות של החומר.` : 'אפשר לצלם לי את החומר עם 📷.'} מה נעשה?</p></div>`) + log.map(bubble).join('');
+      box.querySelectorAll('[data-cards]').forEach(b => b.onclick = () => { const c = parseCards(log[+b.dataset.cards].text); S.cards[id] = (S.cards[id] || []).concat(c); save(); b.remove(); toast(`נוספו ${c.length} כרטיסיות ✓`); });
+      scrollTo(0, document.body.scrollHeight);
+    };
+    const send = async q => {
+      q = (q || '').trim(); if (!q || BUSY) return;
+      BUSY = true; log.push({ role: 'user', text: q }); log.push({ role: 'assistant', text: '' }); save(); draw();
+      const last = box.lastElementChild; last.classList.add('typing'); last.innerHTML = '<span class="dots3"><i></i><i></i><i></i></span>';
+      try {
+        const imgs = PHOTOS.list.length ? await photoB64() : [];
+        const txt = await callTutor(e, { messages: log.slice(0, -1).slice(-16), images: imgs }, t => { last.classList.remove('typing'); last.innerHTML = md(t); scrollTo(0, document.body.scrollHeight); });
+        log[log.length - 1].text = txt.trim() || '...';
+      } catch (err) { log.pop(); log.pop(); toast(err.message); inp.value = q; }
+      BUSY = false; save(); draw();
+    };
+    draw();
+    inp.oninput = () => { inp.style.height = 'auto'; inp.style.height = Math.min(inp.scrollHeight, 140) + 'px'; };
+    document.getElementById('chSend').onclick = () => { const q = inp.value; inp.value = ''; inp.oninput(); send(q); };
+    inp.onkeydown = ev => { if (ev.key === 'Enter' && !ev.shiftKey && matchMedia('(pointer:fine)').matches) { ev.preventDefault(); document.getElementById('chSend').click(); } };
+    document.getElementById('chips').querySelectorAll('[data-q]').forEach(b => b.onclick = () => send(QUICK[b.dataset.q]));
+    document.getElementById('chNew').onclick = () => { if (!log.length || confirm('להתחיל שיחה חדשה?')) { S.chat[id] = []; save(); chat(id); } };
+    document.getElementById('chImg').onchange = async ev => {
+      const f = ev.target.files[0]; ev.target.value = ''; if (!f) return;
+      await addPhoto(id, await shrink(f)); await drawPhotos(id); toast('התמונה נוספה לחומר ✓'); draw();
+    };
+    if (PENDING) { const q = PENDING; PENDING = null; send(q); }
   }
 
   function timer() {
@@ -432,7 +535,8 @@
   function route() {
     const h = location.hash.slice(1) || 'home', [r, arg] = h.split('/');
     document.querySelectorAll('.nav a').forEach(a => a.classList.toggle('on', a.dataset.r === r || (r === 'exam' && a.dataset.r === 'home') || (r === 'all' && a.dataset.r === 'home')));
-    ({ home, all, cal, settings, exam: () => exam(arg) }[r] || home)();
+    document.body.classList.toggle('in-chat', r === 'chat');
+    ({ home, all, cal, settings, exam: () => exam(arg), chat: () => chat(arg) }[r] || home)();
     scrollTo(0, 0);
   }
   addEventListener('hashchange', route);
