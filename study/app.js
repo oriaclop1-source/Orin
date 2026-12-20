@@ -80,7 +80,19 @@
     exam: e => ctx(e) + `\nתכין לי מבחן לדוגמה מלא (כמו שהמורה הייתה נותנת), ואחרי שאסיים — פתרון מלא.`,
   };
   function openAI(kind, e, which = 'claude', extra = '') {
-    const q = (ASK[kind] ? ASK[kind](e) : ctx(e)) + (extra ? `\n${extra}` : '');
+    let q = (ASK[kind] ? ASK[kind](e) : ctx(e)) + (extra ? `\n${extra}` : '');
+    const files = (PHOTOS.examId === e.id ? PHOTOS.list : []).map((p, i) => new File([p.blob], `chomer-${i + 1}.jpg`, { type: 'image/jpeg' }));
+    if (files.length) {
+      q += `\nצירפתי ${files.length} תמונות של החומר — תקרא אותן ותשתמש בהן.`;
+      if (navigator.canShare && navigator.canShare({ files })) {
+        navigator.clipboard?.writeText(q).catch(() => { });
+        navigator.share({ files, text: q, title: title(e) })
+          .then(() => toast('בחר את Claude או ChatGPT. אם הטקסט חסר — הדבק'))
+          .catch(err => { if (err.name !== 'AbortError') toast('השיתוף נכשל'); });
+        return;
+      }
+      toast('בדפדפן הזה צריך לצרף את התמונות ידנית');
+    }
     const url = which === 'gpt' ? 'https://chatgpt.com/?q=' + encodeURIComponent(q) : 'https://claude.ai/new?q=' + encodeURIComponent(q);
     window.open(url, '_blank');
   }
@@ -149,6 +161,13 @@
     <textarea id="notes" placeholder="למשל: פרקים 3-5, משוואות ריבועיות, דף עבודה 4...">${esc(S.notes[id] || '')}</textarea>
     <p class="muted">העוזר משתמש במה שכתבת כאן. אפשר להדביק מהוואטסאפ של הכיתה.</p>
 
+    <h2>תמונות של החומר <span class="muted" id="phN"></span></h2>
+    <div class="photos" id="photos"></div>
+    <div class="row" style="margin-top:10px">
+      <label class="btn-dark">📷 צלם<input type="file" accept="image/*" capture="environment" id="phCam" hidden></label>
+      <label class="btn-light">🖼 מהגלריה<input type="file" accept="image/*" multiple id="phGal" hidden></label></div>
+    <p class="muted">דפי עבודה, מחברת, לוח. העוזר יקבל אותן עם כל כפתור למטה.</p>
+
     <h2>העוזר האישי</h2>
     <div class="grid2">
       <button class="ai" data-ai="explain"><i style="background:var(--purple)">💡</i><b>תסביר לי</b><small>שיעור פרטי, נושא אחרי נושא</small></button>
@@ -209,6 +228,54 @@
       S.cards[id] = cards.concat(add); save(); exam(id); toast(`נוספו ${add.length} כרטיסיות`);
     };
     timer();
+    drawPhotos(id);
+    const onPick = async ev => {
+      const fs = [...ev.target.files]; ev.target.value = '';
+      if (!fs.length) return;
+      toast('שומר...');
+      for (const f of fs) { try { await addPhoto(id, await shrink(f)); } catch { toast('תמונה אחת לא נשמרה'); } }
+      drawPhotos(id); toast(`נשמרו ${fs.length} תמונות ✓`);
+    };
+    $('phCam').onchange = onPick; $('phGal').onchange = onPick;
+  }
+
+  /* ---------- photos (IndexedDB, on the phone only) ---------- */
+  const PHOTOS = { examId: null, list: [] };
+  const db = () => new Promise((res, rej) => {
+    const r = indexedDB.open('yud-photos', 1);
+    r.onupgradeneeded = () => r.result.createObjectStore('p', { keyPath: 'id' }).createIndex('exam', 'exam');
+    r.onsuccess = () => res(r.result); r.onerror = () => rej(r.error);
+  });
+  const tx = async (mode, fn) => { const d = await db(); return new Promise((res, rej) => { const t = d.transaction('p', mode), out = fn(t.objectStore('p')); t.oncomplete = () => res(out.result ?? out); t.onerror = () => rej(t.error); }); };
+  const addPhoto = (exam, blob) => tx('readwrite', s => s.put({ id: 'p' + Date.now() + Math.random().toString(36).slice(2, 6), exam, blob, ts: Date.now() }));
+  const delPhoto = id => tx('readwrite', s => s.delete(id));
+  const listPhotos = exam => tx('readonly', s => s.index('exam').getAll(exam));
+  function shrink(file, max = 1800) {
+    return new Promise((res, rej) => {
+      const img = new Image(), url = URL.createObjectURL(file);
+      img.onload = () => {
+        const k = Math.min(1, max / Math.max(img.width, img.height)), c = document.createElement('canvas');
+        c.width = Math.round(img.width * k); c.height = Math.round(img.height * k);
+        c.getContext('2d').drawImage(img, 0, 0, c.width, c.height); URL.revokeObjectURL(url);
+        c.toBlob(b => b ? res(b) : rej(), 'image/jpeg', .85);
+      };
+      img.onerror = () => { URL.revokeObjectURL(url); res(file); };
+      img.src = url;
+    });
+  }
+  async function drawPhotos(id) {
+    const box = document.getElementById('photos'); if (!box) return;
+    let list = []; try { list = (await listPhotos(id)).sort((a, b) => a.ts - b.ts); } catch { }
+    PHOTOS.list.forEach(p => p.url && URL.revokeObjectURL(p.url));
+    PHOTOS.examId = id; PHOTOS.list = list.map(p => ({ ...p, url: URL.createObjectURL(p.blob) }));
+    document.getElementById('phN').textContent = list.length ? `(${list.length})` : '';
+    box.innerHTML = PHOTOS.list.map((p, i) => `<div class="ph"><img src="${p.url}" data-v="${i}" alt=""><button data-x="${p.id}" aria-label="מחק">×</button></div>`).join('');
+    box.querySelectorAll('[data-x]').forEach(b => b.onclick = async () => { if (confirm('למחוק את התמונה?')) { await delPhoto(b.dataset.x); drawPhotos(id); } });
+    box.querySelectorAll('[data-v]').forEach(im => im.onclick = () => {
+      const sh = document.getElementById('sheet'), bg = document.getElementById('sheetBg');
+      sh.innerHTML = `<img src="${PHOTOS.list[+im.dataset.v].url}" style="width:100%;border-radius:18px;max-height:75vh;object-fit:contain">`;
+      sh.classList.add('on'); bg.classList.add('on'); bg.onclick = sh.onclick = () => { sh.classList.remove('on'); bg.classList.remove('on'); };
+    });
   }
 
   function timer() {
