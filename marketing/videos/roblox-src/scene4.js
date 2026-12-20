@@ -479,10 +479,10 @@ window.renderAt = function (t) {
   // tiny lower-third during shopping lines
   if (t >= END) { const u = t - END, k = eo(seg(u, 0, 0.4)), k2 = eo(seg(u, 0.3, 0.7)), k3 = eo(seg(u, 0.7, 1.1)), k4 = eo(seg(u, 1.1, 1.5));
     const g2 = ctx.createLinearGradient(0, 0, 0, 900); g2.addColorStop(0, `rgba(0,0,0,${0.65 * k})`); g2.addColorStop(1, 'rgba(0,0,0,0)'); ctx.fillStyle = g2; ctx.fillRect(0, 0, W, 900);
-    if (k > 0) { ctx.save(); ctx.globalAlpha = k; ctx.drawImage(IMG.logo, W / 2 - 120, -10 + 0, 240, 240); ctx.restore(); }
+    if (k > 0) { ctx.save(); ctx.globalAlpha = k; logoCircle(W / 2, 125, 105); ctx.restore(); }
     txt('PRIME JERSEY', W / 2, 300, 104, '#fff', '#000', 0.14, k);
-    ctx.save(); ctx.globalAlpha = k2; ctx.translate(W / 2, 450); ctx.scale(0.7 + 0.3 * k2, 0.7 + 0.3 * k2); ctx.fillStyle = '#ffd400'; ctx.beginPath(); ctx.roundRect(-330, -72, 660, 144, 72); ctx.fill(); ctx.restore();
-    if (k2 > 0) txt('🎁 הרביעית מתנה 3+1', W / 2, 456, 76 * (0.7 + 0.3 * k2), '#111', null);
+    ctx.save(); ctx.globalAlpha = k2; ctx.translate(W / 2, 450); ctx.scale(0.7 + 0.3 * k2, 0.7 + 0.3 * k2); ctx.fillStyle = '#ffd400'; ctx.beginPath(); ctx.roundRect(-400, -72, 800, 144, 72); ctx.fill(); ctx.restore();
+    if (k2 > 0) { const sc = 0.7 + 0.3 * k2; txt('הרביעית מתנה', W / 2 + 90 * sc, 456, 76 * sc, '#111', null); txt('3+1', W / 2 - 255 * sc, 456, 84 * sc, '#d10000', null); }
     if (k3 > 0) txt('משלוח חינם לכל הארץ 🚚', W / 2, 590, 62, '#fff', '#000', 0.16, 0.6 + 0.4 * k3);
     if (k4 > 0) { const pl = 1 + Math.sin(u * 7) * 0.05; txt('👕 לינק בביו', W / 2, 1500, 110, '#ffd400', '#000', 0.14, (0.6 + 0.4 * k4) * pl); txt('איזו חולצה אתם לוקחים? 👇', W / 2, 1650, 60, '#fff', '#000', 0.16, 0.6 + 0.4 * k4); } }
   return out.toDataURL('image/jpeg', 0.92);
