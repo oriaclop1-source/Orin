@@ -1,0 +1,1 @@
+for i in "$@"; do SSL_CERT_FILE=/root/.ccr/ca-bundle.crt HF_HUB_DISABLE_PROGRESS_BARS=1 python3 run_svc.py --source ../rbx/v3/l$i.wav --target ../rbx/v5/ref.wav --output ../rbx/v5/out --diffusion-steps 12 --fp16 False > /dev/null 2>&1; echo done $i; done
