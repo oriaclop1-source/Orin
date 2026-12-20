@@ -42,7 +42,7 @@ em.acc{font-family:'Instrument Serif',serif;font-style:italic;font-weight:400;le
 .hcard>*{position:relative;z-index:2}
 .hcard .mono{color:rgba(255,255,255,.85)}
 .h1{font-weight:800;font-size:clamp(40px,6.4vw,86px);line-height:1.02;letter-spacing:-.035em;max-width:13ch;margin-top:14px}
-.h1 em.acc{color:#fff}
+.h1 em.acc{color:#fff}.h1{text-shadow:0 2px 28px rgba(0,0,0,.45)}
 .hbar{display:flex;align-items:center;gap:18px;background:#fff;color:#1d1a17;border-radius:999px;padding:10px 10px 10px 26px;max-width:640px;align-self:flex-start}
 [dir=rtl] .hbar{padding:10px 26px 10px 10px}
 .hbar p{font-size:16px;line-height:1.35;flex:1}
@@ -143,7 +143,7 @@ footer p,footer a{font-size:15px;line-height:1.9;text-decoration:none}
 .mbar{display:none}
 @media(max-width:900px){
  .nav{display:none}
- .pill .btn{padding:0 16px;font-size:14px}.pill .btn .ar{display:none}.logo{font-size:17px}
+ .pill .btn{padding:0 16px;font-size:14px}.pill .btn .ar{display:none}.logo{font-size:17px;min-width:0}.pill{gap:10px}.logo small{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
  .hcard{padding:26px 22px;min-height:78vh;border-radius:26px}
  .hbar{border-radius:26px;flex-direction:column;align-items:stretch;padding:16px!important}
  .hbar .btn{justify-content:center}
