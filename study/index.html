@@ -19,6 +19,7 @@
 }
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html,body{margin:0}
+body{overflow-x:clip}
 body{font-family:Heebo,system-ui,sans-serif;color:var(--ink);background:var(--bg);
   background-image:radial-gradient(rgba(29,26,23,.13) 1px,transparent 1.2px),radial-gradient(1200px 500px at 80% -10%,rgba(255,190,120,.25),transparent 60%);
   background-size:24px 24px,100% 100%;min-height:100vh;padding-bottom:calc(96px + env(safe-area-inset-bottom))}
@@ -76,7 +77,7 @@ h2{font-size:24px;letter-spacing:-.035em;font-weight:900;margin:26px 0 10px}
 
 /* bottom nav */
 .nav{position:fixed;bottom:calc(12px + env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);z-index:30;background:var(--ink);border-radius:999px;padding:6px;display:flex;gap:4px;box-shadow:0 10px 30px rgba(29,26,23,.25)}
-.nav a{color:#bdb5aa;text-decoration:none;padding:10px 16px;border-radius:999px;font-weight:700;font-size:14px;display:flex;align-items:center;gap:6px}
+.nav a{color:#bdb5aa;text-decoration:none;padding:10px 13px;white-space:nowrap;border-radius:999px;font-weight:700;font-size:14px;display:flex;align-items:center;gap:6px}
 .nav a.on{background:#fff;color:var(--ink)}
 
 /* exam page */
@@ -154,6 +155,44 @@ body.in-chat{padding-bottom:calc(150px + env(safe-area-inset-bottom))}
 .sheet-bg.on{display:block}
 .fade{animation:up .35s ease both}
 @keyframes up{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+/* grades */
+.gsub{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.gcard{display:flex;flex-direction:column;gap:4px;background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:14px;text-decoration:none;position:relative;overflow:hidden}
+.gcard::before{content:"";position:absolute;inset:0 0 auto 0;height:4px;background:var(--c)}
+.gcard:first-child{grid-column:span 2}
+.gtop{display:flex;align-items:center;gap:8px}
+.gtop .dot{width:30px;height:30px;border-radius:10px;background:var(--c);color:#fff;display:grid;place-items:center;font-weight:900;font-size:13px}
+.gtop b{font-size:15px;letter-spacing:-.01em}
+.gnum{font-size:42px;font-weight:900;letter-spacing:-.05em;line-height:1}
+.gcard small{color:var(--mute);font-size:12px}
+.gcard svg{position:absolute;left:10px;top:44px;opacity:.9}
+.gin{width:76px;background:#fff;border:1px solid var(--line);border-radius:12px;padding:9px 10px;font-size:16px;font-weight:700;text-align:center;outline:none}
+.hero .gin{color:var(--ink)}
+.ex.pend{flex-wrap:nowrap}
+.ex.pend select{margin-top:6px;padding:6px 8px;font-size:13px;border-radius:10px}
+.mini{width:30px;height:30px;border-radius:50%;background:#efe6d6;font-size:16px;flex:none}
+.need{font-family:var(--mono);font-size:12px;font-weight:700;padding-left:10px}
+.ins{display:flex;gap:10px;padding:8px 0;font-size:14.5px;line-height:1.45;border-bottom:1px dashed var(--line)}
+.ins:last-child{border:0}
+.brk{display:grid;grid-template-columns:78px 1fr 34px 38px;gap:8px;align-items:center;padding:7px 0;font-size:14px}
+.bb{height:10px;background:#efe6d6;border-radius:99px;overflow:hidden}
+.bb i{display:block;height:100%;border-radius:99px}
+.bv{font-weight:900;text-align:center}
+.bw{font-family:var(--mono);font-size:11px;color:var(--mute)}
+.wgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:8px}
+.wgrid label{font-size:12px;color:var(--mute);display:flex;flex-direction:column;gap:4px}
+.wgrid input,.wgrid select{padding:9px;border-radius:12px;font-size:15px}
+.gform{display:grid;grid-template-columns:1.3fr .8fr 1.2fr;gap:8px}
+.gform select,.gform input{padding:10px;font-size:15px;border-radius:12px}
+.gsc{font-size:18px;margin-inline-end:6px}
+.stp{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px 0;border-bottom:1px dashed var(--line)}
+.stp small{display:block;color:var(--mute);font-size:12px;font-weight:400}
+.sbtn{display:flex;align-items:center;gap:10px;flex:none}
+.sbtn button{width:34px;height:34px;border-radius:50%;background:var(--ink);color:#fff;font-size:18px;font-weight:700}
+.sbtn b{min-width:22px;text-align:center;font-size:17px}
+.chips{display:flex;gap:5px;flex:none}
+.chips button{width:32px;height:32px;border-radius:10px;border:1px solid var(--line);background:#fff;font-weight:700}
+.chips button.on{background:var(--ink);color:#fff;border-color:var(--ink)}
 </style>
 </head>
 <body>
@@ -165,6 +204,7 @@ body.in-chat{padding-bottom:calc(150px + env(safe-area-inset-bottom))}
 <nav class="nav">
   <a href="#home" data-r="home">⌂ בית</a>
   <a href="#cal" data-r="cal">▦ לוח</a>
+  <a href="#grades" data-r="grades">📊 ציונים</a>
   <a href="#settings" data-r="settings">⚙ הגדרות</a>
 </nav>
 <div class="sheet-bg" id="sheetBg"></div>
