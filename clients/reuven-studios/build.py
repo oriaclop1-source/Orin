@@ -1,0 +1,25 @@
+"""Assemble the production site for Reuven Studios into public/ (deployed to Netlify).
+Main page comes from the ORBIT demo generator (sites/demo/reuven-studios), without the demo markings.
+Run: python3 clients/reuven-studios/build.py   (after: python3 sites/demo/_orbit_real.py reuven-studios)"""
+import os, re, shutil
+H = os.path.dirname(os.path.abspath(__file__)); R = os.path.abspath(os.path.join(H, '../..'))
+DEMO = os.path.join(R, 'sites/demo/reuven-studios'); OUT = os.path.join(H, 'public')
+shutil.rmtree(OUT, ignore_errors=True); os.makedirs(OUT + '/models'); os.makedirs(OUT + '/gallery'); os.makedirs(OUT + '/admin')
+s = open(DEMO + '/index.html', encoding='utf-8').read()
+s = re.sub(r'<div class="demo">.*?</div>\n', '', s, count=1)
+s = s.replace('<meta name="robots" content="noindex,nofollow">', '<meta name="description" content="אולפני ראובן · צלם אירועים ואולפן הקלטות באלעד. חתונות, בר ובת מצווה, חינה, ואולפן להקלטת שיר או ברכה. 050-579-1634">')
+s = s.replace('דמו · זה עדיין לא האתר הרשמי · התמונות להמחשה', '© אולפני ראובן · חלק מהתמונות להמחשה')
+s = s.replace('../_models/', '/models/').replace('../_orbit_real.js', '/orbit.js').replace('href="gallery/"', 'href="/gallery/"')
+# Netlify shows its small badge in the bottom-right corner on phones: keep our fixed bars above it
+s = s.replace('</style>', '@media(max-width:900px){.mbar{bottom:68px}footer{padding-bottom:140px}}\n</style>', 1)
+assert 'דמו' not in s and 'noindex' not in s and '../' not in s, 'leftover demo bits'
+open(OUT + '/index.html', 'w', encoding='utf-8').write(s)
+shutil.copytree(DEMO + '/img', OUT + '/img')
+shutil.copy(os.path.join(R, 'sites/demo/_models/camera.glb'), OUT + '/models/')
+shutil.copy(os.path.join(R, 'sites/demo/_orbit_real.js'), OUT + '/orbit.js')
+css = open(H + '/src/base.css', encoding='utf-8').read()
+for name in ('gallery', 'admin'):
+    p = open(H + f'/src/{name}.html', encoding='utf-8').read().replace('/*CSS*/', css)
+    open(OUT + f'/{name}/index.html', 'w', encoding='utf-8').write(p)
+open(OUT + '/robots.txt', 'w').write('User-agent: *\nDisallow: /admin/\nDisallow: /gallery/\nDisallow: /api/\n')
+print('built', OUT, sum(len(f) for _, _, f in os.walk(OUT)), 'files')
