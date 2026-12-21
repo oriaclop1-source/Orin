@@ -1,0 +1,187 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#0e0d0c">
+<title>ניהול · אולפני ראובן</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;700;800;900&family=Frank+Ruhl+Libre:wght@500&display=swap" rel="stylesheet">
+<style>:root{--ink:#0e0d0c;--paper:#f3ece0;--mu:#8d857a;--ln:rgba(243,236,224,.14);--gold:#d6965a;--grn:#25d366;--card:#1c1a18}
+*{box-sizing:border-box;margin:0;padding:0}[hidden]{display:none!important}
+body{font:400 16px/1.55 'Heebo',system-ui,sans-serif;background:var(--ink);color:var(--paper);-webkit-font-smoothing:antialiased;min-height:100vh}
+a{color:inherit;text-decoration:none}button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+.w{max-width:1300px;margin:0 auto;padding:0 clamp(16px,3vw,40px)}
+header{display:flex;justify-content:space-between;align-items:center;padding:18px 0;gap:10px;flex-wrap:wrap}
+.logo{font:800 20px/1 'Heebo'}.logo sup{font-size:10px;margin-right:2px;color:var(--mu)}
+.pill{padding:9px 16px;border-radius:999px;font-size:14px;font-weight:700;background:rgba(255,255,255,.07)}
+.lab{font-size:12px;letter-spacing:.04em;color:var(--mu)}.lab::before{content:"✦ ";color:var(--gold)}
+h1{font:900 clamp(36px,6vw,84px)/1.02 'Heebo';letter-spacing:-.02em;margin:10px 0}
+h1 em,h2 em{font:500 1em 'Frank Ruhl Libre',serif;font-style:normal;color:var(--gold)}
+h2{font:900 clamp(26px,3.4vw,44px)/1.05 'Heebo';margin:6px 0 14px}
+.sub{color:#cfc6b8;max-width:56ch}
+.gate{min-height:75vh;display:grid;place-items:center;padding:20px 0}
+.card{background:var(--paper);color:var(--ink);border-radius:26px;padding:28px;max-width:440px;width:100%}
+.card h3{font:900 30px/1.1 'Heebo';margin:8px 0}.card p{color:#6f675d;margin-bottom:16px}
+input,textarea{width:100%;height:52px;border-radius:14px;border:1px solid #dcd2c1;background:#fffaf2;padding:0 16px;font:inherit;margin-bottom:10px;color:var(--ink)}
+textarea{height:96px;padding:12px 16px;resize:none}
+.dk input{background:rgba(255,255,255,.06);border-color:var(--ln);color:var(--paper)}
+.btn{height:52px;padding:0 22px;border-radius:999px;background:var(--ink);color:var(--paper);font-weight:800;display:inline-flex;align-items:center;justify-content:center;gap:8px;white-space:nowrap}
+.btn.lt{background:var(--paper);color:var(--ink)}.btn.gd{background:var(--gold);color:var(--ink)}.btn.wa{background:var(--grn);color:#06301a}
+.btn.sm{height:40px;padding:0 14px;font-size:14px}.btn.ghost{background:rgba(255,255,255,.08);color:var(--paper)}
+.btn[disabled]{opacity:.45;pointer-events:none}
+.msg{font-size:14px;margin-top:6px;min-height:20px;color:#b3412f}
+.err{animation:sh .35s}@keyframes sh{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+.grid{columns:4 240px;column-gap:12px}
+.ph{break-inside:avoid;margin-bottom:12px;position:relative;border-radius:18px;overflow:hidden;cursor:zoom-in;background:var(--card)}
+.ph img{display:block;width:100%;height:auto;min-height:120px;transition:filter .3s}
+.ph .n{position:absolute;top:10px;right:10px;background:rgba(14,13,12,.7);font-size:12px;font-weight:700;padding:4px 9px;border-radius:999px}
+.ph .pk{position:absolute;bottom:10px;left:10px;width:46px;height:46px;border-radius:50%;background:rgba(14,13,12,.65);display:grid;place-items:center;font-size:22px;box-shadow:inset 0 0 0 2px rgba(255,255,255,.7)}
+.ph.on{box-shadow:0 0 0 3px var(--gold)}.ph.on img{filter:brightness(.8)}.ph.on .pk{background:var(--gold);color:var(--ink);box-shadow:none}
+.lb{position:fixed;inset:0;z-index:60;background:rgba(8,8,7,.96);display:none;align-items:center;justify-content:center;flex-direction:column;gap:14px;padding:16px}
+.lb.on{display:flex}.lb img{max-width:100%;max-height:78vh;border-radius:14px}
+.lb .row{display:flex;gap:8px;flex-wrap:wrap;justify-content:center}.lb button{height:48px;padding:0 18px;border-radius:999px;background:rgba(255,255,255,.1);font-weight:700}
+.lb button.pick{background:var(--paper);color:var(--ink)}.lb button.pick.on{background:var(--gold)}
+.modal{position:fixed;inset:0;z-index:70;background:rgba(8,8,7,.8);display:none;align-items:center;justify-content:center;padding:16px}.modal.on{display:flex}
+.note{color:var(--mu);font-size:13px;margin-top:10px}
+footer{padding:40px 0;color:var(--mu);font-size:13px;text-align:center}
+@media(max-width:700px){.grid{columns:2 140px;column-gap:8px}.ph{margin-bottom:8px;border-radius:14px}.ph .pk{width:40px;height:40px}}
+
+.list{display:grid;gap:10px;margin:18px 0 40px}
+.it{display:flex;justify-content:space-between;align-items:center;gap:12px;background:var(--card);border-radius:18px;padding:16px 18px;cursor:pointer;transition:background .2s}
+.it:hover{background:#262320}.it b{font-weight:800;display:block}.it span{color:var(--mu);font-size:14px}
+.tag{background:var(--gold);color:var(--ink);font-weight:800;font-size:13px;padding:5px 11px;border-radius:999px;white-space:nowrap}.tag.g{background:rgba(255,255,255,.1);color:var(--paper)}
+.form{display:grid;grid-template-columns:1fr 1fr 150px;gap:10px;margin:16px 0}.form input{margin:0}
+.drop{border:2px dashed rgba(243,236,224,.3);border-radius:26px;padding:44px 20px;text-align:center;cursor:pointer;display:block;transition:.2s}
+.drop:hover,.drop.ov{border-color:var(--gold);background:rgba(214,150,90,.07)}.drop b{display:block;font:800 24px 'Heebo';margin:8px 0}
+.prog{height:12px;background:rgba(255,255,255,.1);border-radius:9px;overflow:hidden;margin:16px 0 8px}.prog i{display:block;height:100%;width:0;background:var(--gold);transition:width .3s}
+.box{background:var(--card);border-radius:22px;padding:22px;margin:16px 0}
+.codebig{font:900 40px/1 'Heebo';letter-spacing:.15em;direction:ltr;display:inline-block;margin:6px 0}
+code{display:block;direction:ltr;text-align:left;background:var(--ink);border-radius:12px;padding:12px;margin:10px 0;font-size:14px;word-break:break-all}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.files{direction:ltr;text-align:left;background:var(--ink);border-radius:12px;padding:12px;font:500 14px/1.7 ui-monospace,monospace;max-height:220px;overflow:auto;white-space:pre-wrap}
+.sec{margin-top:30px}
+@media(max-width:700px){.form{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div class="w">
+<header><a class="logo" href="/">ראובן<sup>ניהול</sup></a><div class="row"><button class="pill" id="home" hidden>האירועים שלי</button><button class="pill" id="out" hidden>יציאה</button></div></header>
+
+<section id="login" class="gate"><div class="card" id="lc">
+ <span class="lab">🔒 אזור ניהול · אולפני ראובן</span><h3>כניסה</h3><p>כאן מעלים תמונות מאירועים ורואים מה הלקוחות בחרו.</p>
+ <input id="lE" type="email" placeholder="אימייל" autocomplete="username" dir="ltr"><input id="lP" type="password" placeholder="סיסמה" autocomplete="current-password" dir="ltr">
+ <button class="btn" id="lGo" style="width:100%">כניסה ←</button><div class="msg" id="lMsg"></div></div></section>
+
+<!-- dashboard -->
+<section id="dash" hidden>
+ <span class="lab">אולפני ראובן</span><h1>האירועים <em>שלך.</em></h1>
+ <button class="btn gd" id="newBtn" style="margin-top:8px">+ אירוע חדש</button>
+ <div class="list" id="list"></div>
+ <div class="sec dk"><span class="lab">הגדרות</span><h2>שינוי סיסמה</h2>
+  <div class="form" style="grid-template-columns:1fr 1fr auto"><input id="pOld" type="password" placeholder="סיסמה נוכחית" dir="ltr"><input id="pNew" type="password" placeholder="סיסמה חדשה (8 תווים לפחות)" dir="ltr"><button class="btn lt" id="pGo">שמירה</button></div><div class="msg" id="pMsg"></div></div>
+</section>
+
+<!-- new event / upload -->
+<section id="newv" class="dk" hidden>
+ <span class="lab">אירוע חדש</span><h1>העלאת <em>תמונות.</em></h1>
+ <p class="sub">ממלאים שם ותאריך, בוחרים את כל התמונות מהאירוע, ומקבלים קוד לשלוח ללקוח.</p>
+ <div class="form"><input id="nName" placeholder="שם האירוע (למשל: החתונה של דנה ויוסי)"><input id="nDate" placeholder="תאריך (למשל: 20.12.2026)"><input id="nMax" type="number" min="1" placeholder="כמה לבחור" value="40"></div>
+ <label class="drop" id="drop"><input type="file" id="files" accept="image/jpeg,image/png,image/webp,image/heic" multiple hidden><span style="font-size:34px">⬆</span><b>גררו לכאן תמונות או לחצו לבחירה</b><span class="note">אפשר מאות תמונות בבת אחת · התמונות מוקטנות אוטומטית לפני ההעלאה</span></label>
+ <div id="upBox" hidden><div class="prog"><i id="pr"></i></div><div class="row" style="justify-content:space-between"><span id="prTxt"></span><span class="note">אל תסגרו את הדף עד הסוף</span></div></div>
+ <div class="row" style="margin-top:16px"><button class="btn gd" id="upGo" disabled>העלאה ←</button><button class="btn ghost" id="cancel">ביטול</button></div><div class="msg" id="nMsg"></div>
+</section>
+
+<!-- event detail -->
+<section id="det" hidden>
+ <span class="lab" id="dDate"></span><h1 id="dName"></h1>
+ <div class="box"><span class="lab">לשלוח ללקוח</span><div>קוד: <span class="codebig" id="dCode"></span></div><code id="dLink"></code>
+  <div class="row"><a class="btn wa" id="dShare" target="_blank" rel="noopener">שליחה ללקוח בוואטסאפ</a><button class="btn ghost" id="dCopy">העתקת קישור</button></div></div>
+ <div class="box" id="pickBox"></div>
+ <div class="row" style="margin:10px 0 30px"><button class="btn ghost" id="dMore">+ הוספת תמונות</button><button class="btn ghost" id="dDel" style="color:#ff8a7a">מחיקת האירוע</button></div>
+ <span class="lab" id="dCount"></span><div class="grid" id="dGrid" style="margin-top:14px"></div>
+</section>
+<footer>אולפני ראובן · אזור ניהול</footer>
+</div>
+
+<script>
+const $=s=>document.querySelector(s);
+let T=localStorage.getItem('rv-admin')||'',EV=[],D=null,files=[],addTo=null;
+const pad=i=>String(i+1).padStart(3,'0');
+const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+async function api(p,o={}){const r=await fetch('/api'+p,{...o,headers:{authorization:'Bearer '+T,...(o.json?{'content-type':'application/json'}:{}),...(o.headers||{})},body:o.json?JSON.stringify(o.json):o.body});
+  if(r.status===401&&p!=='/login'){logout();throw 'auth'}const d=await r.json().catch(()=>({}));if(!r.ok)throw d.error||'err';return d}
+function show(id){['login','dash','newv','det'].forEach(x=>$('#'+x).hidden=x!==id);$('#home').hidden=id==='login'||id==='dash';$('#out').hidden=id==='login';scrollTo(0,0)}
+function shake(el){el.classList.remove('err');void el.offsetWidth;el.classList.add('err')}
+function logout(){T='';localStorage.removeItem('rv-admin');show('login')}
+$('#out').onclick=logout;$('#home').onclick=()=>dash();
+$('#lGo').onclick=async()=>{$('#lMsg').textContent='';try{const d=await api('/login',{method:'POST',json:{email:$('#lE').value,pass:$('#lP').value}});T=d.token;localStorage.setItem('rv-admin',T);dash()}catch(e){$('#lMsg').textContent=e==='too_many'?'יותר מדי ניסיונות. נסו שוב בעוד 10 דקות.':'האימייל או הסיסמה לא נכונים.';shake($('#lc'))}};
+$('#lP').onkeydown=e=>{if(e.key==='Enter')$('#lGo').click()};
+const ago=t=>{const d=Math.round((Date.now()-t)/864e5);return d<1?'היום':d===1?'אתמול':`לפני ${d} ימים`};
+async function dash(){show('dash');$('#list').innerHTML='<span class="note">טוען…</span>';
+  try{EV=(await api('/events')).events}catch(e){return}
+  $('#list').innerHTML=EV.length?EV.map(e=>`<div class="it" data-id="${e.id}"><div><b>${esc(e.name)}</b><span>${esc(e.date)} · ${e.count} תמונות · קוד ${e.code}</span></div>${e.pick?`<span class="tag${e.pick.seen?' g':''}">${e.pick.seen?'':'חדש · '}נבחרו ${e.pick.picks.length}</span>`:'<span class="tag g">מחכה ללקוח</span>'}</div>`).join(''):'<p class="note">עוד אין אירועים. לחצו "+ אירוע חדש".</p>';
+  document.querySelectorAll('.it').forEach(el=>el.onclick=()=>detail(el.dataset.id));}
+$('#pGo').onclick=async()=>{$('#pMsg').style.color='';try{await api('/password',{method:'POST',json:{old:$('#pOld').value,pass:$('#pNew').value}});$('#pMsg').style.color='var(--grn)';$('#pMsg').textContent='הסיסמה עודכנה ✓';$('#pOld').value=$('#pNew').value=''}catch(e){$('#pMsg').textContent=e==='short'?'הסיסמה החדשה קצרה מדי (8 תווים לפחות).':'הסיסמה הנוכחית לא נכונה.'}};
+
+/* ---------- new event + upload ---------- */
+$('#newBtn').onclick=()=>{addTo=null;files=[];$('#nName').value=$('#nDate').value='';$('#nMax').value=40;$('.form','#newv');document.querySelector('#newv .form').hidden=false;resetUp();show('newv')};
+function resetUp(){$('#upBox').hidden=true;$('#pr').style.width=0;$('#nMsg').textContent='';$('#upGo').disabled=true;$('#upGo').textContent='העלאה ←';$('#drop').hidden=false;$('#cancel').hidden=false}
+$('#cancel').onclick=()=>addTo?detail(addTo.id):dash();
+function pick(fs){files=[...fs].filter(f=>/^image\//.test(f.type)||/\.(jpe?g|png|webp|heic)$/i.test(f.name));files.sort((a,b)=>a.name.localeCompare(b.name,undefined,{numeric:true}));
+  $('#upGo').disabled=!files.length;$('#upGo').textContent=`העלאת ${files.length} תמונות ←`;}
+$('#files').onchange=e=>pick(e.target.files);
+['dragover','dragenter'].forEach(t=>$('#drop').addEventListener(t,e=>{e.preventDefault();$('#drop').classList.add('ov')}));
+['dragleave','drop'].forEach(t=>$('#drop').addEventListener(t,e=>{e.preventDefault();$('#drop').classList.remove('ov')}));
+$('#drop').addEventListener('drop',e=>pick(e.dataTransfer.files));
+async function shrink(file,max,q){
+  const bmp=await createImageBitmap(file,{imageOrientation:'from-image'});const k=Math.min(1,max/Math.max(bmp.width,bmp.height));
+  const c=document.createElement('canvas');c.width=Math.round(bmp.width*k);c.height=Math.round(bmp.height*k);c.getContext('2d').drawImage(bmp,0,0,c.width,c.height);
+  const b=await new Promise(r=>c.toBlob(r,'image/jpeg',q));const wh=[c.width,c.height];bmp.close?.();return [b,wh]}
+async function put(id,n,s,blob){for(let t=0;t<3;t++){try{return await api(`/events/${id}/photo?n=${n}&s=${s}`,{method:'POST',body:blob,headers:{'content-type':'image/jpeg'}})}catch(e){if(e==='auth')throw e;await new Promise(r=>setTimeout(r,1500*(t+1)))}}throw 'upload'}
+$('#upGo').onclick=async()=>{
+  if(!addTo&&!$('#nName').value.trim()){$('#nMsg').textContent='צריך שם לאירוע.';return}
+  $('#upGo').disabled=true;$('#cancel').hidden=true;$('#drop').hidden=true;$('#upBox').hidden=false;$('#nMsg').textContent='';
+  let id,start=0;
+  try{if(addTo){id=addTo.id;start=addTo.photos.length?Math.max(...addTo.photos.map(p=>p.n))+1:0}else{id=(await api('/events',{method:'POST',json:{name:$('#nName').value.trim(),date:$('#nDate').value.trim(),max:+$('#nMax').value||40}})).id}}catch(e){$('#nMsg').textContent='לא הצלחנו ליצור אירוע. נסו שוב.';resetUp();return}
+  const meta=[],fail=[];let done=0,i=0;
+  const tick=()=>{$('#pr').style.width=(done/files.length*100)+'%';$('#prTxt').textContent=`הועלו ${done} מתוך ${files.length}`};tick();
+  async function worker(){while(i<files.length){const k=i++,f=files[k],n=start+k;
+    try{const [t]=await shrink(f,700,.8);const [full,wh]=await shrink(f,2048,.86);await put(id,n,'t',t);await put(id,n,'f',full);meta.push({n,fn:f.name,w:wh[0],h:wh[1]})}catch(e){if(e==='auth')return;fail.push(f.name)}
+    done++;tick();if(meta.length>=40){const part=meta.splice(0);await api(`/events/${id}/finalize`,{method:'POST',json:{photos:part}}).catch(()=>meta.push(...part))}}}
+  await Promise.all([worker(),worker(),worker()]);
+  try{await api(`/events/${id}/finalize`,{method:'POST',json:{photos:meta}})}catch(e){}
+  if(fail.length)alert(`${fail.length} תמונות לא עלו (אולי פורמט לא נתמך):\n`+fail.slice(0,15).join('\n'));
+  detail(id);
+};
+
+/* ---------- event detail ---------- */
+async function detail(id){show('det');$('#dName').textContent='טוען…';$('#dGrid').innerHTML='';$('#pickBox').innerHTML='';
+  try{D=(await api('/events/'+id)).event}catch(e){return}
+  $('#dName').textContent=D.name;$('#dDate').textContent=D.date||'';$('#dCode').textContent=D.code;
+  const link=location.origin+'/gallery/?c='+D.code;$('#dLink').textContent=link;
+  $('#dShare').href='https://wa.me/?text='+encodeURIComponent(`היי! התמונות מ${D.name} מחכות לכם 📸\nנכנסים כאן: ${link}\nהקוד: ${D.code}\nבוחרים עד ${D.max} תמונות לאלבום ולוחצים "שליחה לראובן".`);
+  $('#dCopy').onclick=()=>{navigator.clipboard.writeText(link);$('#dCopy').textContent='הועתק ✓'};
+  const P=D.pick;
+  if(P){const chosen=D.photos.map((p,i)=>({...p,i})).filter(p=>P.picks.includes(p.n));
+    $('#pickBox').innerHTML=`<span class="lab">הבחירה של הלקוח · ${new Date(P.at).toLocaleDateString('he-IL')}</span><h2>${P.name?esc(P.name)+' בחר/ה':'הלקוח בחר'} ${chosen.length} תמונות</h2>${P.note?`<p class="sub" style="margin-bottom:12px">"${esc(P.note)}"</p>`:''}
+     <div class="files" id="fl">${chosen.map(p=>esc(p.fn)).join('\n')}</div><div class="row" style="margin-top:12px"><button class="btn lt" id="cpF">העתקת שמות הקבצים</button><button class="btn ghost" id="zip">הורדת התמונות שנבחרו (ZIP)</button></div>
+     <p class="note">שמות הקבצים הם השמות המקוריים מהמצלמה, כדי שתמצא אותם מהר אצלך במחשב.</p>
+     <div class="grid" style="margin-top:14px">${chosen.map(p=>`<div class="ph"><img src="/api/img?e=${D.id}&n=${p.n}&t=${T}" loading="lazy"><span class="n">${pad(p.i)}</span></div>`).join('')}</div>`;
+    $('#cpF').onclick=()=>{navigator.clipboard.writeText(chosen.map(p=>p.fn).join('\n'));$('#cpF').textContent='הועתק ✓'};
+    $('#zip').onclick=()=>zip(chosen);
+  }else $('#pickBox').innerHTML='<span class="lab">הבחירה של הלקוח</span><p class="sub">הלקוח עוד לא שלח בחירה. כשהוא ישלח, היא תופיע כאן.</p>';
+  $('#dCount').textContent=`כל התמונות · ${D.photos.length}`;
+  $('#dGrid').innerHTML=D.photos.map((p,i)=>`<div class="ph${P&&P.picks.includes(p.n)?' on':''}"><img src="/api/img?e=${D.id}&n=${p.n}&t=${T}" loading="lazy" ${p.w?`width="${p.w}" height="${p.h}"`:''}><span class="n">${pad(i)}</span></div>`).join('');
+}
+$('#dMore').onclick=()=>{addTo=D;files=[];document.querySelector('#newv .form').hidden=true;resetUp();show('newv')};
+$('#dDel').onclick=async()=>{if(!confirm(`למחוק את "${D.name}" ואת כל ${D.photos.length} התמונות? אי אפשר לבטל.`))return;await api('/events/'+D.id,{method:'DELETE'});dash()};
+async function zip(chosen){
+  const b=$('#zip');b.disabled=true;if(!window.JSZip)await new Promise((ok,no)=>{const s=document.createElement('script');s.src='https://cdn.jsdelivr.net/npm/jszip@3.10.1/dist/jszip.min.js';s.onload=ok;s.onerror=no;document.head.append(s)});
+  const z=new JSZip();let k=0;for(const p of chosen){b.textContent=`מכין… ${++k}/${chosen.length}`;const r=await fetch(`/api/img?e=${D.id}&n=${p.n}&s=f&t=${T}`);z.file(p.fn.replace(/\.\w+$/,'')+'.jpg',await r.blob())}
+  const out=await z.generateAsync({type:'blob'});const a=document.createElement('a');a.href=URL.createObjectURL(out);a.download=(D.name||'event')+'.zip';a.click();b.textContent='הורדת התמונות שנבחרו (ZIP)';b.disabled=false}
+T?dash():show('login');
+</script>
+</body>
+</html>

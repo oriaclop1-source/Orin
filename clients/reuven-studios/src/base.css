@@ -1,0 +1,39 @@
+:root{--ink:#0e0d0c;--paper:#f3ece0;--mu:#8d857a;--ln:rgba(243,236,224,.14);--gold:#d6965a;--grn:#25d366;--card:#1c1a18}
+*{box-sizing:border-box;margin:0;padding:0}[hidden]{display:none!important}
+body{font:400 16px/1.55 'Heebo',system-ui,sans-serif;background:var(--ink);color:var(--paper);-webkit-font-smoothing:antialiased;min-height:100vh}
+a{color:inherit;text-decoration:none}button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+.w{max-width:1300px;margin:0 auto;padding:0 clamp(16px,3vw,40px)}
+header{display:flex;justify-content:space-between;align-items:center;padding:18px 0;gap:10px;flex-wrap:wrap}
+.logo{font:800 20px/1 'Heebo'}.logo sup{font-size:10px;margin-right:2px;color:var(--mu)}
+.pill{padding:9px 16px;border-radius:999px;font-size:14px;font-weight:700;background:rgba(255,255,255,.07)}
+.lab{font-size:12px;letter-spacing:.04em;color:var(--mu)}.lab::before{content:"✦ ";color:var(--gold)}
+h1{font:900 clamp(36px,6vw,84px)/1.02 'Heebo';letter-spacing:-.02em;margin:10px 0}
+h1 em,h2 em{font:500 1em 'Frank Ruhl Libre',serif;font-style:normal;color:var(--gold)}
+h2{font:900 clamp(26px,3.4vw,44px)/1.05 'Heebo';margin:6px 0 14px}
+.sub{color:#cfc6b8;max-width:56ch}
+.gate{min-height:75vh;display:grid;place-items:center;padding:20px 0}
+.card{background:var(--paper);color:var(--ink);border-radius:26px;padding:28px;max-width:440px;width:100%}
+.card h3{font:900 30px/1.1 'Heebo';margin:8px 0}.card p{color:#6f675d;margin-bottom:16px}
+input,textarea{width:100%;height:52px;border-radius:14px;border:1px solid #dcd2c1;background:#fffaf2;padding:0 16px;font:inherit;margin-bottom:10px;color:var(--ink)}
+textarea{height:96px;padding:12px 16px;resize:none}
+.dk input{background:rgba(255,255,255,.06);border-color:var(--ln);color:var(--paper)}
+.btn{height:52px;padding:0 22px;border-radius:999px;background:var(--ink);color:var(--paper);font-weight:800;display:inline-flex;align-items:center;justify-content:center;gap:8px;white-space:nowrap}
+.btn.lt{background:var(--paper);color:var(--ink)}.btn.gd{background:var(--gold);color:var(--ink)}.btn.wa{background:var(--grn);color:#06301a}
+.btn.sm{height:40px;padding:0 14px;font-size:14px}.btn.ghost{background:rgba(255,255,255,.08);color:var(--paper)}
+.btn[disabled]{opacity:.45;pointer-events:none}
+.msg{font-size:14px;margin-top:6px;min-height:20px;color:#b3412f}
+.err{animation:sh .35s}@keyframes sh{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+.grid{columns:4 240px;column-gap:12px}
+.ph{break-inside:avoid;margin-bottom:12px;position:relative;border-radius:18px;overflow:hidden;cursor:zoom-in;background:var(--card)}
+.ph img{display:block;width:100%;height:auto;min-height:120px;transition:filter .3s}
+.ph .n{position:absolute;top:10px;right:10px;background:rgba(14,13,12,.7);font-size:12px;font-weight:700;padding:4px 9px;border-radius:999px}
+.ph .pk{position:absolute;bottom:10px;left:10px;width:46px;height:46px;border-radius:50%;background:rgba(14,13,12,.65);display:grid;place-items:center;font-size:22px;box-shadow:inset 0 0 0 2px rgba(255,255,255,.7)}
+.ph.on{box-shadow:0 0 0 3px var(--gold)}.ph.on img{filter:brightness(.8)}.ph.on .pk{background:var(--gold);color:var(--ink);box-shadow:none}
+.lb{position:fixed;inset:0;z-index:60;background:rgba(8,8,7,.96);display:none;align-items:center;justify-content:center;flex-direction:column;gap:14px;padding:16px}
+.lb.on{display:flex}.lb img{max-width:100%;max-height:78vh;border-radius:14px}
+.lb .row{display:flex;gap:8px;flex-wrap:wrap;justify-content:center}.lb button{height:48px;padding:0 18px;border-radius:999px;background:rgba(255,255,255,.1);font-weight:700}
+.lb button.pick{background:var(--paper);color:var(--ink)}.lb button.pick.on{background:var(--gold)}
+.modal{position:fixed;inset:0;z-index:70;background:rgba(8,8,7,.8);display:none;align-items:center;justify-content:center;padding:16px}.modal.on{display:flex}
+.note{color:var(--mu);font-size:13px;margin-top:10px}
+footer{padding:40px 0;color:var(--mu);font-size:13px;text-align:center}
+@media(max-width:700px){.grid{columns:2 140px;column-gap:8px}.ph{margin-bottom:8px;border-radius:14px}.ph .pk{width:40px;height:40px}}
