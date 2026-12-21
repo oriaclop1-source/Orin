@@ -61,17 +61,33 @@ textarea{height:90px;padding:12px 16px;resize:none}
 .sel .it b{font-weight:800}.sel .it span{color:var(--mu);font-size:14px}
 .tag{background:var(--gold);color:var(--ink);font-weight:800;font-size:13px;padding:5px 11px;border-radius:999px}
 .note{color:var(--mu);font-size:13px;margin-top:10px}
-@media(max-width:700px){.grid{columns:2 140px;column-gap:8px}.ph{margin-bottom:8px;border-radius:14px}.ph .pk{width:40px;height:40px}.form{grid-template-columns:1fr}.bar .meter{display:none}.send{padding:0 16px;font-size:15px}}
+.gate{min-height:70vh;display:grid;place-items:center}[hidden]{display:none!important}.gate .card{max-width:420px}.gate .card h3{margin-top:8px}
+.gate input{margin-bottom:10px}.err{animation:sh .35s}@keyframes sh{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+@media(max-width:700px){.tabs a{padding:8px 10px;font-size:13px}header{flex-wrap:wrap;gap:10px}.grid{columns:2 140px;column-gap:8px}.ph{margin-bottom:8px;border-radius:14px}.ph .pk{width:40px;height:40px}.form{grid-template-columns:1fr}.bar .meter{display:none}.send{padding:0 16px;font-size:15px}}
 </style>
 </head>
 <body>
 <div class="demo">הצעה לעיצוב מחדש · זה עדיין לא האתר הרשמי · <b>דמו</b> · התמונות להמחשה</div>
 <div class="w">
 <header><a class="logo" href="../">ראובן<sup>אולפנים</sup></a>
- <nav class="tabs"><a href="#client" id="t1" class="on">הלקוח</a><a href="#admin" id="t2">ראובן</a></nav></header>
+ <nav class="tabs"><a href="../">לאתר</a><a href="#client" id="t1" class="on">גלריית לקוחות</a><a href="#admin" id="t2">🔒 כניסה לראובן</a></nav></header>
+
+<!-- CLIENT GATE -->
+<section id="gateC" class="gate"><div class="card">
+ <span class="lab">גלריית לקוחות · אולפני ראובן</span><h3>התמונות מהאירוע שלכם</h3>
+ <p>הזינו את הקוד שקיבלתם מראובן בוואטסאפ.</p>
+ <input id="cIn" inputmode="numeric" placeholder="קוד הגלריה" maxlength="6"><button class="btn" id="cGo" style="width:100%">כניסה לגלריה ←</button>
+ <p class="note" style="color:#8d857a">בדמו: הקוד הוא <b>1234</b></p></div></section>
+
+<!-- ADMIN GATE -->
+<section id="gateA" class="gate" hidden><div class="card">
+ <span class="lab">🔒 אזור מנהל · רק לראובן</span><h3>כניסה לניהול</h3>
+ <p>כאן ראובן מעלה תמונות מאירועים ורואה מה הלקוחות בחרו.</p>
+ <input id="aU" placeholder="אימייל" autocomplete="username"><input id="aP" type="password" placeholder="סיסמה" autocomplete="current-password"><button class="btn" id="aGo" style="width:100%">כניסה ←</button>
+ <p class="note" style="color:#8d857a">בדמו: כל אימייל, הסיסמה <b>reuven</b></p></div></section>
 
 <!-- CLIENT VIEW -->
-<section id="client">
+<section id="client" hidden>
  <span class="lab">הגלריה הפרטית שלכם</span>
  <h1 id="ev">החתונה של <em>דנה ויוסי</em></h1>
  <p class="sub">לחצו על ♡ כדי לבחור תמונות לאלבום הדיגיטלי. אפשר להגדיל כל תמונה. בסוף לוחצים "שליחה לראובן".</p>
@@ -161,9 +177,14 @@ $('#mk').onclick=()=>{
   ev={name:$('#aName').value.trim()||'האירוע שלכם',date:$('#aDate').value.trim()||new Date().toLocaleDateString('he-IL'),max:Math.max(1,+$('#aMax').value||30),photos:up.slice()};
   sel=new Set();$('#code').textContent=code;
   $('#link').textContent=location.origin+location.pathname+'?g='+Math.random().toString(36).slice(2,8);
-  $('#out').classList.add('on');renderClient();
+  $('#out').classList.add('on');okC=true;renderClient();
 };
-function route(){const a=location.hash==='#admin';$('#md').classList.remove('on');$('#lb').classList.remove('on');$('#client').hidden=a;$('#admin').hidden=!a;$('#bar').style.display=a?'none':'flex';$('#t1').classList.toggle('on',!a);$('#t2').classList.toggle('on',a);scrollTo(0,0)}
+let okC=false,okA=false;
+function bad(el){el.classList.remove('err');void el.offsetWidth;el.classList.add('err')}
+$('#cGo').onclick=()=>{if($('#cIn').value.trim()==='1234'){okC=true;route()}else bad($('#gateC .card'))};$('#cIn').onkeydown=e=>{if(e.key==='Enter')$('#cGo').click()};
+$('#aGo').onclick=()=>{if($('#aP').value==='reuven'){okA=true;route()}else bad($('#gateA .card'))};$('#aP').onkeydown=e=>{if(e.key==='Enter')$('#aGo').click()};
+function route(){const a=location.hash==='#admin';$('#md').classList.remove('on');$('#lb').classList.remove('on');
+  $('#gateC').hidden=a||okC;$('#client').hidden=a||!okC;$('#gateA').hidden=!a||okA;$('#admin').hidden=!a||!okA;$('#bar').style.display=(!a&&okC)?'flex':'none';$('#t1').classList.toggle('on',!a);$('#t2').classList.toggle('on',a);scrollTo(0,0)}
 addEventListener('hashchange',route);route();renderClient();
 </script>
 </body>
