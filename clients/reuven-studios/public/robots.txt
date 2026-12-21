@@ -2,3 +2,6 @@ User-agent: *
 Disallow: /admin/
 Disallow: /gallery/
 Disallow: /api/
+Disallow: /s1/
+Disallow: /s2/
+Disallow: /s3/
