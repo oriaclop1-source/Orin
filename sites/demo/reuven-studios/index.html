@@ -1,12 +1,12 @@
 <!doctype html>
-<html lang="en">
+<html lang="he" dir="rtl">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex,nofollow">
-<title>Reuven Studios — Event photography &amp; recording studio, Elad</title>
+<title>אולפני ראובן — צלם אירועים ואולפן הקלטות, אלעד</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter+Tight:wght@400;500;600;700;800&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Heebo:wght@400;500;700;800;900&family=Frank+Ruhl+Libre:wght@500;700&family=Inter+Tight:wght@400;500;600;700;800&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
 <link rel="modulepreload" href="https://cdn.jsdelivr.net/npm/three@0.169.0/build/three.module.min.js">
 <link rel="preload" href="../_models/camera.glb" as="fetch" crossorigin>
 <style>
@@ -191,23 +191,48 @@ body.dim #glow{opacity:.55}
  footer{padding-bottom:70px}.cw .w{padding-bottom:90px}.sw{flex-wrap:wrap}.sw button{height:42px;font-size:13px}
 }
 
+
+:root{--sans:'Heebo',system-ui,sans-serif;--serif:'Frank Ruhl Libre',Georgia,serif;--mono:'Heebo',system-ui,sans-serif;--big:'Anton','Heebo',sans-serif}
+body{font-family:var(--sans)}
+.h1,.call h2,.cw .h2,.h2l,.qcard h3,.price,.tile .tn b,.fact b,.fg .bigc,.logo,.faq summary{letter-spacing:-.015em}
+.h1{font-weight:900;line-height:1}.call h2,.h2l,.cw .h2{line-height:1.02}
+em.s{font-style:normal;font-weight:500;letter-spacing:0}
+.rev q{font-style:normal;font-size:23px;line-height:1.35}
+.lab,.loc,.tile .tn small,.price small,.call .spec small{letter-spacing:.02em}
+#big span{font-weight:900;letter-spacing:-.03em}
+#big span[data-k='0']{translate:-9vw 0}#big span[data-k='1'],#big span[data-k='3']{translate:-15vw 0}#big span[data-k='2']{translate:15vw 0}
+.hero .rt,.buy{text-align:left}
+.btn .ar{margin-right:0;margin-left:-12px}
+.logo sup{margin-left:0;margin-right:2px}
+.tile .no{left:auto;right:14px}
+.bubble{border-radius:18px 18px 4px 18px}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.step{background:#fffaf2;border:1px solid #dcd2c1;border-radius:24px;padding:26px}
+.step i{font:800 44px/1 var(--sans);font-style:normal;color:var(--c2)}.step b{display:block;font:800 24px/1.2 var(--sans);margin:12px 0 6px}.step span{color:#6f675d}
+.offer{display:grid;grid-template-columns:1.2fr 1fr;gap:16px;align-items:stretch}
+.offer .oc{background:var(--ink);color:var(--paper);border-radius:28px;padding:clamp(26px,3.4vw,48px);display:flex;flex-direction:column;gap:14px}
+.offer .oc .pr{font:900 clamp(64px,9vw,140px)/.9 var(--sans)}.offer .oc s{color:var(--mu);font-size:.35em;margin-left:14px;font-weight:700}
+.offer .oc .pr{text-align:right}
+.offer .oi{border-radius:28px;overflow:hidden;min-height:280px;position:relative}.offer .oi img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+@media(max-width:900px){.hero .rt,.buy{text-align:right}.steps,.offer{grid-template-columns:1fr}#big span{translate:0 0!important}}
+
 </style>
 <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.169.0/build/three.module.min.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.169.0/examples/jsm/"}}</script>
-<script>window.CFG={"KD": [[0.2, -0.5, 0.05, 1.3, 0.05, 0.85], [0.08, 0.35, 0, 1.15, 0, 1.0], [0.12, -0.9, 0, -1.15, 0, 1.0], [-0.45, 0.4, 0, 1.1, 0, 0.9], [0.2, 5.78318, 0.05, 0, 0.2, 0.85]], "KM": [[0.2, -0.5, 0.05, 0, 0.9, 0.6], [0.08, 0.35, 0, 0, 1.0, 0.64], [0.12, -0.9, 0, 0, 1.0, 0.64], [-0.45, 0.4, 0, 0, 1.0, 0.6], [0.2, 5.78318, 0.05, 0, 1.1, 0.58]], "glows": ["rgba(214,150,90,.32)", "rgba(240,190,90,.3)", "rgba(139,124,246,.28)", "rgba(240,80,110,.28)", null], "hs": [[0, 0.4, 0.5, 0, 0, -1], [0, 0.1, 0.5, 0, 0, -1], [0, -0.4, 0.3, 0, 0, -1]], "wa": "972505791634", "model": "../_models/camera.glb", "sw": [{"label": "Walnut", "he": "אגוז", "color": "#6b4428", "tint": [["tripod", "#8a5a36"]], "glow": "rgba(214,150,90,.34)"}, {"label": "Black", "he": "שחור", "color": "#1b1b1b", "tint": [["tripod", "#2a2a2a"]], "glow": "rgba(160,160,170,.26)"}, {"label": "Oak", "he": "אלון", "color": "#c8975e", "tint": [["tripod", "#e0b27a"]], "glow": "rgba(240,190,120,.32)"}], "fit": 2.6, "fitAxis": "y", "hide": null, "clear": null, "strip": null, "stripColor": null, "rot": null, "explode": null, "night": null, "glowMat": null, "rim": null, "exposure": null, "wa_hi": "היי, הגעתי מהאתר של אולפני ראובן.", "wa_svc": "מעוניין/ת ב", "wa_sw": "סגנון", "wa_area": "מיקום האירוע", "wa_name": "שם"}</script>
+<script>window.CFG={"KD": [[0.2, 0.5, -0.05, -1.3, 0.05, 0.85], [0.08, -0.35, 0, -1.15, 0, 1.0], [0.12, 0.9, 0, 1.15, 0, 1.0], [-0.45, -0.4, 0, -1.1, 0, 0.9], [0.2, -5.78318, -0.05, 0, 0.2, 0.85]], "KM": [[0.2, 0.5, -0.05, 0, 0.9, 0.6], [0.08, -0.35, 0, 0, 1.0, 0.64], [0.12, 0.9, 0, 0, 1.0, 0.64], [-0.45, -0.4, 0, 0, 1.0, 0.6], [0.2, -5.78318, -0.05, 0, 1.1, 0.58]], "glows": ["rgba(214,150,90,.32)", "rgba(240,190,90,.3)", "rgba(139,124,246,.28)", "rgba(240,80,110,.28)", null], "hs": [[0, 0.4, 0.5, 0, 0, -1], [0, 0.1, 0.5, 0, 0, -1], [0, -0.4, 0.3, 0, 0, -1]], "wa": "972505791634", "model": "../_models/camera.glb", "sw": [{"label": "אגוז", "he": "אגוז", "color": "#6b4428", "tint": [["tripod", "#8a5a36"]], "glow": "rgba(214,150,90,.34)"}, {"label": "שחור", "he": "שחור", "color": "#1b1b1b", "tint": [["tripod", "#2a2a2a"]], "glow": "rgba(160,160,170,.26)"}, {"label": "אלון", "he": "אלון", "color": "#c8975e", "tint": [["tripod", "#e0b27a"]], "glow": "rgba(240,190,120,.32)"}], "fit": 2.6, "fitAxis": "y", "hide": null, "clear": null, "strip": null, "stripColor": null, "rot": null, "explode": null, "night": null, "glowMat": null, "rim": null, "exposure": null, "wa_hi": "היי, הגעתי מהאתר של אולפני ראובן.", "wa_svc": "מעוניין/ת ב", "wa_sw": "צבע", "wa_area": "מיקום האירוע", "wa_name": "שם"}</script>
 </head>
 <body>
-<div id="ld" aria-hidden="true"><div class="top"><span class="lab">Reuven Studios · Loading 3D</span><span class="lab">Elad</span></div><div><div class="n" id="ldn">0</div><div class="bar"><i id="ldb"></i></div></div></div>
-<div class="demo"><span dir="rtl">הצעה לעיצוב מחדש · זה עדיין לא האתר הרשמי</span> · <b>Concept demo</b> · photos for illustration</div>
+<div id="ld" aria-hidden="true"><div class="top"><span class="lab">אולפני ראובן · טוען תלת־ממד</span><span class="lab">אלעד</span></div><div><div class="n" id="ldn">0</div><div class="bar"><i id="ldb"></i></div></div></div>
+<div class="demo"><span dir="rtl">הצעה לעיצוב מחדש · זה עדיין לא האתר הרשמי</span> · <b>דמו</b> · התמונות להמחשה</div>
 
 <header class="nav" id="nav"><div class="in">
- <a class="logo" href="#top">REUVEN<sup>studios</sup></a>
- <nav class="links"><a href="#s1">Events</a><a href="#colors">Studio</a><a href="#work">Work</a><a href="#quote">Quote</a></nav>
- <a class="navb" href="#quote"><i class="d"></i><span class="t">Get a quote</span></a>
+ <a class="logo" href="#top">ראובן<sup>אולפנים</sup></a>
+ <nav class="links"><a href="#s1">אירועים</a><a href="#colors">אולפן</a><a href="#work">עבודות</a><a href="#quote">הצעת מחיר</a></nav>
+ <a class="navb" href="#quote"><i class="d"></i><span class="t">לבדיקת תאריך</span></a>
 </div></header>
 
 <div id="glow"></div>
-<div id="big" aria-hidden="true"><span data-k="0">SHOT</span><span data-k="1" class=hide>FOCUS</span><span data-k="2" class=hide>MOMENT</span><span data-k="3" class=hide>STUDIO</span><span data-k="4" class=hide>FRAME</span></div>
-<canvas id="gl" aria-label="Camera on a tripod, 3D"></canvas>
+<div id="big" aria-hidden="true"><span data-k="0">רגע</span><span data-k="1" class=hide>פוקוס</span><span data-k="2" class=hide>שמחה</span><span data-k="3" class=hide>אולפן</span><span data-k="4" class=hide>פריים</span></div>
+<canvas id="gl" aria-label="מצלמה על חצובה בתלת־ממד"></canvas>
 <svg id="hs" aria-hidden="true"><g id="h1"><line/><circle class="r" r="8"/><circle class="d" r="5"/></g><g id="h2"><line/><circle class="r" r="8"/><circle class="d" r="5"/></g><g id="h3"><line/><circle class="r" r="8"/><circle class="d" r="5"/></g></svg>
 <div class="grain"></div>
 
@@ -215,92 +240,103 @@ body.dim #glow{opacity:.55}
 <div id="story">
  <section class="sc hero" data-s="0"><div class="w hrow">
   <div>
-   <span class="lab">Event photographer · recording studio · Elad</span>
-   <h1 class="h1"><span class="mask"><span>Your day,</span></span><span class="mask"><span><em class="s">kept forever.</em></span></span></h1>
-   <p class="sub">Event photography and a recording studio. Record a song or a blessing.</p>
-   <div class="acts"><a class="btn" href="#quote">Get a quote <span class="ar">→</span></a><a class="btn ghost" href="#s1">See the work</a></div>
+   <span class="lab">צלם אירועים · אולפן הקלטות · אלעד</span>
+   <h1 class="h1"><span class="mask"><span>היום שלכם,</span></span><span class="mask"><span><em class="s">נשמר לתמיד.</em></span></span></h1>
+   <p class="sub">צילום אירועים מההתחלה עד הסוף, ואולפן להקלטת שיר או ברכה.</p>
+   <div class="acts"><a class="btn" href="#quote">לבדיקת תאריך <span class="ar">←</span></a><a class="btn ghost" href="#s1">לעבודות</a></div>
   </div>
   <div class="rt">
-   <div class="pbar"><b class="pl">+</b><span>Events + studio <i class="ck">✓</i></span><span>Song or blessing ₪100 <i class="ck">✓</i></span><span>Elad <i class="ck">✓</i></span></div>
-   <span class="scroll"><i></i>SCROLL</span>
+   <div class="pbar"><b class="pl">+</b><span>אירועים + אולפן <i class="ck">✓</i></span><span>הקלטה ב־100 ₪ <i class="ck">✓</i></span><span>זמינים בכל שעה <i class="ck">✓</i></span></div>
+   <span class="scroll"><i></i>גללו</span>
   </div>
  </div></section>
 
  <section class="sc" id="s1" data-s="1"><div class="w"><div class="call">
-  <span class="num">01</span><span class="lab">Events</span><h2>The whole <em class="s">event.</em></h2>
-  <p>&quot;Professional work covering the whole event.&quot; — b144</p>
+  <span class="num">01</span><span class="lab">אירועים</span><h2>כל האירוע, <em class="s">מכוסה.</em></h2>
+  <p>&quot;עבודה מקצועית תוך כיסוי כל האירוע.&quot; — יוסף, B144</p>
  </div></div></section>
  <section class="sc r" data-s="2"><div class="w"><div class="call">
-  <span class="num">02</span><span class="lab">Available</span><h2>Available <em class="s">any hour.</em></h2>
-  <p>&quot;Excellent service, available at any hour.&quot; — Jun 2026</p>
+  <span class="num">02</span><span class="lab">זמינות</span><h2>זמינים <em class="s">בכל שעה.</em></h2>
+  <p>&quot;שירות באמת מצוין, זמינות בכל שעה.&quot; — נריה, יוני 2026</p>
  </div></div></section>
  <section class="sc" data-s="3"><div class="w"><div class="call">
-  <span class="num">03</span><span class="lab">Studio</span><h2>Record a <em class="s">blessing.</em></h2>
-  <p>Record a song or blessing for ₪100 instead of ₪200.</p>
+  <span class="num">03</span><span class="lab">אולפן</span><h2>מקליטים <em class="s">ברכה.</em></h2>
+  <p>הקלטת שיר או ברכה ב־100 ₪ במקום 200 ₪.</p>
  </div></div></section>
 
  <section class="sc cw" id="colors" data-s="4"><div class="w">
   <div>
-   <span class="lab">Tripod</span>
-   <h2 class="h2">Classic <em class="s">kit.</em></h2>
-   <div class="sw" id="sw"><button class=on><i style="background:#6b4428"></i>Walnut</button><button><i style="background:#1b1b1b"></i>Black</button><button><i style="background:#c8975e"></i>Oak</button></div>
-   <span class="lab" style="margin-top:4px">Live 3D · tap to change</span>
+   <span class="lab">הציוד</span>
+   <h2 class="h2">מוכנים <em class="s">לצאת.</em></h2>
+   <div class="sw" id="sw"><button class=on><i style="background:#6b4428"></i>אגוז</button><button><i style="background:#1b1b1b"></i>שחור</button><button><i style="background:#c8975e"></i>אלון</button></div>
+   <span class="lab" style="margin-top:4px">תלת־ממד חי · לחצו להחליף</span>
   </div>
   <div class="buy">
-   <div class="price"><small>Studio offer</small>₪100</div>
-   <p style="color:#cfc6b8;max-width:30ch">Song or blessing recording, instead of ₪200.</p>
-   <a class="btn" href="#quote">Send it on WhatsApp <span class="ar">+</span></a>
+   <div class="price"><small>מבצע באולפן</small>100 ₪</div>
+   <p style="color:#cfc6b8;max-width:30ch">הקלטת שיר או ברכה, במקום 200 ₪.</p>
+   <a class="btn" href="#quote">שלחו בוואטסאפ <span class="ar">+</span></a>
   </div>
  </div></section>
 </div>
 
 <div class="light">
  <section class="sec" id="work"><div class="w">
-  <div class="sh"><div><span class="lab">We shoot</span><h2 class="h2l rv">Weddings, events, <em class="s">studio.</em></h2></div><span class="lab">Tap one · it goes into your quote</span></div>
-  <div class="bento"><a class="tile rv b1" data-tilt data-s="צילום חתונה" href="#quote"><img src="img/3014856.jpg" alt="Weddings" loading="lazy"><span class="no">01</span><span class="tn"><b>Weddings</b><small>full coverage</small></span></a><a class="tile rv b2" data-tilt data-s="צילום אירוע" href="#quote"><img src="img/2253870.jpg" alt="Events" loading="lazy"><span class="no">02</span><span class="tn"><b>Events</b><small>all evening</small></span></a><a class="tile rv b3" data-tilt data-s="הקלטת שיר / ברכה" href="#quote"><img src="img/15127741.jpg" alt="Studio" loading="lazy"><span class="no">03</span><span class="tn"><b>Studio</b><small>₪100 offer</small></span></a><a class="tile rv b4" data-tilt data-s="אלבום" href="#quote"><img src="img/1581711.jpg" alt="Albums" loading="lazy"><span class="no">04</span><span class="tn"><b>Albums</b><small>printed</small></span></a><a class="tile rv b5" data-tilt data-s="צילומי זוגיות" href="#quote"><img src="img/1024993.jpg" alt="Couples" loading="lazy"><span class="no">05</span><span class="tn"><b>Couples</b><small>outdoor</small></span></a><a class="tile rv b6" data-tilt data-s="פורטרט" href="#quote"><img src="img/17065356.jpg" alt="Portraits" loading="lazy"><span class="no">06</span><span class="tn"><b>Portraits</b><small>session</small></span></a></div>
+  <div class="sh"><div><span class="lab">מה אנחנו מצלמים</span><h2 class="h2l rv">חתונות, שמחות, <em class="s">אולפן.</em></h2></div><span class="lab">לחיצה מוסיפה לבקשה</span></div>
+  <div class="bento"><a class="tile rv b1" data-tilt data-s="צילום חתונה" href="#quote"><img src="img/3014856.jpg" alt="חתונה" loading="lazy"><span class="no">01</span><span class="tn"><b>חתונה</b><small>מהחופה ועד הריקודים</small></span></a><a class="tile rv b2" data-tilt data-s="צילום חינה" href="#quote"><img src="img/1456613.jpg" alt="חינה" loading="lazy"><span class="no">02</span><span class="tn"><b>חינה</b><small>צבע ושמחה</small></span></a><a class="tile rv b3" data-tilt data-s="צילום בר / בת מצווה" href="#quote"><img src="img/26886881.jpg" alt="בר / בת מצווה" loading="lazy"><span class="no">03</span><span class="tn"><b>בר / בת מצווה</b><small>כל הערב</small></span></a><a class="tile rv b4" data-tilt data-s="צילום אירוע" href="#quote"><img src="img/169190.jpg" alt="אירוע משפחתי" loading="lazy"><span class="no">04</span><span class="tn"><b>אירוע משפחתי</b><small>ברית, אירוסין, הודיה</small></span></a><a class="tile rv b5" data-tilt data-s="הקלטת שיר / ברכה" href="#quote"><img src="img/12120347.jpg" alt="הקלטת ברכה" loading="lazy"><span class="no">05</span><span class="tn"><b>הקלטת ברכה</b><small>באולפן, 100 ₪</small></span></a><a class="tile rv b6" data-tilt data-s="צילומי זוגיות" href="#quote"><img src="img/1730877.jpg" alt="זוגיות" loading="lazy"><span class="no">06</span><span class="tn"><b>זוגיות</b><small>לפני החתונה</small></span></a></div>
+ </div></section>
+
+
+ <section class="sec" id="offer" style="padding-top:0"><div class="w">
+  <div class="sh"><div><span class="lab">מבצע באולפן</span><h2 class="h2l rv">שיר או ברכה, <em class="s">בקול שלכם.</em></h2></div></div>
+  <div class="offer"><div class="oc rv"><span class="lab">הקלטה באולפן</span><div class="pr" dir="ltr">₪100<s>₪200</s></div><p style="color:#cfc6b8;max-width:36ch">מקליטים שיר או ברכה לחתונה, לבר מצווה או סתם מתנה מרגשת. במחיר מבצע.</p>
+   <a class="btn" style="align-self:flex-start;margin-top:auto" data-wa target="_blank" rel="noopener">לתיאום הקלטה <span class="ar">←</span></a></div>
+   <div class="oi rv"><img src="img/1581711.jpg" alt="" loading="lazy"></div></div>
+ </div></section>
+ <section class="sec" style="padding-top:0"><div class="w">
+  <div class="sh"><div><span class="lab">איך זה עובד</span><h2 class="h2l rv">שלושה <em class="s">צעדים.</em></h2></div></div>
+  <div class="steps"><div class="step rv"><i>01</i><b>שולחים הודעה</b><span>תאריך, סוג האירוע ומיקום. ראובן חוזר אליכם.</span></div><div class="step rv"><i>02</i><b>מתאמים</b><span>עוברים יחד על מה חשוב לכם לצלם.</span></div><div class="step rv"><i>03</i><b>נהנים מהאירוע</b><span>אנחנו מצלמים את כולו, מההתחלה עד הסוף.</span></div></div>
+ </div></section>
+ <section class="sec" style="padding-top:0"><div class="w">
+  <div class="sh"><div><span class="lab">פרטים</span></div></div>
+  <div class="facts"><div class="fact rv"><span class="lab">כתובת</span><b>רש"י 22, אלעד</b><span>אזור פתח תקווה</span></div><div class="fact rv"><span class="lab">דברו איתנו</span><b><a href="tel:+972505791634">050-579-1634</a></b><span>שיחה או וואטסאפ</span></div><div class="fact rv"><span class="lab">מבצע</span><b>הקלטה ב־100 ₪</b><span>במקום 200 ₪</span></div></div>
  </div></section>
 
  <section class="sec" style="padding-top:0"><div class="w">
-  <div class="sh"><div><span class="lab">The studio</span></div></div>
-  <div class="facts"><div class="fact rv"><span class="lab">Where</span><b>Rashi 22, Elad</b><span>serving Petah Tikva area</span></div><div class="fact rv"><span class="lab">Talk</span><b><a href="tel:+972505791634">050-579-1634</a></b><span>call or WhatsApp</span></div><div class="fact rv"><span class="lab">Offer</span><b>Song or blessing ₪100</b><span>instead of ₪200</span></div></div>
- </div></section>
-
- <section class="sec" style="padding-top:0"><div class="w">
-  <div class="sh"><div><span class="lab">Clients</span><h2 class="h2l rv">In their <em class="s">words.</em></h2></div></div>
-  <p class="note">Real reviews · b144, translated from Hebrew</p>
-  <div class="revs"><figure class="rev rv"><span class="st">★★★★★</span><q>Did excellent work for us, great attitude, available at any hour. Highly recommend, a golden person.</q><small>Neria · Jun 2026 · translated</small></figure><figure class="rev rv"><span class="st">★★★★★</span><q>Excellent, professional service, on time, covering the whole event. Highly recommended.</q><small>Yosef · b144 · translated</small></figure></div>
+  <div class="sh"><div><span class="lab">לקוחות</span><h2 class="h2l rv">מה אומרים <em class="s">עלינו.</em></h2></div></div>
+  <p class="note">ביקורות אמיתיות · מתוך B144</p>
+  <div class="revs"><figure class="rev rv"><span class="st">★★★★★</span><q>עשה לנו עבודה מעולה, יחס טוב ושירות באמת מצוין. זמינות בכל שעה, ממליץ מאוד, בן אדם זהב.</q><small>נריה · יוני 2026</small></figure><figure class="rev rv"><span class="st">★★★★★</span><q>איזה שירות מעולה, מקצועי, גם עמידה בזמנים. עבודה מקצועית תוך כיסוי כל האירוע, מומלץ מאוד.</q><small>יוסף · B144</small></figure></div>
  </div></section>
 
  <section class="sec" id="quote" style="padding-top:0"><div class="w">
-  <div class="sh"><div><span class="lab">Quote in 30 seconds</span><h2 class="h2l rv">Tell us <em class="s">what you need.</em></h2></div></div>
+  <div class="sh"><div><span class="lab">בקשה ב־30 שניות</span><h2 class="h2l rv">ספרו לנו <em class="s">על האירוע.</em></h2></div></div>
   <div class="qwrap">
-   <div class="qcard"><span class="lab">01 · Pick</span><h3>What are we shooting?</h3>
-    <div class="chips" id="qs"><button data-s="צילום חתונה">Weddings</button><button data-s="צילום אירוע">Events</button><button data-s="הקלטת שיר / ברכה">Studio</button><button data-s="אלבום">Albums</button><button data-s="צילומי זוגיות">Couples</button><button data-s="פורטרט">Portraits</button></div>
-    <input id="qa" placeholder="Your area (e.g. Elad)" autocomplete="address-level2">
-    <input id="qn" placeholder="Your name" autocomplete="name">
+   <div class="qcard"><span class="lab">01 · בוחרים</span><h3>מה מצלמים?</h3>
+    <div class="chips" id="qs"><button data-s="צילום חתונה">חתונה</button><button data-s="צילום חינה">חינה</button><button data-s="צילום בר / בת מצווה">בר / בת מצווה</button><button data-s="צילום אירוע">אירוע משפחתי</button><button data-s="הקלטת שיר / ברכה">הקלטת ברכה</button><button data-s="צילומי זוגיות">זוגיות</button></div>
+    <input id="qa" placeholder="מיקום האירוע (למשל אלעד)" autocomplete="address-level2">
+    <input id="qn" placeholder="השם שלכם" autocomplete="name">
    </div>
-   <div class="qprev"><span class="lab">02 · Send · Reuven answers on WhatsApp</span><div class="bubble" id="qm"></div><a class="wab" data-wa target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.7.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.3a.4.4 0 0 0 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6a2.7 2.7 0 0 0 1.8-1.2 2.2 2.2 0 0 0 .1-1.2c0-.1-.2-.2-.4-.3z"/></svg> Send on WhatsApp</a></div>
+   <div class="qprev"><span class="lab">02 · שולחים · ראובן עונה בוואטסאפ</span><div class="bubble" id="qm"></div><a class="wab" data-wa target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.7.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.3a.4.4 0 0 0 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6a2.7 2.7 0 0 0 1.8-1.2 2.2 2.2 0 0 0 .1-1.2c0-.1-.2-.2-.4-.3z"/></svg> שליחה בוואטסאפ</a></div>
   </div>
  </div></section>
 
  <section class="sec" id="faq" style="padding-top:0"><div class="w">
-  <div class="sh"><div><span class="lab">Before you ask</span><h2 class="h2l rv">Questions.</h2></div></div>
-  <div class="faq"><details><summary>How do I get a quote?<i>+</i></summary><p>Pick what you need above and send it on WhatsApp. Add a photo if you have one.</p></details><details><summary>Do you have a recording studio?<i>+</i></summary><p>Yes. Record a song or blessing for ₪100 instead of ₪200.</p></details><details><summary>Do you cover the whole event?<i>+</i></summary><p>Yes, full coverage of the event.</p></details><details><summary>Where are you?<i>+</i></summary><p>Rashi 22, Elad.</p></details></div>
+  <div class="sh"><div><span class="lab">לפני שאתם שואלים</span><h2 class="h2l rv">שאלות.</h2></div></div>
+  <div class="faq"><details><summary>איך בודקים תאריך?<i>+</i></summary><p>בוחרים למעלה מה מצלמים ושולחים בוואטסאפ. ראובן חוזר אליכם.</p></details><details><summary>יש לכם אולפן הקלטות?<i>+</i></summary><p>כן. הקלטת שיר או ברכה ב־100 ₪ במקום 200 ₪.</p></details><details><summary>אתם מצלמים את כל האירוע?<i>+</i></summary><p>כן, מההתחלה ועד הסוף.</p></details><details><summary>איפה אתם?<i>+</i></summary><p>רש&quot;י 22, אלעד.</p></details></div>
  </div></section>
 </div>
 
 <footer><div class="w">
  <div class="fg">
-  <div><span class="bigc">Your day, <em class="s">kept forever.</em></span></div>
-  <div><b>Visit</b><span>Rashi 22, Elad</span></div>
-  <div><b>Talk</b><a href="tel:+972505791634">050-579-1634</a><a data-wa target="_blank" rel="noopener">WhatsApp</a></div>
-  <div><b>Site</b><a href="#work">Work</a><a href="#faq">FAQ</a></div>
+  <div><span class="bigc">היום שלכם, <em class="s">נשמר לתמיד.</em></span></div>
+  <div><b>כתובת</b><span>רש&quot;י 22, אלעד</span></div>
+  <div><b>דברו איתנו</b><a href="tel:+972505791634">050-579-1634</a><a data-wa target="_blank" rel="noopener">WhatsApp</a></div>
+  <div><b>באתר</b><a href="#work">עבודות</a><a href="#faq">שאלות</a></div>
  </div>
- <div class="giant">REUVEN</div>
- <div class="fine"><span>Concept demo · not the official site yet · photos for illustration</span><span>3D camera © 2018 UX3D · CC0</span></div>
+ <div class="giant">ראובן</div>
+ <div class="fine"><span>דמו · זה עדיין לא האתר הרשמי · התמונות להמחשה</span><span>מודל תלת־ממד: camera, UX3D (CC0)</span></div>
 </div></footer>
 </main>
-<div class="mbar"><a href="tel:+972505791634">Call</a><a class="w" data-wa target="_blank" rel="noopener">WhatsApp</a></div>
+<div class="mbar"><a href="tel:+972505791634">התקשרו</a><a class="w" data-wa target="_blank" rel="noopener">וואטסאפ</a></div>
 
 <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js"></script>
 <script type="module" src="../_orbit_real.js"></script>

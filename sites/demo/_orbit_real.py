@@ -75,12 +75,57 @@ im=Image.open('{PX}/{name}.jpg').convert('RGB'); im.thumbnail((1600,1600)); im.s
     return f'img/{name}.jpg'
 
 
+UI_EN = dict(quote='Quote', get_quote='Get a quote', loading='Loading 3D', banner='<b>Concept demo</b> · photos for illustration',
+  live='Live 3D · tap to change', send_wa='Send it on WhatsApp', tap_one='Tap one · it goes into your quote', studio='The studio',
+  clients='Clients', real_rev='Real reviews', q_lab='Quote in 30 seconds', q_h2=('Tell us', 'what you need.'), pick='01 · Pick',
+  area='Your area (e.g. {})', name='Your name', send='02 · Send · {} answers on WhatsApp', wa_btn='Send on WhatsApp',
+  faq_lab='Before you ask', faq_h='Questions.', visit='Visit', talk='Talk', site='Site', faq='FAQ', call='Call', scroll='SCROLL',
+  fine='Concept demo · not the official site yet · photos for illustration', arrow='→')
+UI_HE = dict(quote='הצעת מחיר', get_quote='לבדיקת תאריך', loading='טוען תלת־ממד', banner='<b>דמו</b> · התמונות להמחשה',
+  live='תלת־ממד חי · לחצו להחליף', send_wa='שלחו בוואטסאפ', tap_one='לחיצה מוסיפה לבקשה', studio='פרטים',
+  clients='לקוחות', real_rev='ביקורות אמיתיות', q_lab='בקשה ב־30 שניות', q_h2=('ספרו לנו', 'על האירוע.'), pick='01 · בוחרים',
+  area='מיקום האירוע (למשל {})', name='השם שלכם', send='02 · שולחים · {} עונה בוואטסאפ', wa_btn='שליחה בוואטסאפ',
+  faq_lab='לפני שאתם שואלים', faq_h='שאלות.', visit='כתובת', talk='דברו איתנו', site='באתר', faq='שאלות', call='התקשרו', scroll='גללו',
+  fine='דמו · זה עדיין לא האתר הרשמי · התמונות להמחשה', arrow='←')
+
+HE_CSS = r"""
+:root{--sans:'Heebo',system-ui,sans-serif;--serif:'Frank Ruhl Libre',Georgia,serif;--mono:'Heebo',system-ui,sans-serif;--big:'Anton','Heebo',sans-serif}
+body{font-family:var(--sans)}
+.h1,.call h2,.cw .h2,.h2l,.qcard h3,.price,.tile .tn b,.fact b,.fg .bigc,.logo,.faq summary{letter-spacing:-.015em}
+.h1{font-weight:900;line-height:1}.call h2,.h2l,.cw .h2{line-height:1.02}
+em.s{font-style:normal;font-weight:500;letter-spacing:0}
+.rev q{font-style:normal;font-size:23px;line-height:1.35}
+.lab,.loc,.tile .tn small,.price small,.call .spec small{letter-spacing:.02em}
+#big span{font-weight:900;letter-spacing:-.03em}
+#big span[data-k='0']{translate:-9vw 0}#big span[data-k='1'],#big span[data-k='3']{translate:-15vw 0}#big span[data-k='2']{translate:15vw 0}
+.hero .rt,.buy{text-align:left}
+.btn .ar{margin-right:0;margin-left:-12px}
+.logo sup{margin-left:0;margin-right:2px}
+.tile .no{left:auto;right:14px}
+.bubble{border-radius:18px 18px 4px 18px}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.step{background:#fffaf2;border:1px solid #dcd2c1;border-radius:24px;padding:26px}
+.step i{font:800 44px/1 var(--sans);font-style:normal;color:var(--c2)}.step b{display:block;font:800 24px/1.2 var(--sans);margin:12px 0 6px}.step span{color:#6f675d}
+.offer{display:grid;grid-template-columns:1.2fr 1fr;gap:16px;align-items:stretch}
+.offer .oc{background:var(--ink);color:var(--paper);border-radius:28px;padding:clamp(26px,3.4vw,48px);display:flex;flex-direction:column;gap:14px}
+.offer .oc .pr{font:900 clamp(64px,9vw,140px)/.9 var(--sans)}.offer .oc s{color:var(--mu);font-size:.35em;margin-left:14px;font-weight:700}
+.offer .oc .pr{text-align:right}
+.offer .oi{border-radius:28px;overflow:hidden;min-height:280px;position:relative}.offer .oi img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+@media(max-width:900px){.hero .rt,.buy{text-align:right}.steps,.offer{grid-template-columns:1fr}#big span{translate:0 0!important}}
+"""
+
+
 def page(c):
     slug = c['slug']
+    he = c.get('lang') == 'he'
+    T = UI_HE if he else UI_EN
     os.makedirs(os.path.join(HERE, slug), exist_ok=True)
     W = c['words']  # 5 giant words
     sc = c['scenes']  # 3 dicts: lab,h,em,p,spec[(b,small)]
     cfg = {k: c[k] for k in ('KD', 'KM', 'glows', 'hs', 'wa') if k in c}
+    if he:  # mirror the stage: text sits on the right, so the model moves to the left
+        cfg['KD'] = [[k[0], -k[1], -k[2], -k[3], k[4], k[5]] for k in c['KD']]
+        cfg['KM'] = [[k[0], -k[1], -k[2], -k[3], k[4], k[5]] for k in c['KM']]
     cfg.update(model='../_models/' + c['glb'], sw=c.get('sw', []), fit=c.get('fit', 3.1), fitAxis=c.get('fitAxis', 'x'),
                hide=c.get('hide'), clear=c.get('clear'), strip=c.get('strip'), stripColor=c.get('stripColor'), rot=c.get('rot'),
                explode=c.get('explode'), night=c.get('night'), glowMat=c.get('glowMat'), rim=c.get('rim'), exposure=c.get('exposure'),
@@ -102,32 +147,50 @@ def page(c):
     facts = ''.join(f'<div class="fact rv"><span class="lab">{E(f[0])}</span><b>{f[1]}</b><span>{E(f[2])}</span></div>' for f in c['facts'])
     faq = ''.join(f'<details><summary>{E(q)}<i>+</i></summary><p>{E(a)}</p></details>' for q, a in c['faq'])
     tel = c['tel']
+    extra = ''
+    if c.get('offer'):
+        o = c['offer']
+        extra += f'''
+ <section class="sec" id="offer" style="padding-top:0"><div class="w">
+  <div class="sh"><div><span class="lab">{E(o['lab'])}</span><h2 class="h2l rv">{E(o['h'][0])} <em class="s">{E(o['h'][1])}</em></h2></div></div>
+  <div class="offer"><div class="oc rv"><span class="lab">{E(o['small'])}</span><div class="pr" dir="ltr">{E(o['price'])}<s>{E(o['was'])}</s></div><p style="color:#cfc6b8;max-width:36ch">{E(o['p'])}</p>
+   <a class="btn" style="align-self:flex-start;margin-top:auto" data-wa target="_blank" rel="noopener">{E(o['cta'])} <span class="ar">{T['arrow']}</span></a></div>
+   <div class="oi rv"><img src="{img(c, o['img'])}" alt="" loading="lazy"></div></div>
+ </div></section>'''
+    if c.get('steps'):
+        st = ''.join(f'<div class="step rv"><i>0{i+1}</i><b>{E(a)}</b><span>{E(b)}</span></div>' for i, (a, b) in enumerate(c['steps']))
+        extra += f'''
+ <section class="sec" style="padding-top:0"><div class="w">
+  <div class="sh"><div><span class="lab">{E(c['steps_lab'])}</span><h2 class="h2l rv">{E(c['steps_h'][0])} <em class="s">{E(c['steps_h'][1])}</em></h2></div></div>
+  <div class="steps">{st}</div>
+ </div></section>'''
     doc = f'''<!doctype html>
-<html lang="en">
+<html lang="{'he' if he else 'en'}" dir="{'rtl' if he else 'ltr'}">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex,nofollow">
 <title>{E(c['name'])} — {E(c['tagline'])}</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter+Tight:wght@400;500;600;700;800&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Anton{'&family=Heebo:wght@400;500;700;800;900&family=Frank+Ruhl+Libre:wght@500;700' if he else ''}&family=Inter+Tight:wght@400;500;600;700;800&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
 <link rel="modulepreload" href="https://cdn.jsdelivr.net/npm/three@0.169.0/build/three.module.min.js">
 <link rel="preload" href="../_models/{c['glb']}" as="fetch" crossorigin>
 <style>
 {BASE_CSS}
 {EXTRA_CSS}
+{HE_CSS if he else ''}
 </style>
 <script type="importmap">{{"imports":{{"three":"https://cdn.jsdelivr.net/npm/three@0.169.0/build/three.module.min.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.169.0/examples/jsm/"}}}}</script>
 <script>window.CFG={json.dumps(cfg, ensure_ascii=False)}</script>
 </head>
 <body>
-<div id="ld" aria-hidden="true"><div class="top"><span class="lab">{E(c['name'])} · Loading 3D</span><span class="lab">{E(c['city'])}</span></div><div><div class="n" id="ldn">0</div><div class="bar"><i id="ldb"></i></div></div></div>
-<div class="demo"><span dir="rtl">הצעה לעיצוב מחדש · זה עדיין לא האתר הרשמי</span> · <b>Concept demo</b> · photos for illustration</div>
+<div id="ld" aria-hidden="true"><div class="top"><span class="lab">{E(c['name'])} · {T['loading']}</span><span class="lab">{E(c['city'])}</span></div><div><div class="n" id="ldn">0</div><div class="bar"><i id="ldb"></i></div></div></div>
+<div class="demo"><span dir="rtl">הצעה לעיצוב מחדש · זה עדיין לא האתר הרשמי</span> · {T['banner']}</div>
 
 <header class="nav" id="nav"><div class="in">
  <a class="logo" href="#top">{E(c['logo'])}<sup>{E(c.get('sup', ''))}</sup></a>
- <nav class="links"><a href="#s1">{E(c['nav'][0])}</a><a href="#colors">{E(c['nav'][1])}</a><a href="#work">{E(c['nav'][2])}</a><a href="#quote">Quote</a></nav>
- <a class="navb" href="#quote"><i class="d"></i><span class="t">Get a quote</span><span class="m">WhatsApp</span></a>
+ <nav class="links"><a href="#s1">{E(c['nav'][0])}</a><a href="#colors">{E(c['nav'][1])}</a><a href="#work">{E(c['nav'][2])}</a><a href="#quote">{T['quote']}</a></nav>
+ <a class="navb" href="#quote"><i class="d"></i><span class="t">{T['get_quote']}</span><span class="m">WhatsApp</span></a>
 </div></header>
 
 <div id="glow"></div>
@@ -143,11 +206,11 @@ def page(c):
    <span class="lab">{E(c['kicker'])}</span>
    <h1 class="h1"><span class="mask"><span>{E(c['h1'][0])}</span></span><span class="mask"><span><em class="s">{E(c['h1'][1])}</em></span></span></h1>
    <p class="sub">{E(c['sub'])}</p>
-   <div class="acts"><a class="btn" href="#quote">Get a quote <span class="ar">→</span></a><a class="btn ghost" href="#s1">{E(c['cta2'])}</a></div>
+   <div class="acts"><a class="btn" href="#quote">{T['get_quote']} <span class="ar">{T['arrow']}</span></a><a class="btn ghost" href="#s1">{E(c['cta2'])}</a></div>
   </div>
   <div class="rt">
    <div class="pbar"><b class="pl">+</b>{''.join(f'<span>{E(p)} <i class="ck">✓</i></span>' for p in c['pbar'])}</div>
-   <span class="scroll"><i></i>SCROLL</span>
+   <span class="scroll"><i></i>{T['scroll']}</span>
   </div>
  </div></section>
 {scenes}
@@ -157,47 +220,48 @@ def page(c):
    <span class="lab">{E(c['cw_lab'])}</span>
    <h2 class="h2">{E(c['cw_h'][0])} <em class="s">{E(c['cw_h'][1])}</em></h2>
    <div class="sw" id="sw">{sw}</div>
-   <span class="lab" style="margin-top:4px">Live 3D · tap to change</span>
+   <span class="lab" style="margin-top:4px">{T['live']}</span>
   </div>
   <div class="buy">
    <div class="price"><small>{E(c['buy_small'])}</small>{E(c['buy_big'])}</div>
    <p style="color:#cfc6b8;max-width:30ch">{E(c['buy_p'])}</p>
-   <a class="btn" href="#quote">Send it on WhatsApp <span class="ar">+</span></a>
+   <a class="btn" href="#quote">{T['send_wa']} <span class="ar">+</span></a>
   </div>
  </div></section>
 </div>
 
 <div class="light">
  <section class="sec" id="work"><div class="w">
-  <div class="sh"><div><span class="lab">{E(c['work_lab'])}</span><h2 class="h2l rv">{E(c['work_h'][0])} <em class="s">{E(c['work_h'][1])}</em></h2></div><span class="lab">Tap one · it goes into your quote</span></div>
+  <div class="sh"><div><span class="lab">{E(c['work_lab'])}</span><h2 class="h2l rv">{E(c['work_h'][0])} <em class="s">{E(c['work_h'][1])}</em></h2></div><span class="lab">{T['tap_one']}</span></div>
   <div class="bento">{tiles}</div>
  </div></section>
 
+{extra}
  <section class="sec" style="padding-top:0"><div class="w">
-  <div class="sh"><div><span class="lab">The studio</span></div></div>
+  <div class="sh"><div><span class="lab">{T['studio']}</span></div></div>
   <div class="facts">{facts}</div>
  </div></section>
 {f"""
  <section class="sec" style="padding-top:0"><div class="w">
-  <div class="sh"><div><span class="lab">Clients</span><h2 class="h2l rv">{E(c['rev_h'][0])} <em class="s">{E(c['rev_h'][1])}</em></h2></div></div>
-  <p class="note">Real reviews · {E(c['rev_src'])}</p>
+  <div class="sh"><div><span class="lab">{T['clients']}</span><h2 class="h2l rv">{E(c['rev_h'][0])} <em class="s">{E(c['rev_h'][1])}</em></h2></div></div>
+  <p class="note">{T['real_rev']} · {E(c['rev_src'])}</p>
   <div class="revs">{revs}</div>
  </div></section>""" if revs else ''}
 
  <section class="sec" id="quote" style="padding-top:0"><div class="w">
-  <div class="sh"><div><span class="lab">Quote in 30 seconds</span><h2 class="h2l rv">Tell us <em class="s">what you need.</em></h2></div></div>
+  <div class="sh"><div><span class="lab">{T['q_lab']}</span><h2 class="h2l rv">{T['q_h2'][0]} <em class="s">{T['q_h2'][1]}</em></h2></div></div>
   <div class="qwrap">
-   <div class="qcard"><span class="lab">01 · Pick</span><h3>{E(c['q_h'])}</h3>
+   <div class="qcard"><span class="lab">{T['pick']}</span><h3>{E(c['q_h'])}</h3>
     <div class="chips" id="qs">{chips}</div>
-    <input id="qa" placeholder="Your area (e.g. {E(c['q_area'])})" autocomplete="address-level2">
-    <input id="qn" placeholder="Your name" autocomplete="name">
+    <input id="qa" placeholder="{T['area'].format(E(c['q_area']))}" autocomplete="address-level2">
+    <input id="qn" placeholder="{T['name']}" autocomplete="name">
    </div>
-   <div class="qprev"><span class="lab">02 · Send · {E(c['q_who'])} answers on WhatsApp</span><div class="bubble" id="qm"></div><a class="wab" data-wa target="_blank" rel="noopener">{WA_SVG} Send on WhatsApp</a></div>
+   <div class="qprev"><span class="lab">{T['send'].format(E(c['q_who']))}</span><div class="bubble" id="qm"></div><a class="wab" data-wa target="_blank" rel="noopener">{WA_SVG} {T['wa_btn']}</a></div>
   </div>
  </div></section>
 
  <section class="sec" id="faq" style="padding-top:0"><div class="w">
-  <div class="sh"><div><span class="lab">Before you ask</span><h2 class="h2l rv">Questions.</h2></div></div>
+  <div class="sh"><div><span class="lab">{T['faq_lab']}</span><h2 class="h2l rv">{T['faq_h']}</h2></div></div>
   <div class="faq">{faq}</div>
  </div></section>
 </div>
@@ -205,15 +269,15 @@ def page(c):
 <footer><div class="w">
  <div class="fg">
   <div><span class="bigc">{E(c['h1'][0])} <em class="s">{E(c['h1'][1])}</em></span></div>
-  <div><b>Visit</b><span>{E(c['addr'])}</span></div>
-  <div><b>Talk</b><a href="tel:{tel}">{E(c['tel_show'])}</a><a data-wa target="_blank" rel="noopener">WhatsApp</a></div>
-  <div><b>Site</b><a href="#work">{E(c['nav'][2])}</a><a href="#faq">FAQ</a></div>
+  <div><b>{T['visit']}</b><span>{E(c['addr'])}</span></div>
+  <div><b>{T['talk']}</b><a href="tel:{tel}">{E(c['tel_show'])}</a><a data-wa target="_blank" rel="noopener">WhatsApp</a></div>
+  <div><b>{T['site']}</b><a href="#work">{E(c['nav'][2])}</a><a href="#faq">{T['faq']}</a></div>
  </div>
  <div class="giant">{E(c['giant'])}</div>
- <div class="fine"><span>Concept demo · not the official site yet · photos for illustration</span><span>{E(c['credit'])}</span></div>
+ <div class="fine"><span>{T['fine']}</span><span>{E(c['credit'])}</span></div>
 </div></footer>
 </main>
-<div class="mbar"><a href="tel:{tel}">Call</a><a class="w" data-wa target="_blank" rel="noopener">WhatsApp</a></div>
+<div class="mbar"><a href="tel:{tel}">{T['call']}</a><a class="w" data-wa target="_blank" rel="noopener">{'וואטסאפ' if he else 'WhatsApp'}</a></div>
 
 <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js"></script>
 <script type="module" src="../_orbit_real.js"></script>
