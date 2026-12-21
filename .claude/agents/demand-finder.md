@@ -20,6 +20,10 @@ description: מוצא אנשים ועסקים בישראל שביקשו **בעצ
 - לפני כל ליד בודקים מול `sites/leads/contacted.txt`, `sites/leads/do-not-contact.txt` וקבצי `sites/leads/demand-*.md` הקודמים. מה שכבר הופיע, לא חוזר.
 
 ## איפה מחפשים
+**מה עבד בפועל (21.12.2026):**
+- המקור שעובד הכי טוב מכאן הוא **XPlace**: `xplace.com/jobs` ו־`xplace.com/web/jobs`. יש שם פרויקטים עם תאריך ותקציב. מתחילים ממנו.
+- פוסטים מפייסבוק, לינקדאין ו־X בדרך כלל לא נמצאים בחיפוש מכאן: DuckDuckGo חוסם עם CAPTCHA, ו־Bing מחזיר תוצאות לא רלוונטיות. בכל זאת שווה לנסות, אבל לא לבזבז על זה הרבה זמן.
+
 מחפשים ב־WebSearch (וגם ב־DuckDuckGo דרך `https://r.jina.ai/https://html.duckduckgo.com/html/?q=...&df=w`). פותחים דף דרך WebFetch, ואם הוא חסום, דרך `https://r.jina.ai/<url>`.
 
 1. **קבוצות פייסבוק** (מה שמאונדקס בחיפוש):
