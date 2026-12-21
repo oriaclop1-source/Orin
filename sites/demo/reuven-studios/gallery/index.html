@@ -1,0 +1,170 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>אולפני ראובן · גלריית האירוע</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;700;800;900&family=Frank+Ruhl+Libre:wght@500&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#0e0d0c;--paper:#f3ece0;--mu:#8d857a;--ln:rgba(243,236,224,.14);--gold:#d6965a;--grn:#25d366}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font:400 16px/1.55 'Heebo',system-ui,sans-serif;background:var(--ink);color:var(--paper);-webkit-font-smoothing:antialiased;padding-bottom:110px}
+a{color:inherit;text-decoration:none}button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+.demo{background:#1c1a18;color:var(--mu);font-size:12px;text-align:center;padding:6px 12px}.demo b{color:#fff}
+.w{max-width:1300px;margin:0 auto;padding:0 clamp(16px,3vw,40px)}
+header{display:flex;justify-content:space-between;align-items:center;padding:18px 0}
+.logo{font:800 20px/1 'Heebo'}.logo sup{font-size:10px;margin-right:2px;color:var(--mu)}
+.tabs{display:flex;gap:6px;background:rgba(255,255,255,.06);border-radius:999px;padding:4px}
+.tabs a{padding:8px 16px;border-radius:999px;font-size:14px;font-weight:700;color:var(--mu)}.tabs a.on{background:var(--paper);color:var(--ink)}
+.lab{font-size:12px;letter-spacing:.04em;color:var(--mu)}.lab::before{content:"✦ ";color:var(--gold)}
+h1{font:900 clamp(40px,6vw,88px)/1 'Heebo';letter-spacing:-.02em;margin:10px 0}
+h1 em{font:500 1em 'Frank Ruhl Libre',serif;font-style:normal;color:var(--gold)}
+.sub{color:#cfc6b8;max-width:52ch}
+.meta{display:flex;flex-wrap:wrap;gap:8px;margin:20px 0 26px}.meta span{border:1px solid var(--ln);border-radius:999px;padding:7px 14px;font-size:14px}
+.grid{columns:4 240px;column-gap:12px}
+.ph{break-inside:avoid;margin-bottom:12px;position:relative;border-radius:18px;overflow:hidden;cursor:zoom-in;background:#1c1a18}
+.ph img{display:block;width:100%;height:auto;transition:transform .6s,filter .3s}
+.ph:hover img{transform:scale(1.03)}
+.ph .n{position:absolute;top:10px;right:10px;background:rgba(14,13,12,.7);font-size:12px;font-weight:700;padding:4px 9px;border-radius:999px}
+.ph .pk{position:absolute;bottom:10px;left:10px;width:46px;height:46px;border-radius:50%;background:rgba(14,13,12,.65);display:grid;place-items:center;font-size:22px;box-shadow:inset 0 0 0 2px rgba(255,255,255,.7);transition:.2s}
+.ph.on{box-shadow:0 0 0 3px var(--gold)}.ph.on img{filter:brightness(.82)}
+.ph.on .pk{background:var(--gold);color:var(--ink);box-shadow:none}
+.bar{position:fixed;left:12px;right:12px;bottom:12px;z-index:40;max-width:900px;margin:0 auto;background:var(--paper);color:var(--ink);border-radius:24px;padding:12px 12px 12px 12px;display:flex;align-items:center;gap:12px;box-shadow:0 20px 50px -20px rgba(0,0,0,.8)}
+.bar .c{font-weight:900;font-size:26px;line-height:1}.bar .c small{display:block;font-size:12px;font-weight:500;color:#6f675d}
+.bar .meter{flex:1;height:8px;background:#e2d8c6;border-radius:9px;overflow:hidden}.bar .meter i{display:block;height:100%;width:0;background:var(--gold);transition:width .3s}
+.send{height:52px;padding:0 22px;border-radius:999px;background:var(--grn);color:#06301a;font-weight:800;font-size:16px;display:inline-flex;align-items:center;gap:8px;white-space:nowrap}
+.send[disabled]{opacity:.45;pointer-events:none}
+.lb{position:fixed;inset:0;z-index:60;background:rgba(8,8,7,.96);display:none;align-items:center;justify-content:center;flex-direction:column;gap:14px;padding:16px}
+.lb.on{display:flex}.lb img{max-width:100%;max-height:78vh;border-radius:14px}
+.lb .row{display:flex;gap:10px}.lb button{height:48px;padding:0 20px;border-radius:999px;background:rgba(255,255,255,.1);font-weight:700}
+.lb button.pick{background:var(--paper);color:var(--ink)}.lb button.pick.on{background:var(--gold)}
+.modal{position:fixed;inset:0;z-index:70;background:rgba(8,8,7,.8);display:none;align-items:center;justify-content:center;padding:16px}.modal.on{display:flex}
+.card{background:var(--paper);color:var(--ink);border-radius:26px;padding:28px;max-width:460px;width:100%}
+.card h3{font:900 30px/1.1 'Heebo';margin-bottom:8px}.card p{color:#6f675d;margin-bottom:16px}
+input,textarea{width:100%;height:50px;border-radius:14px;border:1px solid #dcd2c1;background:#fffaf2;padding:0 16px;font:inherit;margin-bottom:10px}
+textarea{height:90px;padding:12px 16px;resize:none}
+.btn{height:52px;padding:0 22px;border-radius:999px;background:var(--ink);color:var(--paper);font-weight:800;display:inline-flex;align-items:center;justify-content:center;gap:8px}
+/* admin */
+.drop{border:2px dashed rgba(243,236,224,.3);border-radius:26px;padding:50px 20px;text-align:center;cursor:pointer;transition:.2s;display:block}
+.drop:hover,.drop.ov{border-color:var(--gold);background:rgba(214,150,90,.07)}
+.drop b{display:block;font:800 26px 'Heebo';margin:8px 0}
+.form{display:grid;grid-template-columns:1fr 1fr 140px;gap:10px;margin:22px 0}
+.form input{background:rgba(255,255,255,.06);border-color:var(--ln);color:var(--paper);margin:0}
+.thumbs{display:grid;grid-template-columns:repeat(auto-fill,minmax(110px,1fr));gap:8px;margin:18px 0}
+.thumbs img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:10px}
+.out{background:#1c1a18;border-radius:22px;padding:22px;margin-top:16px;display:none}.out.on{display:block}
+.out code{display:block;direction:ltr;text-align:left;background:#0e0d0c;border-radius:12px;padding:12px;margin:10px 0;font-size:14px;word-break:break-all}
+.sel{display:grid;gap:10px;margin-top:26px}
+.sel .it{display:flex;justify-content:space-between;align-items:center;background:#1c1a18;border-radius:18px;padding:16px 18px}
+.sel .it b{font-weight:800}.sel .it span{color:var(--mu);font-size:14px}
+.tag{background:var(--gold);color:var(--ink);font-weight:800;font-size:13px;padding:5px 11px;border-radius:999px}
+.note{color:var(--mu);font-size:13px;margin-top:10px}
+@media(max-width:700px){.grid{columns:2 140px;column-gap:8px}.ph{margin-bottom:8px;border-radius:14px}.ph .pk{width:40px;height:40px}.form{grid-template-columns:1fr}.bar .meter{display:none}.send{padding:0 16px;font-size:15px}}
+</style>
+</head>
+<body>
+<div class="demo">הצעה לעיצוב מחדש · זה עדיין לא האתר הרשמי · <b>דמו</b> · התמונות להמחשה</div>
+<div class="w">
+<header><a class="logo" href="../">ראובן<sup>אולפנים</sup></a>
+ <nav class="tabs"><a href="#client" id="t1" class="on">הלקוח</a><a href="#admin" id="t2">ראובן</a></nav></header>
+
+<!-- CLIENT VIEW -->
+<section id="client">
+ <span class="lab">הגלריה הפרטית שלכם</span>
+ <h1 id="ev">החתונה של <em>דנה ויוסי</em></h1>
+ <p class="sub">לחצו על ♡ כדי לבחור תמונות לאלבום הדיגיטלי. אפשר להגדיל כל תמונה. בסוף לוחצים "שליחה לראובן".</p>
+ <div class="meta"><span id="m1">📅 12.12.2026</span><span id="m2">📷 16 תמונות</span><span id="m3">✓ לבחור עד 10</span></div>
+ <div class="grid" id="grid"></div>
+</section>
+
+<!-- ADMIN VIEW (Reuven) -->
+<section id="admin" hidden>
+ <span class="lab">אזור של ראובן</span>
+ <h1>העלאת <em>אירוע חדש.</em></h1>
+ <p class="sub">בוחרים את כל התמונות מהאירוע, ממלאים שם ותאריך, ומקבלים קישור וקוד לשלוח ללקוח.</p>
+ <div class="form"><input id="aName" placeholder="שם האירוע (למשל: בר מצווה של איתי)"><input id="aDate" placeholder="תאריך (למשל: 20.12.2026)"><input id="aMax" type="number" min="1" placeholder="כמה לבחור" value="30"></div>
+ <label class="drop" id="drop"><input type="file" id="files" accept="image/*" multiple hidden><span style="font-size:34px">⬆</span><b>גררו לכאן תמונות או לחצו לבחירה</b><span class="lab" style="display:inline">אפשר מאות תמונות בבת אחת · מהטלפון או מהמחשב</span></label>
+ <div class="thumbs" id="thumbs"></div>
+ <button class="btn" id="mk" style="display:none">יצירת גלריה ללקוח ←</button>
+ <div class="out" id="out"><b>הגלריה מוכנה ✓</b><p class="note">שולחים ללקוח את הקישור והקוד. רק מי שיש לו את הקוד רואה את התמונות.</p><code id="link"></code><div>קוד כניסה: <b id="code" style="font-size:22px;letter-spacing:.1em"></b></div><div style="display:flex;gap:8px;margin-top:14px;flex-wrap:wrap"><a class="btn" id="open" href="#client" style="background:var(--paper);color:var(--ink)">לראות כמו הלקוח</a></div></div>
+
+ <div class="sel"><span class="lab">בחירות שהגיעו מלקוחות</span>
+  <div class="it"><div><b>החתונה של דנה ויוסי</b><br><span>נשלח היום · 10 תמונות לאלבום</span></div><span class="tag">חדש</span></div>
+  <div class="it"><div><b>בר מצווה של נועם</b><br><span>לפני 3 ימים · 28 תמונות</span></div><span>הורד ✓</span></div>
+ </div>
+ <p class="note">בדמו הזה ההעלאה נשמרת רק בדפדפן שלכם. באתר האמיתי התמונות נשמרות בשרת, וכל לקוח נכנס מהטלפון שלו עם קוד.</p>
+</section>
+</div>
+
+<div class="bar" id="bar"><div class="c"><span id="cnt">0</span>/<span id="max">10</span><small>נבחרו לאלבום</small></div><div class="meter"><i id="mt"></i></div><button class="send" id="send" disabled>שליחה לראובן ✓</button></div>
+
+<div class="lb" id="lb"><img id="lbi" alt=""><div class="row"><button id="pv">→</button><button class="pick" id="lbp">♡ לאלבום</button><button id="nx">←</button><button id="cl">✕</button></div></div>
+
+<div class="modal" id="md"><div class="card"><h3>כמעט סיימנו</h3><p>ראובן יקבל את רשימת התמונות שבחרתם ויתחיל לעבוד על האלבום.</p>
+ <input id="cn" placeholder="השם שלכם"><textarea id="cm" placeholder="הערה לראובן (לא חובה)"></textarea>
+ <a class="send" id="go" target="_blank" rel="noopener" style="width:100%;justify-content:center">שליחה בוואטסאפ</a>
+ <button class="note" id="back" style="width:100%;margin-top:8px">חזרה לבחירה</button></div></div>
+
+<script>
+const $=s=>document.querySelector(s);
+const WA='972505791634';
+const SAMPLE=['3014856','1730877','2253870','1024993','169190','26886881','28678990','12120347','1456613','1444442','17478199','18285958','17065356','931796','1581711','2072181'].map(id=>'img/'+id+'.jpg');
+let ev={name:'החתונה של דנה ויוסי',date:'12.12.2026',max:10,photos:SAMPLE};
+let sel=new Set(),cur=0;
+
+function renderClient(){
+  $('#ev').innerHTML=ev.name.replace(/של (.+)$/,'של <em>$1</em>');
+  $('#m1').textContent='📅 '+ev.date;$('#m2').textContent='📷 '+ev.photos.length+' תמונות';$('#m3').textContent='✓ לבחור עד '+ev.max;$('#max').textContent=ev.max;
+  $('#grid').innerHTML=ev.photos.map((src,i)=>`<div class="ph" data-i="${i}"><img src="${src}" alt="תמונה ${i+1}" loading="lazy"><span class="n">${String(i+1).padStart(3,'0')}</span><button class="pk" aria-label="בחירה">♡</button></div>`).join('');
+  document.querySelectorAll('.ph').forEach(el=>{
+    el.querySelector('.pk').onclick=e=>{e.stopPropagation();toggle(+el.dataset.i)};
+    el.onclick=()=>openLb(+el.dataset.i);
+  });
+  sync();
+}
+function toggle(i){
+  if(sel.has(i))sel.delete(i);else{if(sel.size>=ev.max){alert('אפשר לבחור עד '+ev.max+' תמונות. הסירו אחת כדי להוסיף אחרת.');return}sel.add(i)}
+  sync();
+}
+function sync(){
+  document.querySelectorAll('.ph').forEach(el=>{const on=sel.has(+el.dataset.i);el.classList.toggle('on',on);el.querySelector('.pk').textContent=on?'♥':'♡'});
+  $('#cnt').textContent=sel.size;$('#mt').style.width=(sel.size/ev.max*100)+'%';$('#send').disabled=!sel.size;
+  if($('#lb').classList.contains('on'))lbSync();
+}
+function openLb(i){cur=i;$('#lb').classList.add('on');lbSync()}
+function lbSync(){$('#lbi').src=ev.photos[cur];const on=sel.has(cur);$('#lbp').classList.toggle('on',on);$('#lbp').textContent=(on?'♥ נבחרה':'♡ לאלבום')+' · '+String(cur+1).padStart(3,'0')}
+$('#lbp').onclick=()=>toggle(cur);
+$('#nx').onclick=()=>{cur=(cur+1)%ev.photos.length;lbSync()};$('#pv').onclick=()=>{cur=(cur-1+ev.photos.length)%ev.photos.length;lbSync()};
+$('#cl').onclick=()=>$('#lb').classList.remove('on');
+addEventListener('keydown',e=>{if(!$('#lb').classList.contains('on'))return;if(e.key==='Escape')$('#cl').click();if(e.key==='ArrowLeft')$('#nx').click();if(e.key==='ArrowRight')$('#pv').click()});
+function waMsg(){
+  const nums=[...sel].sort((a,b)=>a-b).map(i=>String(i+1).padStart(3,'0'));
+  let t=`היי ראובן, בחרנו תמונות לאלבום.\nאירוע: ${ev.name}\nנבחרו ${nums.length} תמונות: ${nums.join(', ')}`;
+  const n=$('#cn').value.trim(),m=$('#cm').value.trim();if(n)t+=`\nשם: ${n}`;if(m)t+=`\nהערה: ${m}`;return t;
+}
+function upd(){$('#go').href='https://wa.me/'+WA+'?text='+encodeURIComponent(waMsg())}
+$('#send').onclick=()=>{$('#md').classList.add('on');upd()};$('#cn').oninput=$('#cm').oninput=upd;$('#back').onclick=()=>$('#md').classList.remove('on');
+
+/* admin demo: photos stay in this browser */
+let up=[];
+function addFiles(fs){[...fs].filter(f=>f.type.startsWith('image/')).forEach(f=>up.push(URL.createObjectURL(f)));
+  $('#thumbs').innerHTML=up.slice(0,60).map(u=>`<img src="${u}" alt="">`).join('')+(up.length>60?`<div class="lab" style="align-self:center">+${up.length-60}</div>`:'');
+  $('#mk').style.display=up.length?'inline-flex':'none';$('#mk').textContent='יצירת גלריה ללקוח · '+up.length+' תמונות ←';}
+$('#files').onchange=e=>addFiles(e.target.files);
+['dragover','dragenter'].forEach(t=>$('#drop').addEventListener(t,e=>{e.preventDefault();$('#drop').classList.add('ov')}));
+['dragleave','drop'].forEach(t=>$('#drop').addEventListener(t,e=>{e.preventDefault();$('#drop').classList.remove('ov')}));
+$('#drop').addEventListener('drop',e=>addFiles(e.dataTransfer.files));
+$('#mk').onclick=()=>{
+  const code=String(Math.floor(1000+Math.random()*9000));
+  ev={name:$('#aName').value.trim()||'האירוע שלכם',date:$('#aDate').value.trim()||new Date().toLocaleDateString('he-IL'),max:Math.max(1,+$('#aMax').value||30),photos:up.slice()};
+  sel=new Set();$('#code').textContent=code;
+  $('#link').textContent=location.origin+location.pathname+'?g='+Math.random().toString(36).slice(2,8);
+  $('#out').classList.add('on');renderClient();
+};
+function route(){const a=location.hash==='#admin';$('#md').classList.remove('on');$('#lb').classList.remove('on');$('#client').hidden=a;$('#admin').hidden=!a;$('#bar').style.display=a?'none':'flex';$('#t1').classList.toggle('on',!a);$('#t2').classList.toggle('on',a);scrollTo(0,0)}
+addEventListener('hashchange',route);route();renderClient();
+</script>
+</body>
+</html>

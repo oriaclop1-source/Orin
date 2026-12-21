@@ -189,7 +189,7 @@ def page(c):
 
 <header class="nav" id="nav"><div class="in">
  <a class="logo" href="#top">{E(c['logo'])}<sup>{E(c.get('sup', ''))}</sup></a>
- <nav class="links"><a href="#s1">{E(c['nav'][0])}</a><a href="#colors">{E(c['nav'][1])}</a><a href="#work">{E(c['nav'][2])}</a><a href="#quote">{T['quote']}</a></nav>
+ <nav class="links"><a href="#s1">{E(c['nav'][0])}</a><a href="#colors">{E(c['nav'][1])}</a><a href="#work">{E(c['nav'][2])}</a><a href="#quote">{T['quote']}</a>{f'<a href="{c["gallery"][1]}">{E(c["gallery"][0])}</a>' if c.get('gallery') else ''}</nav>
  <a class="navb" href="#quote"><i class="d"></i><span class="t">{T['get_quote']}</span><span class="m">WhatsApp</span></a>
 </div></header>
 
@@ -271,7 +271,7 @@ def page(c):
   <div><span class="bigc">{E(c['h1'][0])} <em class="s">{E(c['h1'][1])}</em></span></div>
   <div><b>{T['visit']}</b><span>{E(c['addr'])}</span></div>
   <div><b>{T['talk']}</b><a href="tel:{tel}">{E(c['tel_show'])}</a><a data-wa target="_blank" rel="noopener">WhatsApp</a></div>
-  <div><b>{T['site']}</b><a href="#work">{E(c['nav'][2])}</a><a href="#faq">{T['faq']}</a></div>
+  <div><b>{T['site']}</b><a href="#work">{E(c['nav'][2])}</a><a href="#faq">{T['faq']}</a>{f'<a href="{c["gallery"][1]}">{E(c["gallery"][0])}</a>' if c.get('gallery') else ''}</div>
  </div>
  <div class="giant">{E(c['giant'])}</div>
  <div class="fine"><span>{T['fine']}</span><span>{E(c['credit'])}</span></div>
