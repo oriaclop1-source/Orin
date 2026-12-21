@@ -70,7 +70,7 @@ textarea{height:90px;padding:12px 16px;resize:none}
 <div class="demo">הצעה לעיצוב מחדש · זה עדיין לא האתר הרשמי · <b>דמו</b> · התמונות להמחשה</div>
 <div class="w">
 <header><a class="logo" href="../">ראובן<sup>אולפנים</sup></a>
- <nav class="tabs"><a href="../">לאתר</a><a href="#client" id="t1" class="on">גלריית לקוחות</a><a href="#admin" id="t2">🔒 כניסה לראובן</a></nav></header>
+ <nav class="tabs"><a href="../">לאתר</a><a href="#client" id="t1" class="on">גלריית לקוחות</a></nav></header>
 
 <!-- CLIENT GATE -->
 <section id="gateC" class="gate"><div class="card">
@@ -184,7 +184,7 @@ function bad(el){el.classList.remove('err');void el.offsetWidth;el.classList.add
 $('#cGo').onclick=()=>{if($('#cIn').value.trim()==='1234'){okC=true;route()}else bad($('#gateC .card'))};$('#cIn').onkeydown=e=>{if(e.key==='Enter')$('#cGo').click()};
 $('#aGo').onclick=()=>{if($('#aP').value==='reuven'){okA=true;route()}else bad($('#gateA .card'))};$('#aP').onkeydown=e=>{if(e.key==='Enter')$('#aGo').click()};
 function route(){const a=location.hash==='#admin';$('#md').classList.remove('on');$('#lb').classList.remove('on');
-  $('#gateC').hidden=a||okC;$('#client').hidden=a||!okC;$('#gateA').hidden=!a||okA;$('#admin').hidden=!a||!okA;$('#bar').style.display=(!a&&okC)?'flex':'none';$('#t1').classList.toggle('on',!a);$('#t2').classList.toggle('on',a);scrollTo(0,0)}
+  $('#gateC').hidden=a||okC;$('#client').hidden=a||!okC;$('#gateA').hidden=!a||okA;$('#admin').hidden=!a||!okA;$('#bar').style.display=(!a&&okC)?'flex':'none';$('#t1').classList.toggle('on',!a);scrollTo(0,0)}
 addEventListener('hashchange',route);route();renderClient();
 </script>
 </body>
