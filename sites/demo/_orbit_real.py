@@ -12,6 +12,7 @@ src = open(os.path.join(HERE, 'orbit/index.html'), encoding='utf-8').read().spli
 BASE_CSS = '\n'.join(src[13:135] + src[143:153]).replace('.nav.light', '.nav.lt')
 
 EXTRA_CSS = r"""
+.h1{text-shadow:0 2px 34px rgba(0,0,0,.55)}
 .demo b{color:#fff;font-weight:700}
 body.dim #glow{opacity:.55}
 .navb{display:inline-flex;align-items:center;gap:10px;height:44px;padding:0 18px;border-radius:999px;background:var(--paper);color:var(--ink);font-weight:600;font-size:14px}
@@ -81,7 +82,7 @@ def page(c):
     sc = c['scenes']  # 3 dicts: lab,h,em,p,spec[(b,small)]
     cfg = {k: c[k] for k in ('KD', 'KM', 'glows', 'hs', 'wa') if k in c}
     cfg.update(model='../_models/' + c['glb'], sw=c.get('sw', []), fit=c.get('fit', 3.1), fitAxis=c.get('fitAxis', 'x'),
-               hide=c.get('hide'), strip=c.get('strip'), stripColor=c.get('stripColor'), rot=c.get('rot'),
+               hide=c.get('hide'), clear=c.get('clear'), strip=c.get('strip'), stripColor=c.get('stripColor'), rot=c.get('rot'),
                explode=c.get('explode'), night=c.get('night'), glowMat=c.get('glowMat'), rim=c.get('rim'), exposure=c.get('exposure'),
                wa_hi=c['wa_hi'], wa_svc=c.get('wa_svc', 'I need'), wa_sw=c.get('wa_sw', 'Look'), wa_area=c.get('wa_area', 'Area'), wa_name=c.get('wa_name', 'Name'))
     scenes = ''
