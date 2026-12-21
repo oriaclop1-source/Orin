@@ -114,6 +114,7 @@ if (renderer) {
       if (!o.isMesh) return;
       o.frustumCulled = false;
       if (C.hide?.some(h => o.name.includes(h))) o.visible = false;
+      if (C.clear?.includes(o.name) || C.clear?.includes(o.material?.name)) o.material = new THREE.MeshPhysicalMaterial({ color: 0xffffff, metalness: 0, roughness: .02, transparent: true, opacity: .22, clearcoat: 1, envMapIntensity: 1.6, depthWrite: false });
       const ms = Array.isArray(o.material) ? o.material : [o.material];
       ms.forEach(m => {
         if (C.strip?.some(s => (m.name || '').includes(s))) { m.map = null; m.color.set(C.stripColor || '#111'); m.needsUpdate = true; }

@@ -143,6 +143,7 @@ footer{position:relative;z-index:7;background:var(--ink);color:var(--paper);padd
  .stats b{font-size:64px}#big span{translate:0 0!important;top:17vh}#big span{font-size:38vw}.scroll{display:none}.stats div{padding-left:12px}.hero{padding-bottom:22px}.h1{font-size:54px}.pbar{border-radius:18px}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rv,.call{opacity:1;transform:none}.mask>span{transform:none}}
 
+.h1{text-shadow:0 2px 34px rgba(0,0,0,.55)}
 .demo b{color:#fff;font-weight:700}
 body.dim #glow{opacity:.55}
 .navb{display:inline-flex;align-items:center;gap:10px;height:44px;padding:0 18px;border-radius:999px;background:var(--paper);color:var(--ink);font-weight:600;font-size:14px}
@@ -192,7 +193,7 @@ body.dim #glow{opacity:.55}
 
 </style>
 <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.169.0/build/three.module.min.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.169.0/examples/jsm/"}}</script>
-<script>window.CFG={"KD": [[0.25, -0.6, 0.05, 1.3, 0.05, 0.78], [0.1, 0, 0, 1.15, 0, 0.95], [0.15, 3.14159, 0, -1.15, 0, 0.95], [-0.9, 0.3, 0, 1.1, 0, 0.9], [0.25, 5.68318, 0.05, 0, 0.25, 0.85]], "KM": [[0.25, -0.6, 0.05, 0, 0.9, 0.6], [0.1, 0, 0, 0, 1, 0.62], [0.15, 3.14159, 0, 0, 1, 0.62], [-0.9, 0.3, 0, 0, 1, 0.6], [0.25, 5.68318, 0.05, 0, 1.1, 0.58]], "glows": ["rgba(240,120,80,.32)", "rgba(139,124,246,.30)", "rgba(59,108,246,.28)", "rgba(240,80,110,.28)", null], "hs": [[0, 0.1, 0.5, 0, 0, -1], [0, 0.25, -0.5, 0, 0, 1], [0.3, -0.45, 0.3, 0, 0, -1]], "wa": "972502216201", "model": "../_models/chair.glb", "sw": [{"label": "Mango", "he": "מנגו", "color": "#e4572e", "v": "Mango Velvet", "glow": "rgba(240,120,60,.34)"}, {"label": "Peacock", "he": "טווס", "color": "#1d5c63", "v": "Peacock Velvet", "glow": "rgba(40,150,160,.32)"}], "fit": 2.6, "fitAxis": "x", "hide": ["label"], "strip": null, "stripColor": null, "rot": null, "explode": null, "night": null, "glowMat": null, "rim": null, "exposure": null, "wa_hi": "היי אמירה, הגעתי מהאתר של גל טל.", "wa_svc": "צריך/ה ריפוד ל", "wa_sw": "בד", "wa_area": "אזור", "wa_name": "שם"}</script>
+<script>window.CFG={"KD": [[0.25, -0.6, 0.05, 1.3, 0.05, 0.78], [0.1, 0, 0, 1.15, 0, 0.95], [0.15, 3.14159, 0, -1.15, 0, 0.95], [-0.9, 0.3, 0, 1.1, 0, 0.9], [0.25, 5.68318, 0.05, 0, 0.25, 0.85]], "KM": [[0.25, -0.6, 0.05, 0, 0.9, 0.6], [0.1, 0, 0, 0, 1, 0.62], [0.15, 3.14159, 0, 0, 1, 0.62], [-0.9, 0.3, 0, 0, 1, 0.6], [0.25, 5.68318, 0.05, 0, 1.1, 0.58]], "glows": ["rgba(240,120,80,.32)", "rgba(139,124,246,.30)", "rgba(59,108,246,.28)", "rgba(240,80,110,.28)", null], "hs": [[0, 0.1, 0.5, 0, 0, -1], [0, 0.25, -0.5, 0, 0, 1], [0.3, -0.45, 0.3, 0, 0, -1]], "wa": "972502216201", "model": "../_models/chair.glb", "sw": [{"label": "Mango", "he": "מנגו", "color": "#e4572e", "v": "Mango Velvet", "glow": "rgba(240,120,60,.34)"}, {"label": "Peacock", "he": "טווס", "color": "#1d5c63", "v": "Peacock Velvet", "glow": "rgba(40,150,160,.32)"}], "fit": 2.6, "fitAxis": "x", "hide": ["label"], "clear": null, "strip": null, "stripColor": null, "rot": null, "explode": null, "night": null, "glowMat": null, "rim": null, "exposure": null, "wa_hi": "היי אמירה, הגעתי מהאתר של גל טל.", "wa_svc": "צריך/ה ריפוד ל", "wa_sw": "בד", "wa_area": "אזור", "wa_name": "שם"}</script>
 </head>
 <body>
 <div id="ld" aria-hidden="true"><div class="top"><span class="lab">Gal Tal Designs · Loading 3D</span><span class="lab">Herzliya</span></div><div><div class="n" id="ldn">0</div><div class="bar"><i id="ldb"></i></div></div></div>
@@ -205,7 +206,7 @@ body.dim #glow{opacity:.55}
 </div></header>
 
 <div id="glow"></div>
-<div id="big" aria-hidden="true"><span data-k="0">GAL TAL</span><span data-k="1" class=hide>ADVICE</span><span data-k="2" class=hide>TASTE</span><span data-k="3" class=hide>DETAIL</span><span data-k="4" class=hide>FABRIC</span></div>
+<div id="big" aria-hidden="true"><span data-k="0">SEAT</span><span data-k="1" class=hide>ADVICE</span><span data-k="2" class=hide>TASTE</span><span data-k="3" class=hide>DETAIL</span><span data-k="4" class=hide>FABRIC</span></div>
 <canvas id="gl" aria-label="Armchair in 3D"></canvas>
 <svg id="hs" aria-hidden="true"><g id="h1"><line/><circle class="r" r="8"/><circle class="d" r="5"/></g><g id="h2"><line/><circle class="r" r="8"/><circle class="d" r="5"/></g><g id="h3"><line/><circle class="r" r="8"/><circle class="d" r="5"/></g></svg>
 <div class="grain"></div>
