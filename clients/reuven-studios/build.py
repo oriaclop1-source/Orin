@@ -21,5 +21,9 @@ css = open(H + '/src/base.css', encoding='utf-8').read()
 for name in ('gallery', 'admin'):
     p = open(H + f'/src/{name}.html', encoding='utf-8').read().replace('/*CSS*/', css)
     open(OUT + f'/{name}/index.html', 'w', encoding='utf-8').write(p)
-open(OUT + '/robots.txt', 'w').write('User-agent: *\nDisallow: /admin/\nDisallow: /gallery/\nDisallow: /api/\n')
+# design sketches (s1-s3) for Reuven to compare, same paths as on GitHub Pages
+for d in ('s1', 's2', 's3', 's-img'):
+    shutil.copytree(os.path.join(DEMO, d), os.path.join(OUT, d))
+os.makedirs(OUT + '/_models'); shutil.copy(os.path.join(R, 'sites/demo/_models/camera.glb'), OUT + '/_models/')
+open(OUT + '/robots.txt', 'w').write('User-agent: *\nDisallow: /admin/\nDisallow: /gallery/\nDisallow: /api/\nDisallow: /s1/\nDisallow: /s2/\nDisallow: /s3/\n')
 print('built', OUT, sum(len(f) for _, _, f in os.walk(OUT)), 'files')
