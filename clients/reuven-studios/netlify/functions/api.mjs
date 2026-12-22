@@ -58,6 +58,10 @@ export default async (req) => {
     }
     if (path === '/img' && req.method === 'GET') {
       const id = url.searchParams.get('e'), n = url.searchParams.get('n'), size = url.searchParams.get('s') === 'f' ? 'f' : 't';
+      if (id === 'lib') {
+        const buf = await ph().get(`lib/${n}/${size}`, { type: 'arrayBuffer' });
+        return buf ? new Response(buf, { headers: { 'content-type': 'image/jpeg', 'cache-control': 'public, max-age=604800' } }) : new Response('no', { status: 404 });
+      }
       const e = await ev().get('e/' + id, { type: 'json' }); if (!e) return new Response('no', { status: 404 });
       const okCode = url.searchParams.get('c') && url.searchParams.get('c').toUpperCase() === e.code;
       if (!okCode && !verify(tokenOf(req, url))) return new Response('no', { status: 403 });
@@ -74,6 +78,24 @@ export default async (req) => {
       e.pick = { name: String(name || '').slice(0, 80), note: String(note || '').slice(0, 1000), picks: list, at: Date.now(), seen: false };
       await ev().setJSON('e/' + e.id, e);
       return J({ ok: true, files: list.map(n => e.photos.find(p => p.n === n).fn) });
+    }
+
+    /* ---------- style library (before the event: client hearts the styles they like) ---------- */
+    if (path === '/styles' && req.method === 'GET') {
+      const lib = (await ev().get('lib', { type: 'json' })) || { photos: [] };
+      return J({ photos: lib.photos.map(p => ({ n: p.n, w: p.w, h: p.h })) });
+    }
+    if (path === '/styles/pick' && req.method === 'POST') {
+      if (await brake('style', ip)) return J({ error: 'too_many' }, 429);
+      const { name, phone, date, kind, note, picks } = await req.json();
+      const lib = (await ev().get('lib', { type: 'json' })) || { photos: [] };
+      const ns = new Set(lib.photos.map(p => p.n));
+      const list = [...new Set((picks || []).map(Number))].filter(n => ns.has(n)).slice(0, 300);
+      if (!list.length) return J({ error: 'empty' }, 400);
+      if (!String(name || '').trim() || String(phone || '').replace(/\D/g, '').length < 9) return J({ error: 'details' }, 400);
+      const id = Date.now().toString(36) + crypto.randomBytes(3).toString('hex');
+      await ev().setJSON('sp/' + id, { id, name: String(name).slice(0, 80), phone: String(phone).slice(0, 20), date: String(date || '').slice(0, 40), kind: String(kind || '').slice(0, 40), note: String(note || '').slice(0, 1000), picks: list, at: Date.now(), seen: false });
+      return J({ ok: true });
     }
 
     /* ---------- admin ---------- */
@@ -108,6 +130,30 @@ export default async (req) => {
       return J({ id, code });
     }
     let m;
+    if (path === '/styles/finalize' && req.method === 'POST') {
+      const lib = (await ev().get('lib', { type: 'json' })) || { photos: [] };
+      const { photos } = await req.json(); const have = new Map(lib.photos.map(p => [p.n, p]));
+      (photos || []).forEach(p => have.set(+p.n, { n: +p.n, fn: String(p.fn || '').slice(0, 120), w: +p.w || 0, h: +p.h || 0 }));
+      lib.photos = [...have.values()].sort((a, b) => a.n - b.n); await ev().setJSON('lib', lib);
+      return J({ ok: true, count: lib.photos.length });
+    }
+    if (path === '/styles/all' && req.method === 'GET') {
+      const lib = (await ev().get('lib', { type: 'json' })) || { photos: [] };
+      const { blobs } = await ev().list({ prefix: 'sp/' });
+      const picks = (await Promise.all(blobs.map(b => ev().get(b.key, { type: 'json' })))).filter(Boolean).sort((a, b) => b.at - a.at);
+      return J({ photos: lib.photos, picks });
+    }
+    if ((m = path.match(/^\/styles\/photo\/(\d+)$/)) && req.method === 'DELETE') {
+      const n = +m[1], lib = (await ev().get('lib', { type: 'json' })) || { photos: [] };
+      lib.photos = lib.photos.filter(p => p.n !== n); await ev().setJSON('lib', lib);
+      await ph().delete(`lib/${n}/t`); await ph().delete(`lib/${n}/f`); return J({ ok: true });
+    }
+    if ((m = path.match(/^\/styles\/picks\/([\w]+)$/)) && req.method === 'POST') {
+      const p = await ev().get('sp/' + m[1], { type: 'json' }); if (p && !p.seen) { p.seen = true; await ev().setJSON('sp/' + p.id, p); } return J({ ok: true });
+    }
+    if ((m = path.match(/^\/styles\/picks\/([\w]+)$/)) && req.method === 'DELETE') {
+      await ev().delete('sp/' + m[1]); return J({ ok: true });
+    }
     if ((m = path.match(/^\/events\/([\w-]+)\/photo$/)) && req.method === 'POST') {
       const id = m[1], n = +url.searchParams.get('n'), size = url.searchParams.get('s') === 'f' ? 'f' : 't';
       if (!(n >= 0)) return J({ error: 'n' }, 400);
