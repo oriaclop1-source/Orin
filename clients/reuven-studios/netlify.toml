@@ -13,3 +13,8 @@
   for = "/gallery/*"
   [headers.values]
     X-Robots-Tag = "noindex"
+
+[[redirects]]
+  from = "/styles/*"
+  to = "/#likes"
+  status = 301
