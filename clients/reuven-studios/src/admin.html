@@ -42,9 +42,9 @@ code{display:block;direction:ltr;text-align:left;background:var(--ink);border-ra
  <span class="lab">אולפני ראובן</span><h1>האירועים <em>שלך.</em></h1>
  <button class="btn gd" id="newBtn" style="margin-top:8px">+ אירוע חדש</button>
  <div class="list" id="list"></div>
- <div class="sec"><span class="lab">לפני אירוע</span><h2>בחירת <em>סגנון</em></h2>
-  <p class="sub">מעלים כאן תמונות לדוגמה. הלקוח מסמן ♥ על מה שהוא אוהב ושולח, ואתה רואה פה בדיוק איזה סגנון לצלם לו.</p>
-  <div class="row" style="margin-top:12px"><button class="btn gd" id="libBtn">תמונות הסגנון</button><a class="btn wa" id="libShare" target="_blank" rel="noopener">שליחת הקישור ללקוח</a><a class="btn ghost" href="/styles/" target="_blank" rel="noopener">לראות כמו לקוח</a></div>
+ <div class="sec"><span class="lab">באתר</span><h2>מי סימן <em>♥</em></h2>
+  <p class="sub">התמונות שמעלים כאן מופיעות באתר. כל מי שנכנס מסמן ♥ על מה שהוא אוהב, משאיר שם וטלפון, ואתה רואה פה מי סימן ומה.</p>
+  <div class="row" style="margin-top:12px"><button class="btn gd" id="libBtn">תמונות הסגנון</button><a class="btn wa" id="libShare" target="_blank" rel="noopener">שליחת הקישור ללקוח</a><a class="btn ghost" href="/#likes" target="_blank" rel="noopener">לראות באתר</a></div>
   <div class="list" id="spList"></div></div>
  <div class="sec dk"><span class="lab">הגדרות</span><h2>שינוי סיסמה</h2>
   <div class="form" style="grid-template-columns:1fr 1fr auto"><input id="pOld" type="password" placeholder="סיסמה נוכחית" dir="ltr"><input id="pNew" type="password" placeholder="סיסמה חדשה (8 תווים לפחות)" dir="ltr"><button class="btn lt" id="pGo">שמירה</button></div><div class="msg" id="pMsg"></div></div>
@@ -72,7 +72,7 @@ code{display:block;direction:ltr;text-align:left;background:var(--ink);border-ra
 <!-- style library -->
 <section id="lib" hidden>
  <span class="lab">בחירת סגנון</span><h1>תמונות <em>הסגנון.</em></h1>
- <p class="sub">אלה התמונות שהלקוחות רואים בדף בחירת הסגנון. כדאי לשים מגוון: צבעוני, שחור־לבן, טבעי, מבוים, תקריבים ותמונות רחבות.</p>
+ <p class="sub">אלה התמונות שמופיעות באתר לסימון ♥. כדאי לשים מגוון: צבעוני, שחור־לבן, טבעי, מבוים, תקריבים ותמונות רחבות.</p>
  <div class="row" style="margin:14px 0 24px"><button class="btn gd" id="libAdd">+ הוספת תמונות</button></div>
  <span class="lab" id="libCount"></span><div class="grid" id="libGrid" style="margin-top:14px"></div>
 </section>
@@ -103,12 +103,12 @@ async function dash(){show('dash');$('#list').innerHTML='<span class="note">טו
   try{EV=(await api('/events')).events}catch(e){return}
   $('#list').innerHTML=EV.length?EV.map(e=>`<div class="it" data-id="${e.id}"><div><b>${esc(e.name)}</b><span>${esc(e.date)} · ${e.count} תמונות · קוד ${e.code}</span></div>${e.pick?`<span class="tag${e.pick.seen?' g':''}">${e.pick.seen?'':'חדש · '}נבחרו ${e.pick.picks.length}</span>`:'<span class="tag g">מחכה ללקוח</span>'}</div>`).join(''):'<p class="note">עוד אין אירועים. לחצו "+ אירוע חדש".</p>';
   document.querySelectorAll('#list .it').forEach(el=>el.onclick=()=>detail(el.dataset.id));
-  $('#libShare').href='https://wa.me/?text='+encodeURIComponent(`היי! לפני האירוע, ספרו לי איזה סגנון צילום אתם אוהבים 📸\nנכנסים כאן, מסמנים ♥ על התמונות שאהבתם ושולחים לי:\n${location.origin}/styles/`);
+  $('#libShare').href='https://wa.me/?text='+encodeURIComponent(`היי! לפני האירוע, ספרו לי איזה סגנון צילום אתם אוהבים 📸\nנכנסים כאן, מסמנים ♥ על התמונות שאהבתם ושולחים לי:\n${location.origin}/#likes`);
   loadStyles();}
 let LIB=[],SP=[];
 async function loadStyles(){try{const d=await api('/styles/all');LIB=d.photos;SP=d.picks}catch(e){return}
   $('#libBtn').textContent=`תמונות הסגנון (${LIB.length})`;
-  $('#spList').innerHTML=SP.length?SP.map(p=>`<div class="it" data-id="${p.id}"><div><b>${esc(p.name)}</b><span>${[p.kind,p.date,esc(p.phone)].filter(Boolean).join(' · ')}</span></div><span class="tag${p.seen?' g':''}">${p.seen?'':'חדש · '}♥ ${p.picks.length}</span></div>`).join(''):'<p class="note">עוד אף לקוח לא שלח סגנון.</p>';
+  $('#spList').innerHTML=SP.length?SP.map(p=>`<div class="it" data-id="${p.id}"><div><b>${esc(p.name)}</b><span>${[p.kind,p.date,esc(p.phone)].filter(Boolean).join(' · ')}</span></div><span class="tag${p.seen?' g':''}">${p.seen?'':'חדש · '}♥ ${p.picks.length}</span></div>`).join(''):'<p class="note">עוד אף אחד לא סימן ♥.</p>';
   document.querySelectorAll('#spList .it').forEach(el=>el.onclick=()=>spDetail(el.dataset.id));}
 function lib(){show('lib');$('#libCount').textContent=`${LIB.length} תמונות`;
   $('#libGrid').innerHTML=LIB.length?LIB.map(p=>`<div class="ph" style="cursor:default"><img src="/api/img?e=lib&n=${p.n}" loading="lazy" ${p.w?`width="${p.w}" height="${p.h}"`:''}><button class="x" data-n="${p.n}" aria-label="מחיקה">✕</button></div>`).join(''):'<p class="note">עוד אין תמונות. לחצו "+ הוספת תמונות".</p>';
