@@ -1,25 +1,29 @@
 """Assemble the production site for Reuven Studios into public/ (deployed to Netlify).
-Main page comes from the ORBIT demo generator (sites/demo/reuven-studios), without the demo markings.
-Run: python3 clients/reuven-studios/build.py   (after: python3 sites/demo/_orbit_real.py reuven-studios)"""
-import os, re, shutil
+Main page = sketch s2 (sites/demo/_reuven_sketches.py), without the sketch markings.
+Run: python3 clients/reuven-studios/build.py   (after: python3 sites/demo/_reuven_sketches.py)"""
+import html, os, re, shutil
 H = os.path.dirname(os.path.abspath(__file__)); R = os.path.abspath(os.path.join(H, '../..'))
 DEMO = os.path.join(R, 'sites/demo/reuven-studios'); OUT = os.path.join(H, 'public')
 shutil.rmtree(OUT, ignore_errors=True); os.makedirs(OUT + '/models'); os.makedirs(OUT + '/gallery'); os.makedirs(OUT + '/admin')
-s = open(DEMO + '/index.html', encoding='utf-8').read()
+# Main page = sketch 2 (3D ring of photos), the one Reuven chose. Built by sites/demo/_reuven_sketches.py
+s = open(DEMO + '/s2/index.html', encoding='utf-8').read()
 s = re.sub(r'<div class="demo">.*?</div>\n', '', s, count=1)
 s = s.replace('<meta name="robots" content="noindex,nofollow">', '<meta name="description" content="אולפני ראובן · צלם אירועים ואולפן הקלטות באלעד. חתונות, בר ובת מצווה, חינה, ואולפן להקלטת שיר או ברכה. 050-579-1634">')
-s = s.replace('דמו · זה עדיין לא האתר הרשמי · התמונות להמחשה', '© אולפני ראובן · חלק מהתמונות להמחשה')
-s = s.replace('../_models/', '/models/').replace('../_orbit_real.js', '/orbit.js').replace('href="gallery/"', 'href="/gallery/"')
-# link to the style picker (clients choose the photo style they like before the event)
-# "likes" section: Reuven's sample photos, visitors heart what they like (links stay hidden until photos exist)
-s = s.replace('<a href="/gallery/">גלריית לקוחות</a></nav>', '<a href="#likes" hidden>הסגנון שלכם</a><a href="/gallery/">גלריית לקוחות</a></nav>')
-s = s.replace('<a href="/gallery/">גלריית לקוחות</a></div>', '<a href="#likes" hidden>הסגנון שלכם</a><a href="/gallery/">גלריית לקוחות</a></div>')
-s = s.replace('</style>', 'a[href="#likes"][hidden]{display:none!important}\n</style>', 1)
-assert s.count('href="#likes"') == 3 and s.count('<section class="sec" id="offer"') == 1
-s = s.replace('<section class="sec" id="offer"', open(H + '/src/likes.html', encoding='utf-8').read() + '\n <section class="sec" id="offer"', 1)
+s = re.sub(r'<title>.*?</title>', '<title>אולפני ראובן · צלם אירועים ואולפן הקלטות · אלעד</title>', s, count=1)
+s = s.replace('<span>סקיצה לעיצוב · התמונות להמחשה</span>', '<span>© אולפני ראובן · חלק מהתמונות להמחשה</span>')
+s = s.replace('../s-img/', '/s-img/')
+s = s.replace('href="https://reuven-studios.netlify.app/gallery/" target="_blank" rel="noopener"', 'href="/gallery/"')
+# category tiles open that category's photos (with hearts) instead of WhatsApp
+CAT = {'חתונה': 'wedding', 'חינה': 'henna', 'בר / בת מצווה': 'mitzvah', 'אירוע משפחתי': 'family', 'זוגיות': 'couples', 'הקלטת ברכה': 'studio'}
+def tile(m):
+    return f'<a class="tile rv{m[1]}" href="#work" data-cat="{CAT[html.unescape(m[3])]}"><img src="/s-img/{m[2]}.jpg" alt="{m[3]}"'
+s, k = re.subn(r'<a class="tile rv([^"]*)" href="https://wa\.me/[^"]*" target="_blank" rel="noopener"><img src="/s-img/(\d+)\.jpg" alt="([^"]+)"', tile, s)
+assert k == 6, k
+s = s.replace('<span class="lab">לחיצה = הודעה לראובן</span>', '<span class="lab">לחיצה = תמונות · סמנו ♥</span>')
+s = s.replace('</main>', '</main>\n' + open(H + '/src/likes.html', encoding='utf-8').read(), 1)
 # Netlify shows its small badge in the bottom-right corner on phones: keep our fixed bars above it
 s = s.replace('</style>', '@media(max-width:900px){.mbar{bottom:68px}footer{padding-bottom:140px}}\n</style>', 1)
-assert 'דמו' not in s and 'noindex' not in s and '../' not in s, 'leftover demo bits'
+assert 'סקיצה' not in s and 'noindex' not in s and '../' not in s and 'דמו' not in s, 'leftover sketch bits'
 open(OUT + '/index.html', 'w', encoding='utf-8').write(s)
 shutil.copytree(DEMO + '/img', OUT + '/img')
 shutil.copy(os.path.join(R, 'sites/demo/_models/camera.glb'), OUT + '/models/')

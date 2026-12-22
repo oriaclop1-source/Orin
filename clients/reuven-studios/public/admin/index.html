@@ -63,6 +63,8 @@ code{display:block;direction:ltr;text-align:left;background:var(--ink);border-ra
 .files{direction:ltr;text-align:left;background:var(--ink);border-radius:12px;padding:12px;font:500 14px/1.7 ui-monospace,monospace;max-height:220px;overflow:auto;white-space:pre-wrap}
 .sec{margin-top:30px}
 .ph .x{position:absolute;top:8px;left:8px;width:34px;height:34px;border-radius:50%;background:rgba(14,13,12,.75);font-size:16px}
+.ph select{position:absolute;bottom:8px;right:8px;left:50px;height:34px;border-radius:999px;border:0;background:rgba(14,13,12,.8);color:#fff;font:600 13px Heebo;padding:0 10px}
+.cats{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 16px}.cats button{padding:10px 16px;border-radius:999px;background:rgba(255,255,255,.08);font-weight:700}.cats button.on{background:var(--gold);color:var(--ink)}
 .kv{display:grid;gap:4px;margin:8px 0 14px}.kv b{color:var(--paper)}
 @media(max-width:700px){.form{grid-template-columns:1fr}}
 </style>
@@ -82,8 +84,8 @@ code{display:block;direction:ltr;text-align:left;background:var(--ink);border-ra
  <button class="btn gd" id="newBtn" style="margin-top:8px">+ אירוע חדש</button>
  <div class="list" id="list"></div>
  <div class="sec"><span class="lab">באתר</span><h2>מי סימן <em>♥</em></h2>
-  <p class="sub">התמונות שמעלים כאן מופיעות באתר. כל מי שנכנס מסמן ♥ על מה שהוא אוהב, משאיר שם וטלפון, ואתה רואה פה מי סימן ומה.</p>
-  <div class="row" style="margin-top:12px"><button class="btn gd" id="libBtn">תמונות הסגנון</button><a class="btn wa" id="libShare" target="_blank" rel="noopener">שליחת הקישור ללקוח</a><a class="btn ghost" href="/#likes" target="_blank" rel="noopener">לראות באתר</a></div>
+  <p class="sub">מעלים תמונות לפי קטגוריה (חתונה, חינה...). באתר לוחצים על קטגוריה ורואים אותן. מי שמסמן ♥ משאיר שם וטלפון, ואתה רואה פה מי סימן ומה.</p>
+  <div class="row" style="margin-top:12px"><button class="btn gd" id="libBtn">תמונות הסגנון</button><a class="btn wa" id="libShare" target="_blank" rel="noopener">שליחת הקישור ללקוח</a><a class="btn ghost" href="/#work" target="_blank" rel="noopener">לראות באתר</a></div>
   <div class="list" id="spList"></div></div>
  <div class="sec dk"><span class="lab">הגדרות</span><h2>שינוי סיסמה</h2>
   <div class="form" style="grid-template-columns:1fr 1fr auto"><input id="pOld" type="password" placeholder="סיסמה נוכחית" dir="ltr"><input id="pNew" type="password" placeholder="סיסמה חדשה (8 תווים לפחות)" dir="ltr"><button class="btn lt" id="pGo">שמירה</button></div><div class="msg" id="pMsg"></div></div>
@@ -94,6 +96,7 @@ code{display:block;direction:ltr;text-align:left;background:var(--ink);border-ra
  <span class="lab">אירוע חדש</span><h1>העלאת <em>תמונות.</em></h1>
  <p class="sub">ממלאים שם ותאריך, בוחרים את כל התמונות מהאירוע, ומקבלים קוד לשלוח ללקוח.</p>
  <div class="form"><input id="nName" placeholder="שם האירוע (למשל: החתונה של דנה ויוסי)"><input id="nDate" placeholder="תאריך (למשל: 20.12.2026)"><input id="nMax" type="number" min="1" placeholder="כמה לבחור" value="40"></div>
+ <div id="catRow" hidden><span class="lab">לאיזו קטגוריה התמונות?</span><div class="cats" id="nCats"></div></div>
  <label class="drop" id="drop"><input type="file" id="files" accept="image/jpeg,image/png,image/webp,image/heic" multiple hidden><span style="font-size:34px">⬆</span><b>גררו לכאן תמונות או לחצו לבחירה</b><span class="note">אפשר מאות תמונות בבת אחת · התמונות מוקטנות אוטומטית לפני ההעלאה</span></label>
  <div id="upBox" hidden><div class="prog"><i id="pr"></i></div><div class="row" style="justify-content:space-between"><span id="prTxt"></span><span class="note">אל תסגרו את הדף עד הסוף</span></div></div>
  <div class="row" style="margin-top:16px"><button class="btn gd" id="upGo" disabled>העלאה ←</button><button class="btn ghost" id="cancel">ביטול</button></div><div class="msg" id="nMsg"></div>
@@ -110,9 +113,10 @@ code{display:block;direction:ltr;text-align:left;background:var(--ink);border-ra
 </section>
 <!-- style library -->
 <section id="lib" hidden>
- <span class="lab">בחירת סגנון</span><h1>תמונות <em>הסגנון.</em></h1>
- <p class="sub">אלה התמונות שמופיעות באתר לסימון ♥. כדאי לשים מגוון: צבעוני, שחור־לבן, טבעי, מבוים, תקריבים ותמונות רחבות.</p>
- <div class="row" style="margin:14px 0 24px"><button class="btn gd" id="libAdd">+ הוספת תמונות</button></div>
+ <span class="lab">התמונות באתר</span><h1>התמונות <em>שלך.</em></h1>
+ <p class="sub">אלה התמונות שמופיעות באתר. לוחצים באתר על קטגוריה (חתונה, חינה...) ורואים את התמונות שלה, ואפשר לסמן ♥. כדאי לשים מגוון: צבעוני, שחור־לבן, טבעי, מבוים, תקריבים ותמונות רחבות.</p>
+ <div class="row" style="margin:14px 0 10px"><button class="btn gd" id="libAdd">+ הוספת תמונות</button></div>
+ <div class="cats" id="libTabs"></div>
  <span class="lab" id="libCount"></span><div class="grid" id="libGrid" style="margin-top:14px"></div>
 </section>
 <!-- one client's style picks -->
@@ -142,18 +146,26 @@ async function dash(){show('dash');$('#list').innerHTML='<span class="note">טו
   try{EV=(await api('/events')).events}catch(e){return}
   $('#list').innerHTML=EV.length?EV.map(e=>`<div class="it" data-id="${e.id}"><div><b>${esc(e.name)}</b><span>${esc(e.date)} · ${e.count} תמונות · קוד ${e.code}</span></div>${e.pick?`<span class="tag${e.pick.seen?' g':''}">${e.pick.seen?'':'חדש · '}נבחרו ${e.pick.picks.length}</span>`:'<span class="tag g">מחכה ללקוח</span>'}</div>`).join(''):'<p class="note">עוד אין אירועים. לחצו "+ אירוע חדש".</p>';
   document.querySelectorAll('#list .it').forEach(el=>el.onclick=()=>detail(el.dataset.id));
-  $('#libShare').href='https://wa.me/?text='+encodeURIComponent(`היי! לפני האירוע, ספרו לי איזה סגנון צילום אתם אוהבים 📸\nנכנסים כאן, מסמנים ♥ על התמונות שאהבתם ושולחים לי:\n${location.origin}/#likes`);
+  $('#libShare').href='https://wa.me/?text='+encodeURIComponent(`היי! לפני האירוע, ספרו לי איזה סגנון צילום אתם אוהבים 📸\nנכנסים כאן, בוחרים קטגוריה, מסמנים ♥ על התמונות שאהבתם ושולחים לי:\n${location.origin}/#work`);
   loadStyles();}
+const CATS=[['wedding','חתונה'],['henna','חינה'],['mitzvah','בר / בת מצווה'],['family','אירוע משפחתי'],['couples','זוגיות'],['studio','אולפן']];
+const catName=k=>(CATS.find(c=>c[0]===k)||[,'בלי קטגוריה'])[1];let CAT='',TAB='';
 let LIB=[],SP=[];
 async function loadStyles(){try{const d=await api('/styles/all');LIB=d.photos;SP=d.picks}catch(e){return}
-  $('#libBtn').textContent=`תמונות הסגנון (${LIB.length})`;
+  $('#libBtn').textContent=`התמונות באתר (${LIB.length})`;
   $('#spList').innerHTML=SP.length?SP.map(p=>`<div class="it" data-id="${p.id}"><div><b>${esc(p.name)}</b><span>${[p.kind,p.date,esc(p.phone)].filter(Boolean).join(' · ')}</span></div><span class="tag${p.seen?' g':''}">${p.seen?'':'חדש · '}♥ ${p.picks.length}</span></div>`).join(''):'<p class="note">עוד אף אחד לא סימן ♥.</p>';
   document.querySelectorAll('#spList .it').forEach(el=>el.onclick=()=>spDetail(el.dataset.id));}
-function lib(){show('lib');$('#libCount').textContent=`${LIB.length} תמונות`;
-  $('#libGrid').innerHTML=LIB.length?LIB.map(p=>`<div class="ph" style="cursor:default"><img src="/api/img?e=lib&n=${p.n}" loading="lazy" ${p.w?`width="${p.w}" height="${p.h}"`:''}><button class="x" data-n="${p.n}" aria-label="מחיקה">✕</button></div>`).join(''):'<p class="note">עוד אין תמונות. לחצו "+ הוספת תמונות".</p>';
-  document.querySelectorAll('#libGrid .x').forEach(b=>b.onclick=async()=>{if(!confirm('להוריד את התמונה הזו מדף הסגנון?'))return;await api('/styles/photo/'+b.dataset.n,{method:'DELETE'});LIB=LIB.filter(p=>p.n!==+b.dataset.n);lib()});}
+function lib(){show('lib');
+  const cnt=k=>LIB.filter(p=>(p.cat||'')===k).length;
+  $('#libTabs').innerHTML=[['','הכול',LIB.length],...CATS.map(c=>[c[0],c[1],cnt(c[0])])].map(c=>`<button data-k="${c[0]}" class="${c[0]===TAB?'on':''}">${c[1]} · ${c[2]}</button>`).join('');
+  document.querySelectorAll('#libTabs button').forEach(b=>b.onclick=()=>{TAB=b.dataset.k;lib()});
+  const L=TAB?LIB.filter(p=>(p.cat||'')===TAB):LIB;$('#libCount').textContent=`${L.length} תמונות`;
+  $('#libGrid').innerHTML=L.length?L.map(p=>`<div class="ph" style="cursor:default"><img src="/api/img?e=lib&n=${p.n}" loading="lazy" ${p.w?`width="${p.w}" height="${p.h}"`:''}><button class="x" data-n="${p.n}" aria-label="מחיקה">✕</button><select data-n="${p.n}">${(p.cat?'':'<option value="">בלי קטגוריה</option>')+CATS.map(c=>`<option value="${c[0]}"${c[0]===p.cat?' selected':''}>${c[1]}</option>`).join('')}</select></div>`).join(''):'<p class="note">אין כאן תמונות עדיין. לחצו "+ הוספת תמונות".</p>';
+  document.querySelectorAll('#libGrid .x').forEach(b=>b.onclick=async()=>{if(!confirm('להוריד את התמונה הזו מהאתר?'))return;await api('/styles/photo/'+b.dataset.n,{method:'DELETE'});LIB=LIB.filter(p=>p.n!==+b.dataset.n);lib()});
+  document.querySelectorAll('#libGrid select').forEach(sl=>sl.onchange=async()=>{await api('/styles/photo/'+sl.dataset.n,{method:'POST',json:{cat:sl.value}});const p=LIB.find(p=>p.n===+sl.dataset.n);if(p)p.cat=sl.value;lib()});}
 $('#libBtn').onclick=async()=>{await loadStyles();lib()};
-$('#libAdd').onclick=()=>{addTo={lib:true,id:'lib',photos:LIB};files=[];document.querySelector('#newv .form').hidden=true;resetUp();show('newv')};
+$('#libAdd').onclick=()=>{addTo={lib:true,id:'lib',photos:LIB};files=[];CAT=TAB;document.querySelector('#newv .form').hidden=true;$('#catRow').hidden=false;drawCats();resetUp();show('newv')};
+function drawCats(){$('#nCats').innerHTML=CATS.map(c=>`<button data-k="${c[0]}" class="${c[0]===CAT?'on':''}">${c[1]}</button>`).join('');document.querySelectorAll('#nCats button').forEach(b=>b.onclick=()=>{CAT=b.dataset.k;drawCats()})}
 async function spDetail(id){const p=SP.find(x=>x.id===id);if(!p)return;show('spd');
   $('#spName').textContent=p.name;$('#spWhen').textContent='נשלח '+new Date(p.at).toLocaleDateString('he-IL');
   $('#spKv').innerHTML=[['טלפון',esc(p.phone)],['אירוע',esc(p.kind)],['תאריך',esc(p.date)],['הערה',esc(p.note)]].filter(x=>x[1]).map(x=>`<span>${x[0]}: <b>${x[1]}</b></span>`).join('');
@@ -165,7 +177,7 @@ async function spDetail(id){const p=SP.find(x=>x.id===id);if(!p)return;show('spd
 $('#pGo').onclick=async()=>{$('#pMsg').style.color='';try{await api('/password',{method:'POST',json:{old:$('#pOld').value,pass:$('#pNew').value}});$('#pMsg').style.color='var(--grn)';$('#pMsg').textContent='הסיסמה עודכנה ✓';$('#pOld').value=$('#pNew').value=''}catch(e){$('#pMsg').textContent=e==='short'?'הסיסמה החדשה קצרה מדי (8 תווים לפחות).':'הסיסמה הנוכחית לא נכונה.'}};
 
 /* ---------- new event + upload ---------- */
-$('#newBtn').onclick=()=>{addTo=null;files=[];$('#nName').value=$('#nDate').value='';$('#nMax').value=40;$('.form','#newv');document.querySelector('#newv .form').hidden=false;resetUp();show('newv')};
+$('#newBtn').onclick=()=>{addTo=null;$('#catRow').hidden=true;files=[];$('#nName').value=$('#nDate').value='';$('#nMax').value=40;$('.form','#newv');document.querySelector('#newv .form').hidden=false;resetUp();show('newv')};
 function resetUp(){$('#upBox').hidden=true;$('#pr').style.width=0;$('#nMsg').textContent='';$('#upGo').disabled=true;$('#upGo').textContent='העלאה ←';$('#drop').hidden=false;$('#cancel').hidden=false}
 $('#cancel').onclick=()=>addTo?(addTo.lib?lib():detail(addTo.id)):dash();
 function pick(fs){files=[...fs].filter(f=>/^image\//.test(f.type)||/\.(jpe?g|png|webp|heic)$/i.test(f.name));files.sort((a,b)=>a.name.localeCompare(b.name,undefined,{numeric:true}));
@@ -181,6 +193,7 @@ async function shrink(file,max,q){
 async function put(id,n,s,blob){for(let t=0;t<3;t++){try{return await api(`/events/${id}/photo?n=${n}&s=${s}`,{method:'POST',body:blob,headers:{'content-type':'image/jpeg'}})}catch(e){if(e==='auth')throw e;await new Promise(r=>setTimeout(r,1500*(t+1)))}}throw 'upload'}
 $('#upGo').onclick=async()=>{
   if(!addTo&&!$('#nName').value.trim()){$('#nMsg').textContent='צריך שם לאירוע.';return}
+  if(addTo&&addTo.lib&&!CAT){$('#nMsg').textContent='בחרו קטגוריה (חתונה, חינה...).';return}
   $('#upGo').disabled=true;$('#cancel').hidden=true;$('#drop').hidden=true;$('#upBox').hidden=false;$('#nMsg').textContent='';
   let id,start=0;
   try{if(addTo){id=addTo.id;start=addTo.photos.length?Math.max(...addTo.photos.map(p=>p.n))+1:0}else{id=(await api('/events',{method:'POST',json:{name:$('#nName').value.trim(),date:$('#nDate').value.trim(),max:+$('#nMax').value||40}})).id}}catch(e){$('#nMsg').textContent='לא הצלחנו ליצור אירוע. נסו שוב.';resetUp();return}
@@ -188,12 +201,12 @@ $('#upGo').onclick=async()=>{
   const meta=[],fail=[];let done=0,i=0;
   const tick=()=>{$('#pr').style.width=(done/files.length*100)+'%';$('#prTxt').textContent=`הועלו ${done} מתוך ${files.length}`};tick();
   async function worker(){while(i<files.length){const k=i++,f=files[k],n=start+k;
-    try{const [t]=await shrink(f,700,.8);const [full,wh]=await shrink(f,2048,.86);await put(id,n,'t',t);await put(id,n,'f',full);meta.push({n,fn:f.name,w:wh[0],h:wh[1]})}catch(e){if(e==='auth')return;fail.push(f.name)}
+    try{const [t]=await shrink(f,700,.8);const [full,wh]=await shrink(f,2048,.86);await put(id,n,'t',t);await put(id,n,'f',full);meta.push({n,fn:f.name,w:wh[0],h:wh[1],cat:id==='lib'?CAT:undefined})}catch(e){if(e==='auth')return;fail.push(f.name)}
     done++;tick();if(meta.length>=40){const part=meta.splice(0);await api(fin,{method:'POST',json:{photos:part}}).catch(()=>meta.push(...part))}}}
   await Promise.all([worker(),worker(),worker()]);
   try{await api(fin,{method:'POST',json:{photos:meta}})}catch(e){}
   if(fail.length)alert(`${fail.length} תמונות לא עלו (אולי פורמט לא נתמך):\n`+fail.slice(0,15).join('\n'));
-  if(id==='lib'){await loadStyles();lib()}else detail(id);
+  if(id==='lib'){await loadStyles();TAB=CAT;lib()}else detail(id);
 };
 
 /* ---------- event detail ---------- */
@@ -215,7 +228,7 @@ async function detail(id){show('det');$('#dName').textContent='טוען…';$('#
   $('#dCount').textContent=`כל התמונות · ${D.photos.length}`;
   $('#dGrid').innerHTML=D.photos.map((p,i)=>`<div class="ph${P&&P.picks.includes(p.n)?' on':''}"><img src="/api/img?e=${D.id}&n=${p.n}&t=${T}" loading="lazy" ${p.w?`width="${p.w}" height="${p.h}"`:''}><span class="n">${pad(i)}</span></div>`).join('');
 }
-$('#dMore').onclick=()=>{addTo=D;files=[];document.querySelector('#newv .form').hidden=true;resetUp();show('newv')};
+$('#dMore').onclick=()=>{addTo=D;$('#catRow').hidden=true;files=[];document.querySelector('#newv .form').hidden=true;resetUp();show('newv')};
 $('#dDel').onclick=async()=>{if(!confirm(`למחוק את "${D.name}" ואת כל ${D.photos.length} התמונות? אי אפשר לבטל.`))return;await api('/events/'+D.id,{method:'DELETE'});dash()};
 async function zip(chosen){
   const b=$('#zip');b.disabled=true;if(!window.JSZip)await new Promise((ok,no)=>{const s=document.createElement('script');s.src='https://cdn.jsdelivr.net/npm/jszip@3.10.1/dist/jszip.min.js';s.onload=ok;s.onerror=no;document.head.append(s)});
