@@ -3,7 +3,6 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="robots" content="noindex,nofollow">
 <title>גלריית לקוחות · אולפני ראובן</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;700;800;900&family=Frank+Ruhl+Libre:wght@500&display=swap" rel="stylesheet">
@@ -54,6 +53,12 @@ footer{padding:40px 0;color:var(--mu);font-size:13px;text-align:center}
 .flt{display:flex;gap:6px;margin-bottom:14px}.flt button{padding:8px 14px;border-radius:999px;background:rgba(255,255,255,.07);font-size:14px;font-weight:700}.flt button.on{background:var(--paper);color:var(--ink)}
 #client{padding-bottom:110px}
 #send{margin-inline-start:auto}
+.evs{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:14px;margin:24px 0 60px}
+.evc{position:relative;border-radius:24px;overflow:hidden;aspect-ratio:4/3.4;background:var(--card);display:block;text-align:right}
+.evc img{width:100%;height:100%;object-fit:cover;transition:transform .6s}.evc:hover img{transform:scale(1.04)}
+.evc::after{content:"";position:absolute;inset:0;background:linear-gradient(transparent 45%,rgba(10,9,8,.88))}
+.evc span{position:absolute;inset-inline:18px;bottom:16px;z-index:2}.evc b{display:block;font:900 22px/1.15 Heebo}.evc small{color:#d8cfc1;font-size:14px}
+#list{padding:10px 0 20px}
 @media(max-width:700px){.bar .meter{display:none}.bar{bottom:68px}#client{padding-bottom:170px}}
 </style>
 </head>
@@ -61,32 +66,33 @@ footer{padding:40px 0;color:var(--mu);font-size:13px;text-align:center}
 <div class="w">
 <header><a class="logo" href="/">ראובן<sup>אולפנים</sup></a><a class="pill" href="/">לאתר</a></header>
 
-<section id="gate" class="gate"><div class="card" id="gc">
- <span class="lab">גלריית לקוחות · אולפני ראובן</span><h3>התמונות מהאירוע שלכם</h3>
- <p>הזינו את הקוד שקיבלתם מראובן.</p>
- <input id="cIn" placeholder="קוד הגלריה" maxlength="8" autocapitalize="characters" autocomplete="off" style="text-align:center;letter-spacing:.2em;font-weight:800;direction:ltr">
- <button class="btn" id="cGo" style="width:100%">כניסה לגלריה ←</button><div class="msg" id="cMsg"></div></div></section>
+<section id="list">
+ <span class="lab">גלריה · אולפני ראובן</span>
+ <h1>תמונות <em>מאירועים.</em></h1>
+ <p class="sub">בחרו אירוע, עברו על התמונות וסמנו ♥ על מה שאהבתם.</p>
+ <div class="evs" id="evs"><span class="note">טוען…</span></div>
+</section>
 
 <section id="client" hidden>
- <span class="lab">הגלריה הפרטית שלכם</span>
+ <button class="pill" id="toList" style="margin-bottom:14px">→ כל האירועים</button><br><span class="lab">גלריה</span>
  <h1 id="ev"></h1>
- <p class="sub">לחצו על ♡ כדי לבחור תמונות לאלבום. אפשר להגדיל כל תמונה. בסוף לוחצים "שליחה לראובן".</p>
+ <p class="sub">לחצו על ♡ על התמונות שאהבתם. אפשר להגדיל כל תמונה. בסוף לוחצים "שליחה לראובן".</p>
  <div class="meta"><span id="m1"></span><span id="m2"></span><span id="m3"></span></div>
  <div class="flt"><button class="on" data-f="all">כל התמונות</button><button data-f="sel">הבחירות שלי</button></div>
  <div class="grid" id="grid"></div>
 </section>
 
 <section id="done" class="gate" hidden><div class="card">
- <span class="lab">נשלח ✓</span><h3>ראובן קיבל את הבחירה שלכם</h3>
+ <span class="lab">נשלח ✓</span><h3>ראובן קיבל את התמונות שאהבתם</h3>
  <p id="dTxt"></p>
  <a class="btn wa" id="dWa" target="_blank" rel="noopener" style="width:100%">לעדכן את ראובן גם בוואטסאפ</a>
  <button class="note" id="dBack" style="width:100%;margin-top:10px">חזרה לגלריה</button></div></section>
 </div>
 
-<div class="bar" id="bar" hidden><div class="c"><span id="cnt">0</span>/<span id="max">0</span><small>נבחרו לאלבום</small></div><div class="meter"><i id="mt"></i></div><button class="btn wa" id="send" disabled>שליחה לראובן ✓</button></div>
+<div class="bar" id="bar" hidden><div class="c"><span id="cnt">0</span>/<span id="max">0</span><small>תמונות שאהבתם</small></div><div class="meter"><i id="mt"></i></div><button class="btn wa" id="send" disabled>שליחה לראובן ✓</button></div>
 <div class="lb" id="lb"><img id="lbi" alt=""><div class="row"><button id="pv">→</button><button class="pick" id="lbp"></button><button id="nx">←</button><button id="cl">✕</button></div></div>
 <div class="modal" id="md"><div class="card"><h3>כמעט סיימנו</h3><p id="mdTxt"></p>
- <input id="cn" placeholder="השם שלכם"><textarea id="cm" placeholder="הערה לראובן (לא חובה)"></textarea>
+ <input id="cn" placeholder="שם מלא" autocomplete="name"><input id="cp" type="tel" placeholder="טלפון" autocomplete="tel" dir="ltr" style="text-align:right"><textarea id="cm" placeholder="הערה לראובן (לא חובה)"></textarea>
  <button class="btn wa" id="go" style="width:100%">שליחה לראובן</button><div class="msg" id="goMsg"></div>
  <button class="note" id="back" style="width:100%;margin-top:6px">חזרה לבחירה</button></div></div>
 
@@ -97,18 +103,19 @@ const pad=n=>String(n+1).padStart(3,'0');
 const src=(p,f)=>`/api/img?e=${E.id}&n=${p.n}&c=${code}${f?'&s=f':''}`;
 const key=()=>'rv-sel-'+E.id;
 async function open(c){
-  c=c.trim().toUpperCase();if(!c)return;$('#cGo').disabled=true;$('#cMsg').textContent='';
-  try{const r=await fetch('/api/open',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({code:c})});const d=await r.json();
-    if(!r.ok)throw d.error==='too_many'?'יותר מדי ניסיונות. נסו שוב בעוד כמה דקות.':'הקוד לא נכון. בדקו שוב את ההודעה מראובן.';
-    E=d.event;code=d.code;sessionStorage.setItem('rv-code',code);
-    try{sel=new Set(JSON.parse(localStorage.getItem(key())||'[]'))}catch(e){sel=new Set()}
-    history.replaceState(null,'','?c='+code);render();
-  }catch(e){$('#cMsg').textContent=typeof e==='string'?e:'משהו השתבש. נסו שוב.';$('#gc').classList.remove('err');void $('#gc').offsetWidth;$('#gc').classList.add('err')}
-  $('#cGo').disabled=false;
+  try{const r=await fetch('/api/open',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({code:c})});const d=await r.json();if(!r.ok)throw 0;
+    E=d.event;code=d.code;try{sel=new Set(JSON.parse(localStorage.getItem(key())||'[]'))}catch(e){sel=new Set()}
+    if(new URLSearchParams(location.search).get('c')!==code)history.pushState({c:code},'','?c='+code);render();scrollTo(0,0);
+  }catch(e){alert('לא הצלחנו לפתוח את האירוע. נסו שוב.')}
 }
-$('#cGo').onclick=()=>open($('#cIn').value);$('#cIn').onkeydown=e=>{if(e.key==='Enter')$('#cGo').click()};
+function showList(){$('#client').hidden=true;$('#bar').hidden=true;$('#done').hidden=true;$('#list').hidden=false}
+$('#toList').onclick=()=>{history.pushState(null,'',location.pathname);showList();scrollTo(0,0)};
+addEventListener('popstate',()=>{const c=new URLSearchParams(location.search).get('c');if(c)open(c);else showList()});
+fetch('/api/public').then(r=>r.json()).then(d=>{const L=d.events||[];
+  $('#evs').innerHTML=L.length?L.map(e=>`<a class="evc" href="?c=${e.code}" data-c="${e.code}"><img src="/api/img?e=${e.id}&n=${e.cover}&c=${e.code}" alt="" loading="lazy"><span><b>${esc(e.name)}</b><small>${[e.date,e.count+' תמונות'].filter(Boolean).map(esc).join(' · ')}</small></span></a>`).join(''):'<p class="note">התמונות מהאירועים יעלו כאן בקרוב.</p>';
+  document.querySelectorAll('.evc').forEach(a=>a.onclick=ev=>{ev.preventDefault();open(a.dataset.c)})}).catch(()=>$('#evs').innerHTML='<p class="note">משהו השתבש. רעננו את הדף.</p>');
 function render(){
-  $('#gate').hidden=true;$('#client').hidden=false;$('#bar').hidden=false;
+  $('#list').hidden=true;$('#done').hidden=true;$('#client').hidden=false;$('#bar').hidden=false;
   $('#ev').innerHTML=esc(E.name).replace(/של (.+)$/,'של <em>$1</em>');
   $('#m1').textContent='📅 '+(E.date||'');$('#m1').hidden=!E.date;$('#m2').textContent='📷 '+E.photos.length+' תמונות';$('#m3').textContent='✓ לבחור עד '+E.max;$('#max').textContent=E.max;
   $('#grid').innerHTML=E.photos.map((p,i)=>`<div class="ph" data-i="${i}"><img src="${src(p)}" alt="תמונה ${pad(i)}" loading="lazy" ${p.w?`width="${p.w}" height="${p.h}"`:''}><span class="n">${pad(i)}</span><button class="pk" aria-label="בחירה">♡</button></div>`).join('');
@@ -127,21 +134,22 @@ function lbSync(){$('#lbi').src=src(E.photos[cur],1);const on=sel.has(E.photos[c
 $('#lbp').onclick=()=>toggle(cur);$('#nx').onclick=()=>{cur=(cur+1)%E.photos.length;lbSync()};$('#pv').onclick=()=>{cur=(cur-1+E.photos.length)%E.photos.length;lbSync()};$('#cl').onclick=()=>$('#lb').classList.remove('on');
 addEventListener('keydown',e=>{if(!$('#lb').classList.contains('on'))return;if(e.key==='Escape')$('#cl').click();if(e.key==='ArrowLeft')$('#nx').click();if(e.key==='ArrowRight')$('#pv').click()});
 let tx=0;$('#lb').addEventListener('touchstart',e=>tx=e.touches[0].clientX,{passive:true});$('#lb').addEventListener('touchend',e=>{const d=e.changedTouches[0].clientX-tx;if(Math.abs(d)>50)(d<0?$('#nx'):$('#pv')).click()});
-$('#send').onclick=()=>{$('#mdTxt').textContent=`בחרתם ${sel.size} תמונות. ראובן יקבל את הרשימה ויתחיל לעבוד על האלבום.`;$('#md').classList.add('on')};
+$('#send').onclick=()=>{$('#mdTxt').textContent=`סימנתם ${sel.size} תמונות. השאירו פרטים וראובן יקבל את הרשימה.`;$('#md').classList.add('on')};
 $('#back').onclick=()=>$('#md').classList.remove('on');
 $('#go').onclick=async()=>{
+  if(!$('#cn').value.trim()||$('#cp').value.replace(/\D/g,'').length<9){$('#goMsg').textContent='צריך שם וטלפון כדי שראובן יידע מי אתם.';return}
   $('#go').disabled=true;$('#goMsg').textContent='';
   const nums=E.photos.map((p,i)=>sel.has(p.n)?pad(i):null).filter(Boolean);
-  try{const r=await fetch('/api/pick',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({code,name:$('#cn').value,note:$('#cm').value,picks:[...sel]})});if(!r.ok)throw 0;
+  try{const r=await fetch('/api/pick',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({code,name:$('#cn').value.trim(),phone:$('#cp').value.trim(),note:$('#cm').value,picks:[...sel]})});if(!r.ok)throw 0;
     $('#md').classList.remove('on');$('#client').hidden=true;$('#bar').hidden=true;$('#done').hidden=false;scrollTo(0,0);
-    $('#dTxt').textContent=`${nums.length} תמונות נשמרו אצל ראובן. אפשר לחזור ולשנות את הבחירה עד שהאלבום מוכן.`;
-    let t=`היי ראובן, שלחנו את הבחירה לאלבום באתר.\nאירוע: ${E.name}\nנבחרו ${nums.length} תמונות: ${nums.join(', ')}`;if($('#cn').value.trim())t+=`\nשם: ${$('#cn').value.trim()}`;
+    $('#dTxt').textContent=`${nums.length} תמונות נשמרו אצל ראובן. הוא יחזור אליכם בהקדם.`;
+    let t=`היי ראובן, סימנתי תמונות באתר.\nאירוע: ${E.name}\nנבחרו ${nums.length} תמונות: ${nums.join(', ')}`;if($('#cn').value.trim())t+=`\nשם: ${$('#cn').value.trim()}`;
     $('#dWa').href='https://wa.me/'+WA+'?text='+encodeURIComponent(t);
   }catch(e){$('#goMsg').textContent='השליחה לא הצליחה. בדקו את החיבור ונסו שוב.'}
   $('#go').disabled=false;
 };
 $('#dBack').onclick=()=>{$('#done').hidden=true;$('#client').hidden=false;$('#bar').hidden=false};
-const q=new URLSearchParams(location.search).get('c')||sessionStorage.getItem('rv-code');if(q){$('#cIn').value=q;open(q)}
+const q=new URLSearchParams(location.search).get('c');if(q)open(q);
 </script>
 </body>
 </html>

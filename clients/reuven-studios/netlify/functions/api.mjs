@@ -51,8 +51,12 @@ export default async (req) => {
   const ip = req.headers.get('x-nf-client-connection-ip') || 'x';
   try {
     /* ---------- client side ---------- */
+    if (path === '/public' && req.method === 'GET') {
+      const { blobs } = await ev().list({ prefix: 'e/' });
+      const all = (await Promise.all(blobs.map(b => ev().get(b.key, { type: 'json' })))).filter(e => e && e.photos.length).sort((a, b) => b.created - a.created);
+      return J({ events: all.map(e => ({ code: e.code, id: e.id, name: e.name, date: e.date, count: e.photos.length, cover: e.photos[0].n })) });
+    }
     if (path === '/open' && req.method === 'POST') {
-      if (await brake('code', ip)) return J({ error: 'too_many' }, 429);
       const { code } = await req.json(); const e = await eventByCode(code);
       return e && e.photos.length ? J({ event: publicEvent(e), code: e.code }) : J({ error: 'bad_code' }, 404);
     }
@@ -70,12 +74,14 @@ export default async (req) => {
       return new Response(buf, { headers: { 'content-type': 'image/jpeg', 'cache-control': 'private, max-age=604800' } });
     }
     if (path === '/pick' && req.method === 'POST') {
-      const { code, name, note, picks } = await req.json(); const e = await eventByCode(code);
+      if (await brake('pick', ip)) return J({ error: 'too_many' }, 429);
+      const { code, name, phone, note, picks } = await req.json(); const e = await eventByCode(code);
       if (!e) return J({ error: 'bad_code' }, 404);
       const ns = new Set(e.photos.map(p => p.n));
       const list = [...new Set((picks || []).map(Number))].filter(n => ns.has(n)).slice(0, e.max);
       if (!list.length) return J({ error: 'empty' }, 400);
-      e.pick = { name: String(name || '').slice(0, 80), note: String(note || '').slice(0, 1000), picks: list, at: Date.now(), seen: false };
+      e.pick = { name: String(name || '').slice(0, 80), phone: String(phone || '').slice(0, 20), note: String(note || '').slice(0, 1000), picks: list, at: Date.now(), seen: false };
+      e.picks = [e.pick, ...(e.picks || []).filter(p => p.at !== e.pick.at)].slice(0, 100);
       await ev().setJSON('e/' + e.id, e);
       return J({ ok: true, files: list.map(n => e.photos.find(p => p.n === n).fn) });
     }
@@ -119,7 +125,7 @@ export default async (req) => {
       const { blobs } = await ev().list({ prefix: 'e/' });
       const all = await Promise.all(blobs.map(b => ev().get(b.key, { type: 'json' })));
       all.sort((a, b) => b.created - a.created);
-      return J({ events: all.filter(Boolean).map(e => ({ id: e.id, name: e.name, date: e.date, max: e.max, code: e.code, count: e.photos.length, created: e.created, pick: e.pick || null })) });
+      return J({ events: all.filter(Boolean).map(e => ({ id: e.id, name: e.name, date: e.date, max: e.max, code: e.code, count: e.photos.length, created: e.created, pick: e.pick || null, npicks: (e.picks || (e.pick ? [e.pick] : [])).length })) });
     }
     if (path === '/events' && req.method === 'POST') {
       const { name, date, max } = await req.json();
@@ -176,8 +182,9 @@ export default async (req) => {
     }
     if ((m = path.match(/^\/events\/([\w-]+)$/)) && req.method === 'GET') {
       const e = await ev().get('e/' + m[1], { type: 'json' }); if (!e) return J({ error: 'nf' }, 404);
-      if (e.pick && !e.pick.seen) { e.pick.seen = true; await ev().setJSON('e/' + e.id, e); }
-      return J({ event: { ...publicEvent(e), code: e.code, pick: e.pick } });
+      const picks = e.picks || (e.pick ? [e.pick] : []);
+      if (e.pick && !e.pick.seen) { e.pick.seen = true; picks.forEach(p => p.seen = true); e.picks = picks; await ev().setJSON('e/' + e.id, e); }
+      return J({ event: { ...publicEvent(e), code: e.code, pick: e.pick, picks } });
     }
     if ((m = path.match(/^\/events\/([\w-]+)$/)) && req.method === 'DELETE') {
       const e = await ev().get('e/' + m[1], { type: 'json' }); if (!e) return J({ ok: true });

@@ -13,6 +13,12 @@ s = re.sub(r'<title>.*?</title>', '<title>אולפני ראובן · צלם אי
 s = s.replace('<span>סקיצה לעיצוב · התמונות להמחשה</span>', '<span>© אולפני ראובן · חלק מהתמונות להמחשה</span>')
 s = s.replace('../s-img/', '/s-img/')
 s = s.replace('href="https://reuven-studios.netlify.app/gallery/" target="_blank" rel="noopener"', 'href="/gallery/"')
+# the event gallery is open to everyone (no code)
+for a, z in [('PRIVATE GALLERY', 'EVENT GALLERY'), ('בגלריה פרטית.', 'בגלריה באתר.'),
+             ('אחרי האירוע מקבלים קוד, רואים את כל התמונות ובוחרים לאלבום מהטלפון.', 'כל התמונות מהאירועים באתר. נכנסים, מסמנים ♥ על מה שאהבתם ושולחים לראובן.'),
+             ('אחרי האירוע התמונות עולות לגלריה פרטית באתר. נכנסים עם קוד, בוחרים לאלבום ושולחים.', 'אחרי האירוע התמונות עולות לגלריה באתר. נכנסים, מסמנים ♥ על מה שאהבתם ושולחים לראובן.'),
+             ('גלריית לקוחות', 'גלריה')]:
+    assert a in s, a; s = s.replace(a, z)
 # category tiles open that category's photos (with hearts) instead of WhatsApp
 CAT = {'חתונה': 'wedding', 'חינה': 'henna', 'בר / בת מצווה': 'mitzvah', 'אירוע משפחתי': 'family', 'זוגיות': 'couples', 'הקלטת ברכה': 'studio'}
 def tile(m):
@@ -36,5 +42,5 @@ for name in ('gallery', 'admin'):
 for d in ('s1', 's2', 's3', 's-img'):
     shutil.copytree(os.path.join(DEMO, d), os.path.join(OUT, d))
 os.makedirs(OUT + '/_models'); shutil.copy(os.path.join(R, 'sites/demo/_models/camera.glb'), OUT + '/_models/')
-open(OUT + '/robots.txt', 'w').write('User-agent: *\nDisallow: /admin/\nDisallow: /gallery/\nDisallow: /api/\nDisallow: /s1/\nDisallow: /s2/\nDisallow: /s3/\n')
+open(OUT + '/robots.txt', 'w').write('User-agent: *\nDisallow: /admin/\nDisallow: /api/\nDisallow: /s1/\nDisallow: /s2/\nDisallow: /s3/\n')
 print('built', OUT, sum(len(f) for _, _, f in os.walk(OUT)), 'files')
