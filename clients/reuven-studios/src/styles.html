@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#0e0d0c">
+<title>בחירת סגנון צילום · אולפני ראובן</title>
+<meta name="description" content="לפני האירוע: מסמנים ♥ על התמונות שאהבתם, וראובן יודע בדיוק איזה סגנון לצלם לכם.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;700;800;900&family=Frank+Ruhl+Libre:wght@500&display=swap" rel="stylesheet">
+<style>/*CSS*/
+.steps{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0 24px}.steps span{border:1px solid var(--ln);border-radius:999px;padding:7px 14px;font-size:14px}
+.steps b{color:var(--gold);margin-left:4px}
+.bar{position:fixed;left:12px;right:12px;bottom:12px;z-index:40;max-width:900px;margin:0 auto;background:var(--paper);color:var(--ink);border-radius:24px;padding:12px 12px 12px 12px;display:flex;align-items:center;gap:12px;box-shadow:0 20px 50px -20px rgba(0,0,0,.8)}
+.bar .c{font-weight:900;font-size:26px;line-height:1;padding-inline-start:8px}.bar .c small{display:block;font-size:12px;font-weight:500;color:#6f675d}
+#send{margin-inline-start:auto}
+#main{padding-bottom:110px}
+.flt{display:flex;gap:6px;margin-bottom:14px}.flt button{padding:8px 14px;border-radius:999px;background:rgba(255,255,255,.07);font-size:14px;font-weight:700}.flt button.on{background:var(--paper);color:var(--ink)}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:8px}.two input{margin-bottom:10px}
+select{width:100%;height:52px;border-radius:14px;border:1px solid #dcd2c1;background:#fffaf2;padding:0 14px;font:inherit;margin-bottom:10px;color:var(--ink)}
+.modal .card{max-height:92vh;overflow:auto}
+@media(max-width:700px){.bar{bottom:68px}#main{padding-bottom:170px}}
+</style>
+</head>
+<body>
+<div class="w">
+<header><a class="logo" href="/">ראובן<sup>אולפנים</sup></a><a class="pill" href="/">לאתר</a></header>
+
+<section id="main">
+ <span class="lab">לפני האירוע</span>
+ <h1>איזה סגנון <em>אתם אוהבים?</em></h1>
+ <p class="sub">עברו על התמונות וסמנו ♥ על מה שאהבתם: אור, צבעים, זוויות, רגעים. ראובן יראה בדיוק מה הסגנון שלכם ויצלם ככה באירוע.</p>
+ <div class="steps"><span><b>1</b>מסמנים ♥</span><span><b>2</b>שולחים לראובן</span><span><b>3</b>הוא מצלם בסגנון שלכם</span></div>
+ <div class="flt"><button class="on" data-f="all">כל התמונות</button><button data-f="sel">מה שסימנתי</button></div>
+ <div class="grid" id="grid"><span class="note">טוען…</span></div>
+</section>
+
+<section id="done" class="gate" hidden><div class="card">
+ <span class="lab">נשלח ✓</span><h3>ראובן קיבל את הסגנון שלכם</h3>
+ <p id="dTxt"></p>
+ <a class="btn wa" id="dWa" target="_blank" rel="noopener" style="width:100%">לעדכן את ראובן גם בוואטסאפ</a>
+ <a class="note" href="/" style="display:block;text-align:center;margin-top:12px">חזרה לאתר</a></div></section>
+</div>
+
+<div class="bar" id="bar" hidden><div class="c"><span id="cnt">0</span> ♥<small>תמונות שאהבתם</small></div><button class="btn wa" id="send" disabled>שליחה לראובן ✓</button></div>
+<div class="lb" id="lb"><img id="lbi" alt=""><div class="row"><button id="pv">→</button><button class="pick" id="lbp"></button><button id="nx">←</button><button id="cl">✕</button></div></div>
+<div class="modal" id="md"><div class="card"><h3>כמעט סיימנו</h3><p id="mdTxt"></p>
+ <input id="fN" placeholder="השם שלכם" autocomplete="name">
+ <input id="fP" type="tel" placeholder="טלפון" autocomplete="tel" dir="ltr" style="text-align:right">
+ <div class="two"><select id="fK"><option value="">סוג האירוע</option><option>חתונה</option><option>חינה</option><option>בר / בת מצווה</option><option>ברית / בריתה</option><option>אירוע משפחתי</option><option>אחר</option></select><input id="fD" placeholder="תאריך האירוע"></div>
+ <textarea id="fM" placeholder="משהו שחשוב לכם? (לא חובה)"></textarea>
+ <button class="btn wa" id="go" style="width:100%">שליחה לראובן</button><div class="msg" id="goMsg"></div>
+ <button class="note" id="back" style="width:100%;margin-top:6px">חזרה לבחירה</button></div></div>
+
+<script>
+const $=s=>document.querySelector(s),WA='972505791634',KEY='rv-style';
+let P=[],sel=new Set(),cur=0,view='all';
+const src=(p,f)=>`/api/img?e=lib&n=${p.n}${f?'&s=f':''}`;
+try{sel=new Set(JSON.parse(localStorage.getItem(KEY)||'[]'))}catch(e){}
+fetch('/api/styles').then(r=>r.json()).then(d=>{P=d.photos||[];const ns=new Set(P.map(p=>p.n));sel=new Set([...sel].filter(n=>ns.has(n)));
+  if(!P.length){$('#grid').innerHTML='<p class="note">התמונות יעלו כאן בקרוב.</p>';return}
+  $('#grid').innerHTML=P.map((p,i)=>`<div class="ph" data-i="${i}"><img src="${src(p)}" alt="" loading="lazy" ${p.w?`width="${p.w}" height="${p.h}"`:''}><button class="pk" aria-label="אהבתי">♡</button></div>`).join('');
+  document.querySelectorAll('.ph').forEach(el=>{el.querySelector('.pk').onclick=e=>{e.stopPropagation();toggle(+el.dataset.i)};el.onclick=()=>openLb(+el.dataset.i)});
+  $('#bar').hidden=false;sync()}).catch(()=>$('#grid').innerHTML='<p class="note">משהו השתבש. רעננו את הדף.</p>');
+function toggle(i){const n=P[i].n;sel.has(n)?sel.delete(n):sel.add(n);localStorage.setItem(KEY,JSON.stringify([...sel]));sync()}
+function sync(){document.querySelectorAll('.ph').forEach(el=>{const on=sel.has(P[+el.dataset.i].n);el.classList.toggle('on',on);el.querySelector('.pk').textContent=on?'♥':'♡';el.hidden=view==='sel'&&!on});
+  $('#cnt').textContent=sel.size;$('#send').disabled=!sel.size;if($('#lb').classList.contains('on'))lbSync()}
+document.querySelectorAll('.flt button').forEach(b=>b.onclick=()=>{document.querySelectorAll('.flt button').forEach(x=>x.classList.toggle('on',x===b));view=b.dataset.f;sync()});
+function openLb(i){cur=i;$('#lb').classList.add('on');lbSync()}
+function lbSync(){$('#lbi').src=src(P[cur],1);const on=sel.has(P[cur].n);$('#lbp').classList.toggle('on',on);$('#lbp').textContent=on?'♥ אהבתי':'♡ אהבתי'}
+$('#lbp').onclick=()=>toggle(cur);$('#nx').onclick=()=>{cur=(cur+1)%P.length;lbSync()};$('#pv').onclick=()=>{cur=(cur-1+P.length)%P.length;lbSync()};$('#cl').onclick=()=>$('#lb').classList.remove('on');
+addEventListener('keydown',e=>{if(!$('#lb').classList.contains('on'))return;if(e.key==='Escape')$('#cl').click();if(e.key==='ArrowLeft')$('#nx').click();if(e.key==='ArrowRight')$('#pv').click()});
+let tx=0;$('#lb').addEventListener('touchstart',e=>tx=e.touches[0].clientX,{passive:true});$('#lb').addEventListener('touchend',e=>{const d=e.changedTouches[0].clientX-tx;if(Math.abs(d)>50)(d<0?$('#nx'):$('#pv')).click()});
+$('#send').onclick=()=>{$('#mdTxt').textContent=`סימנתם ${sel.size} תמונות. השאירו פרטים וראובן יחזור אליכם.`;$('#md').classList.add('on')};
+$('#back').onclick=()=>$('#md').classList.remove('on');
+$('#go').onclick=async()=>{
+  const b={name:$('#fN').value.trim(),phone:$('#fP').value.trim(),kind:$('#fK').value,date:$('#fD').value.trim(),note:$('#fM').value.trim(),picks:[...sel]};
+  if(!b.name||b.phone.replace(/\D/g,'').length<9){$('#goMsg').textContent='צריך שם וטלפון כדי שראובן יחזור אליכם.';return}
+  $('#go').disabled=true;$('#goMsg').textContent='';
+  try{const r=await fetch('/api/styles/pick',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify(b)});if(!r.ok)throw 0;
+    localStorage.removeItem(KEY);$('#md').classList.remove('on');$('#main').hidden=true;$('#bar').hidden=true;$('#done').hidden=false;scrollTo(0,0);
+    $('#dTxt').textContent=`${sel.size} תמונות שאהבתם נשמרו אצל ראובן. הוא יחזור אליכם בהקדם.`;
+    let t=`היי ראובן, סימנתי באתר ${sel.size} תמונות בסגנון שאני אוהב/ת.\nשם: ${b.name}`;if(b.kind)t+=`\nאירוע: ${b.kind}`;if(b.date)t+=`\nתאריך: ${b.date}`;
+    $('#dWa').href='https://wa.me/'+WA+'?text='+encodeURIComponent(t);
+  }catch(e){$('#goMsg').textContent='השליחה לא הצליחה. בדקו את החיבור ונסו שוב.'}
+  $('#go').disabled=false;
+};
+</script>
+</body>
+</html>
