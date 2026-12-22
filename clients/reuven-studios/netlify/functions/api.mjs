@@ -29,6 +29,7 @@ async function checkPass(pw) {
 }
 const CODE_ABC = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
 const newCode = () => Array.from(crypto.randomBytes(6), x => CODE_ABC[x % CODE_ABC.length]).join('');
+const clean = (v, n) => String(v || '').replace(/[<>]/g, '').slice(0, n); // visitor text never carries markup
 const tokenOf = (req, url) => (req.headers.get('authorization') || '').replace(/^Bearer /, '') || url.searchParams.get('t');
 
 // simple brute-force brake for login / code attempts (per IP, per 10 minutes)
@@ -80,7 +81,7 @@ export default async (req) => {
       const ns = new Set(e.photos.map(p => p.n));
       const list = [...new Set((picks || []).map(Number))].filter(n => ns.has(n)).slice(0, e.max);
       if (!list.length) return J({ error: 'empty' }, 400);
-      e.pick = { name: String(name || '').slice(0, 80), phone: String(phone || '').slice(0, 20), note: String(note || '').slice(0, 1000), picks: list, at: Date.now(), seen: false };
+      e.pick = { name: clean(name, 80), phone: clean(phone, 20), note: clean(note, 1000), picks: list, at: Date.now(), seen: false };
       e.picks = [e.pick, ...(e.picks || []).filter(p => p.at !== e.pick.at)].slice(0, 100);
       await ev().setJSON('e/' + e.id, e);
       return J({ ok: true, files: list.map(n => e.photos.find(p => p.n === n).fn) });
@@ -100,7 +101,7 @@ export default async (req) => {
       if (!list.length) return J({ error: 'empty' }, 400);
       if (!String(name || '').trim() || String(phone || '').replace(/\D/g, '').length < 9) return J({ error: 'details' }, 400);
       const id = Date.now().toString(36) + crypto.randomBytes(3).toString('hex');
-      await ev().setJSON('sp/' + id, { id, name: String(name).slice(0, 80), phone: String(phone).slice(0, 20), date: String(date || '').slice(0, 40), kind: String(kind || '').slice(0, 40), note: String(note || '').slice(0, 1000), picks: list, at: Date.now(), seen: false });
+      await ev().setJSON('sp/' + id, { id, name: clean(name, 80), phone: clean(phone, 20), date: clean(date, 40), kind: clean(kind, 40), note: clean(note, 1000), picks: list, at: Date.now(), seen: false });
       return J({ ok: true });
     }
 
@@ -131,7 +132,7 @@ export default async (req) => {
       const { name, date, max } = await req.json();
       const id = crypto.randomUUID(); let code = newCode();
       while (await ev().get('code/' + code)) code = newCode();
-      const e = { id, code, name: String(name || 'אירוע').slice(0, 120), date: String(date || '').slice(0, 40), max: Math.max(1, Math.min(2000, +max || 30)), photos: [], created: Date.now(), pick: null };
+      const e = { id, code, name: String(name || 'אירוע').slice(0, 120), date: clean(date, 40), max: Math.max(1, Math.min(2000, +max || 30)), photos: [], created: Date.now(), pick: null };
       await ev().setJSON('e/' + id, e); await ev().set('code/' + code, id);
       return J({ id, code });
     }
