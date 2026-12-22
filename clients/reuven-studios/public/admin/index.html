@@ -153,7 +153,7 @@ const catName=k=>(CATS.find(c=>c[0]===k)||[,'בלי קטגוריה'])[1];let CAT
 let LIB=[],SP=[];
 async function loadStyles(){try{const d=await api('/styles/all');LIB=d.photos;SP=d.picks}catch(e){return}
   $('#libBtn').textContent=`התמונות באתר (${LIB.length})`;
-  $('#spList').innerHTML=SP.length?SP.map(p=>`<div class="it" data-id="${p.id}"><div><b>${esc(p.name)}</b><span>${[p.kind,p.date,esc(p.phone)].filter(Boolean).join(' · ')}</span></div><span class="tag${p.seen?' g':''}">${p.seen?'':'חדש · '}♥ ${p.picks.length}</span></div>`).join(''):'<p class="note">עוד אף אחד לא סימן ♥.</p>';
+  $('#spList').innerHTML=SP.length?SP.map(p=>`<div class="it" data-id="${p.id}"><div><b>${esc(p.name)}</b><span>${[p.kind,p.date,p.phone].filter(Boolean).map(esc).join(' · ')}</span></div><span class="tag${p.seen?' g':''}">${p.seen?'':'חדש · '}♥ ${p.picks.length}</span></div>`).join(''):'<p class="note">עוד אף אחד לא סימן ♥.</p>';
   document.querySelectorAll('#spList .it').forEach(el=>el.onclick=()=>spDetail(el.dataset.id));}
 function lib(){show('lib');
   const cnt=k=>LIB.filter(p=>(p.cat||'')===k).length;
