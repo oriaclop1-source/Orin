@@ -105,8 +105,8 @@ code{display:block;direction:ltr;text-align:left;background:var(--ink);border-ra
 <!-- event detail -->
 <section id="det" hidden>
  <span class="lab" id="dDate"></span><h1 id="dName"></h1>
- <div class="box"><span class="lab">לשלוח ללקוח</span><div>קוד: <span class="codebig" id="dCode"></span></div><code id="dLink"></code>
-  <div class="row"><a class="btn wa" id="dShare" target="_blank" rel="noopener">שליחה ללקוח בוואטסאפ</a><button class="btn ghost" id="dCopy">העתקת קישור</button></div></div>
+ <div class="box"><span class="lab">קישור לאירוע באתר</span><div hidden>קוד: <span class="codebig" id="dCode"></span></div><code id="dLink"></code>
+  <div class="row"><a class="btn wa" id="dShare" target="_blank" rel="noopener">שליחה בוואטסאפ</a><button class="btn ghost" id="dCopy">העתקת קישור</button></div></div>
  <div class="box" id="pickBox"></div>
  <div class="row" style="margin:10px 0 30px"><button class="btn ghost" id="dMore">+ הוספת תמונות</button><button class="btn ghost" id="dDel" style="color:#ff8a7a">מחיקת האירוע</button></div>
  <span class="lab" id="dCount"></span><div class="grid" id="dGrid" style="margin-top:14px"></div>
@@ -144,7 +144,7 @@ $('#lP').onkeydown=e=>{if(e.key==='Enter')$('#lGo').click()};
 const ago=t=>{const d=Math.round((Date.now()-t)/864e5);return d<1?'היום':d===1?'אתמול':`לפני ${d} ימים`};
 async function dash(){show('dash');$('#list').innerHTML='<span class="note">טוען…</span>';
   try{EV=(await api('/events')).events}catch(e){return}
-  $('#list').innerHTML=EV.length?EV.map(e=>`<div class="it" data-id="${e.id}"><div><b>${esc(e.name)}</b><span>${esc(e.date)} · ${e.count} תמונות · קוד ${e.code}</span></div>${e.pick?`<span class="tag${e.pick.seen?' g':''}">${e.pick.seen?'':'חדש · '}נבחרו ${e.pick.picks.length}</span>`:'<span class="tag g">מחכה ללקוח</span>'}</div>`).join(''):'<p class="note">עוד אין אירועים. לחצו "+ אירוע חדש".</p>';
+  $('#list').innerHTML=EV.length?EV.map(e=>`<div class="it" data-id="${e.id}"><div><b>${esc(e.name)}</b><span>${esc(e.date)} · ${e.count} תמונות · קוד ${e.code}</span></div>${e.pick?`<span class="tag${e.pick.seen?' g':''}">${e.pick.seen?'':'חדש · '}♥ ${e.npicks||1} אנשים</span>`:'<span class="tag g">עוד אין ♥</span>'}</div>`).join(''):'<p class="note">עוד אין אירועים. לחצו "+ אירוע חדש".</p>';
   document.querySelectorAll('#list .it').forEach(el=>el.onclick=()=>detail(el.dataset.id));
   $('#libShare').href='https://wa.me/?text='+encodeURIComponent(`היי! לפני האירוע, ספרו לי איזה סגנון צילום אתם אוהבים 📸\nנכנסים כאן, בוחרים קטגוריה, מסמנים ♥ על התמונות שאהבתם ושולחים לי:\n${location.origin}/#work`);
   loadStyles();}
@@ -214,26 +214,27 @@ async function detail(id){show('det');$('#dName').textContent='טוען…';$('#
   try{D=(await api('/events/'+id)).event}catch(e){return}
   $('#dName').textContent=D.name;$('#dDate').textContent=D.date||'';$('#dCode').textContent=D.code;
   const link=location.origin+'/gallery/?c='+D.code;$('#dLink').textContent=link;
-  $('#dShare').href='https://wa.me/?text='+encodeURIComponent(`היי! התמונות מ${D.name} מחכות לכם 📸\nנכנסים כאן: ${link}\nהקוד: ${D.code}\nבוחרים עד ${D.max} תמונות לאלבום ולוחצים "שליחה לראובן".`);
+  $('#dShare').href='https://wa.me/?text='+encodeURIComponent(`היי! התמונות מ${D.name} באתר 📸\n${link}\nמסמנים ♥ על מה שאהבתם ולוחצים "שליחה לראובן".`);
   $('#dCopy').onclick=()=>{navigator.clipboard.writeText(link);$('#dCopy').textContent='הועתק ✓'};
-  const P=D.pick;
-  if(P){const chosen=D.photos.map((p,i)=>({...p,i})).filter(p=>P.picks.includes(p.n));
-    $('#pickBox').innerHTML=`<span class="lab">הבחירה של הלקוח · ${new Date(P.at).toLocaleDateString('he-IL')}</span><h2>${P.name?esc(P.name)+' בחר/ה':'הלקוח בחר'} ${chosen.length} תמונות</h2>${P.note?`<p class="sub" style="margin-bottom:12px">"${esc(P.note)}"</p>`:''}
-     <div class="files" id="fl">${chosen.map(p=>esc(p.fn)).join('\n')}</div><div class="row" style="margin-top:12px"><button class="btn lt" id="cpF">העתקת שמות הקבצים</button><button class="btn ghost" id="zip">הורדת התמונות שנבחרו (ZIP)</button></div>
-     <p class="note">שמות הקבצים הם השמות המקוריים מהמצלמה, כדי שתמצא אותם מהר אצלך במחשב.</p>
-     <div class="grid" style="margin-top:14px">${chosen.map(p=>`<div class="ph"><img src="/api/img?e=${D.id}&n=${p.n}&t=${T}" loading="lazy"><span class="n">${pad(p.i)}</span></div>`).join('')}</div>`;
-    $('#cpF').onclick=()=>{navigator.clipboard.writeText(chosen.map(p=>p.fn).join('\n'));$('#cpF').textContent='הועתק ✓'};
-    $('#zip').onclick=()=>zip(chosen);
-  }else $('#pickBox').innerHTML='<span class="lab">הבחירה של הלקוח</span><p class="sub">הלקוח עוד לא שלח בחירה. כשהוא ישלח, היא תופיע כאן.</p>';
+  const PS=D.picks||(D.pick?[D.pick]:[]),ALL=new Set(PS.flatMap(x=>x.picks));
+  if(PS.length){
+    $('#pickBox').innerHTML=`<span class="lab">מי סימן ♥ · ${PS.length}</span>`+PS.map((P,k)=>{const chosen=D.photos.map((p,i)=>({...p,i})).filter(p=>P.picks.includes(p.n));const ph=(P.phone||'').replace(/\D/g,'').replace(/^0/,'972');
+     return `<div style="border-top:1px solid var(--ln);padding-top:16px;margin-top:16px"><h2>${esc(P.name||'בלי שם')} · ${chosen.length} תמונות</h2><span class="note">${new Date(P.at).toLocaleDateString('he-IL')}${P.phone?' · '+esc(P.phone):''}</span>${P.note?`<p class="sub" style="margin:8px 0">"${esc(P.note)}"</p>`:''}
+     <div class="row" style="margin:12px 0">${ph?`<a class="btn wa sm" href="https://wa.me/${ph}" target="_blank" rel="noopener">וואטסאפ</a>`:''}<button class="btn lt sm" data-cp="${k}">העתקת שמות הקבצים</button><button class="btn ghost sm" data-zip="${k}">הורדה (ZIP)</button></div>
+     <div class="grid">${chosen.map(p=>`<div class="ph"><img src="/api/img?e=${D.id}&n=${p.n}&t=${T}" loading="lazy"><span class="n">${pad(p.i)}</span></div>`).join('')}</div></div>`}).join('');
+    const ch=k=>D.photos.filter(p=>PS[k].picks.includes(p.n));
+    document.querySelectorAll('[data-cp]').forEach(b=>b.onclick=()=>{navigator.clipboard.writeText(ch(+b.dataset.cp).map(p=>p.fn).join('\n'));b.textContent='הועתק ✓'});
+    document.querySelectorAll('[data-zip]').forEach(b=>b.onclick=()=>zip(ch(+b.dataset.zip),b));
+  }else $('#pickBox').innerHTML='<span class="lab">מי סימן ♥</span><p class="sub">עוד אף אחד לא סימן תמונות באירוע הזה.</p>';
   $('#dCount').textContent=`כל התמונות · ${D.photos.length}`;
-  $('#dGrid').innerHTML=D.photos.map((p,i)=>`<div class="ph${P&&P.picks.includes(p.n)?' on':''}"><img src="/api/img?e=${D.id}&n=${p.n}&t=${T}" loading="lazy" ${p.w?`width="${p.w}" height="${p.h}"`:''}><span class="n">${pad(i)}</span></div>`).join('');
+  $('#dGrid').innerHTML=D.photos.map((p,i)=>`<div class="ph${ALL.has(p.n)?' on':''}"><img src="/api/img?e=${D.id}&n=${p.n}&t=${T}" loading="lazy" ${p.w?`width="${p.w}" height="${p.h}"`:''}><span class="n">${pad(i)}</span></div>`).join('');
 }
 $('#dMore').onclick=()=>{addTo=D;$('#catRow').hidden=true;files=[];document.querySelector('#newv .form').hidden=true;resetUp();show('newv')};
 $('#dDel').onclick=async()=>{if(!confirm(`למחוק את "${D.name}" ואת כל ${D.photos.length} התמונות? אי אפשר לבטל.`))return;await api('/events/'+D.id,{method:'DELETE'});dash()};
-async function zip(chosen){
-  const b=$('#zip');b.disabled=true;if(!window.JSZip)await new Promise((ok,no)=>{const s=document.createElement('script');s.src='https://cdn.jsdelivr.net/npm/jszip@3.10.1/dist/jszip.min.js';s.onload=ok;s.onerror=no;document.head.append(s)});
+async function zip(chosen,b){
+  b.disabled=true;if(!window.JSZip)await new Promise((ok,no)=>{const s=document.createElement('script');s.src='https://cdn.jsdelivr.net/npm/jszip@3.10.1/dist/jszip.min.js';s.onload=ok;s.onerror=no;document.head.append(s)});
   const z=new JSZip();let k=0;for(const p of chosen){b.textContent=`מכין… ${++k}/${chosen.length}`;const r=await fetch(`/api/img?e=${D.id}&n=${p.n}&s=f&t=${T}`);z.file(p.fn.replace(/\.\w+$/,'')+'.jpg',await r.blob())}
-  const out=await z.generateAsync({type:'blob'});const a=document.createElement('a');a.href=URL.createObjectURL(out);a.download=(D.name||'event')+'.zip';a.click();b.textContent='הורדת התמונות שנבחרו (ZIP)';b.disabled=false}
+  const out=await z.generateAsync({type:'blob'});const a=document.createElement('a');a.href=URL.createObjectURL(out);a.download=(D.name||'event')+'.zip';a.click();b.textContent='הורדה (ZIP)';b.disabled=false}
 T?dash():show('login');
 </script>
 </body>
