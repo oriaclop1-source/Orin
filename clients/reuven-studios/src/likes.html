@@ -53,6 +53,7 @@ try{sel=new Set(JSON.parse(localStorage.getItem(KEY)||'[]'))}catch(e){}
 const loaded=fetch('/api/styles').then(r=>r.json()).then(d=>{P=d.photos||[];const ns=new Set(P.map(p=>p.n));sel=new Set([...sel].filter(n=>ns.has(n)));sync()}).catch(()=>{});
 const src=(p,f)=>`/api/img?e=lib&n=${p.n}${f?'&s=f':''}`;
 document.querySelectorAll('.tile[data-cat]').forEach(t=>t.addEventListener('click',async e=>{e.preventDefault();await loaded;openCat(t)}));
+{const h=location.hash.slice(1),t=h&&document.querySelector('.tile[data-cat="'+h.replace(/[^a-z]/g,'')+'"]');if(t){history.replaceState(null,'',location.pathname);loaded.then(()=>openCat(t))}}
 function openCat(t){const k=t.dataset.cat;L=P.filter(p=>p.cat===k);
   $('#cvT').textContent=t.querySelector('b').textContent;$('#cvEn').textContent=t.querySelector('small').textContent;
   $('#cvSub').textContent=L.length?'סמנו ♥ על מה שאהבתם, וראובן יידע בדיוק איזה סגנון לצלם לכם.':'';
