@@ -44,6 +44,16 @@ code{display:block;direction:ltr;text-align:left;background:var(--ink);border-ra
  <span class="lab">אולפני ראובן</span><h1>האירועים <em>שלך.</em></h1>
  <button class="btn gd" id="newBtn" style="margin-top:8px">+ אירוע חדש</button>
  <div class="list" id="list"></div>
+ <div class="sec"><span class="lab">שליחה ללקוח</span><h2>לשלוח את האתר <em>למישהו</em></h2>
+  <p class="sub">מכניסים מספר טלפון, בוחרים מה לשלוח, לוחצים, ונפתח וואטסאפ עם ההודעה מוכנה. נשאר רק ללחוץ "שלח".</p>
+  <div class="box">
+   <div class="form" style="grid-template-columns:1fr 1fr"><input id="sPh" type="tel" inputmode="tel" placeholder="מספר טלפון (למשל 050-1234567)" dir="ltr"><input id="sNm" placeholder="שם (לא חובה)"></div>
+   <span class="lab">מה לשלוח?</span><div class="cats" id="sWhat"></div>
+   <code id="sPrev" style="direction:rtl;text-align:right;white-space:pre-wrap;font-family:inherit"></code>
+   <div class="row"><a class="btn wa" id="sGo" target="_blank" rel="noopener">שליחה בוואטסאפ ←</a><button class="btn ghost" id="sCp">העתקת ההודעה</button></div><div class="msg" id="sMsg"></div>
+  </div>
+  <details class="box"><summary style="cursor:pointer;font-weight:800">כל הקישורים של האתר</summary><div id="sLinks" style="margin-top:10px"></div></details>
+ </div>
  <div class="sec"><span class="lab">באתר</span><h2>מי סימן <em>♥</em></h2>
   <p class="sub">מעלים תמונות לפי קטגוריה (חתונה, חינה...). באתר לוחצים על קטגוריה ורואים אותן. מי שמסמן ♥ משאיר שם וטלפון, ואתה רואה פה מי סימן ומה.</p>
   <div class="row" style="margin-top:12px"><button class="btn gd" id="libBtn">תמונות הסגנון</button><a class="btn wa" id="libShare" target="_blank" rel="noopener">שליחת הקישור ללקוח</a><a class="btn ghost" href="/#work" target="_blank" rel="noopener">לראות באתר</a></div>
@@ -108,7 +118,26 @@ async function dash(){show('dash');$('#list').innerHTML='<span class="note">טו
   $('#list').innerHTML=EV.length?EV.map(e=>`<div class="it" data-id="${e.id}"><div><b>${esc(e.name)}</b><span>${esc(e.date)} · ${e.count} תמונות · קוד ${e.code}</span></div>${e.pick?`<span class="tag${e.pick.seen?' g':''}">${e.pick.seen?'':'חדש · '}♥ ${e.npicks||1} אנשים</span>`:'<span class="tag g">עוד אין ♥</span>'}</div>`).join(''):'<p class="note">עוד אין אירועים. לחצו "+ אירוע חדש".</p>';
   document.querySelectorAll('#list .it').forEach(el=>el.onclick=()=>detail(el.dataset.id));
   $('#libShare').href='https://wa.me/?text='+encodeURIComponent(`היי! לפני האירוע, ספרו לי איזה סגנון צילום אתם אוהבים 📸\nנכנסים כאן, בוחרים קטגוריה, מסמנים ♥ על התמונות שאהבתם ושולחים לי:\n${location.origin}/#work`);
-  loadStyles();}
+  loadStyles();sendUI();}
+let SW='site';
+function sendOpts(){const O=location.origin;return[
+  ['site','האתר',O+'/','האתר שלי, אולפני ראובן 📸'],
+  ['work','לבחור סגנון ♥',O+'/#work','לפני האירוע, ספר/י לי איזה סגנון צילום אתם אוהבים 📸\nבוחרים קטגוריה, מסמנים ♥ על מה שאהבתם ושולחים לי:'],
+  ...[['wedding','חתונה'],['henna','חינה'],['mitzvah','בר / בת מצווה'],['family','אירוע משפחתי'],['couples','זוגיות'],['studio','הקלטת ברכה']].map(([k,n])=>[k,n,O+'/#'+k,`תמונות ${n} שצילמתי 📸\nאפשר לסמן ♥ על מה שאהבתם:`]),
+  ['gallery','גלריית אירועים',O+'/gallery/','גלריית האירועים שלי 📸'],
+  ...EV.map(e=>['ev'+e.code,'אירוע: '+e.name,O+'/gallery/?c='+e.code,`התמונות מ${e.name} באתר 📸\nמסמנים ♥ על מה שאהבתם ולוחצים "שליחה לראובן":`])]}
+function sendMsg(){const o=sendOpts().find(x=>x[0]===SW)||sendOpts()[0],nm=$('#sNm').value.trim();return{o,t:`היי${nm?' '+nm:''}! ${o[3]}\n${o[2]}`}}
+function sendPhone(){let p=$('#sPh').value.replace(/\D/g,'');if(p.startsWith('00'))p=p.slice(2);if(p.startsWith('0'))p='972'+p.slice(1);return p.length>=11&&p.length<=15?p:''}
+function sendSync(){const {t}=sendMsg(),p=sendPhone();$('#sPrev').textContent=t;$('#sGo').href='https://wa.me/'+p+'?text='+encodeURIComponent(t);$('#sGo').style.opacity=p?1:.5;if(p)$('#sMsg').textContent=''}
+function sendUI(){const OP=sendOpts();if(!OP.some(x=>x[0]===SW))SW='site';
+  $('#sWhat').innerHTML=OP.map(o=>`<button data-k="${esc(o[0])}" class="${o[0]===SW?'on':''}">${esc(o[1])}</button>`).join('');
+  document.querySelectorAll('#sWhat button').forEach(b=>b.onclick=()=>{SW=b.dataset.k;sendUI()});
+  $('#sLinks').innerHTML=OP.map(o=>`<div class="row" style="justify-content:space-between;padding:8px 0;border-bottom:1px solid rgba(255,255,255,.08)"><div style="min-width:0"><b>${esc(o[1])}</b><div class="note" dir="ltr" style="text-align:right;word-break:break-all">${esc(o[2])}</div></div><button class="btn ghost sm" data-u="${esc(o[2])}">העתקה</button></div>`).join('');
+  document.querySelectorAll('#sLinks [data-u]').forEach(b=>b.onclick=async()=>{try{await navigator.clipboard.writeText(b.dataset.u);b.textContent='הועתק ✓'}catch(e){}});
+  sendSync()}
+$('#sPh').oninput=$('#sNm').oninput=sendSync;
+$('#sGo').onclick=e=>{if(!sendPhone()){e.preventDefault();$('#sMsg').textContent='צריך מספר טלפון תקין.';shake($('#sPh'))}else $('#sMsg').textContent=''};
+$('#sCp').onclick=async()=>{try{await navigator.clipboard.writeText(sendMsg().t);$('#sCp').textContent='הועתק ✓'}catch(e){}};
 const CATS=[['wedding','חתונה'],['henna','חינה'],['mitzvah','בר / בת מצווה'],['family','אירוע משפחתי'],['couples','זוגיות'],['studio','אולפן']];
 const catName=k=>(CATS.find(c=>c[0]===k)||[,'בלי קטגוריה'])[1];let CAT='',TAB='';
 let LIB=[],SP=[];
