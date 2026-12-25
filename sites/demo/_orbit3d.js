@@ -69,6 +69,34 @@ if (R) {
       crown.geometry.computeVertexNormals(); g.add(crown);
       [[-.26, .14], [.26, -.14]].forEach(([x, rz]) => { const r = M(new THREE.CapsuleGeometry(.19, 1.0, 12, 32), m, x, -.92, 0); r.scale.set(1, 1, .85); r.rotation.z = rz; const tip = r.geometry.attributes.position; for (let i = 0; i < tip.count; i++) { const yy = tip.getY(i), k = 1 - Math.max(0, -yy) * .55; tip.setX(i, tip.getX(i) * k); tip.setZ(i, tip.getZ(i) * k); } r.geometry.computeVertexNormals(); g.add(r); });
       return g; },
+    implant() { // dental implant: titanium fixture + abutment + ceramic crown, explodes on scroll
+      const ti = P({ color: 0xb9bec4, metalness: 1, roughness: .26, clearcoat: .3 }), tiD = P({ color: 0x8e949b, metalness: 1, roughness: .35 });
+      const g = new THREE.Group(), fix = new THREE.Group(), abt = new THREE.Group(), cr = new THREE.Group();
+      // fixture core (tapered) + helical thread
+      const core = M(new THREE.CylinderGeometry(.27, .17, 1.5, 64), ti, 0, -.75, 0); fix.add(core);
+      fix.add(M(new THREE.SphereGeometry(.17, 32, 16, 0, Math.PI * 2, Math.PI / 2, Math.PI / 2), ti, 0, -1.5, 0));
+      class Helix extends THREE.Curve { getPoint(t, o = new THREE.Vector3()) { const a = t * Math.PI * 2 * 9, y = -.08 - t * 1.36, r = .3 - t * .1; return o.set(Math.cos(a) * r, y, Math.sin(a) * r); } }
+      fix.add(M(new THREE.TubeGeometry(new Helix(), 720, .045, 10, false), ti));
+      fix.add(M(new THREE.CylinderGeometry(.31, .3, .1, 64), tiD, 0, -.03, 0));
+      // abutment: hex collar + tapered post
+      abt.add(M(new THREE.CylinderGeometry(.3, .3, .12, 6), tiD, 0, .08, 0));
+      abt.add(M(new THREE.CylinderGeometry(.34, .3, .14, 64), ti, 0, .21, 0));
+      abt.add(M(new THREE.CylinderGeometry(.19, .27, .5, 64), ti, 0, .53, 0));
+      // crown: deformed sphere — rounded molar, 4 cusps, central fissure, tapered neck onto the abutment
+      const cg = new THREE.SphereGeometry(1, 160, 120), cp = cg.attributes.position, v = new THREE.Vector3();
+      for (let i = 0; i < cp.count; i++) { v.fromBufferAttribute(cp, i); const a = Math.atan2(v.z, v.x), rr = Math.hypot(v.x, v.z);
+        let x = v.x * .56, z = v.z * .5, y = v.y * .36;
+        if (v.y < 0) { const k = 1 - .42 * Math.pow(-v.y, 1.4); x *= k; z *= k; y *= 1.15; }
+        else { y += .07 * Math.pow(rr, 1.5) * Math.cos(4 * a + .3) * Math.pow(v.y, .6); y -= .085 * Math.pow(1 - rr, 2) * v.y; }
+        cp.setXYZ(i, x, y, z); }
+      cg.computeVertexNormals();
+      const crown = M(cg, P({ color: 0xf6f2ea, roughness: .17, clearcoat: 1, clearcoatRoughness: .05, sheen: .6, sheenColor: 0xffffff }), 0, 1.08, 0); cr.add(crown);
+      g.add(fix, abt, cr);
+      const base = [fix.position.y, abt.position.y, cr.position.y];
+      g.userData.labels = [['IMPLANT · שתל', fix, new THREE.Vector3(0, -.75, 0)], ['ABUTMENT · מחבר', abt, new THREE.Vector3(0, .4, 0)], ['CROWN · כתר', cr, new THREE.Vector3(0, 1.08, 0)]];
+      const ss = (a, b, x) => { const t = clamp((x - a) / (b - a), 0, 1); return t * t * (3 - 2 * t); };
+      g.userData.tick = sp => { const ex = ss(.15, .95, sp) * (1 - ss(1.55, 2.35, sp)); const am = innerWidth < 900 ? .62 : 1; fix.position.y = base[0] - ex * .55 * am; cr.position.y = base[2] + ex * .6 * am; return ex; };
+      return g; },
     lens() { const g = new THREE.Group(), blk = P({ color: 0x161514, metalness: .7, roughness: .35, clearcoat: .3 }), rub = P({ color: 0x0b0b0b, roughness: .9, clearcoat: 0 });
       const seg = [[.78, .7, .35], [.82, .82, .5], [.8, .8, .32], [.72, .78, .5], [.66, .7, .25]]; let y = -.95;
       seg.forEach(([r1, r2, h], i) => { const m = M(new THREE.CylinderGeometry(r2, r1, h, 96, 1, false), i % 2 ? rub : blk, 0, y + h / 2, 0); y += h; g.add(m);
@@ -85,6 +113,8 @@ if (R) {
   };
   const obj = B3[C.obj](); const box = new THREE.Box3().setFromObject(obj), c = box.getCenter(new THREE.Vector3()), sz = box.getSize(new THREE.Vector3());
   obj.position.sub(c); spin.add(obj); spin.scale.setScalar(2.4 / Math.max(sz.x, sz.y, sz.z));
+  const LB = (obj.userData.labels || []).map(([t, o, off]) => { const d = document.createElement('div'); d.className = 'hs'; const [en, he] = t.split(' · '); d.innerHTML = '<i></i><b><span class=en>' + en + ' · </span>' + he + '</b>'; document.body.appendChild(d); return { d, o, off }; });
+  const pv = new THREE.Vector3();
   const KD = [[.25, -.5, .05, -1.25, -.05, 1], [.1, .9, .05, 1.2, 0, .92], [.15, 2.6, -.05, -1.2, 0, .92], [.35, 4.2, .05, 1.2, .05, .95]];
   const KM = [[.25, -.5, .05, 0, -.3, .52], [.1, .9, .05, 0, .8, .5], [.15, 2.6, -.05, 0, .8, .5], [.35, 4.2, .05, 0, .8, .55]];
   let mx = 0, my = 0, tx = 0, ty = 0, drag = null, extra = 0, vel = 0;
@@ -99,5 +129,8 @@ if (R) {
     mx += (tx - mx) * .05; my += (ty - my) * .05; if (drag === null) { vel *= .94; extra += vel; }
     spin.rotation.set(k[0] + my * .25, k[1] + t * .15 + mx * .4 + extra, k[2]);
     rig.position.set(k[3], k[4] + Math.sin(t * 1.2) * .05, 0); rig.scale.setScalar(k[5] * (document.body.classList.contains('ready') ? 1 : .6));
+    const ex = obj.userData.tick ? obj.userData.tick(sp) : 0;
+    if (LB.length) { scene.updateMatrixWorld(); const op = clamp(ex * 1.4 - .3, 0, 1) * parseFloat(cv.style.opacity || 1);
+      LB.forEach(L => { pv.copy(L.off); L.o.localToWorld(pv); pv.project(cam); const cx = (pv.x * .5 + .5) * innerWidth, off = Math.min(120, innerWidth * .17), w = L.d.offsetWidth, flip = cx + off + w > innerWidth - 10; L.d.classList.toggle('fl', flip); L.d.style.transform = `translate(${flip ? cx - off - w : cx + off}px,${(-pv.y * .5 + .5) * innerHeight}px) translateY(-50%)`; L.d.style.opacity = op; }); }
     R.render(scene, cam); requestAnimationFrame(loop); })();
 }
