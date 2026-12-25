@@ -193,7 +193,7 @@ def page(c):
              '<link href="https://fonts.googleapis.com/css2?family=' + c['font_q'] + '&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">')
     out = [f'<!DOCTYPE html><html lang="{lang}" dir="{dr}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">'
            f'<meta name="robots" content="noindex,nofollow"><title>{e(c["title"])}</title><meta name="description" content="{e(c["desc"])}">{fonts}'
-           f'<style>:root{{--sans:{c["sans"]};--mono:"JetBrains Mono",monospace;--acc:{c["acc"]}}}{CSS}</style></head><body>']
+           f'<style>:root{{--sans:{c["sans"]};--mono:"JetBrains Mono",monospace;--acc:{c["acc"]}}}{CSS}{c.get("css", "")}</style></head><body>']
     out.append(f'<div class="demo">{c["banner"]}</div>')
     nav = ''.join(f'<a href="#{k}">{v}</a>' for k, v in c['nav'])
     out.append(f'<header class="hdr"><div class="pill"><a class="logo" href="#top">{c["logo"]}<small>{c["logo_sub"]}</small></a><nav class="nav">{nav}</nav>'
