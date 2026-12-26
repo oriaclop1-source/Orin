@@ -1,0 +1,181 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>ADDER — Fine jewelry, in real-time 3D</title>
+<meta name="description" content="Concept demo: an interactive 3D site for a jewelry brand. Scroll and the snake turns into the cuff.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:opsz,wght@6..96,400;6..96,500&family=Inter+Tight:wght@400;500;600;700&family=Instrument+Serif:ital@1&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#0b0708;--red:#5a0d12;--cream:#efe3d0;--paper:#f3ece2;--mu:#a8968a;--gem:#1fa35a;--g:clamp(18px,3.2vw,48px);--w:1320px;
+ --sans:'Inter Tight',system-ui,sans-serif;--mono:'JetBrains Mono',ui-monospace,monospace;--serif:'Instrument Serif',Georgia,serif;--big:'Bodoni Moda',Didot,Georgia,serif;--e:cubic-bezier(.2,.7,.2,1)}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+body{font:400 16px/1.55 var(--sans);background:var(--ink);color:var(--cream);-webkit-font-smoothing:antialiased;overflow-x:hidden}
+a{color:inherit;text-decoration:none}button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}img{display:block;max-width:100%}
+.w{max-width:var(--w);margin-inline:auto;padding-inline:var(--g)}
+.lab{font:500 11.5px/1.3 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--mu);display:inline-flex;gap:10px;align-items:center}
+.lab::before{content:"+";color:var(--gem);font-weight:700;transition:color .4s}
+.demo{position:relative;z-index:60;background:#000;color:#bdb0a2;text-align:center;font:500 10.5px/1.3 var(--mono);letter-spacing:.08em;padding:8px 12px;text-transform:uppercase}
+.btn{display:inline-flex;align-items:center;gap:10px;height:48px;padding:0 24px;font:600 13px/1 var(--sans);letter-spacing:.06em;text-transform:uppercase;background:var(--cream);color:var(--ink);transition:transform .3s var(--e)}
+.btn:hover{transform:translateY(-2px)}.btn.ghost{background:transparent;color:var(--cream);box-shadow:inset 0 0 0 1px rgba(239,227,208,.45)}
+
+/* nav */
+.nav{position:fixed;top:44px;left:0;right:0;z-index:50;padding-inline:var(--g)}
+.nav .in{max-width:var(--w);margin-inline:auto;height:56px;display:flex;align-items:center;justify-content:space-between;padding:0 10px 0 24px;border-radius:999px;background:rgba(20,8,10,.45);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);box-shadow:inset 0 0 0 1px rgba(239,227,208,.1)}
+.logo{font:500 19px/1 var(--big);letter-spacing:.32em}
+.links{display:flex;gap:30px;font-size:13.5px;color:#d9cbb8}.links a:hover{color:#fff}
+.bag{height:38px;padding:0 16px;border-radius:999px;background:var(--cream);color:var(--ink);font-weight:600;font-size:13px;display:inline-flex;align-items:center}
+@media(max-width:760px){.links{display:none}.nav{top:40px}}
+
+/* stage */
+#track{position:relative;height:400vh}
+.stage{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;background:radial-gradient(ellipse 70% 60% at 55% 45%,#7a1118 0%,#3d070b 45%,#120406 80%,#0b0708 100%)}
+.stage:after{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse at 50% 120%,rgba(0,0,0,.6),transparent 60%);z-index:3}
+#gl{position:absolute;inset:0;width:100%;height:100%;z-index:2;touch-action:pan-y}
+.giant{position:absolute;inset:0;z-index:1;display:grid;place-items:center;pointer-events:none}
+.giant span{grid-area:1/1;font:500 clamp(110px,24vw,420px)/.8 var(--big);letter-spacing:-.02em;color:var(--cream);opacity:0;transform:translateY(40px) scale(.98);transition:opacity .9s var(--e),transform 1.1s var(--e);white-space:nowrap;margin-top:-8vh}
+.giant span.on{opacity:.96;transform:none}
+.pane{position:absolute;z-index:4;opacity:0;transform:translateY(18px);transition:opacity .7s var(--e),transform .8s var(--e);pointer-events:none}
+.pane.on{opacity:1;transform:none;pointer-events:auto}
+.p0{left:var(--g);bottom:9vh}.p0 .gm{font:italic 400 34px/1 var(--serif);margin-bottom:14px}
+.gems{display:flex;gap:14px}
+.gems button{width:34px;height:34px;border-radius:50%;position:relative;box-shadow:0 0 0 1px rgba(239,227,208,.25);transition:transform .3s,box-shadow .3s}
+.gems button i{position:absolute;inset:5px;border-radius:50%;background:var(--c);box-shadow:inset -3px -4px 6px rgba(0,0,0,.45),inset 3px 3px 5px rgba(255,255,255,.45)}
+.gems button.on{box-shadow:0 0 0 1.5px var(--cream);transform:scale(1.08)}
+.p0r{right:var(--g);bottom:9vh;text-align:right;display:flex;flex-direction:column;align-items:flex-end;gap:16px}
+.cue{position:absolute;z-index:4;left:50%;bottom:4vh;transform:translateX(-50%);font:500 11px/1 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:#cdbdab;display:flex;flex-direction:column;align-items:center;gap:10px;transition:opacity .5s}
+.cue i{width:1px;height:34px;background:linear-gradient(var(--cream),transparent);animation:cue 1.8s infinite}
+@keyframes cue{0%{transform:scaleY(0);transform-origin:top}50%{transform:scaleY(1);transform-origin:top}51%{transform-origin:bottom}100%{transform:scaleY(0);transform-origin:bottom}}
+.side{max-width:360px}.side h2{font:600 clamp(30px,3.6vw,50px)/1.02 var(--sans);letter-spacing:-.035em;margin:14px 0 12px}.side p{color:#d6c6b3;font-size:15.5px}
+.p1{left:var(--g);top:30vh}.p2{left:var(--g);top:30vh}
+.p3{left:var(--g);bottom:10vh}
+.card{background:rgba(25,8,10,.5);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);box-shadow:inset 0 0 0 1px rgba(239,227,208,.12);padding:26px 28px;border-radius:4px}
+.card .k{font:500 11px/1 var(--mono);letter-spacing:.2em;text-transform:uppercase;color:#cdbdab}
+.card h3{font:500 clamp(48px,5vw,72px)/1 var(--big);margin:8px 0 6px;letter-spacing:-.01em}
+.card .m{color:#d6c6b3;font-size:14.5px;margin-bottom:18px}
+.card .row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.bar{display:flex;gap:16px;flex-wrap:wrap;background:#0b0708;color:#d9cbb8;font:500 11px/1 var(--mono);letter-spacing:.08em;text-transform:uppercase;padding:12px 18px;border-radius:999px;margin-top:18px;width:max-content;max-width:100%}
+.bar b{color:var(--gem);font-weight:700;margin-left:-10px;margin-right:2px}
+.hs{position:absolute;left:0;top:0;z-index:5;pointer-events:none;opacity:0;transition:opacity .4s}
+.hs.on{opacity:1}
+.hs .dot{position:absolute;left:-6px;top:-6px;width:12px;height:12px;border-radius:50%;background:var(--cream);box-shadow:0 0 0 6px rgba(239,227,208,.18)}
+.hs .tx{position:absolute;left:18px;top:-14px;white-space:nowrap;font:500 11px/1 var(--mono);letter-spacing:.1em;text-transform:uppercase;background:rgba(11,7,8,.7);padding:9px 12px;border-radius:999px;border-left:2px solid var(--gem)}
+.hs.fl .tx{left:auto;right:18px}
+@media(max-width:760px){
+ .p0{bottom:15vh}.p0r{display:none}.p1,.p2{top:auto;bottom:12vh;right:var(--g)}.side h2{font-size:30px}.side p{font-size:14.5px}
+ .p3{left:12px;right:12px;bottom:6vh}.card{padding:20px}.card h3{font-size:46px}.giant span{margin-top:-24vh}.hs .tx{font-size:10px}
+}
+html.still .nav,html.still .demo,html.still .pane,html.still .giant,html.still .cue,html.still main,html.still footer,html.still .hs{display:none!important}
+html.still .stage{background:transparent}html.still .stage:after{display:none}html.still body{background:transparent}
+
+/* light section */
+main{background:var(--paper);color:var(--ink);position:relative;z-index:5;background-image:radial-gradient(rgba(11,7,8,.12) 1px,transparent 1.2px);background-size:22px 22px}
+main .lab{color:#7d6e63}
+.sec{padding:clamp(80px,11vw,150px) 0}
+.hd{display:flex;justify-content:space-between;align-items:end;gap:30px;margin-bottom:44px;flex-wrap:wrap}
+.hd h2{font:600 clamp(36px,4.8vw,68px)/1 var(--sans);letter-spacing:-.04em;margin-top:14px;max-width:12ch}
+.hd p{max-width:380px;color:#5d5048}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.pc{background:#1a0a0c;color:var(--cream);border-radius:4px;overflow:hidden;transition:transform .4s var(--e)}
+.pc .im{aspect-ratio:1;background:radial-gradient(circle at 50% 45%,#6b0f16,#1a0a0c 70%);display:grid;place-items:center}
+.pc .im img{width:92%}
+.pc .b{padding:20px 22px 24px;display:flex;justify-content:space-between;align-items:end;gap:10px}
+.pc h3{font:500 26px/1.05 var(--big)}.pc .s{font-size:13px;color:#bba997;margin-top:6px}.pc .pr{font:500 14px/1 var(--mono)}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid rgba(11,7,8,.15);margin-top:70px}
+.stats div{padding:26px 0 0}.stats b{display:block;font:500 clamp(44px,5vw,72px)/1 var(--big)}.stats span{font-size:14px;color:#5d5048}
+.rv{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.rv blockquote{background:#fff;padding:28px;border-radius:4px;box-shadow:0 20px 40px -30px rgba(0,0,0,.4)}
+.rv p{font-size:17px;line-height:1.45;margin-bottom:18px}.rv cite{font:500 11px/1 var(--mono);letter-spacing:.1em;text-transform:uppercase;color:#7d6e63;font-style:normal}
+.tag{display:inline-block;font:500 10px/1 var(--mono);background:#efe3d0;padding:4px 7px;margin-left:6px;letter-spacing:.1em}
+.faq{max-width:860px}
+.faq details{border-top:1px solid rgba(11,7,8,.15);padding:22px 0}.faq details:last-child{border-bottom:1px solid rgba(11,7,8,.15)}
+.faq summary{list-style:none;cursor:pointer;font:600 20px/1.3 var(--sans);letter-spacing:-.02em;display:flex;justify-content:space-between;gap:20px}
+.faq summary::after{content:"+";font-weight:400}.faq details[open] summary::after{content:"–"}
+.faq details p{margin-top:12px;color:#5d5048;max-width:640px}
+footer{background:var(--ink);color:var(--cream);padding:80px 0 30px;overflow:hidden;position:relative;z-index:5}
+.ft{display:flex;justify-content:space-between;gap:30px;flex-wrap:wrap}
+.ft h2{font:600 clamp(30px,3.6vw,48px)/1.05 var(--sans);letter-spacing:-.035em;max-width:14ch}
+.fw{font:500 clamp(120px,27vw,460px)/.78 var(--big);letter-spacing:-.03em;margin:70px 0 30px;color:#2a1014;white-space:nowrap}
+.fine{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;font:500 10.5px/1.6 var(--mono);letter-spacing:.06em;text-transform:uppercase;color:#8c7b6f}
+@media(max-width:900px){.grid,.rv{grid-template-columns:1fr}.stats{grid-template-columns:repeat(2,1fr)}.stats div{padding-bottom:20px}}
+</style>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.169.0/build/three.module.min.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.169.0/examples/jsm/"}}</script>
+</head>
+<body>
+<div class="demo">Concept demo · not a real brand · products, prices and reviews are examples</div>
+<header class="nav"><div class="in">
+ <a class="logo" href="#top">ADDER</a>
+ <nav class="links"><a href="#collection">Collection</a><a href="#collection">Cuffs</a><a href="#collection">Rings</a><a href="#story">Our story</a></nav>
+ <a class="bag" href="#collection">Bag (0)</a>
+</div></header>
+
+<section id="track"><div class="stage" id="top">
+ <div class="giant" aria-hidden="true"><span>ADDER</span><span>18K</span><span>COIL</span><span>YOURS</span></div>
+ <canvas id="gl" aria-label="3D snake that turns into a gold cuff as you scroll"></canvas>
+
+ <div class="pane p0">
+  <div class="gm"><em class="gemname">Emerald</em></div>
+  <div class="gems" role="group" aria-label="Choose the eyes">
+   <button data-gem="emerald" style="--c:#1fa35a" aria-label="Emerald"><i></i></button>
+   <button data-gem="ruby" style="--c:#c0122c" aria-label="Ruby"><i></i></button>
+   <button data-gem="diamond" style="--c:#e9eef5" aria-label="Diamond"><i></i></button>
+  </div>
+ </div>
+ <div class="pane p0r"><span class="lab">Fine jewelry · FW26</span><a class="btn" href="#collection">Shop cuffs</a></div>
+ <div class="cue" id="cue">Scroll to reveal<i></i></div>
+
+ <div class="pane p1 side"><span class="lab">01 · The pour</span><h2>Black skin.<br>Gold inside.</h2><p>Keep scrolling. The snake cools into 18k gold, scale by scale.</p></div>
+ <div class="pane p2 side"><span class="lab">02 · The coil</span><h2>It wraps.<br>It doesn't pinch.</h2><p>An open back that flexes to your wrist. Turn it — the eyes follow the light.</p></div>
+ <div class="pane p3"><div class="card">
+  <div class="k">The signature cuff</div><h3>Coil</h3><div class="m">18k gold · <span class="gemname">Emerald</span> eyes</div>
+  <div class="row"><a class="btn" href="#collection">Personalize</a><a class="btn ghost" href="#top">Back to Adder</a></div>
+ </div><div class="bar"><span><b>✓</b>Made to order</span><span><b>✓</b>Engraving</span><span><b>✓</b>Free resizing</span></div></div>
+
+ <div class="hs"><div class="dot"></div><div class="tx">Eyes · <span class="gemname">Emerald</span></div></div>
+ <div class="hs"><div class="dot"></div><div class="tx">312 hand-cut scales</div></div>
+ <div class="hs"><div class="dot"></div><div class="tx">Open back · 15–18 cm</div></div>
+</div></section>
+
+<main>
+ <section class="sec" id="collection"><div class="w">
+  <div class="hd"><div><span class="lab">Collection</span><h2>One cuff. Three gazes.</h2></div><p>Same gold body. You choose the eyes. Every piece below is rendered live from the model above.</p></div>
+  <div class="grid">
+   <a class="pc tilt" href="#top"><div class="im"><img src="img/cuff-emerald.png" alt="Gold snake cuff with green eyes" loading="lazy"></div><div class="b"><div><h3>Coil · Emerald</h3><div class="s">18k gold, emerald cabochons</div></div><div class="pr">$2,450</div></div></a>
+   <a class="pc tilt" href="#top"><div class="im"><img src="img/cuff-ruby.png" alt="Gold snake cuff with red eyes" loading="lazy"></div><div class="b"><div><h3>Coil · Ruby</h3><div class="s">18k gold, ruby cabochons</div></div><div class="pr">$2,680</div></div></a>
+   <a class="pc tilt" href="#top"><div class="im"><img src="img/cuff-diamond.png" alt="Gold snake cuff with clear stone eyes" loading="lazy"></div><div class="b"><div><h3>Coil · Diamond</h3><div class="s">18k gold, brilliant-cut diamonds</div></div><div class="pr">$3,120</div></div></a>
+  </div>
+  <div class="stats" id="story">
+   <div><b data-n="312">0</b><span>scales, each cut by hand</span></div>
+   <div><b data-n="18">0</b><span>karat gold, solid</span></div>
+   <div><b data-n="40">0</b><span>hours at the bench per cuff</span></div>
+   <div><b data-n="6">0</b><span>weeks from order to wrist</span></div>
+  </div>
+ </div></section>
+
+ <section class="sec" style="padding-top:0"><div class="w">
+  <div class="hd"><div><span class="lab">Worn by</span><h2>People who notice.</h2></div></div>
+  <div class="rv">
+   <blockquote><p>"Someone stopped me on the train to ask about it. Twice."</p><cite>Noa R. <span class="tag">Sample</span></cite></blockquote>
+   <blockquote><p>"Heavier than it looks, in the best way. It sits right on the bone."</p><cite>Dana L. <span class="tag">Sample</span></cite></blockquote>
+   <blockquote><p>"Ordered ruby, they sent a video of the setting before it shipped."</p><cite>Maya K. <span class="tag">Sample</span></cite></blockquote>
+  </div>
+ </div></section>
+
+ <section class="sec" style="padding-top:0"><div class="w faq">
+  <span class="lab">Questions</span>
+  <details open><summary>Will it fit my wrist?</summary><p>The open back bends to fit 15–18 cm. Send your size and we set it before it ships.</p></details>
+  <details><summary>Can I swap the eyes later?</summary><p>Yes. Bring it back and we reset the stones. Takes about a week.</p></details>
+  <details><summary>Is it solid gold?</summary><p>Yes, 18k all the way through, with a hallmark inside the tail.</p></details>
+ </div></section>
+</main>
+
+<footer><div class="w">
+ <div class="ft"><h2>Wear something that looks back.</h2><a class="btn" href="#top">Shop the Coil</a></div>
+ <div class="fw" aria-hidden="true">ADDER</div>
+ <div class="fine"><span>Concept demo · not a real brand</span><span>3D model built in code · cuff images rendered from it · prices and reviews are examples</span></div>
+</div></footer>
+<script type="module" src="app.js"></script>
+</body>
+</html>
