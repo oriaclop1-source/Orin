@@ -1,0 +1,191 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>PRIME · החולצה שלך, עם השם שלך</title>
+<meta name="description" content="primejersey.il · הדמיה בתלת־ממד: כותבים שם ומספר ורואים אותם על החולצה.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Heebo:wght@400;500;700;800;900&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#08090c;--paper:#f2efe8;--mu:#9aa0ad;--glow:#ff2a3a;--grn:#3ecf8e;--g:clamp(18px,3.2vw,48px);--w:1320px;--e:cubic-bezier(.2,.7,.2,1);
+ --sans:'Heebo',system-ui,sans-serif;--mono:'JetBrains Mono',ui-monospace,monospace;--big:'Anton','Heebo',sans-serif}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+body{font:400 16px/1.55 var(--sans);background:var(--ink);color:#fff;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+a{color:inherit;text-decoration:none}button,input,select{font:inherit;color:inherit}img{display:block;max-width:100%;height:auto}
+.w{max-width:var(--w);margin-inline:auto;padding-inline:var(--g)}
+.lab{font:500 12px/1.3 var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--mu);display:inline-flex;gap:10px;align-items:center}
+.lab::before{content:"+";color:var(--glow);font-weight:700;transition:color .4s}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;height:54px;padding:0 28px;border-radius:999px;font-weight:800;font-size:16px;background:#fff;color:var(--ink);border:0;cursor:pointer;transition:transform .3s var(--e)}
+.btn:hover{transform:translateY(-2px)}.btn.g{background:#25d366;color:#04240f}.btn.ghost{background:transparent;color:#fff;box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.4)}
+.btn svg{width:20px;height:20px}
+.top{background:#000;color:#cfd3db;text-align:center;font-size:13px;font-weight:500;padding:8px 12px}
+.top b{color:#fff}
+/* nav */
+.nav{position:fixed;top:46px;left:0;right:0;z-index:50;padding-inline:var(--g)}
+.nav .in{max-width:var(--w);margin-inline:auto;height:58px;display:flex;align-items:center;justify-content:space-between;padding:0 22px 0 8px;border-radius:999px;background:rgba(14,15,20,.55);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);box-shadow:inset 0 0 0 1px rgba(255,255,255,.08)}
+.logo{font:400 24px/1 var(--big);letter-spacing:.02em}.logo i{font-style:normal;color:var(--glow);transition:color .4s}
+.links{display:flex;gap:28px;font-size:15px;color:#cfd3db}.links a:hover{color:#fff}
+.nav .btn{height:42px;padding:0 18px;font-size:14px}
+@media(max-width:760px){.links{display:none}.nav{top:52px}}
+/* stage */
+#track{position:relative;height:400vh}
+.stage{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;background:radial-gradient(ellipse 60% 55% at 50% 45%,color-mix(in srgb,var(--glow) 38%,#0b0c10) 0%,#0d0e13 55%,#08090c 100%);transition:background .6s}
+.stage:after{content:"";position:absolute;inset:0;pointer-events:none;background:repeating-linear-gradient(90deg,rgba(255,255,255,.025) 0 1px,transparent 1px 120px);z-index:1}
+#gl{position:absolute;inset:0;width:100%;height:100%;z-index:2;touch-action:pan-y;cursor:grab}#gl:active{cursor:grabbing}
+.giant{position:absolute;inset:0;z-index:1;display:grid;place-items:center;pointer-events:none}
+.giant span{grid-area:1/1;font:400 clamp(130px,30vw,520px)/.8 var(--big);color:rgba(255,255,255,.07);letter-spacing:-.01em;opacity:0;transform:scale(.96);transition:opacity .8s var(--e),transform 1s var(--e);white-space:nowrap;direction:ltr}
+.giant span.on{opacity:1;transform:none}
+.pane{position:absolute;z-index:4;opacity:0;transform:translateY(18px);transition:opacity .6s var(--e),transform .7s var(--e);pointer-events:none}
+.pane.on{opacity:1;transform:none;pointer-events:auto}
+.side{max-width:470px}
+.side h1,.side h2{font:900 clamp(40px,5.4vw,78px)/.98 var(--sans);letter-spacing:-.035em;margin:14px 0 16px}
+.side p{color:#c9ced8;font-size:18px;max-width:400px}
+.p0{right:var(--g);top:26vh}.p1{left:var(--g);top:30vh}.p2{right:var(--g);top:19vh}.p3{right:var(--g);top:30vh}
+.row{display:flex;gap:12px;flex-wrap:wrap;margin-top:24px}
+.bar{display:flex;gap:18px;flex-wrap:wrap;background:rgba(0,0,0,.6);font-size:14px;font-weight:500;padding:12px 20px;border-radius:999px;margin-top:22px;width:max-content;max-width:100%;color:#dfe2e8}
+.bar b{color:var(--grn)}
+.hint{position:absolute;z-index:4;left:50%;bottom:4vh;transform:translateX(-50%);font:500 12px/1 var(--mono);letter-spacing:.1em;color:#aeb4c0;text-transform:uppercase;display:flex;gap:10px;align-items:center;transition:opacity .4s}
+/* configurator */
+.cfg{width:min(440px,calc(100vw - 2*var(--g)));background:rgba(16,17,23,.72);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);box-shadow:inset 0 0 0 1px rgba(255,255,255,.1);border-radius:26px;padding:26px}
+.cfg h2{font:900 34px/1 var(--sans);letter-spacing:-.03em;margin:10px 0 18px}
+.f{display:grid;grid-template-columns:1fr 110px;gap:10px}
+.cfg label{display:block;font-size:13px;color:var(--mu);margin-bottom:6px}
+.cfg input,.cfg select{width:100%;height:52px;border-radius:14px;border:0;background:rgba(255,255,255,.08);box-shadow:inset 0 0 0 1px rgba(255,255,255,.12);padding:0 16px;font-size:18px;font-weight:700;outline:none}
+.cfg input:focus,.cfg select:focus{box-shadow:inset 0 0 0 2px var(--glow)}
+.cfg select option{color:#000}
+#no{font-family:var(--big);font-weight:400;font-size:24px;text-align:center;direction:ltr}
+.pp{display:flex;gap:8px;overflow-x:auto;padding:4px 2px 8px;margin:4px 0 6px;scrollbar-width:none}.pp::-webkit-scrollbar{display:none}
+.pp button{flex:0 0 58px;height:72px;border-radius:12px;overflow:hidden;border:0;padding:0;cursor:pointer;background:#222;box-shadow:0 0 0 1px rgba(255,255,255,.15);transition:box-shadow .25s,transform .25s}
+.pp button img{width:100%;height:100%;object-fit:cover}
+.pp button.on{box-shadow:0 0 0 2px var(--ink),0 0 0 4px #fff}
+.stn a{color:#fff;text-decoration:underline;text-underline-offset:3px}
+.sw{display:flex;gap:10px;flex-wrap:wrap;margin:6px 0 4px}
+.sw button{width:42px;height:42px;border-radius:50%;border:0;cursor:pointer;background:linear-gradient(135deg,var(--a) 50%,var(--b) 50%);box-shadow:0 0 0 1px rgba(255,255,255,.2);transition:transform .25s,box-shadow .25s}
+.sw button.on{box-shadow:0 0 0 2px var(--ink),0 0 0 4px #fff;transform:scale(1.06)}
+.stn{font-size:14px;color:#cfd3db;margin-bottom:14px}
+.cfg .btn{width:100%;margin-top:16px}
+.fine{font-size:12.5px;color:var(--mu);margin-top:10px;text-align:center}
+.deal{font:400 clamp(120px,16vw,230px)/.85 var(--big);color:#fff;direction:ltr;text-align:right}
+.deal i{font-style:normal;color:var(--glow)}
+@media(max-width:760px){
+ .side h1,.side h2{font-size:40px}.side p{font-size:16px}
+ .p0,.p1,.p3{top:auto;bottom:9vh;left:var(--g);right:var(--g)}
+ .p2{top:auto;bottom:2vh;left:12px;right:12px}.cfg{width:auto;padding:18px;border-radius:22px}.cfg h2{font-size:24px;margin:6px 0 12px}
+ .cfg input,.cfg select{height:46px}.sw button{width:36px;height:36px}.cfg .btn{height:50px;margin-top:12px}
+ .bar{font-size:12.5px;gap:12px;padding:10px 14px}.deal{font-size:110px}.hint{display:none}
+}
+/* light section */
+main{background:var(--paper);color:var(--ink);position:relative;z-index:5;background-image:radial-gradient(rgba(8,9,12,.12) 1px,transparent 1.2px);background-size:22px 22px}
+main .lab{color:#6b6f78}
+.sec{padding:clamp(80px,10vw,140px) 0}
+.hd{display:flex;justify-content:space-between;align-items:end;gap:30px;margin-bottom:40px;flex-wrap:wrap}
+.hd h2{font:900 clamp(38px,5vw,70px)/1 var(--sans);letter-spacing:-.04em;margin-top:12px}
+.hd p{max-width:380px;color:#4f535c;font-size:17px}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+.pc{background:#fff;border-radius:22px;overflow:hidden;box-shadow:0 20px 40px -30px rgba(0,0,0,.45);transition:transform .4s var(--e)}
+.pc .im{aspect-ratio:4/5;background:#e9e5dc}.pc .im img{width:100%;height:100%;object-fit:cover}
+.pc .b{padding:16px 18px 18px;display:flex;justify-content:space-between;gap:10px;align-items:center}.pc h3{font-size:16px;font-weight:800;line-height:1.25}.pc .b span{font-weight:800;white-space:nowrap}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.st{background:var(--ink);color:#fff;border-radius:22px;padding:30px}
+.st b{font:400 64px/1 var(--big);color:var(--glow);display:block;margin-bottom:14px;direction:ltr;text-align:right}.st h3{font-size:22px;font-weight:800;margin-bottom:6px}.st p{color:#b9bec9}
+.faq{max-width:860px}
+.faq details{border-top:1px solid rgba(8,9,12,.15);padding:22px 0}.faq details:last-child{border-bottom:1px solid rgba(8,9,12,.15)}
+.faq summary{list-style:none;cursor:pointer;font-weight:800;font-size:20px;display:flex;justify-content:space-between;gap:20px}
+.faq summary::after{content:"+";font-weight:400}.faq details[open] summary::after{content:"–"}
+.faq details p{margin-top:10px;color:#4f535c;max-width:640px}
+footer{background:var(--ink);color:#fff;padding:80px 0 30px;overflow:hidden;position:relative;z-index:5}
+.ft{display:flex;justify-content:space-between;gap:30px;flex-wrap:wrap;align-items:end}
+.ft h2{font:900 clamp(32px,4vw,56px)/1.02 var(--sans);letter-spacing:-.035em;max-width:14ch}
+.fw{font:400 clamp(140px,30vw,500px)/.78 var(--big);color:#15171d;margin:60px 0 24px;white-space:nowrap;direction:ltr;text-align:center}
+.fine2{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;font-size:13px;color:#7d828d}
+@media(max-width:900px){.grid{grid-template-columns:repeat(2,1fr)}.steps{grid-template-columns:1fr}}
+</style>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.169.0/build/three.module.min.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.169.0/examples/jsm/"}}</script>
+</head>
+<body>
+<div class="top">🚚 משלוח חינם לכל הארץ · <b>3+1 מתנה</b> על כל האתר</div>
+<header class="nav"><div class="in">
+ <a class="logo" href="https://primejersey.il" dir="ltr">PRIME<i>.</i></a>
+ <nav class="links"><a href="#make">עיצוב חולצה</a><a href="#shop">הנמכרים</a><a href="#how">איך מזמינים</a><a href="#faq">שאלות</a></nav>
+ <a class="btn g wa" href="#" target="_blank" rel="noopener">הזמנה בוואטסאפ</a>
+</div></header>
+
+<section id="track"><div class="stage">
+ <div class="giant" aria-hidden="true"><span>PRIME</span><span>YOURS</span><span>#10</span><span>3+1</span></div>
+ <canvas id="gl" aria-label="חולצת כדורגל בתלת־ממד. גוררים כדי לסובב."></canvas>
+
+ <div class="pane p0 side">
+  <span class="lab">primejersey.il · עונת 26/27</span>
+  <h1>החולצה שלך.<br>מכל זווית.</h1>
+  <p>בצבעים של <b class="pname"></b>. גוררים כדי לסובב, וגוללים כדי לראות את הגב.</p>
+  <div class="row"><a class="btn" href="#make">לעצב עם השם שלי</a><a class="btn ghost" href="#shop">לכל החולצות</a></div>
+  <div class="bar"><span><b>✓</b> משלוח חינם</span><span><b>✓</b> 3+1 מתנה</span><span><b>✓</b> הזמנה בוואטסאפ</span></div>
+ </div>
+ <div class="pane p1 side">
+  <span class="lab">הגב</span>
+  <h2>השם שלך.<br>המספר שלך.</h2>
+  <p>ככה זה ייראה על המגרש, בשכונה ובסטורי.</p>
+ </div>
+ <div class="pane p2" id="make"><div class="cfg">
+  <span class="lab">עיצוב חולצה</span>
+  <h2>בחר חולצה. כתוב שם.</h2>
+  <div class="f">
+   <div><label for="nm">שם על הגב</label><input id="nm" maxlength="12" value="COHEN" autocomplete="off"></div>
+   <div><label for="no">מספר</label><input id="no" inputmode="numeric" maxlength="2" value="10" autocomplete="off"></div>
+  </div>
+  <label style="margin-top:14px">בוחרים חולצה מהחנות</label>
+  <div class="pp" id="pp"></div>
+  <div class="stn"><b class="pname"></b> · <span id="pprice"></span> · <a id="plink" href="#" target="_blank" rel="noopener">לעמוד המוצר ←</a></div>
+  <label for="sz">מידה</label>
+  <select id="sz"><option>S</option><option selected>M</option><option>L</option><option>XL</option><option>2XL</option><option>3XL</option></select>
+  <a class="btn g wa" href="#" target="_blank" rel="noopener">שליחה בוואטסאפ</a>
+  <div class="fine">הדמיה בצבעי החולצה, בלי לוגו. החולצה שתקבל היא זו שבתמונה.</div>
+ </div></div>
+ <div class="pane p3 side">
+  <div class="deal">3<i>+</i>1</div>
+  <h2>קונים 3.<br>הרביעית עלינו.</h2>
+  <div class="row"><a class="btn" href="#shop">לבחור חולצות</a><a class="btn g wa" href="#" target="_blank" rel="noopener">שאלה בוואטסאפ</a></div>
+ </div>
+ <div class="hint" id="hint">↔ גוררים לסיבוב · ↓ גוללים</div>
+</div></section>
+
+<main>
+ <section class="sec" id="shop"><div class="w">
+  <div class="hd"><div><span class="lab">הנמכרים עכשיו</span><h2>עונת 26/27 כבר כאן.</h2></div><p>החולצות הכי מבוקשות בחנות. לוחצים ועוברים ישר לעמוד המוצר.</p></div>
+  <div class="grid">
+<a class="pc tilt" href="https://primejersey.il/products/%D7%91%D7%A8%D7%A6%D7%9C%D7%95%D7%A0%D7%94-%D7%97%D7%95%D7%A5-26-27" target="_blank" rel="noopener"><div class="im"><img src="https://cdn.shopify.com/s/files/1/0843/2746/5200/files/FullSizeRender_14fa8310-9fd9-4eb7-834a-95de850bee00.jpg?width=640" alt="ברצלונה חוץ 26/27" loading="lazy" width="640" height="800"></div><div class="b"><h3>ברצלונה חוץ 26/27</h3><span>₪80</span></div></a>
+<a class="pc tilt" href="https://primejersey.il/products/ryal-mdryd-2026-2027" target="_blank" rel="noopener"><div class="im"><img src="https://cdn.shopify.com/s/files/1/0843/2746/5200/files/rn-image_picker_lib_temp_b563548d-76fc-45a3-8652-3ae35d1ff5fe.jpg?width=640" alt="ריאל מדריד 2026/2027" loading="lazy" width="640" height="800"></div><div class="b"><h3>ריאל מדריד 2026/2027</h3><span>₪80</span></div></a>
+<a class="pc tilt" href="https://primejersey.il/products/%D7%9C%D7%99%D7%91%D7%A8%D7%A4%D7%95%D7%9C-%D7%91%D7%99%D7%AA-2026-2027" target="_blank" rel="noopener"><div class="im"><img src="https://cdn.shopify.com/s/files/1/0843/2746/5200/files/47744.jpg?width=640" alt="ליברפול בית 2026/2027" loading="lazy" width="640" height="800"></div><div class="b"><h3>ליברפול בית 2026/2027</h3><span>₪80</span></div></a>
+<a class="pc tilt" href="https://primejersey.il/products/%D7%90%D7%A8%D7%A1%D7%A0%D7%9C-%D7%97%D7%95%D7%A5-2026-2027" target="_blank" rel="noopener"><div class="im"><img src="https://cdn.shopify.com/s/files/1/0843/2746/5200/files/47749.jpg?width=640" alt="ארסנל חוץ 2026/2027" loading="lazy" width="640" height="800"></div><div class="b"><h3>ארסנל חוץ 2026/2027</h3><span>₪80</span></div></a>
+
+  </div>
+  <div class="row" style="justify-content:center;margin-top:34px"><a class="btn" style="background:var(--ink);color:#fff" href="https://primejersey.il" target="_blank" rel="noopener">לכל הקטלוג באתר</a></div>
+ </div></section>
+
+ <section class="sec" id="how" style="padding-top:0"><div class="w">
+  <div class="hd"><div><span class="lab">איך מזמינים</span><h2>שלושה צעדים.</h2></div></div>
+  <div class="steps">
+   <div class="st"><b>01</b><h3>בוחרים חולצה</h3><p>מהקטלוג, לפי קבוצה, נבחרת או עונה.</p></div>
+   <div class="st"><b>02</b><h3>שולחים בוואטסאפ</h3><p>מידה, ואם רוצים, שם ומספר. ההודעה כבר מוכנה.</p></div>
+   <div class="st"><b>03</b><h3>מקבלים הביתה</h3><p>משלוח חינם לכל הארץ.</p></div>
+  </div>
+ </div></section>
+
+ <section class="sec" id="faq" style="padding-top:0"><div class="w faq">
+  <span class="lab">שאלות</span>
+  <details open><summary>איך עובד המבצע 3+1?</summary><p>מזמינים 3 חולצות ומקבלים רביעית מתנה. על כל האתר.</p></details>
+  <details><summary>כמה עולה משלוח?</summary><p>המשלוח חינם לכל הארץ.</p></details>
+  <details><summary>איך יודעים איזו מידה?</summary><p>שולחים לנו גובה ומשקל בוואטסאפ ונמליץ על מידה.</p></details>
+ </div></section>
+</main>
+
+<footer><div class="w">
+ <div class="ft"><h2>החולצה הבאה שלך מחכה.</h2><a class="btn g wa" href="#" target="_blank" rel="noopener">הזמנה בוואטסאפ</a></div>
+ <div class="fw" aria-hidden="true">PRIME</div>
+ <div class="fine2"><span>primejersey.il · 050-2174441</span><span>גרסת הדגמה · ההדמיה בתלת־ממד מציגה את צבעי החולצה בלבד, בלי לוגו</span></div>
+</div></footer>
+<script type="module" src="app.js"></script>
+</body>
+</html>
