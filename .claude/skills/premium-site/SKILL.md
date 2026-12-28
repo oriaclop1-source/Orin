@@ -8,6 +8,8 @@ description: The "$10K website" method Ori asked for on 28 Dec 2026, built from 
 Ori, 28.12.2026: "כרגע הרמה שאתה עושה נמוכה וצריך לשפר כדי שאוכל למכור ביותר כסף".
 He rejected the cream/mono/pill "studio" template as "בייסיק". This is the method from now on.
 Always also load the `frontend-design` skill, and use `ui-ux-pro-max` for the design system.
+Also installed (Ori, 28.12.2026): `impeccable` (design/critique/polish; run `.claude/skills/impeccable/scripts/impeccable detect --json <file>` before publishing) and Emil Kowalski's skills (`emil-design-eng` for motion and details, `improve-animations`, `choreograph`, `apple-design`, `fix-layout-shift`).
+Ori wants REALISTIC sites: real video/photos lead (full-screen video hero, scroll-scrubbed footage). Graphic/typographic-only designs read as low level to him.
 
 ## 0. The 8 quality factors (what clients pay for)
 - **Taste:** point of view, typography, color, hierarchy, imagery.
