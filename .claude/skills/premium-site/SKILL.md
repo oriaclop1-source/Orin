@@ -114,6 +114,12 @@ Menu (vary between sites):
   - reduced-motion is respected;
   - keyboard focus is visible.
 
+
+## Ori's do/don't checklist (28.12.2026, mandatory on every site)
+- NEVER: cursor animations; exaggerated scroll animations; purple; fake data; fake countdowns; rounded/pill buttons (use 6px corners); any "made with AI" mention; generic headline; AI-looking images; fictitious reviews; emoji icons; AI-sounding copy.
+- ALWAYS: own favicon (SVG); own domain for real clients (tell Ori); accessibility button + functions (text size, contrast, link highlight, stop animations, readable font, reset) and an accessibility statement page (IS 5568 / WCAG AA); terms page (תקנון); privacy policy. Reference implementation: `sites/demo/shoni/` (index.html widget, terms.html, privacy.html, accessibility.html, favicon.svg).
+- Extra skills installed for this: gsap-*, accessibility, web-quality-audit, core-web-vitals, performance, best-practices, seo, seo-audit, local-seo-manager, schema, ai-seo, cro, copywriting, copy-editing, site-architecture, web-design-guidelines, writing-guidelines, webapp-testing, theme-factory, canvas-design, web-artifacts-builder. Run web-quality-audit + accessibility before publishing.
+
 ## 7. Selling (for Ori)
 - **Price against value:** what one new customer is worth to the business, not hours.
 - **Target:** businesses with strong ratings but a modest web presence, which are the leads we already find.

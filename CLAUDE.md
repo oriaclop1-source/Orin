@@ -53,6 +53,8 @@ Always talk to the user in Hebrew (עברית). Code, commit messages and code c
 
 ### אתרים ולמידה
 - אתר / דף נחיתה / דמו לעסק → קודם סקיל `premium-site` (שיטת "אתר של 10K" מ־28.12.2026), יחד עם `frontend-design`, `ui-ux-pro-max`, `impeccable` והסקילים של Emil Kowalski (`emil-design-eng` ועוד) לאנימציות ופרטים, `design-taste-frontend` (Taste) ו־`shader-art-coding` (WebGL). אחר כך `website` או `local-business-site` למבנה. ללמוד / להבין נושא → סקיל `tutor`.
+- כל אתר עובר את הצ'קליסט של אורי (בסקיל premium-site): בלי כפתורים מעוגלים, סגול, נתונים/ביקורות מזויפים, אימוג'י ואנימציות מוגזמות. חובה פאביקון, כפתור נגישות, הצהרת נגישות, תקנון ומדיניות פרטיות.
+- החלטות עסקיות / תכנון → סקיל `chief-of-staff` (מנתב ליועצי CEO/CFO/CMO וכו').
 
 ## Git
 
