@@ -115,6 +115,12 @@ Menu (vary between sites):
   - keyboard focus is visible.
 
 
+## Ori, 28.12.2026 (later): Apple-level look
+- Study apple.com product pages (iPhone, AirPods Pro, Vision Pro): white / #f5f5f7 alternating sections, huge tight-tracked bold sans headline + grey lede, bento tiles in tinted colors, video frame that scales up on scroll, sticky sub-nav with blur.
+- At least 3 brand colors, woven into a story, not scattered (Shoni: traffic light red→amber→green = stress→confidence; the 3D car's paint, road dashes, cards, ticket groups and phone number all follow it).
+- Real 3D (three.js GLB) at a "12K" level when it fits. Shoni: car.glb from kestrel, camera flies around it per chapter, wheels roll with scroll.
+- Fonts: Ori called Karantina/Assistant "מזעזעים". Use a clean, Apple-like sans (Noto Sans Hebrew 400–800, letter-spacing -.03/-.04em on headlines).
+
 ## Ori's do/don't checklist (28.12.2026, mandatory on every site)
 - NEVER: cursor animations; exaggerated scroll animations; purple; fake data; fake countdowns; rounded/pill buttons (use 6px corners); any "made with AI" mention; generic headline; AI-looking images; fictitious reviews; emoji icons; AI-sounding copy.
 - ALWAYS: own favicon (SVG); own domain for real clients (tell Ori); accessibility button + functions (text size, contrast, link highlight, stop animations, readable font, reset) and an accessibility statement page (IS 5568 / WCAG AA); terms page (תקנון); privacy policy. Reference implementation: `sites/demo/shoni/` (index.html widget, terms.html, privacy.html, accessibility.html, favicon.svg).
