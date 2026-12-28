@@ -52,7 +52,7 @@ Always talk to the user in Hebrew (עברית). Code, commit messages and code c
 - להזהיר בשורה אחת אם אתר הימורים לא מורשה בישראל.
 
 ### אתרים ולמידה
-- אתר / דף נחיתה → סקיל `website`. ללמוד / להבין נושא → סקיל `tutor`.
+- אתר / דף נחיתה / דמו לעסק → קודם סקיל `premium-site` (שיטת "אתר של 10K" מ־28.12.2026), יחד עם `frontend-design` ו־`ui-ux-pro-max`. אחר כך `website` או `local-business-site` למבנה. ללמוד / להבין נושא → סקיל `tutor`.
 
 ## Git
 
