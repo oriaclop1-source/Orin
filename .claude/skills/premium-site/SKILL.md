@@ -1,0 +1,125 @@
+---
+name: premium-site
+description: The "$10K website" method Ori asked for on 28 Dec 2026, built from 6 YouTube guides (Metics Media x2, Christian Peverelli, Darrel Wilson, Create a Pro Website, Mikey No Code) and the frontend-design + ui-ux-pro-max skills. Use for EVERY new site, demo, landing page or redesign — business demos for outreach included — so the result sells for more money and doesn't look basic/AI-made.
+---
+
+# Premium site method ($10K level)
+
+Ori, 28.12.2026: "כרגע הרמה שאתה עושה נמוכה וצריך לשפר כדי שאוכל למכור ביותר כסף".
+He rejected the cream/mono/pill "studio" template as "בייסיק". This is the method from now on.
+Always also load the `frontend-design` skill, and use `ui-ux-pro-max` for the design system.
+
+## 0. The 8 quality factors (what clients pay for)
+- **Taste:** point of view, typography, color, hierarchy, imagery.
+- **Substance:** copy.
+- **Felt quality:** motion, mobile, invisible finish.
+
+A client pays for conversions, not for animation. The order of work is:
+1. messaging;
+2. scroll style;
+3. palette;
+4. copy;
+5. assets;
+6. spine.
+
+## 1. Brief (before any code)
+- **Answer 4 questions** (ask Ori only what you can't infer from the business):
+  1. What the business does, in one line.
+  2. Who it's for, and what they should feel.
+  3. The one thing a visitor must remember.
+  4. Do we have real photos/video, or generated/stock?
+- **Run the design-system search:**
+  `python3 .claude/skills/ui-ux-pro-max/scripts/search.py "<trade> <mood>" --design-system -p "<Name>"`.
+  Use it as input, not as law.
+- **Find 3–5 references** in the niche (Awwwards / Dribbble / Pinterest / real top sites).
+  - Capture them with `node tools/site_dna.js <url> <dir>`.
+  - Map one reference per section (hero, below-hero, proof, footer).
+- **Palette from a scene, not from adjectives:** write one sentence about who uses this and where, in what light. Take the 4–6 named hex colors from that light.
+- **Write a token plan:** colors, 1–2 typefaces with roles, layout in ASCII, and principles.
+  - Then review the plan: if it looks like what you'd make for any similar business, change it, and say what changed.
+
+## 2. AI tells: NEVER default to these
+These make a site read as AI-made and "basic". They were all in our old studio template.
+- **Default palettes:**
+  - cream #F4F1EA + serif + terracotta;
+  - near-black + one acid/neon accent.
+- **The SaaS card kit:** identical rounded cards, the same soft shadow everywhere, gradient washes.
+- **Template chrome:**
+  - ALL-CAPS mono eyebrow labels above every heading;
+  - "A · B · C" meta strings;
+  - "01 / 02 / 03" numbering on things that aren't a sequence;
+  - "→" appended to every button.
+- **Motion and typography tells:**
+  - fade-up on every section;
+  - hover-lift on every card;
+  - accenting a single word in the headline in italic or color.
+- **Fonts:** Inter, Roboto or Arial, and the same font pair on every site.
+- **Emoji as icons:** use inline SVG instead.
+
+Ori's own refs (`design-refs/`) are still valid inspiration: the floating pill header, the rounded hero card, the pill fact bar, bento. Use them where they fit the brief, not as a fixed skin on every site.
+
+## 3. Scroll style: pick ONE signature moment
+Pick one, defend it in one line, and keep everything else quiet. Never stack effects.
+Menu (vary between sites):
+- **Looping video hero:** an AI-generated clip in the client's look.
+  - Pipeline: image → Veo / Kling → upscale.
+  - Or a Pexels video.
+- **Scroll-scrubbed image sequence:** the client's MP4 becomes frames (`sites/demo/adder/make_frames.sh`).
+- **Flashlight cursor hero:** a dark section, with a bright photo revealed through a 100–150px soft circular mask that follows the cursor or finger.
+- **Sticky storytelling chapters:**
+  - pinned visual on one side;
+  - text chapters scroll past;
+  - the visual changes per chapter.
+- **Horizontal scroll gallery** pinned to vertical scroll.
+- **Before/after slider, or a live configurator** that fits the trade (e.g. lesson-ticket builder, quote builder).
+- **Exploded view / 3D:** only when Ori asks for 3D. See the `3d-product-site` skill.
+- **Components:** 21st.dev has free, ready components (smooth-scroll hero, text effects, marquees). Port them to vanilla JS when the site is static.
+
+## 4. Copy
+- **Use the buyer's real words:** reviews (B144, Google), forums, Reddit. Quote real reviews with name and date; never invent any.
+- **Keep it restrained:** short headlines, specific claims, no stacked adjectives, no over-explaining. Restraint is the premium signal.
+- **Ori's rules:**
+  - Hebrew sites in Hebrew;
+  - no gradient text;
+  - nothing generic;
+  - one line where possible.
+
+## 5. Assets
+- **Budget:** about 5 hero-grade assets (e.g. 2 videos + 3 images), all in the same light and palette.
+- **Real photos of the client beat stock.** Ask for them in the follow-up message.
+- **Image prompts:** when generating, have Claude write the prompt to match the palette and light.
+
+## 6. Build, then critique
+- **Commit before every big rebuild:** the same prompt can produce a different site.
+- **Do a dedicated mobile pass**, not just "responsive":
+  - collapsed nav;
+  - a thumb-reachable CTA bar;
+  - tighter type;
+  - test at 390px.
+- **Run the critique loop with Playwright screenshots** (desktop 1440 and mobile 390). Grade each of these and fix in one batch:
+  - typography (AI fonts?);
+  - color;
+  - hierarchy;
+  - animation (purposeful?);
+  - mobile (actually designed for phones?);
+  - copy.
+- **Section-by-section pass:** a flat section gets one restrained interaction (cursor or motion), never more.
+- **Spine check:**
+  - every link and button works;
+  - WhatsApp opens with a prefilled text;
+  - no x-overflow;
+  - no console errors;
+  - reduced-motion is respected;
+  - keyboard focus is visible.
+
+## 7. Selling (for Ori)
+- **Price against value:** what one new customer is worth to the business, not hours.
+- **Target:** businesses with strong ratings but a modest web presence, which are the leads we already find.
+- **Price structure:** start with one clear price, and add tiers later. A monthly retainer (updates, hosting, brand file) gives recurring income.
+- **Never commit to a price for Ori.** Price questions go to him.
+
+## Outreach demos still need
+- noindex;
+- the banner "הצעה לעיצוב מחדש · זה עדיין לא האתר הרשמי";
+- "התמונות להמחשה";
+- real facts only.
