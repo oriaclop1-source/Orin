@@ -1,9 +1,11 @@
 <!DOCTYPE html><html lang="he" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><title>שוני שגב · מורת נהיגה במודיעין</title><meta name="description" content="שוני שגב, מורת נהיגה במודיעין. רכב אוטומט ו־NLP. 053-2468102"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Assistant:wght@400;600;800&family=Karantina:wght@400;700&display=swap" rel="stylesheet">
 <style>
-:root{--mist:#e7eceb;--slate:#1e2a30;--sage:#6f8f80;--white:#fbfcfb;--dawn:#f08a5d;--line:#c9d3d1;--d:'Karantina',sans-serif;--b:'Assistant',system-ui,sans-serif}
-*{box-sizing:border-box;margin:0;padding:0}html{scroll-behavior:smooth}
+:root{--eo:cubic-bezier(.23,1,.32,1);--eio:cubic-bezier(.77,0,.175,1);--mist:#e7eceb;--slate:#1e2a30;--sage:#6f8f80;--white:#fbfcfb;--dawn:#f08a5d;--line:#c9d3d1;--d:'Karantina',sans-serif;--b:'Assistant',system-ui,sans-serif}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
 body{font-family:var(--b);background:var(--mist);color:var(--slate);font-size:18px;line-height:1.6;overflow-x:hidden}
-img{display:block;max-width:100%}a{color:inherit}
+img{display:block;max-width:100%}
+a{color:inherit}
 :focus-visible{outline:3px solid var(--dawn);outline-offset:3px;border-radius:6px}
 .demo{background:var(--slate);color:var(--mist);text-align:center;font-size:13px;padding:8px 14px}
 .w{max-width:1200px;margin:0 auto;padding:0 24px}
@@ -13,58 +15,41 @@ img{display:block;max-width:100%}a{color:inherit}
 .bar .w{display:flex;align-items:center;justify-content:space-between;height:68px}
 .brand{font-family:var(--d);font-weight:700;font-size:34px;line-height:1;text-decoration:none;letter-spacing:.01em}
 .brand span{color:var(--sage)}
-.nav{display:flex;gap:28px;font-weight:600;font-size:16px}.nav a{text-decoration:none;opacity:.75}.nav a:hover{opacity:1}
+.nav{display:flex;gap:28px;font-weight:600;font-size:16px}
+.nav a{text-decoration:none;opacity:.75}
+.nav a:hover{opacity:1}
 .cta{display:inline-flex;align-items:center;gap:10px;height:48px;padding:0 22px;border-radius:999px;background:var(--slate);color:var(--white);font-weight:800;font-size:16px;text-decoration:none;border:0;cursor:pointer;font-family:inherit;transition:background .2s}
-.cta:hover{background:#2b3a42}.cta svg{width:20px;height:20px}
-.cta.dawn{background:var(--dawn);color:var(--slate)}.cta.dawn:hover{background:#f39b73}
+.cta:hover{background:#2b3a42}
+.cta svg{width:20px;height:20px}
+.cta.dawn{background:var(--dawn);color:var(--slate)}
+.cta.dawn:hover{background:#f39b73}
 /* hero */
 .hero{display:grid;grid-template-columns:7fr 5fr;gap:48px;align-items:end;padding:56px 0 80px}
-.kick{font-weight:600;color:var(--sage);font-size:18px}
 .h1{font-family:var(--d);font-weight:700;font-size:clamp(78px,11vw,168px);line-height:.86;letter-spacing:-.005em;margin:18px 0 26px}
 .h1 .soft{color:var(--sage)}
-.sub{font-size:20px;max-width:30ch;line-height:1.5}
+.sub{font-size:20px;max-width:40ch;line-height:1.5}
 .acts{display:flex;gap:14px;align-items:center;margin-top:34px;flex-wrap:wrap}
 .tel{font-weight:800;font-size:20px;text-decoration:none;direction:ltr;border-bottom:2px solid var(--line)}
-.pic{position:relative;border-radius:28px;overflow:hidden;aspect-ratio:4/5}
-.pic img{width:100%;height:100%;object-fit:cover;filter:saturate(.75) contrast(1.02)}
-.chip{position:absolute;bottom:18px;right:18px;left:18px;background:var(--white);border-radius:20px;padding:14px 18px;display:flex;align-items:center;gap:14px}
-.chip b{font-family:var(--d);font-size:54px;line-height:.8}
-.chip small{font-size:15px;line-height:1.3;display:block}
 .stars{color:var(--dawn);letter-spacing:2px;font-size:14px}
 .note{font-size:13px;opacity:.6;margin-top:10px}
-/* gauge section */
-.story{background:var(--slate);color:var(--white);padding:110px 0}
-.story .w{display:grid;grid-template-columns:5fr 6fr;gap:60px}
-.gwrap{position:sticky;top:110px;height:fit-content}
-.gwrap h2{font-family:var(--d);font-weight:700;font-size:clamp(54px,6vw,88px);line-height:.9;margin-bottom:30px}
-.gauge{width:100%;max-width:460px}
-.gauge .tick{stroke:#3b4b53;stroke-width:3}
-.gauge .needle{transition:transform .15s linear;transform-origin:230px 230px}
-.gauge text{font-family:var(--b);font-weight:800;font-size:20px;fill:#9fb0aa}
-.glab{display:flex;justify-content:space-between;max-width:460px;font-weight:800;margin-top:-6px}
-.glab span:first-child{color:var(--dawn)}.glab span:last-child{color:#9fd0b9}
-.chap{min-height:70vh;display:flex;flex-direction:column;justify-content:center;border-top:1px solid #33434b;padding:40px 0;opacity:.3;transition:opacity .5s}
-.chap.on{opacity:1}.chap:first-child{border-top:0}
-.chap .big{font-family:var(--d);font-weight:700;font-size:clamp(110px,13vw,190px);line-height:.8;color:var(--dawn)}
-.chap .big small{font-family:var(--b);font-size:22px;font-weight:600;color:#b9c6c2;display:block;line-height:1.3;margin-top:10px}
-.chap blockquote{font-size:clamp(22px,2.2vw,28px);line-height:1.4;margin-top:26px;max-width:26ch}
-.chap cite{display:block;margin-top:14px;font-style:normal;font-size:15px;color:#9fb0aa}
-.chap.calm .big{color:#9fd0b9}
 /* steps */
 .sec{padding:120px 0}
 .h2{font-family:var(--d);font-weight:700;font-size:clamp(56px,7vw,104px);line-height:.88}
 .lead{font-size:20px;max-width:40ch;margin-top:16px}
 .road{position:relative;display:grid;grid-template-columns:repeat(3,1fr);gap:30px;margin-top:64px;padding-top:44px}
-.road:before{content:"";position:absolute;top:10px;right:0;left:0;height:2px;background:repeating-linear-gradient(-90deg,var(--slate) 0 26px,transparent 26px 44px)}
+.road:before{content:"";position:absolute;top:10px;right:0;left:0;height:2px;}
 .st{position:relative}
 .st:before{content:"";position:absolute;top:-42px;right:0;width:18px;height:18px;border-radius:50%;background:var(--mist);border:4px solid var(--slate)}
 .st:last-child:before{background:var(--dawn);border-color:var(--dawn)}
-.st h3{font-size:26px;font-weight:800;line-height:1.2}.st p{margin-top:8px;max-width:28ch}
+.st h3{font-size:26px;font-weight:800;line-height:1.2}
+.st p{margin-top:8px;max-width:28ch}
 /* ticket */
 .tk{display:grid;grid-template-columns:1fr 1fr;gap:0;background:var(--white);border-radius:28px;overflow:hidden}
-.tk .l{padding:48px}.tk .r{padding:48px;background:var(--sage);color:var(--white);position:relative;display:flex;flex-direction:column}
+.tk .l{padding:48px}
+.tk .r{padding:48px;background:var(--sage);color:var(--white);position:relative;display:flex;flex-direction:column}
 .tk .r:before{content:"";position:absolute;top:0;bottom:0;right:-1px;border-right:3px dashed var(--white)}
-.grp{margin-top:26px}.grp>p{font-weight:800;margin-bottom:10px}
+.grp{margin-top:26px}
+.grp>p{font-weight:800;margin-bottom:10px}
 .opts{display:flex;flex-wrap:wrap;gap:8px}
 .opt{font:inherit;font-size:16px;font-weight:600;min-height:46px;padding:0 18px;border-radius:999px;border:1.5px solid var(--line);background:transparent;color:var(--slate);cursor:pointer;transition:background .2s,border-color .2s}
 .opt[aria-pressed=true]{background:var(--slate);border-color:var(--slate);color:var(--white)}
@@ -75,7 +60,8 @@ img{display:block;max-width:100%}a{color:inherit}
 .alist{list-style:none;margin-top:26px}
 .alist li{font-family:var(--d);font-weight:700;font-size:clamp(40px,4.4vw,62px);line-height:1.05;border-bottom:1px solid var(--line);padding:6px 0}
 .hours{margin-top:24px;font-size:18px}
-.wide{border-radius:28px;overflow:hidden;aspect-ratio:4/5}.wide img{width:100%;height:100%;object-fit:cover;filter:saturate(.7)}
+.wide{border-radius:28px;overflow:hidden;aspect-ratio:4/5}
+.wide img{width:100%;height:100%;object-fit:cover;filter:saturate(.7)}
 /* faq */
 .faq{max-width:780px;margin-top:40px}
 .faq details{border-bottom:1px solid var(--line)}
@@ -86,37 +72,39 @@ img{display:block;max-width:100%}a{color:inherit}
 .faq p{padding-bottom:22px;max-width:60ch}
 /* end */
 .end{background:var(--slate);color:var(--white);border-radius:32px;padding:80px 56px;display:grid;grid-template-columns:1.2fr 1fr;gap:30px;align-items:end;margin-bottom:24px}
-.end .h2 span{color:var(--dawn)}
-.end .tel{color:var(--white);border-color:#46565e;font-size:clamp(34px,4vw,52px);font-family:var(--d);font-weight:700;letter-spacing:.02em}
 footer{padding:30px 0 40px;font-size:15px;color:#5b6a70}
 footer .w{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
 .mbar{display:none}
 @media(max-width:900px){
- .nav{display:none}.brand{font-size:30px}.bar .cta{height:42px;padding:0 16px;font-size:15px}
- .hero{grid-template-columns:1fr;gap:30px;padding:34px 0 60px}.h1{font-size:clamp(76px,22vw,120px)}.sub{font-size:19px}
- .pic{aspect-ratio:5/4}
- .story{padding:70px 0}.story .w{grid-template-columns:1fr;gap:0}
- .gwrap{top:68px;z-index:2;background:var(--slate);padding:14px 0 10px;display:grid;grid-template-columns:1fr 150px;align-items:center;gap:14px}
- .gwrap h2{font-size:44px;margin:0}.gauge{max-width:150px}.glab{display:none}
- .chap{min-height:62vh}
- .sec{padding:80px 0}.road{grid-template-columns:1fr;gap:34px;padding-top:0;padding-right:40px}
- .road:before{top:0;bottom:0;right:8px;left:auto;width:2px;height:auto;background:repeating-linear-gradient(180deg,var(--slate) 0 22px,transparent 22px 38px)}
- .st:before{top:4px;right:-40px}
- .tk{grid-template-columns:1fr}.tk .l,.tk .r{padding:28px 22px}.tk .r:before{top:-1px;bottom:auto;right:0;left:0;border-right:0;border-top:3px dashed var(--white)}
- .areas{grid-template-columns:1fr}.wide{aspect-ratio:16/10}
- .end{grid-template-columns:1fr;padding:44px 24px}
- .mbar{display:flex;gap:8px;position:fixed;bottom:12px;left:12px;right:12px;z-index:50;background:var(--white);border-radius:999px;padding:6px;box-shadow:0 8px 30px rgba(30,42,48,.25)}
- .mbar a{flex:1;justify-content:center}.mbar .lt{background:transparent;color:var(--slate)}
- footer{padding-bottom:100px}
+.nav{display:none}
+.brand{font-size:30px}
+.bar .cta{height:42px;padding:0 16px;font-size:15px}
+.h1{font-size:clamp(76px,22vw,120px)}
+.sub{font-size:19px}
+.sec{padding:80px 0}
+.road{grid-template-columns:1fr;gap:34px;padding-top:0;padding-right:40px}
+.road:before{top:0;bottom:0;right:8px;left:auto;width:2px;height:auto;}
+.st:before{top:4px;right:-40px}
+.tk{grid-template-columns:1fr}
+.tk .l,.tk .r{padding:28px 22px}
+.tk .r:before{top:-1px;bottom:auto;right:0;left:0;border-right:0;border-top:3px dashed var(--white)}
+.areas{grid-template-columns:1fr}
+.wide{aspect-ratio:16/10}
+.mbar{display:flex;gap:8px;position:fixed;bottom:12px;left:12px;right:12px;z-index:50;background:var(--white);border-radius:999px;padding:6px;box-shadow:0 8px 30px rgba(30,42,48,.25)}
+.mbar a{flex:1;justify-content:center}
+.mbar .lt{background:transparent;color:var(--slate)}
+footer{padding-bottom:100px}
 }
-
 /* v4 cinematic */
 .bar{position:fixed;left:0;right:0;top:0;background:transparent;color:var(--white);transition:background .35s,color .35s,border-color .35s}
 .bar .cta{background:var(--white);color:var(--slate)}
-.bar.sc{background:rgba(231,236,235,.9);color:var(--slate)}.bar.sc .cta{background:var(--slate);color:var(--white)}
-.bar.sc .brand span{color:var(--sage)}.brand span{color:#bcd3c8}
+.bar.sc{background:rgba(231,236,235,.9);color:var(--slate)}
+.bar.sc .cta{background:var(--slate);color:var(--white)}
+.bar.sc .brand span{color:var(--sage)}
+.brand span{color:#bcd3c8}
 .demo{position:fixed;top:0;left:0;right:0;z-index:41;height:34px;line-height:18px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.bar{top:34px}.scrub .pin{top:0}
+.bar{top:34px}
+.scrub .pin{top:0}
 .vh{position:relative;height:100svh;min-height:620px;overflow:hidden;background:#111;color:var(--white)}
 .vh video,.vh .ov{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .vh .ov{background:linear-gradient(180deg,rgba(14,20,24,.45) 0%,rgba(14,20,24,0) 30%,rgba(14,20,24,.1) 50%,rgba(14,20,24,.88) 100%)}
@@ -128,7 +116,8 @@ footer .w{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
 .vh .tel{color:var(--white);border-color:rgba(255,255,255,.35)}
 .vrow{display:flex;justify-content:space-between;align-items:flex-end;gap:30px;flex-wrap:wrap}
 .glass{background:rgba(251,252,251,.14);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border:1px solid rgba(255,255,255,.22);border-radius:22px;padding:16px 20px;display:flex;gap:14px;align-items:center}
-.glass b{font-family:var(--d);font-size:58px;line-height:.8}.glass small{font-size:15px;line-height:1.35;display:block;color:#e6ecea}
+.glass b{font-family:var(--d);font-size:58px;line-height:.8}
+.glass small{font-size:15px;line-height:1.35;display:block;color:#e6ecea}
 .vh .note{position:absolute;bottom:18px;left:24px;color:#fff;opacity:.55}
 .scrub{position:relative;height:420vh;background:#0f1519;color:var(--white)}
 .scrub .pin{position:sticky;top:0;height:100svh;overflow:hidden}
@@ -144,32 +133,64 @@ footer .w{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
 .cs blockquote{font-size:clamp(22px,2.2vw,30px);line-height:1.4;margin-top:24px}
 .cs cite{display:block;margin-top:12px;font-style:normal;font-size:15px;color:#b4c3be}
 .prog{position:absolute;bottom:40px;right:24px;left:24px;display:flex;gap:8px;max-width:520px;margin-right:auto}
-.prog i{flex:1;height:3px;background:rgba(255,255,255,.2);border-radius:3px;overflow:hidden}.prog i b{display:block;height:100%;width:0;background:var(--white)}
+.prog i{flex:1;height:3px;background:rgba(255,255,255,.2);border-radius:3px;overflow:hidden}
+.prog i b{display:block;height:100%;width:0;background:var(--white)}
+@media(max-width:900px){
+.vh .w{padding-bottom:110px}
+.vh .h1{font-size:clamp(72px,21vw,112px)}
+.glass{display:none}
+.vh .note{top:auto;bottom:80px;left:24px}
+.scrub{height:380vh}
+.scrub .ov{background:linear-gradient(180deg,rgba(15,21,25,.35),rgba(15,21,25,.88) 60%)}
+.scrub h2{top:118px}
+.cs{top:auto;bottom:90px;transform:translateY(20px);left:24px}
+.cs.on{transform:none}
+.cs .big{font-size:120px}
+.prog{bottom:36px}
+}
+@media(prefers-reduced-motion:reduce){
+.cs{opacity:1;position:relative;transform:none;top:auto;right:auto;margin-bottom:40px}
+.scrub{height:auto}
+.scrub .pin{position:relative;height:auto;padding:160px 0 60px}
+}
+@media(prefers-reduced-motion:reduce){
+*{transition:none!important;scroll-behavior:auto!important}
+}
 .endv{position:relative;border-radius:32px;overflow:hidden;color:var(--white);margin-bottom:24px}
 .endv video,.endv .ov{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .endv .ov{background:linear-gradient(90deg,rgba(15,21,25,.25),rgba(15,21,25,.85))}
 .endv .in{position:relative;padding:120px 56px;display:grid;grid-template-columns:1.2fr 1fr;gap:30px;align-items:end}
 .endv .h2 span{color:var(--dawn)}
 .endv .tel{color:var(--white);border-color:rgba(255,255,255,.35);font-size:clamp(34px,4vw,52px);font-family:var(--d);font-weight:700;letter-spacing:.02em}
-@media(max-width:900px){
- .vh .w{padding-bottom:110px}.vh .h1{font-size:clamp(72px,21vw,112px)}.glass{display:none}
- .vh .note{top:auto;bottom:80px;left:24px}
- .scrub{height:380vh}.scrub .ov{background:linear-gradient(180deg,rgba(15,21,25,.35),rgba(15,21,25,.88) 60%)}
- .scrub h2{top:118px}.cs{top:auto;bottom:90px;transform:translateY(20px);left:24px}.cs.on{transform:none}
- .cs .big{font-size:120px}.prog{bottom:36px}
- .endv .in{grid-template-columns:1fr;padding:80px 24px}
-}
-@media(prefers-reduced-motion:reduce){.cs{opacity:1;position:relative;transform:none;top:auto;right:auto;margin-bottom:40px}.scrub{height:auto}.scrub .pin{position:relative;height:auto;padding:160px 0 60px}}
-@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}.chap{opacity:1}}
+@media(max-width:900px){.endv .in{grid-template-columns:1fr;padding:80px 24px}}
+/* polish */
+::selection{background:var(--dawn);color:var(--slate)}
+html{scrollbar-color:var(--sage) var(--mist);accent-color:var(--sage)}
+h1,h2,h3{text-wrap:balance}p,blockquote,.sub{text-wrap:pretty}
+.tel,.glass b,.cs .big,.endv .tel{font-variant-numeric:tabular-nums}
+.cta{transition:background-color .2s ease,transform .16s var(--eo)}
+.cta:active,.opt:active{transform:scale(.97)}
+.opt{transition:background-color .2s ease,border-color .2s ease,color .2s ease,transform .16s var(--eo)}
+@media(hover:hover) and (pointer:fine){.opt:hover{border-color:var(--slate)}.nav a{transition:opacity .2s ease}}
+.cs{transition:opacity .45s var(--eo),transform .6s var(--eo)}
+.prog i b{width:100%;transform:scaleX(0);transform-origin:right;will-change:transform}
+.faq summary:after{transition:transform .25s var(--eo)}
+.vh .meta{color:#cfe0d8;font-weight:600;font-size:17px;margin-top:14px}
+.vh .note{position:absolute;bottom:18px;left:24px;font-size:13px;color:#fff;opacity:.6;margin:0}
+.road:before{background:none;height:0;border-top:2px dashed var(--slate)}
+.tk .r .cta{align-self:flex-start}
+.msg{font-variant-numeric:normal}
+@media(max-width:900px){.road:before{height:auto;width:0;border-top:0;border-right:2px dashed var(--slate);background:none}.vh .note{bottom:84px}.vh .meta{font-size:16px}}
+@media(prefers-reduced-motion:reduce){.vh video,.endv video{display:none}.vh{background:#111 url(vid/hero.jpg) center/cover}.endv{background:#111 url(vid/end.jpg) center/cover}.cta:active,.opt:active{transform:none}}
+
 </style></head><body>
 <div class="demo">הצעה לעיצוב מחדש · זה עדיין לא האתר הרשמי</div>
-<header class="bar"><div class="w"><a class="brand" href="#top">שוני <span>שגב</span></a><nav class="nav"><a href="#stories">תלמידים</a><a href="#how">איך זה עובד</a><a href="#book">לקבוע שיעור</a><a href="#faq">שאלות</a></nav><a class="cta" href="#book">לקבוע שיעור</a></div></header>
+<header class="bar"><div class="w"><a class="brand" href="#top">שוני <span>שגב</span></a><nav class="nav"><a href="#stories">תלמידים</a><a href="#how">איך זה עובד</a><a href="#faq">שאלות</a></nav><a class="cta" href="#book">לקבוע שיעור</a></div></header>
 
 <main id="top">
-<section class="vh"><video autoplay muted loop playsinline preload="auto" poster="vid/hero.jpg"><source src="vid/hero.mp4" type="video/mp4"></video><div class="ov"></div><p class="note">התמונות להמחשה</p>
- <div class="w"><p class="kick">מורת נהיגה במודיעין, רכב אוטומט</p>
-  <h1 class="h1">כבר נכשלת בטסט?<br><span class="soft">כאן מתחילים אחרת.</span></h1>
-  <div class="vrow"><div><p class="sub">יחס אישי ושיטת NLP לנהיגה בראש שקט.</p><div class="acts"><a class="cta dawn" href="#book"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.7.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.3a.4.4 0 0 0 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6a2.7 2.7 0 0 0 1.8-1.2 2.2 2.2 0 0 0 .1-1.2c0-.1-.2-.2-.4-.3z"/></svg>לקבוע שיעור ראשון</a><a class="tel" href="tel:0532468102">053-2468102</a></div></div>
+<section class="vh"><video aria-hidden="true" autoplay muted loop playsinline preload="auto" poster="vid/hero.jpg"><source src="vid/hero.mp4" type="video/mp4"></video><div class="ov"></div><p class="note">התמונות להמחשה</p>
+ <div class="w">  <h1 class="h1">כבר נכשלת בטסט?<br><span class="soft">כאן מתחילים אחרת.</span></h1>
+  <div class="vrow"><div><p class="sub">שוני שגב, מורת נהיגה במודיעין. רכב אוטומט, יחס אישי ושיטת NLP לנהיגה בראש שקט.</p><div class="acts"><a class="cta dawn" href="#book"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.7.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.3a.4.4 0 0 0 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6a2.7 2.7 0 0 0 1.8-1.2 2.2 2.2 0 0 0 .1-1.2c0-.1-.2-.2-.4-.3z"/></svg>לקבוע שיעור ראשון</a><a class="tel" href="tel:0532468102">053-2468102</a></div></div>
   <div class="glass"><b>4.97</b><div><span class="stars">★★★★★</span><small>162 תלמידים דירגו ב־B144<br>Top 5 במודיעין</small></div></div></div>
  </div></section>
 
@@ -195,9 +216,9 @@ footer .w{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
 <section class="w" id="book">
  <div class="tk" data-link="https://wa.me/972532468102?text=">
   <div class="l"><h2 class="h2">שיעור ראשון.</h2><p class="lead" style="font-size:18px">שלוש בחירות, וההודעה מוכנה לשוני בוואטסאפ.</p>
-   <div class="grp" data-k="t"><p>מה צריך</p><div class="opts"><button class="opt" aria-pressed="true">שיעור ראשון</button><button class="opt" aria-pressed="false">המשך שיעורים</button><button class="opt" aria-pressed="false">חבילת שיעורים</button><button class="opt" aria-pressed="false">לפני טסט</button></div></div>
-   <div class="grp" data-k="w"><p>מתי נוח</p><div class="opts"><button class="opt" aria-pressed="true">בוקר</button><button class="opt" aria-pressed="false">צהריים</button><button class="opt" aria-pressed="false">אחר הצהריים</button></div></div>
-   <div class="grp" data-k="l"><p>איפה את/ה עומד/ת</p><div class="opts"><button class="opt" aria-pressed="true">מתחילים מאפס</button><button class="opt" aria-pressed="false">כבר נהגתי קצת</button><button class="opt" aria-pressed="false">כבר נכשלתי בטסט</button></div></div>
+   <div class="grp" data-k="t"><p>מה צריך</p><div class="opts"><button type="button" class="opt" aria-pressed="true">שיעור ראשון</button><button type="button" class="opt" aria-pressed="false">המשך שיעורים</button><button type="button" class="opt" aria-pressed="false">חבילת שיעורים</button><button type="button" class="opt" aria-pressed="false">לפני טסט</button></div></div>
+   <div class="grp" data-k="w"><p>מתי נוח</p><div class="opts"><button type="button" class="opt" aria-pressed="true">בוקר</button><button type="button" class="opt" aria-pressed="false">צהריים</button><button type="button" class="opt" aria-pressed="false">אחר הצהריים</button></div></div>
+   <div class="grp" data-k="l"><p>איפה את/ה עומד/ת</p><div class="opts"><button type="button" class="opt" aria-pressed="true">מתחילים מאפס</button><button type="button" class="opt" aria-pressed="false">כבר נהגתי קצת</button><button type="button" class="opt" aria-pressed="false">כבר נכשלתי בטסט</button></div></div>
   </div>
   <div class="r"><h3>ההודעה שלך</h3><p class="msg" id="msg"></p><a class="cta" id="send" href="#" target="_blank" rel="noopener">לשלוח לשוני בוואטסאפ</a></div>
  </div>
@@ -222,7 +243,7 @@ footer .w{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
  </div>
 </section>
 
-<section class="w"><div class="endv"><video autoplay muted loop playsinline preload="none" poster="vid/end.jpg"><source src="vid/end.mp4" type="video/mp4"></video><div class="ov"></div><div class="in"><h2 class="h2">מוכנים<br><span>לנסוע?</span></h2><div><a class="tel" href="tel:0532468102">053-2468102</a><div style="margin-top:22px"><a class="cta dawn" href="https://wa.me/972532468102?text=%D7%94%D7%99%D7%99%20%D7%A9%D7%95%D7%A0%D7%99%2C%20%D7%94%D7%92%D7%A2%D7%AA%D7%99%20%D7%9E%D7%94%D7%90%D7%AA%D7%A8%20%D7%95%D7%90%D7%A9%D7%9E%D7%97%20%D7%9C%D7%A4%D7%A8%D7%98%D7%99%D7%9D%20%D7%A2%D7%9C%20%D7%A9%D7%99%D7%A2%D7%95%D7%A8%D7%99%20%D7%A0%D7%94%D7%99%D7%92%D7%94.">לכתוב לשוני</a></div></div></div></div></section>
+<section class="w"><div class="endv"><video aria-hidden="true" autoplay muted loop playsinline preload="none" poster="vid/end.jpg"><source src="vid/end.mp4" type="video/mp4"></video><div class="ov"></div><div class="in"><h2 class="h2">מוכנים<br><span>לנסוע?</span></h2><div><a class="tel" href="tel:0532468102">053-2468102</a><div style="margin-top:22px"><a class="cta dawn" href="https://wa.me/972532468102?text=%D7%94%D7%99%D7%99%20%D7%A9%D7%95%D7%A0%D7%99%2C%20%D7%94%D7%92%D7%A2%D7%AA%D7%99%20%D7%9E%D7%94%D7%90%D7%AA%D7%A8%20%D7%95%D7%90%D7%A9%D7%9E%D7%97%20%D7%9C%D7%A4%D7%A8%D7%98%D7%99%D7%9D%20%D7%A2%D7%9C%20%D7%A9%D7%99%D7%A2%D7%95%D7%A8%D7%99%20%D7%A0%D7%94%D7%99%D7%92%D7%94.">לכתוב לשוני</a></div></div></div></div></section>
 </main>
 <footer><div class="w"><span>שוני שגב, מורת נהיגה. רכב אוטומט, מודיעין והסביבה.</span><span>הצעת עיצוב מאת אורי. התמונות להמחשה (Pexels).</span></div></footer>
 <div class="mbar"><a class="cta lt" href="tel:0532468102">להתקשר</a><a class="cta" href="#book">לקבוע שיעור</a></div>
@@ -237,13 +258,14 @@ function size(){var r=Math.min(devicePixelRatio||1,2);cv.width=cv.clientWidth*r;
 function paint(im){if(!im.complete||!im.naturalWidth)return false;var W=cv.width,H=cv.height,s=Math.max(W/im.naturalWidth,H/im.naturalHeight),w=im.naturalWidth*s,h=im.naturalHeight*s;cx.drawImage(im,(W-w)/2,(H-h)/2,w,h);return true}
 function draw(){var r=sec.getBoundingClientRect(),p=Math.max(0,Math.min(1,-r.top/(r.height-innerHeight)));var f=rm?Math.round(N/3):Math.round(p*(N-1));
  if(f!==cur){var im=load(f);if(paint(im))cur=f;else im.onload=function(){if(Math.abs(f-cur)>0||cur<0){paint(im);cur=f}}}
- var k=Math.min(3,Math.floor(p*4));cs.forEach(function(c,i){c.classList.toggle('on',rm||i===k)});bars.forEach(function(b,i){b.style.width=Math.max(0,Math.min(1,p*4-i))*100+'%'})}
+ var k=Math.min(3,Math.floor(p*4));cs.forEach(function(c,i){c.classList.toggle('on',rm||i===k)});bars.forEach(function(b,i){b.style.transform='scaleX('+Math.max(0,Math.min(1,p*4-i))+')'})}
 for(var i=0;i<N;i+=6)load(i);setTimeout(function(){for(var i=0;i<N;i++)load(i)},1200);
-addEventListener('scroll',draw,{passive:true});addEventListener('resize',size);size();
+var tick=0;addEventListener('scroll',function(){if(!tick){tick=1;requestAnimationFrame(function(){tick=0;draw()})}},{passive:true});addEventListener('resize',size);size();
 // ticket
 var tk=d.querySelector('.tk'),msg=d.getElementById('msg'),go=d.getElementById('send');
 function u(){var v={};tk.querySelectorAll('.grp').forEach(function(g){v[g.dataset.k]=g.querySelector('[aria-pressed=true]').textContent});
 var t='היי שוני, אשמח לקבוע שיעור נהיגה.\nמה צריך: '+v.t+'\nמתי נוח: '+v.w+'\nאיפה אני עומד/ת: '+v.l;msg.textContent=t;go.href=tk.dataset.link+encodeURIComponent(t)}
 tk.querySelectorAll('.grp').forEach(function(g){g.addEventListener('click',function(e){var b=e.target.closest('.opt');if(!b)return;g.querySelectorAll('.opt').forEach(function(x){x.setAttribute('aria-pressed',x===b)});u()})});u();
+var vs=d.querySelectorAll('video');if('IntersectionObserver' in window){var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){var pr=e.target.play();pr&&pr.catch(function(){})}else e.target.pause()})});vs.forEach(function(v){io.observe(v)})}
 })();
 </script></body></html>
