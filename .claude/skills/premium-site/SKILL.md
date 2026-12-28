@@ -119,7 +119,7 @@ Menu (vary between sites):
 - Study apple.com product pages (iPhone, AirPods Pro, Vision Pro): white / #f5f5f7 alternating sections, huge tight-tracked bold sans headline + grey lede, bento tiles in tinted colors, video frame that scales up on scroll, sticky sub-nav with blur.
 - At least 3 brand colors, woven into a story, not scattered (Shoni: traffic light red→amber→green = stress→confidence; the 3D car's paint, road dashes, cards, ticket groups and phone number all follow it).
 - Real 3D (three.js GLB) at a "12K" level when it fits. Shoni: car.glb from kestrel, camera flies around it per chapter, wheels roll with scroll.
-- Fonts: Ori called Karantina/Assistant "מזעזעים". Use a clean, Apple-like sans (Noto Sans Hebrew 400–800, letter-spacing -.03/-.04em on headlines).
+- Fonts: Ori called Karantina/Assistant "מזעזעים" and Noto was still not it. DEFAULT for Hebrew sites: Heebo 900 for display (letter-spacing -.04em, line-height .88, like SF Pro Heavy in the Apple Watch refs), Heebo 400–700 body. Rubik 900 if a wide geometric look (WEBLOVE-style) fits better. Change the font everywhere in one pass, legal pages included.
 
 ## Ori, 28.12.2026 (latest, overrides the Apple tiles idea)
 - "Color" = cinematic full-bleed REAL imagery (golden hour, blue hour, warm interiors) with giant bold type per scroll beat, like the TikTok refs (ARDMERE, AURUM, HEFT, ICG gallery). Not colored UI tiles. The palette is sampled from the photos (Shoni: navy / gold / sand).
