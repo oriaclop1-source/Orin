@@ -109,40 +109,78 @@ footer .w{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
  .mbar a{flex:1;justify-content:center}.mbar .lt{background:transparent;color:var(--slate)}
  footer{padding-bottom:100px}
 }
+
+/* v4 cinematic */
+.bar{position:fixed;left:0;right:0;top:0;background:transparent;color:var(--white);transition:background .35s,color .35s,border-color .35s}
+.bar .cta{background:var(--white);color:var(--slate)}
+.bar.sc{background:rgba(231,236,235,.9);color:var(--slate)}.bar.sc .cta{background:var(--slate);color:var(--white)}
+.bar.sc .brand span{color:var(--sage)}.brand span{color:#bcd3c8}
+.demo{position:fixed;top:0;left:0;right:0;z-index:41;height:34px;line-height:18px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.bar{top:34px}.scrub .pin{top:0}
+.vh{position:relative;height:100svh;min-height:620px;overflow:hidden;background:#111;color:var(--white)}
+.vh video,.vh .ov{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.vh .ov{background:linear-gradient(180deg,rgba(14,20,24,.45) 0%,rgba(14,20,24,0) 30%,rgba(14,20,24,.1) 50%,rgba(14,20,24,.88) 100%)}
+.vh .w{position:relative;height:100%;display:flex;flex-direction:column;justify-content:flex-end;padding-bottom:56px}
+.vh .kick{color:#cfe0d8}
+.vh .h1{margin:12px 0 20px;font-size:clamp(72px,8.4vw,136px)}
+.vh .h1 .soft{color:#bcd3c8}
+.vh .sub{color:#e6ecea}
+.vh .tel{color:var(--white);border-color:rgba(255,255,255,.35)}
+.vrow{display:flex;justify-content:space-between;align-items:flex-end;gap:30px;flex-wrap:wrap}
+.glass{background:rgba(251,252,251,.14);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border:1px solid rgba(255,255,255,.22);border-radius:22px;padding:16px 20px;display:flex;gap:14px;align-items:center}
+.glass b{font-family:var(--d);font-size:58px;line-height:.8}.glass small{font-size:15px;line-height:1.35;display:block;color:#e6ecea}
+.vh .note{position:absolute;bottom:18px;left:24px;color:#fff;opacity:.55}
+.scrub{position:relative;height:420vh;background:#0f1519;color:var(--white)}
+.scrub .pin{position:sticky;top:0;height:100svh;overflow:hidden}
+.scrub canvas{position:absolute;inset:0;width:100%;height:100%}
+.scrub .ov{position:absolute;inset:0;background:linear-gradient(90deg,rgba(15,21,25,.2) 0%,rgba(15,21,25,.55) 45%,rgba(15,21,25,.9) 100%)}
+.scrub .w{position:relative;height:100%}
+.scrub h2{position:absolute;top:130px;right:24px;font-family:var(--d);font-weight:700;font-size:clamp(44px,5vw,72px);line-height:.9}
+.cs{position:absolute;right:24px;top:50%;transform:translateY(-40%);max-width:520px;opacity:0;transition:opacity .5s,transform .6s}
+.cs.on{opacity:1;transform:translateY(-50%)}
+.cs .big{font-family:var(--d);font-weight:700;font-size:clamp(120px,14vw,210px);line-height:.8;color:var(--dawn)}
+.cs.calm .big{color:#9fd0b9}
+.cs .big small{font-family:var(--b);font-size:22px;font-weight:600;color:#d5dfdb;display:block;line-height:1.3;margin-top:10px}
+.cs blockquote{font-size:clamp(22px,2.2vw,30px);line-height:1.4;margin-top:24px}
+.cs cite{display:block;margin-top:12px;font-style:normal;font-size:15px;color:#b4c3be}
+.prog{position:absolute;bottom:40px;right:24px;left:24px;display:flex;gap:8px;max-width:520px;margin-right:auto}
+.prog i{flex:1;height:3px;background:rgba(255,255,255,.2);border-radius:3px;overflow:hidden}.prog i b{display:block;height:100%;width:0;background:var(--white)}
+.endv{position:relative;border-radius:32px;overflow:hidden;color:var(--white);margin-bottom:24px}
+.endv video,.endv .ov{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.endv .ov{background:linear-gradient(90deg,rgba(15,21,25,.25),rgba(15,21,25,.85))}
+.endv .in{position:relative;padding:120px 56px;display:grid;grid-template-columns:1.2fr 1fr;gap:30px;align-items:end}
+.endv .h2 span{color:var(--dawn)}
+.endv .tel{color:var(--white);border-color:rgba(255,255,255,.35);font-size:clamp(34px,4vw,52px);font-family:var(--d);font-weight:700;letter-spacing:.02em}
+@media(max-width:900px){
+ .vh .w{padding-bottom:110px}.vh .h1{font-size:clamp(72px,21vw,112px)}.glass{display:none}
+ .vh .note{top:auto;bottom:80px;left:24px}
+ .scrub{height:380vh}.scrub .ov{background:linear-gradient(180deg,rgba(15,21,25,.35),rgba(15,21,25,.88) 60%)}
+ .scrub h2{top:118px}.cs{top:auto;bottom:90px;transform:translateY(20px);left:24px}.cs.on{transform:none}
+ .cs .big{font-size:120px}.prog{bottom:36px}
+ .endv .in{grid-template-columns:1fr;padding:80px 24px}
+}
+@media(prefers-reduced-motion:reduce){.cs{opacity:1;position:relative;transform:none;top:auto;right:auto;margin-bottom:40px}.scrub{height:auto}.scrub .pin{position:relative;height:auto;padding:160px 0 60px}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}.chap{opacity:1}}
 </style></head><body>
 <div class="demo">הצעה לעיצוב מחדש · זה עדיין לא האתר הרשמי</div>
 <header class="bar"><div class="w"><a class="brand" href="#top">שוני <span>שגב</span></a><nav class="nav"><a href="#stories">תלמידים</a><a href="#how">איך זה עובד</a><a href="#book">לקבוע שיעור</a><a href="#faq">שאלות</a></nav><a class="cta" href="#book">לקבוע שיעור</a></div></header>
 
 <main id="top">
-<section class="w hero">
- <div>
-  <p class="kick">מורת נהיגה במודיעין</p>
+<section class="vh"><video autoplay muted loop playsinline preload="auto" poster="vid/hero.jpg"><source src="vid/hero.mp4" type="video/mp4"></video><div class="ov"></div><p class="note">התמונות להמחשה</p>
+ <div class="w"><p class="kick">מורת נהיגה במודיעין, רכב אוטומט</p>
   <h1 class="h1">כבר נכשלת בטסט?<br><span class="soft">כאן מתחילים אחרת.</span></h1>
-  <p class="sub">רכב אוטומט, יחס אישי ושיטת NLP לנהיגה בראש שקט.</p>
-  <div class="acts"><a class="cta dawn" href="#book"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.7.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.3a.4.4 0 0 0 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6a2.7 2.7 0 0 0 1.8-1.2 2.2 2.2 0 0 0 .1-1.2c0-.1-.2-.2-.4-.3z"/></svg>לקבוע שיעור ראשון</a><a class="tel" href="tel:0532468102">053-2468102</a></div>
- </div>
- <div><div class="pic"><img src="img/4391487.jpg" alt="ידיים על ההגה ברכב אוטומט" fetchpriority="high"><div class="chip"><b>4.97</b><div><span class="stars">★★★★★</span><small>162 תלמידים דירגו ב־B144<br>Top 5 במודיעין</small></div></div></div><p class="note">התמונות להמחשה</p></div>
-</section>
+  <div class="vrow"><div><p class="sub">יחס אישי ושיטת NLP לנהיגה בראש שקט.</p><div class="acts"><a class="cta dawn" href="#book"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.7.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.3a.4.4 0 0 0 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6a2.7 2.7 0 0 0 1.8-1.2 2.2 2.2 0 0 0 .1-1.2c0-.1-.2-.2-.4-.3z"/></svg>לקבוע שיעור ראשון</a><a class="tel" href="tel:0532468102">053-2468102</a></div></div>
+  <div class="glass"><b>4.97</b><div><span class="stars">★★★★★</span><small>162 תלמידים דירגו ב־B144<br>Top 5 במודיעין</small></div></div></div>
+ </div></section>
 
-<section class="story" id="stories"><div class="w">
- <div class="gwrap"><h2>מלחץ<br>לביטחון.</h2>
-  <svg class="gauge" viewBox="0 0 460 260" aria-hidden="true">
-   <defs><linearGradient id="g" x1="1" x2="0"><stop offset="0" stop-color="#f08a5d"/><stop offset=".55" stop-color="#e7c06b"/><stop offset="1" stop-color="#9fd0b9"/></linearGradient></defs>
-   <path d="M30 230 A200 200 0 0 1 430 230" fill="none" stroke="#2b3a42" stroke-width="26" stroke-linecap="round"/>
-   <path d="M30 230 A200 200 0 0 1 430 230" fill="none" stroke="url(#g)" stroke-width="26" stroke-linecap="round" stroke-dasharray="4 10" opacity=".9"/>
-   <g id="ticks"></g>
-   <g class="needle" id="needle"><path d="M226 230 L230 58 L234 230 Z" fill="#fbfcfb"/><circle cx="230" cy="230" r="16" fill="#fbfcfb"/><circle cx="230" cy="230" r="6" fill="#1e2a30"/></g>
-  </svg>
-  <div class="glab"><span>לחץ</span><span>ביטחון</span></div>
- </div>
- <div class="chaps">
-  <div class="chap"><div class="big">12<small>טסטים ו־4 שנים, לפני שוני</small></div><blockquote>"4 שנים שאני עובר בין מורים, 12 טסטים שלא הייתי מוכן אליהם…"</blockquote><cite>אמבה ירוקה, ביקורת ב־B144, נובמבר 2026</cite></div>
-  <div class="chap"><div class="big">5<small>טסטים כושלים</small></div><blockquote>"באתי אליה אחרי 5 טסטים כושלים וביטחון ברצפה…"</blockquote><cite>מתניה, ביקורת ב־B144, אוקטובר 2026</cite></div>
-  <div class="chap"><div class="big">2<small>טסטים אצל מורה אחר</small></div><blockquote>"הגעתי אל שוני לאחר שנכשלתי 2 טסטים אצל מורה אחר…"</blockquote><cite>benben krs, ביקורת ב־B144, אוקטובר 2026</cite></div>
-  <div class="chap calm"><div class="big">4.97<small>ממוצע מ־162 ביקורות</small></div><blockquote>"נותנת ביטחון, מרימה, כיפית."</blockquote><cite>Michal S, ביקורת ב־B144, נובמבר 2026</cite></div>
- </div>
-</div></section>
+<section class="scrub" id="stories"><div class="pin"><canvas id="cv"></canvas><div class="ov"></div><div class="w">
+ <h2>הגיעו אחרי טסטים<br>שנכשלו.</h2>
+ <div class="cs"><div class="big">12<small>טסטים ו־4 שנים, לפני שוני</small></div><blockquote>"4 שנים שאני עובר בין מורים, 12 טסטים שלא הייתי מוכן אליהם…"</blockquote><cite>אמבה ירוקה, ביקורת ב־B144, נובמבר 2026</cite></div>
+ <div class="cs"><div class="big">5<small>טסטים כושלים</small></div><blockquote>"באתי אליה אחרי 5 טסטים כושלים וביטחון ברצפה…"</blockquote><cite>מתניה, ביקורת ב־B144, אוקטובר 2026</cite></div>
+ <div class="cs"><div class="big">2<small>טסטים אצל מורה אחר</small></div><blockquote>"הגעתי אל שוני לאחר שנכשלתי 2 טסטים אצל מורה אחר…"</blockquote><cite>benben krs, ביקורת ב־B144, אוקטובר 2026</cite></div>
+ <div class="cs calm"><div class="big">4.97<small>ממוצע מ־162 ביקורות</small></div><blockquote>"נותנת ביטחון, מרימה, כיפית."</blockquote><cite>Michal S, ביקורת ב־B144, נובמבר 2026</cite></div>
+ <div class="prog"><i><b></b></i><i><b></b></i><i><b></b></i><i><b></b></i></div>
+</div></div></section>
 
 <section class="sec w" id="how">
  <h2 class="h2">ככה זה עובד.</h2>
@@ -184,21 +222,24 @@ footer .w{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
  </div>
 </section>
 
-<section class="w"><div class="end"><h2 class="h2">מוכנים<br><span>לנסוע?</span></h2><div><a class="tel" href="tel:0532468102">053-2468102</a><div style="margin-top:22px"><a class="cta dawn" href="https://wa.me/972532468102?text=%D7%94%D7%99%D7%99%20%D7%A9%D7%95%D7%A0%D7%99%2C%20%D7%94%D7%92%D7%A2%D7%AA%D7%99%20%D7%9E%D7%94%D7%90%D7%AA%D7%A8%20%D7%95%D7%90%D7%A9%D7%9E%D7%97%20%D7%9C%D7%A4%D7%A8%D7%98%D7%99%D7%9D%20%D7%A2%D7%9C%20%D7%A9%D7%99%D7%A2%D7%95%D7%A8%D7%99%20%D7%A0%D7%94%D7%99%D7%92%D7%94.">לכתוב לשוני</a></div></div></div></section>
+<section class="w"><div class="endv"><video autoplay muted loop playsinline preload="none" poster="vid/end.jpg"><source src="vid/end.mp4" type="video/mp4"></video><div class="ov"></div><div class="in"><h2 class="h2">מוכנים<br><span>לנסוע?</span></h2><div><a class="tel" href="tel:0532468102">053-2468102</a><div style="margin-top:22px"><a class="cta dawn" href="https://wa.me/972532468102?text=%D7%94%D7%99%D7%99%20%D7%A9%D7%95%D7%A0%D7%99%2C%20%D7%94%D7%92%D7%A2%D7%AA%D7%99%20%D7%9E%D7%94%D7%90%D7%AA%D7%A8%20%D7%95%D7%90%D7%A9%D7%9E%D7%97%20%D7%9C%D7%A4%D7%A8%D7%98%D7%99%D7%9D%20%D7%A2%D7%9C%20%D7%A9%D7%99%D7%A2%D7%95%D7%A8%D7%99%20%D7%A0%D7%94%D7%99%D7%92%D7%94.">לכתוב לשוני</a></div></div></div></div></section>
 </main>
 <footer><div class="w"><span>שוני שגב, מורת נהיגה. רכב אוטומט, מודיעין והסביבה.</span><span>הצעת עיצוב מאת אורי. התמונות להמחשה (Pexels).</span></div></footer>
 <div class="mbar"><a class="cta lt" href="tel:0532468102">להתקשר</a><a class="cta" href="#book">לקבוע שיעור</a></div>
 <script>
 (function(){var d=document;
-var bar=d.querySelector('.bar');addEventListener('scroll',function(){bar.classList.toggle('sc',scrollY>10)},{passive:true});
-// gauge ticks
-var tg=d.getElementById('ticks'),ns='http://www.w3.org/2000/svg';for(var i=0;i<=10;i++){var a=Math.PI*(1-i/10),x1=230+170*Math.cos(a),y1=230-170*Math.sin(a),x2=230+150*Math.cos(a),y2=230-150*Math.sin(a);var l=d.createElementNS(ns,'line');l.setAttribute('x1',x1);l.setAttribute('y1',y1);l.setAttribute('x2',x2);l.setAttribute('y2',y2);l.setAttribute('class','tick');tg.appendChild(l)}
-// signature: needle follows the stories (RTL: לחץ on the right -> ביטחון on the left)
-var nd=d.getElementById('needle'),sec=d.getElementById('stories'),ch=sec.querySelectorAll('.chap'),rm=matchMedia('(prefers-reduced-motion: reduce)').matches;
-function upd(){var r=sec.getBoundingClientRect(),p=Math.max(0,Math.min(1,(innerHeight*.5-r.top)/(r.height-innerHeight*.4)));
-nd.style.transform='rotate('+(rm?-70:(70-140*p))+'deg)';
-ch.forEach(function(c){var b=c.getBoundingClientRect();c.classList.toggle('on',b.top<innerHeight*.65&&b.bottom>innerHeight*.3)})}
-addEventListener('scroll',upd,{passive:true});addEventListener('resize',upd);upd();
+var bar=d.querySelector('.bar');addEventListener('scroll',function(){bar.classList.toggle('sc',scrollY>innerHeight*.8)},{passive:true});
+// signature: scroll-scrubbed real driving footage + student stories
+var sec=d.getElementById('stories'),cv=d.getElementById('cv'),cx=cv.getContext('2d'),cs=sec.querySelectorAll('.cs'),bars=sec.querySelectorAll('.prog b'),N=115,img=[],cur=-1,rm=matchMedia('(prefers-reduced-motion: reduce)').matches;
+function src(i){return 'frames/'+String(i+1).padStart(3,'0')+'.webp'}
+function load(i){if(!img[i]){img[i]=new Image();img[i].src=src(i)}return img[i]}
+function size(){var r=Math.min(devicePixelRatio||1,2);cv.width=cv.clientWidth*r;cv.height=cv.clientHeight*r;cur=-1;draw()}
+function paint(im){if(!im.complete||!im.naturalWidth)return false;var W=cv.width,H=cv.height,s=Math.max(W/im.naturalWidth,H/im.naturalHeight),w=im.naturalWidth*s,h=im.naturalHeight*s;cx.drawImage(im,(W-w)/2,(H-h)/2,w,h);return true}
+function draw(){var r=sec.getBoundingClientRect(),p=Math.max(0,Math.min(1,-r.top/(r.height-innerHeight)));var f=rm?Math.round(N/3):Math.round(p*(N-1));
+ if(f!==cur){var im=load(f);if(paint(im))cur=f;else im.onload=function(){if(Math.abs(f-cur)>0||cur<0){paint(im);cur=f}}}
+ var k=Math.min(3,Math.floor(p*4));cs.forEach(function(c,i){c.classList.toggle('on',rm||i===k)});bars.forEach(function(b,i){b.style.width=Math.max(0,Math.min(1,p*4-i))*100+'%'})}
+for(var i=0;i<N;i+=6)load(i);setTimeout(function(){for(var i=0;i<N;i++)load(i)},1200);
+addEventListener('scroll',draw,{passive:true});addEventListener('resize',size);size();
 // ticket
 var tk=d.querySelector('.tk'),msg=d.getElementById('msg'),go=d.getElementById('send');
 function u(){var v={};tk.querySelectorAll('.grp').forEach(function(g){v[g.dataset.k]=g.querySelector('[aria-pressed=true]').textContent});
