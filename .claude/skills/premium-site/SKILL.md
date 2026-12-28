@@ -121,6 +121,10 @@ Menu (vary between sites):
 - Real 3D (three.js GLB) at a "12K" level when it fits. Shoni: car.glb from kestrel, camera flies around it per chapter, wheels roll with scroll.
 - Fonts: Ori called Karantina/Assistant "מזעזעים". Use a clean, Apple-like sans (Noto Sans Hebrew 400–800, letter-spacing -.03/-.04em on headlines).
 
+## Ori, 28.12.2026 (latest, overrides the Apple tiles idea)
+- "Color" = cinematic full-bleed REAL imagery (golden hour, blue hour, warm interiors) with giant bold type per scroll beat, like the TikTok refs (ARDMERE, AURUM, HEFT, ICG gallery). Not colored UI tiles. The palette is sampled from the photos (Shoni: navy / gold / sand).
+- 3D must be REALISTIC: real scans or real photos only (Poly Haven CC0 models and 360° HDRI photos, api.polyhaven.com), never a toy or AI-looking model. Reference: `sites/demo/shoni/pano.js`, 3 real 360° road photos cropped to a 180°x90° band, raw WebGL camera that pans, dollies and crossfades with scroll, plus a per-scene color grade.
+
 ## Ori's do/don't checklist (28.12.2026, mandatory on every site)
 - NEVER: cursor animations; exaggerated scroll animations; purple; fake data; fake countdowns; rounded/pill buttons (use 6px corners); any "made with AI" mention; generic headline; AI-looking images; fictitious reviews; emoji icons; AI-sounding copy.
 - ALWAYS: own favicon (SVG); own domain for real clients (tell Ori); accessibility button + functions (text size, contrast, link highlight, stop animations, readable font, reset) and an accessibility statement page (IS 5568 / WCAG AA); terms page (תקנון); privacy policy. Reference implementation: `sites/demo/shoni/` (index.html widget, terms.html, privacy.html, accessibility.html, favicon.svg).
