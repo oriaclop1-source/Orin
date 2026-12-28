@@ -4,11 +4,11 @@ var tk=d.querySelector('.tk'),msg=d.getElementById('msg'),go=d.getElementById('s
 function u(){var v={};tk.querySelectorAll('.grp').forEach(function(g){v[g.dataset.k]=g.querySelector('[aria-pressed=true]').textContent});
 var t='היי שוני, אשמח לקבוע שיעור נהיגה.\nמה צריך: '+v.t+'\nמתי נוח: '+v.w+'\nאיפה אני עומד/ת: '+v.l;msg.textContent=t;go.href=tk.dataset.link+encodeURIComponent(t)}
 tk.querySelectorAll('.grp').forEach(function(g){g.addEventListener('click',function(e){var b=e.target.closest('.opt');if(!b)return;g.querySelectorAll('.opt').forEach(function(x){x.setAttribute('aria-pressed',x===b)});u()})});u();
-// chapters: active card + traffic light
-var ch=[].slice.call(d.querySelectorAll('.chap')),lt=[].slice.call(d.querySelectorAll('.tl i'));
-function act(){var mid=innerHeight*.55,k=0;ch.forEach(function(c,i){if(c.getBoundingClientRect().top<mid)k=i});ch.forEach(function(c,i){c.classList.toggle('on',i===k)});
- var lv=k<2?0:k===2?1:2;lt.forEach(function(l,i){l.classList.toggle('on',i===lv)});window.__chap=k;
- var s=d.querySelector('.story').getBoundingClientRect();window.__sp=Math.min(1,Math.max(0,-s.top/(s.height-innerHeight)));}
+// story progress: drives the 3D camera (pano.js) and which beat is on screen
+var story=d.querySelector('.story'),beats=[].slice.call(d.querySelectorAll('.beat')),bar=d.querySelector('.prog i'),hd=d.querySelector('.hd');
+function act(){var r=story.getBoundingClientRect(),sp=Math.min(1,Math.max(0,-r.top/(r.height-innerHeight)));window.__sp=sp;
+ var k=Math.min(beats.length-1,Math.floor(sp*beats.length*.999));beats.forEach(function(b,i){b.classList.toggle('on',i===k)});
+ if(bar)bar.style.transform='scaleX('+sp.toFixed(3)+')';hd.classList.toggle('solid',r.bottom<70)}
 // video frame grows as it enters (Apple style)
 var fr=d.getElementById('frame');
 function grow(){var r=fr.getBoundingClientRect(),k=Math.min(1,Math.max(0,1-(r.top-innerHeight*.15)/(innerHeight*.7)));fr.style.setProperty('--s',(.86+.14*k).toFixed(3))}
