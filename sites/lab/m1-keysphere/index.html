@@ -1,0 +1,123 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow">
+<title>Mechanic 01 · Key sphere + chains</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='4' fill='%23ff5a1f'/%3E%3Crect x='8' y='8' width='16' height='16' rx='3' fill='%23fff'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500;700;900&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#e8e8e6;--ink:#111;--or:#ff5a1f;--mute:#6b6b6b}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--ink);font-family:'Inter Tight',system-ui,sans-serif;overflow-x:hidden}
+.hero{position:relative;height:100svh;min-height:640px;overflow:hidden}
+.word{position:absolute;left:0;right:0;bottom:6vh;text-align:center;font-weight:900;font-size:21vw;letter-spacing:-.06em;line-height:.8;color:#111;user-select:none;z-index:0}
+canvas{position:absolute;inset:0;width:100%;height:100%;z-index:1;touch-action:pan-y}
+.top{position:absolute;top:0;left:0;right:0;z-index:3;display:flex;justify-content:space-between;align-items:center;padding:22px 32px;font-size:13px;font-weight:700}
+.top nav{display:flex;gap:28px;font-family:'JetBrains Mono',monospace;font-weight:500;font-size:11px;text-transform:uppercase;color:var(--mute)}
+.top a{color:inherit;text-decoration:none}
+.cta{background:#111;color:#fff!important;padding:10px 16px;border-radius:4px;font-family:'Inter Tight';font-size:13px;text-transform:none}
+.copy{position:absolute;z-index:3;left:32px;top:22vh;max-width:360px;pointer-events:none}
+.copy small{font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--mute)}
+.copy h1{font-size:clamp(30px,3vw,44px);font-weight:900;letter-spacing:-.035em;line-height:1;margin-top:12px}
+.copy .row{display:flex;gap:10px;margin-top:22px;pointer-events:auto}
+.btn{display:inline-flex;align-items:center;height:42px;padding:0 18px;border-radius:4px;font-weight:700;font-size:14px;text-decoration:none}
+.b1{background:#111;color:#fff}.b2{box-shadow:inset 0 0 0 1.5px #111;color:#111}
+.stat{position:absolute;z-index:3;right:32px;top:22vh;text-align:right}
+.stat b{display:block;font-size:46px;font-weight:500;letter-spacing:-.04em;line-height:1}
+.stat span{font-family:'JetBrains Mono',monospace;font-size:10px;color:var(--mute);text-transform:uppercase}
+.hint{position:absolute;z-index:3;left:32px;bottom:22px;font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--mute);display:flex;gap:10px;align-items:center}
+.hint i{width:8px;height:8px;border-radius:50%;background:var(--or)}
+.next{height:60vh;display:grid;place-items:center;font-family:'JetBrains Mono',monospace;color:var(--mute);font-size:12px}
+@media(max-width:800px){.copy{top:90px;left:20px;right:20px}.stat{display:none}.top{padding:16px 20px}.top nav a:not(.cta){display:none}.word{font-size:20vw;bottom:13vh}.hint{left:20px}}
+</style>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.169.0/build/three.module.min.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.169.0/examples/jsm/"}}</script>
+</head><body>
+<section class="hero">
+ <div class="word" aria-hidden="true">MECHANIC</div>
+ <canvas id="c" aria-label="3D sphere of keyboard keys wrapped in chains"></canvas>
+ <header class="top"><b>ORIN LAB</b><nav><a href="#">01 Studio</a><a href="#">02 Work</a><a class="cta" href="#">Let's talk</a></nav></header>
+ <div class="copy"><small>(MECHANIC 01 / KEY SPHERE)</small><h1>Websites you<br>want to touch.</h1><div class="row"><a class="btn b1" href="#">See the work</a><a class="btn b2" href="#">Start a project</a></div></div>
+ <div class="stat"><b>60</b><span>keys, all clickable</span></div>
+ <p class="hint"><i></i>Drag the sphere. Tap a key to repaint it.</p>
+</section>
+<div class="next">scroll: the sphere follows</div>
+<script type="module">
+import * as THREE from 'three';
+import {RoundedBoxGeometry} from 'three/addons/geometries/RoundedBoxGeometry.js';
+import {RoomEnvironment} from 'three/addons/environments/RoomEnvironment.js';
+
+const cv=document.getElementById('c'),mob=innerWidth<800;
+const R=new THREE.WebGLRenderer({canvas:cv,antialias:true,alpha:true});
+R.setPixelRatio(Math.min(2,devicePixelRatio));R.toneMapping=THREE.ACESFilmicToneMapping;R.toneMappingExposure=1.05;R.outputColorSpace=THREE.SRGBColorSpace;
+const S=new THREE.Scene(),pm=new THREE.PMREMGenerator(R);S.environment=pm.fromScene(new RoomEnvironment(),.04).texture;
+const C=new THREE.PerspectiveCamera(32,1,.1,100);C.position.set(0,mob?-1.4:0,mob?23:15);
+S.add(new THREE.HemisphereLight(0xffffff,0x888888,.6));const key=new THREE.DirectionalLight(0xffffff,2.2);key.position.set(-5,8,7);S.add(key);
+
+// materials: orange, white, graphite keycaps; chrome star; black-steel chain
+const PAL=[0xff5a1f,0xf4f2ee,0x1d1d1f];
+const keyMat=c=>new THREE.MeshPhysicalMaterial({color:c,roughness:.38,clearcoat:.6,clearcoatRoughness:.25});
+const mats=PAL.map(keyMat);
+const glyphs=['3D','</>','A','@','{ }','↵','#','★','⌘','GL','✓','01'];
+function glyphTex(g,dark){const k=document.createElement('canvas');k.width=k.height=128;const x=k.getContext('2d');x.fillStyle=dark?'#fff':'#111';x.font='700 54px "Inter Tight",sans-serif';x.textAlign='center';x.textBaseline='middle';x.fillText(g,64,68);const t=new THREE.CanvasTexture(k);t.colorSpace=THREE.SRGBColorSpace;t.anisotropy=4;return t}
+
+const world=new THREE.Group();S.add(world);
+const sphere=new THREE.Group();world.add(sphere);
+const capG=new RoundedBoxGeometry(.9,.58,.9,4,.15),topG=new THREE.PlaneGeometry(.56,.56);
+const N=60,RAD=2.35,TUBE=.62,keys=[],up=new THREE.Vector3(0,1,0);
+// keys sit on a torus (ring) around the chrome star: 18 around x 3 rows
+for(let i=0;i<N;i++){
+ const a=Math.floor(i/3)/(N/3)*Math.PI*2+(i%3)*.12,b=((i%3)-1)*.95;
+ const c=new THREE.Vector3(Math.cos(a)*RAD,Math.sin(a)*RAD,0),n=new THREE.Vector3(Math.cos(a)*Math.cos(b),Math.sin(a)*Math.cos(b),Math.sin(b)).normalize();
+ const pos=c.clone().addScaledVector(n,TUBE);
+ const ci=Math.random()<.52?0:(Math.random()<.65?1:2);
+ const g=new THREE.Group();const cap=new THREE.Mesh(capG,mats[ci]);g.add(cap);
+ if(Math.random()<.5){const tm=new THREE.Mesh(topG,new THREE.MeshBasicMaterial({map:glyphTex(glyphs[i%glyphs.length],ci===2),transparent:true}));tm.rotation.x=-Math.PI/2;tm.position.y=.315;g.add(tm)}
+ g.position.copy(pos);g.quaternion.setFromUnitVectors(up,n);g.rotateY((Math.random()-.5)*.6);
+ g.userData={n,base:pos,ci,cap,pop:0,popT:0};sphere.add(g);keys.push(g)}
+
+// chrome star core
+const chrome=new THREE.MeshPhysicalMaterial({color:0xffffff,metalness:1,roughness:.12});
+const star=new THREE.Group();star.add(new THREE.Mesh(new THREE.IcosahedronGeometry(.85,2),chrome));
+const cone=new THREE.ConeGeometry(.26,2.3,32);cone.translate(0,1.15,0);
+const ico=new THREE.IcosahedronGeometry(1,0).attributes.position;const seen=new Set();
+for(let i=0;i<ico.count;i++){const v=new THREE.Vector3().fromBufferAttribute(ico,i).normalize();const k=v.toArray().map(a=>a.toFixed(2)).join();if(seen.has(k))continue;seen.add(k);const m=new THREE.Mesh(cone,chrome);m.quaternion.setFromUnitVectors(up,v);star.add(m)}
+sphere.add(star);
+
+// chain: stadium-shaped links instanced along a curve, every other link rolled 90°
+class Stadium extends THREE.Curve{constructor(a,b){super();this.a=a;this.b=b}getPoint(t,o=new THREE.Vector3()){const a=this.a,b=this.b,L=2*a+2*Math.PI*b;let s=t*L;
+ if(s<a)return o.set(-a/2+s,b,0);s-=a;if(s<Math.PI*b){const q=s/b;return o.set(a/2+Math.sin(q)*b,Math.cos(q)*b,0)}s-=Math.PI*b;if(s<a)return o.set(a/2-s,-b,0);s-=a;const q=s/b;return o.set(-a/2-Math.sin(q)*b,-Math.cos(q)*b,0)}}
+const LINK=.62,linkG=new THREE.TubeGeometry(new Stadium(.36,.2),64,.075,12,true);
+const steel=new THREE.MeshPhysicalMaterial({color:0x1a1a1a,metalness:1,roughness:.28,clearcoat:.4});
+function chain(pts,count){const im=new THREE.InstancedMesh(linkG,steel,count);im.userData={base:pts.map(p=>p.clone()),count};world.add(im);return im}
+const spread=mob?7:11;
+const chains=[
+ chain([new THREE.Vector3(-spread,-3.6,1),new THREE.Vector3(-3,-1.2,3.6),new THREE.Vector3(0,.4,3.9),new THREE.Vector3(3.2,1.6,3.2),new THREE.Vector3(spread,4.2,-1)],70),
+ chain([new THREE.Vector3(-spread,3.2,-1.5),new THREE.Vector3(-3.2,1.8,3.4),new THREE.Vector3(.2,-.6,4),new THREE.Vector3(3.4,-2.2,3),new THREE.Vector3(spread,-5,0)],70)];
+const M=new THREE.Matrix4(),Q=new THREE.Quaternion(),Q2=new THREE.Quaternion(),X=new THREE.Vector3(1,0,0),P=new THREE.Vector3(),T=new THREE.Vector3(),ONE=new THREE.Vector3(1,1,1);
+function layChain(im,time,ph){const pts=im.userData.base.map((p,i)=>p.clone().add(new THREE.Vector3(0,Math.sin(time*.6+i+ph)*.18*(i%4?1:.2),Math.cos(time*.5+i*1.7+ph)*.12)));
+ const cu=new THREE.CatmullRomCurve3(pts,false,'centripetal'),len=cu.getLength(),n=Math.min(im.userData.count,Math.floor(len/LINK));
+ for(let i=0;i<im.userData.count;i++){if(i>=n){M.makeScale(0,0,0);im.setMatrixAt(i,M);continue}const t=(i+.5)/n;cu.getPointAt(t,P);cu.getTangentAt(t,T);
+  Q.setFromUnitVectors(X,T);Q2.setFromAxisAngle(X,i%2?Math.PI/2:0);Q.multiply(Q2);M.compose(P,Q,ONE);im.setMatrixAt(i,M)}im.instanceMatrix.needsUpdate=true}
+
+// interaction: drag with inertia, hover pops a key, tap repaints
+let vx=.0025,vy=0,drag=null,hover=null;const ray=new THREE.Raycaster(),ptr=new THREE.Vector2(9,9);
+cv.addEventListener('pointerdown',e=>{drag={x:e.clientX,y:e.clientY,moved:0}});
+addEventListener('pointerup',e=>{if(drag&&drag.moved<6)tap();drag=null});
+addEventListener('pointermove',e=>{const r=cv.getBoundingClientRect();ptr.set((e.clientX-r.left)/r.width*2-1,-(e.clientY-r.top)/r.height*2+1);
+ if(drag){const dx=e.clientX-drag.x,dy=e.clientY-drag.y;drag.moved+=Math.abs(dx)+Math.abs(dy);vx=dx*.0009;vy=dy*.0009;drag.x=e.clientX;drag.y=e.clientY}});
+function pick(){ray.setFromCamera(ptr,C);const h=ray.intersectObjects(keys.map(k=>k.userData.cap),false)[0];return h?h.object.parent:null}
+function tap(){const k=pick();if(!k)return;k.userData.ci=(k.userData.ci+1)%3;k.userData.cap.material=mats[k.userData.ci];k.userData.popT=1.6}
+
+function size(){const w=cv.clientWidth,h=cv.clientHeight;R.setSize(w,h,false);C.aspect=w/h;C.updateProjectionMatrix()}
+addEventListener('resize',size);size();
+const still=matchMedia('(prefers-reduced-motion: reduce)').matches;const clock=new THREE.Clock();
+function loop(){const t=clock.getElapsedTime(),sp=Math.min(1,scrollY/innerHeight);
+ if(!drag){vx+=(.0025-vx)*.02;vy*=.95}
+ if(!still){sphere.rotation.z-=vx*.6;if(drag)sphere.rotation.y=THREE.MathUtils.clamp(sphere.rotation.y+vx,-.9,.9);else sphere.rotation.y*=.97;sphere.rotation.x=THREE.MathUtils.clamp(sphere.rotation.x+vy,-.9,.9);if(!drag)sphere.rotation.x*=.97}
+ star.rotation.y-=.004;star.rotation.z=Math.sin(t*.4)*.2;
+ world.position.y=(mob?-2.3:0)+sp*-2.2;world.rotation.z=sp*.25;world.scale.setScalar(1-sp*.18);
+ hover=drag?null:pick();cv.style.cursor=hover?'pointer':'grab';
+ keys.forEach(k=>{const u=k.userData,goal=(k===hover?.5:0)+(u.popT>0?.9:0);u.popT=Math.max(0,u.popT-.03);u.pop+=(goal-u.pop)*.15;k.position.copy(u.base).addScaledVector(u.n,u.pop)});
+ chains.forEach((c,i)=>layChain(c,still?0:t,i*2));
+ R.render(S,C);requestAnimationFrame(loop)}
+loop();
+</script>
+</body></html>
