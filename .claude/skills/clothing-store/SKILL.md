@@ -16,6 +16,12 @@ description: בניית אתר/חנות בגדים לעסק (דמו או אמי�
 4. ליטוש בשפה פשוטה: אנימציות כניסה בגלילה, אייקונים אחידים, תפריט המבורגר, עמודי מוצר וקטלוג.
 5. פרסום. בשופיפיי: מדיניות, משלוחים ומיסים מוגדרים באדמין.
 
+## Level Ori wants (29.12.2026: "תעשה אתרים כאלו גם")
+Two approved references, use them as the bar for every store/fashion/luxury site:
+- **Maison Sorel** (luxury, calm): `design-refs/maison-sorel/` (README, CSS, scroll screenshots). Dark espresso + ivory + bronze, Bellefair display, full-bleed hero photo, studio product shots in one light, category list rows, appointment booking, giant faded footer word.
+- **OFFDAY** (young, playful daily-drop): `sites/demo/offday/`, notes in `design-refs/offday/`. Heavy Inter Tight + serif italic, real lifestyle photos, store mechanics that bring people back.
+Pick the one that fits the business; never mix them on one site.
+
 ## הכלי
 - `sites/store-kit/build.py` בונה חנות שלמה מ־JSON אחד:
   - פס הודעות רץ;
