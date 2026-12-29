@@ -1,0 +1,58 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow">
+<title>Mechanic 03 · Fly-through gallery</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='4' fill='%23ece9e3'/%3E%3Crect x='6' y='9' width='12' height='14' fill='%23111'/%3E%3Crect x='15' y='6' width='11' height='13' fill='%23ff5a1f'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500;700;900&family=Instrument+Serif:ital@1&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#ece9e3;color:#111;font-family:'Inter Tight',system-ui,sans-serif;overflow-x:hidden}
+.top{position:fixed;top:0;left:0;right:0;z-index:5;display:flex;justify-content:space-between;align-items:center;padding:20px 32px;font-family:'JetBrains Mono',monospace;font-size:11px;color:#6b6b6b}
+.top b{font-family:'Inter Tight';font-weight:900;font-size:17px;color:#111;letter-spacing:-.02em}
+.intro{height:100svh;display:flex;flex-direction:column;justify-content:center;padding:0 32px}
+.intro small{font-family:'JetBrains Mono',monospace;font-size:11px;color:#6b6b6b}
+.intro h1{font-size:clamp(56px,9vw,150px);font-weight:900;letter-spacing:-.05em;line-height:.88;margin-top:14px}
+.intro h1 em{font-family:'Instrument Serif';font-weight:400;letter-spacing:-.02em}
+.intro p{margin-top:22px;color:#555;max-width:34ch;font-size:18px}
+.tunnel{height:700vh;position:relative}
+.view{position:sticky;top:0;height:100svh;overflow:hidden;perspective:900px;perspective-origin:50% 50%}
+.world{position:absolute;left:50%;top:50%;transform-style:preserve-3d;will-change:transform}
+.card{position:absolute;left:0;top:0;width:var(--w);aspect-ratio:3/4;margin:calc(var(--w) * -.666) 0 0 calc(var(--w) / -2);transform-style:preserve-3d;transition:opacity .2s}
+.card img{width:100%;height:100%;object-fit:cover;border-radius:4px;box-shadow:0 30px 60px -20px rgba(0,0,0,.35)}
+.card span{position:absolute;left:0;bottom:-26px;font-family:'JetBrains Mono',monospace;font-size:11px;color:#555;white-space:nowrap}
+.big{position:absolute;inset:0;display:grid;place-items:center;text-align:center;pointer-events:none;opacity:0}
+.big h2{font-size:clamp(60px,12vw,210px);font-weight:900;letter-spacing:-.055em;line-height:.85}
+.big h2 em{font-family:'Instrument Serif';font-weight:400;color:#ff5a1f;letter-spacing:-.02em}
+.meter{position:absolute;left:32px;bottom:24px;font-family:'JetBrains Mono',monospace;font-size:11px;color:#6b6b6b;font-variant-numeric:tabular-nums}
+.end{height:80vh;display:grid;place-items:center;font-family:'JetBrains Mono',monospace;font-size:12px;color:#77777c;text-align:center;padding:0 20px}
+@media(max-width:800px){.top,.intro{padding-inline:20px}.meter{left:20px}}
+@media(prefers-reduced-motion:reduce){.tunnel{height:auto}.view{position:relative;height:auto;perspective:none}.world{position:static;transform:none!important;display:grid;grid-template-columns:repeat(2,1fr);gap:16px;padding:20px}.card{position:relative;margin:0;transform:none!important;width:auto}.big{position:relative;opacity:1;padding:60px 0}}
+</style></head><body>
+<header class="top"><b>ORIN LAB</b><span>MECHANIC 03 / FLY-THROUGH</span></header>
+<section class="intro"><small>(SCROLL TO FLY IN)</small><h1>Every scroll<br>is a <em>step in.</em></h1><p>Photos hang in space. Scrolling moves the camera forward through them.</p></section>
+<section class="tunnel" id="tun"><div class="view"><div class="world" id="world"></div><div class="big" id="big"><h2>Now you're<br><em>inside.</em></h2></div><p class="meter" id="m">DEPTH 0000</p></div></section>
+<div class="end">Concept demo. Photos for illustration.</div>
+<script>
+(function(){
+var IMG=['hero-w','life-coat-dark','oasis-1','wind-1','set1','life-white','u1','wadi-1','camp1','p3','hoodie-dune-1','leather-1','u3','stripe-1','p8','sweater-salt-1'];
+var world=document.getElementById('world'),tun=document.getElementById('tun'),big=document.getElementById('big'),m=document.getElementById('m');
+var mob=innerWidth<800,GAP=mob?420:480,cards=[];
+IMG.forEach(function(n,i){var c=document.createElement('figure');c.className='card';
+ var side=i%2?1:-1,x=side*(mob?90+Math.random()*40:220+Math.random()*260),y=(Math.random()-.5)*(mob?260:340),z=-i*GAP-600,w=(mob?150:230)+Math.random()*(mob?50:110);
+ c.style.setProperty('--w',w+'px');c.dataset.z=z;c.dataset.x=x;c.dataset.y=y;c.dataset.r=(Math.random()-.5)*10;
+ c.innerHTML='<img src="../../demo/offday/img/'+n+'.jpg" alt="" loading="'+(i<4?'eager':'lazy')+'"><span>'+String(i+1).padStart(2,'0')+' / '+IMG.length+'</span>';
+ world.appendChild(c);cards.push(c)});
+var total=IMG.length*GAP+600,cur=0,tick=0,still=matchMedia('(prefers-reduced-motion: reduce)').matches;
+function frame(){var r=tun.getBoundingClientRect(),p=Math.min(1,Math.max(0,-r.top/(tun.offsetHeight-innerHeight)));
+ var goal=p*total;cur+=(goal-cur)*.12;var mx=(W.mx||0),my=(W.my||0);
+ world.style.transform='translate3d('+(-mx*40)+'px,'+(-my*30)+'px,'+cur.toFixed(1)+'px)';
+ cards.forEach(function(c){var z=+c.dataset.z+cur;var o=z>500?0:z>250?(500-z)/250:z<-5200?0:1;c.style.opacity=o.toFixed(2);
+  c.style.transform='translate3d('+c.dataset.x+'px,'+c.dataset.y+'px,'+c.dataset.z+'px) rotateY('+(-c.dataset.x/40)+'deg) rotateZ('+c.dataset.r+'deg)'});
+ var e=Math.min(1,Math.max(0,(p-.86)/.12));big.style.opacity=e.toFixed(2);big.style.transform='scale('+(1.15-e*.15)+')';
+ m.textContent='DEPTH '+String(Math.round(cur)).padStart(4,'0');
+ if(Math.abs(goal-cur)>.5)tick=requestAnimationFrame(frame);else tick=0}
+var W=window;function go(){if(!tick&&!still)tick=requestAnimationFrame(frame)}
+addEventListener('scroll',go,{passive:true});addEventListener('pointermove',function(e){W.mx=e.clientX/innerWidth-.5;W.my=e.clientY/innerHeight-.5;go()});
+if(!still)frame();
+})();
+</script>
+</body></html>

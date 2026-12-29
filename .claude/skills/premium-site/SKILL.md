@@ -146,3 +146,10 @@ Menu (vary between sites):
 
 ## Ori, 29.12.2026: approved store references
 "תעשה אתרים כאלו גם": Maison Sorel (https://maison-sorel-luxury.netlify.app/, notes in `design-refs/maison-sorel/`) and our OFFDAY demo (`sites/demo/offday/`). Use them as the bar for store and fashion sites (see the `clothing-store` skill).
+
+## Mechanics library (sites/lab/, from 29.12.2026)
+Ori chose to build our own WEBLOVE-style "mechanics" instead of paying for the course. Index: `sites/lab/index.html`. Each mechanic is a standalone page to copy into a site:
+- `m1-keysphere`: procedural three.js ring of keycaps around a chrome star, instanced chains, giant word, drag + tap-to-repaint.
+- `m2-cans`: procedural lathe cans (canvas label = fictional brand) on a scroll-driven carousel, glow + giant word per product, floor reflection.
+- `m3-tunnel`: CSS-3D fly-through: photos hang in space, scroll moves the camera forward, big line at the end.
+Rule: copy the mechanic exactly from Ori's reference, then fit it to the client. Free stack only (three.js, GSAP, Poly Haven, Pexels, client photos).
