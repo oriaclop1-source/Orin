@@ -141,3 +141,6 @@ Menu (vary between sites):
 - the banner "הצעה לעיצוב מחדש · זה עדיין לא האתר הרשמי";
 - "התמונות להמחשה";
 - real facts only.
+
+## Ori, 29.12.2026: approved store references
+"תעשה אתרים כאלו גם": Maison Sorel (https://maison-sorel-luxury.netlify.app/, notes in `design-refs/maison-sorel/`) and our OFFDAY demo (`sites/demo/offday/`). Use them as the bar for store and fashion sites (see the `clothing-store` skill).
