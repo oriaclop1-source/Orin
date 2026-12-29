@@ -13,6 +13,25 @@ Always also load the `frontend-design` skill, and use `ui-ux-pro-max` for the de
 Also installed (Ori, 28.12.2026): `impeccable` (design/critique/polish; run `.claude/skills/impeccable/scripts/impeccable detect --json <file>` before publishing) and Emil Kowalski's skills (`emil-design-eng` for motion and details, `improve-animations`, `choreograph`, `apple-design`, `fix-layout-shift`). Also `design-taste-frontend` (Taste Skill: art direction + local checks; its photo library images are not in the repo, only photos.json), `taste-copywriting`, and `shader-art-coding` (WebGL2/GLSL shaders for hero backgrounds and effects).
 Ori wants REALISTIC sites: real video/photos lead (full-screen video hero, scroll-scrubbed footage). Graphic/typographic-only designs read as low level to him.
 
+## Ori's build recipe (29.12.2026, from the loop_agent reel): run these in order on EVERY site
+Each step is one pass over the site. Do not skip any:
+1. **Color palette:** three colors, used together across the whole site.
+2. **Display font:** a huge headline font (Heebo 900 by default for Hebrew).
+3. **Full bleed:** the opening fills the screen edge to edge.
+4. **3D model:** replace the hero image with a realistic 3D model (GLB or scan; see `3d-product-site`). If no realistic model fits, use a real product photo or video.
+5. **Studio lighting:** light the product like a studio shot, with key light, rim light and soft reflections.
+6. **Smooth scroll:** across the whole site (Lenis).
+7. **Sticky section:** pin the product while the text scrolls past it.
+8. **Exploded view:** the product comes apart into its parts as you scroll.
+9. **Parallax:** layers move at different speeds.
+10. **Bento grid:** key facts in one bento view, with real numbers only.
+11. **Magnetic button:** the buy/CTA button pulls gently toward the cursor.
+    - Subtle (max ~8px).
+    - Desktop and mouse only; no effect on touch.
+    - The one cursor effect allowed: Ori asked for it explicitly, overriding the "no cursor animations" rule for this one button.
+
+Reference build: `sites/demo/strata/` (3D, studio light, sticky, exploded, smooth scroll).
+
 ## 0. The 8 quality factors (what clients pay for)
 - **Taste:** point of view, typography, color, hierarchy, imagery.
 - **Substance:** copy.

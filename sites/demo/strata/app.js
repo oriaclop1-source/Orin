@@ -34,6 +34,12 @@ if (window.Lenis && !RM) {
 }
 $$('a[href^="#"]').forEach(a => a.addEventListener('click', e => { const t = $(a.getAttribute('href')); if (!t) return; e.preventDefault(); lenis ? lenis.scrollTo(t, { duration: 2.2 }) : t.scrollIntoView({ behavior: RM ? 'auto' : 'smooth' }); }));
 
+/* ---------- magnetic buttons (mouse only, max ~8px) ---------- */
+if (matchMedia('(hover:hover) and (pointer:fine)').matches && !RM) $$('.mag').forEach(b => {
+  b.addEventListener('pointermove', e => { const r = b.getBoundingClientRect(), x = (e.clientX - r.left) / r.width - .5, y = (e.clientY - r.top) / r.height - .5; b.style.transform = `translate(${x * 16}px,${y * 12}px)`; });
+  b.addEventListener('pointerleave', () => { b.style.transform = ''; });
+});
+
 /* ---------- loader ---------- */
 let shown = 0, target = 0, finished = false;
 const ldTick = () => { shown += (target - shown) * .1; $('#ldn').textContent = Math.round(shown); $('#ldb').style.width = shown + '%'; if (shown < 99.5) requestAnimationFrame(ldTick); else finish(); };
@@ -95,6 +101,7 @@ function readScroll() {
   root.style.setProperty('--stars', lerp(STARS[i], STARS[j], f).toFixed(3));
   root.style.setProperty('--earth', lerp(EARTH[i], EARTH[j], f).toFixed(3));
   alt = lerp(ALT[i], ALT[j], f);
+  if (!RM) { st.style.transform = `translateY(${-progress * 18}px)`; $('#big').style.transform = `translateY(${-(progress % 1) * 40}px)`; }
 }
 addEventListener('scroll', readScroll, { passive: true });
 addEventListener('resize', () => { drawStars(); readScroll(); });

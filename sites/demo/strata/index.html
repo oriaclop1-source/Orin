@@ -107,6 +107,17 @@ main{position:relative;z-index:3}
 .steps div{background:var(--ink);padding:36px 30px 44px;min-height:260px;display:flex;flex-direction:column;justify-content:space-between}
 .steps h3{font:800 26px/1.05 var(--sans);letter-spacing:-.02em;margin-top:40px}
 .steps p{color:var(--mu);margin-top:12px;font-size:16px}
+.bento{display:grid;grid-template-columns:repeat(4,1fr);grid-auto-rows:minmax(190px,auto);gap:12px;margin-top:80px}
+.bento>div{background:#0b0f1a;border:1px solid var(--ln);border-radius:4px;padding:26px 26px 24px;display:flex;flex-direction:column;justify-content:space-between;position:relative;overflow:hidden}
+.bento .b1{grid-column:span 2;grid-row:span 2;background:radial-gradient(circle at 30% 110%,rgba(159,211,255,.22),transparent 60%),#0b0f1a}
+.bento .b4{grid-column:span 2}
+.bento .v{font:400 clamp(56px,6vw,96px)/.85 var(--big);letter-spacing:-.005em;color:var(--paper)}
+.bento .b1 .v{font-size:clamp(110px,13vw,220px);color:var(--ice)}
+.bento .v small{font-size:.32em;color:var(--mu);margin-left:.08em}
+.bento p{color:var(--mu);font-size:15px;margin-top:10px;max-width:32ch}
+.bento .am{color:var(--amber)}
+.sws{display:flex;gap:10px}.sws i{width:44px;height:44px;border-radius:50%;box-shadow:inset 0 0 0 1px var(--ln)}
+.mag{transition:transform .35s var(--e),background .25s}
 .cta{padding:20vh 0 14vh;text-align:center}
 .cta h2{margin-inline:auto}
 .cta .row{display:flex;gap:12px;justify-content:center;margin-top:36px;flex-wrap:wrap}
@@ -154,6 +165,7 @@ html.a-still *{animation:none!important;transition:none!important}
  .facts{gap:22px}.facts b{font-size:22px}
  .sw button i{width:62px;height:62px}
  .steps{grid-template-columns:1fr}.steps div{min-height:0}
+ .bento{grid-template-columns:1fr 1fr;grid-auto-rows:minmax(150px,auto)}.bento .b1,.bento .b4{grid-column:span 2}.bento .b1{grid-row:span 1}
  .a11y-btn{width:44px;height:44px;right:12px;bottom:12px}.a11y-panel{right:12px;bottom:64px}
 }
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
@@ -185,7 +197,7 @@ html.a-still *{animation:none!important;transition:none!important}
    <div><p class="lab"><b>+</b> Runway · 0 ft</p>
    <h1>Built for the <em>cold</em><br>up there.</h1>
    <p>A USAAF A-11 flying helmet on its display stand. Scroll to climb with it.</p></div>
-   <div class="row"><a class="btn am" href="#s1">Start the climb</a><a class="btn ghost" href="#reserve">Reserve</a></div>
+   <div class="row"><a class="btn am mag" href="#s1">Start the climb</a><a class="btn ghost" href="#reserve">Reserve</a></div>
   </div>
  </section>
  <section class="sc" id="s1"><div class="w"><div class="call r">
@@ -223,6 +235,12 @@ html.a-still *{animation:none!important;transition:none!important}
   <p class="lab"><b>+</b> Back on the ground</p>
   <h2>One helmet at a time.</h2>
   <p class="lead">STRATA is a concept: a small workshop that restores vintage flight gear and ships it on its own display stand.</p>
+  <div class="bento" aria-label="The climb in numbers">
+   <div class="b1"><span class="lab">At the ceiling · 36,000 ft</span><div><div class="v">−56.5<small>°C</small></div><p>Outside air in the standard atmosphere. It stays this cold up to about 65,000 ft.</p></div></div>
+   <div><span class="lab">Air pressure</span><div><div class="v">22<small>%</small></div><p>Of sea level, at 36,000 ft.</p></div></div>
+   <div><span class="lab">Water boils at</span><div><div class="v am">70<small>°C</small></div><p>At 30,000 ft.</p></div></div>
+   <div class="b4"><span class="lab">Leather</span><div class="sws"><i style="background:#7a4420"></i><i style="background:#3a2620"></i><i style="background:#5a5d36"></i></div><p>Cognac, espresso, olive drab. Same pattern, three hides.</p></div>
+  </div>
   <div class="steps">
    <div><span class="lab">Step 1</span><div><h3>Send photos.</h3><p>Front, side, inside the lining. We tell you what can be saved.</p></div></div>
    <div><span class="lab">Step 2</span><div><h3>We take it apart.</h3><p>The six parts you just saw, cleaned and repaired one by one.</p></div></div>
@@ -231,7 +249,7 @@ html.a-still *{animation:none!important;transition:none!important}
  </div>
  <div class="w cta">
   <h2>Ready for the climb?</h2>
-  <div class="row"><button class="btn am" id="res">Reserve a restoration</button><a class="btn ghost" href="#top">Climb again</a></div>
+  <div class="row"><button class="btn am mag" id="res">Reserve a restoration</button><a class="btn ghost" href="#top">Climb again</a></div>
  </div>
  <footer><div class="w">
   <div class="gw" aria-hidden="true">STRATA</div>
