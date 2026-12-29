@@ -40,7 +40,11 @@ a{color:inherit}
 .lnk{color:var(--orange-2);text-decoration:none;font-size:19px;font-weight:500}.lnk:hover{text-decoration:underline}
 
 /* hero */
-.hero{text-align:center;padding:96px 0 0}
+.hero{position:relative;text-align:center;padding:96px 0 0;overflow:hidden;isolation:isolate}
+.hero .bg{display:block;position:relative;margin-top:-6vw;z-index:-1}
+.hero .bg img{width:100%;height:auto;-webkit-mask-image:linear-gradient(to bottom,transparent 0%,#000 32%,#000 78%,transparent 100%);mask-image:linear-gradient(to bottom,transparent 0%,#000 32%,#000 78%,transparent 100%);animation:hz 2.4s var(--eo) both}
+@keyframes hz{from{transform:scale(1.05);opacity:0}to{transform:none;opacity:1}}
+.hero .note{position:absolute;bottom:6%;inset-inline-start:28px;font-size:12px;color:rgba(255,255,255,.55)}
 .eyebrow{font-size:clamp(17px,1.6vw,21px);font-weight:700;color:var(--orange)}
 .hero h1{font-size:clamp(64px,10.5vw,168px);font-weight:900;letter-spacing:-.045em;line-height:.9;margin-top:14px}
 .hero .sub{text-wrap:balance;font-size:clamp(19px,1.9vw,26px);color:var(--gray-2);max-width:30ch;margin:22px auto 0;line-height:1.35;font-weight:500}
@@ -48,7 +52,7 @@ a{color:inherit}
 .hero .row{display:flex;gap:28px;justify-content:center;align-items:center;margin-top:30px;flex-wrap:wrap}
 
 /* signature: scroll-scrubbed real footage that grows from card to full bleed */
-.xp{position:relative;height:260vh;margin-top:56px}
+.xp{position:relative;height:260vh;margin-top:0}
 .xp .stage{position:sticky;top:52px;height:calc(100svh - 52px);display:grid;place-items:center;overflow:hidden}
 .xp .glow{position:absolute;width:70vw;height:60vh;border-radius:50%;background:radial-gradient(closest-side,rgba(255,107,26,.38),transparent);filter:blur(30px);opacity:var(--g,1)}
 .xp .clip{position:absolute;inset:0;clip-path:inset(var(--iy,14%) var(--ix,16%) round var(--r,28px));will-change:clip-path}
@@ -173,7 +177,9 @@ html.a-still *{animation:none!important;transition:none!important}
  .links a:not(.btn){display:none}
  .hd .w{height:48px}
  .hero{padding-top:64px}
- .xp{height:220vh;margin-top:40px}
+ .hero .bg{margin-top:-4vh}
+ .hero .note{inset-inline-start:20px}
+ .xp{height:220vh;margin-top:0}
  .xp .stage,.nums .stage{top:48px;height:calc(100svh - 48px)}
  .nums{height:300vh}
  .nums .w{grid-template-columns:1fr;gap:18px}
@@ -203,7 +209,7 @@ html.a-still *{animation:none!important;transition:none!important}
  <h1>נוהגים<br>בביטחון.</h1>
  <p class="sub"><b>רכב אוטומט, יחס אישי ושיטת NLP.</b> גם אם כבר נכשלת בטסט.</p>
  <div class="row"><a class="btn or" href="#book">לקבוע שיעור ראשון</a><a class="lnk" href="tel:0532468102">053-2468102 ›</a></div>
-</div></section>
+</div><picture class="bg"><source media="(max-width:700px)" srcset="img/hero-m.webp" width="900" height="1060"><img src="img/hero.webp" width="2400" height="1350" alt="מבט מתוך רכב לימוד אוטומט, ידיים על ההגה ברחוב שקט בשעת ערב" fetchpriority="high"></picture><p class="note">התמונה להמחשה</p></section>
 
 <section class="xp" id="xp" aria-label="סרטון: ידיים על ההגה">
  <div class="stage">
@@ -280,7 +286,7 @@ html.a-still *{animation:none!important;transition:none!important}
 </main>
 <footer><div class="w">
  <div class="row"><span>שוני שגב, מורת נהיגה. רכב אוטומט, מודיעין והסביבה.</span><span class="flinks"><a href="terms.html">תקנון האתר</a><a href="privacy.html">מדיניות פרטיות</a><a href="accessibility.html">הצהרת נגישות</a></span></div>
- <div class="row"><span>הצעת עיצוב מאת אורי. התמונות והסרטונים להמחשה.</span><span>וידאו ותמונות: Pexels.</span></div>
+ <div class="row"><span>הצעת עיצוב מאת אורי. התמונות והסרטונים להמחשה.</span><span>וידאו ותמונות: Pexels, חוץ מתמונת הפתיחה.</span></div>
 </div></footer>
 
 <button class="a11y-btn" id="a11yBtn" type="button" aria-expanded="false" aria-controls="a11yPanel" aria-label="תפריט נגישות"><svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true"><circle cx="12" cy="4" r="2" fill="currentColor"/><path d="M4 8.5c2.7.8 5.3 1.2 8 1.2s5.3-.4 8-1.2M12 9.7V15m0 0l-3 6m3-6l3 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
