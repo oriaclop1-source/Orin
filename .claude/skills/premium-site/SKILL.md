@@ -5,6 +5,8 @@ description: The "$10K website" method Ori asked for on 28 Dec 2026, built from 
 
 # Premium site method ($10K level)
 
+> **Ori, 29.12.2026 — OVERRIDES everything below:** "מה שעשית לשוני אל תעשה יותר בחיים". Never again build the Shoni v7 style (360° panorama WebGL road camera, invented experimental looks). Build ONLY from sketches we already made and Ori approved (ORBIT, KESTREL, MERIDIAN, PRIME, OFFDAY, LUMA) and from references Ori sends (Maison Sorel, his TikTok screenshots in design-refs/). Realism = real photos/video of the client or real product footage, never invented effects.
+
 Ori, 28.12.2026: "כרגע הרמה שאתה עושה נמוכה וצריך לשפר כדי שאוכל למכור ביותר כסף".
 He rejected the cream/mono/pill "studio" template as "בייסיק". This is the method from now on.
 Always also load the `frontend-design` skill, and use `ui-ux-pro-max` for the design system.
