@@ -1,0 +1,100 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow">
+<title>Mechanic 02 · Product carousel on scroll</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='4' fill='%23111'/%3E%3Crect x='11' y='5' width='10' height='22' rx='3' fill='%23ff5a1f'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter+Tight:wght@500;700;900&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#0a0a0b;color:#f4f4f5;font-family:'Inter Tight',system-ui,sans-serif;overflow-x:hidden}
+.top{position:fixed;top:0;left:0;right:0;z-index:5;display:flex;justify-content:space-between;align-items:center;padding:20px 32px;font-family:'JetBrains Mono',monospace;font-size:11px;color:#9a9aa0}
+.top b{font-family:'Anton';font-size:22px;letter-spacing:.02em;color:#fff;font-weight:400}
+.top a{color:#000;background:#fff;padding:9px 14px;border-radius:4px;text-decoration:none;font-family:'Inter Tight';font-weight:700;font-size:13px}
+.story{height:600vh;position:relative}
+.stage{position:sticky;top:0;height:100svh;overflow:hidden}
+.glow{position:absolute;inset:0;background:radial-gradient(ellipse 60% 55% at 50% 62%,var(--c,#ff5a1f) 0%,transparent 70%);opacity:.55;transition:background 1s}
+.floor{position:absolute;left:0;right:0;bottom:0;height:38%;background:linear-gradient(to top,#0a0a0b 20%,transparent)}
+.word{position:absolute;left:0;right:0;top:15%;text-align:center;font-family:'Anton';font-size:24vw;line-height:.85;letter-spacing:-.01em;color:rgba(255,255,255,.07);white-space:nowrap;transition:opacity .4s}
+canvas{position:absolute;inset:0;width:100%;height:100%}
+.info{position:absolute;left:0;right:0;bottom:8vh;text-align:center;z-index:2}
+.info small{font-family:'JetBrains Mono',monospace;font-size:11px;color:#9a9aa0;letter-spacing:.08em}
+.info h2{font-family:'Anton';font-weight:400;font-size:clamp(40px,5vw,72px);line-height:1;margin-top:8px;letter-spacing:.01em}
+.info p{color:#b5b5ba;max-width:36ch;margin:10px auto 0;font-size:15px}
+.bar{width:220px;height:2px;background:rgba(255,255,255,.15);margin:22px auto 0;position:relative}
+.bar i{position:absolute;inset:0;transform-origin:left;background:var(--c,#ff5a1f);transform:scaleX(0)}
+.side{position:absolute;right:32px;top:50%;transform:translateY(-50%);display:flex;flex-direction:column;gap:12px;z-index:2}
+.side button{width:12px;height:12px;border-radius:50%;border:1.5px solid rgba(255,255,255,.5);background:transparent;cursor:pointer;padding:0}
+.side button.on{background:#fff;border-color:#fff}
+.end{height:70vh;display:grid;place-items:center;font-family:'JetBrains Mono',monospace;font-size:12px;color:#77777c}
+@media(max-width:800px){.top{padding:16px 20px}.word{font-size:30vw;top:22%}.side{right:14px}.info{bottom:10vh;padding:0 20px}}
+</style>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.169.0/build/three.module.min.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.169.0/examples/jsm/"}}</script>
+</head><body>
+<header class="top"><b>VOLTA</b><span>MECHANIC 02 / PRODUCT CAROUSEL</span><a href="#">Shop</a></header>
+<section class="story" id="story">
+ <div class="stage">
+  <div class="glow"></div><div class="word" id="word">PEACH</div>
+  <canvas id="c" aria-label="Carousel of drink cans that turns as you scroll"></canvas>
+  <div class="floor"></div>
+  <div class="info" aria-live="polite"><small id="num">01 / 06</small><h2 id="name">WHITE PEACH</h2><p id="desc">Soft and floral. Scroll to taste the next one.</p><div class="bar"><i id="bar"></i></div></div>
+  <nav class="side" id="side" aria-label="Flavors"></nav>
+ </div>
+</section>
+<div class="end">Concept demo. Fictional brand. Scroll up to spin back.</div>
+<script type="module">
+import * as THREE from 'three';
+import {RoomEnvironment} from 'three/addons/environments/RoomEnvironment.js';
+const F=[
+ {w:'PEACH',n:'WHITE PEACH',d:'Soft and floral. Scroll to taste the next one.',c:'#ff7a3d',b:'#b8321c'},
+ {w:'LIME',n:'COCO LIME',d:'Coconut first, sharp lime after.',c:'#2bd4c0',b:'#0f4f9e'},
+ {w:'BERRY',n:'BLACK BERRY',d:'Dark fruit, low sugar.',c:'#c03a7a',b:'#3b1430'},
+ {w:'MANGO',n:'MANGO HEAT',d:'Ripe mango with a chili finish.',c:'#ffb21f',b:'#d4561a'},
+ {w:'MINT',n:'ICE MINT',d:'Cold, clean, no aftertaste.',c:'#8fe3ff',b:'#e9f4f7'},
+ {w:'ZERO',n:'ZERO CLASSIC',d:'The original. Zero sugar.',c:'#9aa0a6',b:'#121214'}];
+const cv=document.getElementById('c'),mob=innerWidth<800;
+const R=new THREE.WebGLRenderer({canvas:cv,antialias:true,alpha:true});R.setPixelRatio(Math.min(2,devicePixelRatio));R.toneMapping=THREE.ACESFilmicToneMapping;R.outputColorSpace=THREE.SRGBColorSpace;
+const S=new THREE.Scene(),pm=new THREE.PMREMGenerator(R);S.environment=pm.fromScene(new RoomEnvironment(),.04).texture;
+const C=new THREE.PerspectiveCamera(30,1,.1,100);
+const rim=new THREE.DirectionalLight(0xffffff,3);rim.position.set(4,6,-6);S.add(rim);const fill=new THREE.DirectionalLight(0xffffff,1.2);fill.position.set(-5,2,6);S.add(fill);
+
+function label(f){const k=document.createElement('canvas');k.width=1024;k.height=512;const x=k.getContext('2d');
+ const g=x.createLinearGradient(0,0,0,512);g.addColorStop(0,f.b);g.addColorStop(1,shade(f.b,-30));x.fillStyle=g;x.fillRect(0,0,1024,512);
+ x.save();x.translate(330,256);x.rotate(-Math.PI/2);x.fillStyle=f.b==='#e9f4f7'?'#0d3a52':'#fff';x.font='400 230px Anton';x.textAlign='center';x.textBaseline='middle';x.fillText('VOLTA',0,8);x.restore();
+ x.fillStyle=f.c;x.fillRect(560,0,26,512);
+ x.fillStyle=f.b==='#e9f4f7'?'#0d3a52':'rgba(255,255,255,.9)';x.font='700 34px "Inter Tight"';x.save();x.translate(650,256);x.rotate(-Math.PI/2);x.textAlign='center';x.fillText(f.n,0,0);x.font='500 20px "JetBrains Mono"';x.fillText('ENERGY · 330 ML',0,40);x.restore();
+ const t=new THREE.CanvasTexture(k);t.colorSpace=THREE.SRGBColorSpace;t.anisotropy=8;return t}
+function shade(h,a){const n=parseInt(h.slice(1),16);const c=v=>Math.max(0,Math.min(255,v+a));return 'rgb('+c(n>>16)+','+c(n>>8&255)+','+c(n&255)+')'}
+
+// can = labeled body + aluminium shoulders/lid/base (lathe)
+const alu=new THREE.MeshPhysicalMaterial({color:0xd9dadd,metalness:1,roughness:.22});
+const H=2.6,Rr=.62;
+const body=new THREE.CylinderGeometry(Rr,Rr,H,64,1,true);
+const prof=[[0,0],[.5,0],[.56,.03],[.58,.09],[Rr,.22]].map(p=>new THREE.Vector2(p[0],p[1]));
+const base=new THREE.LatheGeometry(prof,64);
+const tp=[[Rr,0],[.6,.1],[.5,.27],[.49,.33],[.5,.36],[.47,.37],[.44,.33],[0,.33]].map(p=>new THREE.Vector2(p[0],p[1]));
+const top=new THREE.LatheGeometry(tp,64);
+const tab=new THREE.BoxGeometry(.28,.02,.16);
+function makeCan(f){const g=new THREE.Group();
+ const m=new THREE.MeshPhysicalMaterial({map:label(f),metalness:.55,roughness:.28,clearcoat:1,clearcoatRoughness:.12});
+ g.add(new THREE.Mesh(body,m));const b=new THREE.Mesh(base,alu);b.position.y=-H/2-.22;g.add(b);const t=new THREE.Mesh(top,alu);t.position.y=H/2;g.add(t);
+ const tb=new THREE.Mesh(tab,alu);tb.position.set(.08,H/2+.35,0);g.add(tb);return g}
+document.fonts.ready.then(start);
+function start(){
+const ring=new THREE.Group();S.add(ring);const RAD=mob?3.2:4.6,step=Math.PI*2/F.length;
+const cans=F.map((f,i)=>{const c=makeCan(f);const a=i*step;c.position.set(Math.sin(a)*RAD,0,Math.cos(a)*RAD);c.userData.a=a;ring.add(c);return c});
+// reflections on the floor: flipped clones, faded by the floor gradient
+const refl=new THREE.Group();refl.scale.y=-1;refl.position.y=-H-.5;S.add(refl);cans.forEach(c=>{const r=c.clone();r.traverse(o=>{if(o.material){o.material=o.material.clone();o.material.transparent=true;o.material.opacity=.22}});refl.add(r)});
+const story=document.getElementById('story'),side=document.getElementById('side'),word=document.getElementById('word'),nm=document.getElementById('name'),ds=document.getElementById('desc'),num=document.getElementById('num'),bar=document.getElementById('bar'),root=document.documentElement;
+F.forEach((f,i)=>{const b=document.createElement('button');b.setAttribute('aria-label',f.n);b.onclick=()=>{const r=story.getBoundingClientRect();scrollTo({top:scrollY+r.top+(story.offsetHeight-innerHeight)*(i/(F.length-1)),behavior:'smooth'})};side.appendChild(b)});
+function size(){const w=cv.clientWidth,h=cv.clientHeight;R.setSize(w,h,false);C.aspect=w/h;C.position.set(0,mob?.6:.9,mob?14:13.5);C.lookAt(0,-.2,0);C.updateProjectionMatrix()}addEventListener('resize',size);size();
+let cur=0,shown=-1,drag=0;const still=matchMedia('(prefers-reduced-motion: reduce)').matches,clock=new THREE.Clock();
+function loop(){const t=clock.getElapsedTime(),r=story.getBoundingClientRect(),p=Math.min(1,Math.max(0,-r.top/(story.offsetHeight-innerHeight)));
+ const goal=p*(F.length-1);cur+=(goal-cur)*(still?1:.08);ring.rotation.y=-cur*step;refl.rotation.y=ring.rotation.y;
+ const k=Math.round(cur);if(k!==shown){shown=k;const f=F[k];word.textContent=f.w;nm.textContent=f.n;ds.textContent=f.d;num.textContent=String(k+1).padStart(2,'0')+' / 0'+F.length;root.style.setProperty('--c',f.c);[...side.children].forEach((b,i)=>b.classList.toggle('on',i===k))}
+ bar.style.transform='scaleX('+p.toFixed(3)+')';
+ cans.forEach((c,i)=>{const d=Math.abs(((i-cur)%F.length+F.length*1.5)%F.length-F.length/2);const front=Math.max(0,1-d);
+  const s=.72+front*.3;c.scale.setScalar(s);c.rotation.y=-ring.rotation.y+(still?0:t*.25)+i;c.rotation.z=front*.32*(mob?.7:1)+(1-front)*.08;c.position.y=front*.55+(still?0:Math.sin(t*1.3+i)*.06);
+  refl.children[i].scale.copy(c.scale);refl.children[i].rotation.copy(c.rotation);refl.children[i].position.copy(c.position)});
+ R.render(S,C);requestAnimationFrame(loop)}
+loop()}
+</script>
+</body></html>
