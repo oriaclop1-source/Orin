@@ -1,0 +1,281 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<title>גמביט · סט שחמט מעץ, בתלת־ממד</title>
+<meta name="description" content="קונספט להדגמה: סט שחמט מעץ בתלת־ממד אמיתי. גוללים, והכלים מתפרקים, עולים לאוויר ומשחקים פתיחה שלמה.">
+<meta name="theme-color" content="#0d0a07">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Heebo:wght@300;400;500;700;800;900&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<link rel="preload" href="chess.glb" as="fetch" crossorigin>
+<style>
+:root{--ink:#0d0a07;--cream:#efe6d6;--brass:#c9a24a;--mu:rgba(239,230,214,.62);--ln:rgba(239,230,214,.15);
+ --e:cubic-bezier(.2,.7,.2,1);--g:clamp(18px,3.4vw,52px);--w:1440px;
+ --sans:'Heebo',system-ui,sans-serif;--mono:'JetBrains Mono',ui-monospace,monospace}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%}html.lenis,html.lenis body{height:auto}.lenis.lenis-smooth{scroll-behavior:auto!important}
+body{font:400 17px/1.6 var(--sans);background:var(--ink);color:var(--cream);-webkit-font-smoothing:antialiased;overflow-x:hidden}
+a{color:inherit;text-decoration:none}button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+:focus-visible{outline:2px solid var(--brass);outline-offset:3px}
+.w{max-width:var(--w);margin-inline:auto;padding-inline:var(--g)}
+.lab{font:500 13px/1.3 var(--sans);letter-spacing:.02em;color:var(--mu)}
+.lab b{color:var(--brass);font-weight:700}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;height:54px;padding:0 28px;border-radius:2px;font-weight:700;font-size:16px;background:var(--cream);color:var(--ink);transition:background .25s,color .25s,transform .35s var(--e)}
+.btn:active{transform:scale(.97)}
+.btn:hover{background:#fff}
+.btn.ghost{background:transparent;color:var(--cream);box-shadow:inset 0 0 0 1.5px rgba(239,230,214,.4)}.btn.ghost:hover{box-shadow:inset 0 0 0 1.5px var(--cream)}
+.btn.br{background:var(--brass);color:#1a1204}.btn.br:hover{background:#dcb65e}
+.demo{position:relative;z-index:60;background:#000;color:#bdb3a2;text-align:center;font:500 12px/1.4 var(--sans);padding:8px 12px}
+
+/* loader */
+#ld{position:fixed;inset:0;z-index:100;background:var(--ink);display:flex;flex-direction:column;justify-content:space-between;padding:var(--g);transition:transform 1.1s cubic-bezier(.8,0,.2,1)}
+#ld.out{transform:translateY(-100%)}
+#ld .top{display:flex;justify-content:space-between}
+#ld .n{font:900 clamp(110px,24vw,360px)/.8 var(--sans);align-self:flex-start;font-variant-numeric:tabular-nums;letter-spacing:-.05em;direction:ltr}
+#ld .n small{font-size:.28em;color:var(--mu);margin-left:.1em;font-weight:300}
+#ld .bar{height:2px;background:rgba(239,230,214,.12);position:relative;overflow:hidden}#ld .bar i{position:absolute;inset:0 0 0 auto;width:0;background:var(--brass)}
+
+/* nav */
+.nav{position:fixed;top:0;left:0;right:0;z-index:50;transition:background .4s,top .3s}
+.nav .in{max-width:var(--w);margin-inline:auto;height:66px;padding-inline:var(--g);display:flex;align-items:center;justify-content:space-between}
+.nav.solid{background:rgba(13,10,7,.66);backdrop-filter:blur(16px) saturate(1.3);-webkit-backdrop-filter:blur(16px) saturate(1.3)}
+.logo{font:900 22px/1 var(--sans);letter-spacing:-.02em;display:flex;align-items:center;gap:10px}
+.logo svg{width:22px;height:22px}
+.nav ul{display:flex;gap:34px;list-style:none;font-size:15px;color:var(--mu)}.nav ul a:hover{color:var(--cream)}
+.nav .btn{height:42px;padding:0 20px;font-size:14px}
+body.top-demo .nav{top:34px}
+
+/* stage */
+#stage{position:fixed;inset:0;z-index:0;background:radial-gradient(120% 90% at 50% 18%,#2a1f14 0%,#140f0a 45%,#0a0806 100%)}
+#spot{position:fixed;z-index:1;left:50%;top:44%;width:min(110vw,1300px);height:min(80vw,900px);transform:translate(-50%,-50%);border-radius:50%;background:radial-gradient(closest-side,rgba(255,206,140,.17),transparent 72%);pointer-events:none}
+#big{position:fixed;inset:0;z-index:1;display:grid;place-items:center;pointer-events:none;overflow:hidden}
+#big span{grid-area:1/1;font:900 clamp(120px,24vw,440px)/.8 var(--sans);letter-spacing:-.06em;color:rgba(239,230,214,.09);white-space:nowrap;transition:opacity .8s var(--e),filter .8s var(--e),transform .9s var(--e)}
+#big span:first-child{color:rgba(239,230,214,.13)}
+#big span.hide{opacity:0;filter:blur(18px);transform:scale(1.04)}
+#scrim{position:fixed;inset:0;z-index:3;pointer-events:none;opacity:0;transition:opacity .6s,background .6s}
+body[data-side=r] #scrim{opacity:1;background:linear-gradient(to left,rgba(13,10,7,.78),rgba(13,10,7,.35) 34%,transparent 52%)}
+body[data-side=l] #scrim{opacity:1;background:linear-gradient(to right,rgba(13,10,7,.78),rgba(13,10,7,.35) 34%,transparent 52%)}
+#gl{position:fixed;inset:0;z-index:2;width:100%;height:100%;display:block;touch-action:pan-y}
+
+/* story */
+main{position:relative;z-index:3}
+.sc{min-height:125vh;display:flex;align-items:flex-start;padding-top:26vh;position:relative}
+.sc .w{width:100%;position:sticky;top:24vh}
+.call{max-width:460px;opacity:0;transform:translateY(30px);transition:opacity .9s var(--e),transform .9s var(--e)}
+.sc.on .call{opacity:1;transform:none}
+.call.l{margin-right:auto}
+.call h2{font:900 clamp(40px,4.6vw,72px)/.98 var(--sans);letter-spacing:-.035em;margin:14px 0 16px}
+.call p{color:var(--mu);font-size:18px;max-width:36ch}
+.hero{min-height:100vh;padding-top:0;align-items:flex-end;padding-bottom:7vh}
+.hero .call{display:flex;justify-content:space-between;align-items:flex-end;gap:30px;width:100%;max-width:var(--w);margin-inline:auto;padding-inline:var(--g)}
+.hero .call>div:first-child{flex:0 1 640px}
+.hero h1{font:900 clamp(52px,6.4vw,112px)/.92 var(--sans);letter-spacing:-.045em;margin-top:14px}
+.hero .call p{margin-top:14px}
+.row{display:flex;gap:12px;margin-top:28px;flex-wrap:wrap}
+.hint{font:500 13px/1 var(--sans);color:var(--mu);margin-top:22px}
+#moves{list-style:none;display:grid;grid-template-columns:auto 1fr 1fr;gap:6px 18px;margin-top:26px;font:700 22px/1.2 var(--mono);direction:ltr;text-align:left;width:max-content}
+#moves .n{color:var(--mu);font-weight:500}
+#moves b{opacity:.22;transition:opacity .4s,color .4s}
+#moves b.on{opacity:1;color:var(--brass)}
+.mvname{font:800 15px/1.3 var(--sans);color:var(--cream);margin-top:18px}
+
+/* tags */
+.tg{position:fixed;z-index:4;left:0;top:0;display:flex;align-items:center;gap:8px;font:700 13px/1 var(--sans);padding:8px 12px 8px 10px;background:rgba(13,10,7,.66);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border:1px solid var(--ln);border-radius:2px;opacity:0;pointer-events:none;white-space:nowrap;will-change:transform}
+.tg:before{content:"";width:7px;height:7px;border-radius:50%;background:var(--brass);box-shadow:0 0 12px var(--brass)}
+
+/* after the story */
+.after{position:relative;z-index:3;background:var(--ink)}
+.craft{padding-top:20vh}
+.craft h2,.ctah{font:900 clamp(50px,7.6vw,132px)/.9 var(--sans);letter-spacing:-.05em;max-width:12ch}
+.lead{color:var(--mu);font-size:clamp(18px,1.6vw,22px);max-width:42ch;margin-top:24px}
+.shots{display:grid;grid-template-columns:1.25fr 1fr;gap:12px;margin-top:80px}
+.shot{position:relative;overflow:hidden;border-radius:2px;background:#1a140e}
+.shot img{display:block;width:100%;height:100%;object-fit:cover;will-change:transform;transform:scale(1.12)}
+.shot figcaption{position:absolute;right:0;bottom:0;left:0;padding:60px 26px 22px;background:linear-gradient(transparent,rgba(8,6,4,.85));font-size:15px;color:var(--mu)}
+.shot figcaption b{display:block;font:800 24px/1.1 var(--sans);color:var(--cream);margin-bottom:6px;letter-spacing:-.02em}
+.s-a{grid-row:span 2;aspect-ratio:4/5}.s-b,.s-c{aspect-ratio:4/5}
+.s-c{display:none}
+.wide{margin-top:12px;aspect-ratio:16/8}
+.note{font-size:12px;color:var(--mu);margin-top:12px}
+
+.bento{display:grid;grid-template-columns:repeat(4,1fr);grid-auto-rows:minmax(200px,auto);gap:12px;margin-top:22vh}
+.bento>div{background:#16110b;border:1px solid var(--ln);border-radius:2px;padding:26px;display:flex;flex-direction:column;justify-content:space-between;overflow:hidden}
+.bento .b1{grid-column:span 2;grid-row:span 2;background:radial-gradient(circle at 70% 115%,rgba(201,162,74,.22),transparent 60%),#16110b}
+.bento .b4{grid-column:span 2}
+.bento .v{font:900 clamp(60px,6.4vw,104px)/.85 var(--sans);letter-spacing:-.05em;direction:ltr;text-align:right}
+.bento .b1 .v{font-size:clamp(72px,8.6vw,150px);color:var(--brass)}
+.bento .v sup{font-size:.42em;vertical-align:top;margin-left:.04em}
+.bento p{color:var(--mu);font-size:15px;margin-top:12px;max-width:34ch}
+.sqs{display:grid;grid-template-columns:repeat(8,1fr);width:132px;aspect-ratio:1;border:1px solid var(--ln)}
+.sqs i:nth-child(16n+1),.sqs i:nth-child(16n+3),.sqs i:nth-child(16n+5),.sqs i:nth-child(16n+7),.sqs i:nth-child(16n+10),.sqs i:nth-child(16n+12),.sqs i:nth-child(16n+14),.sqs i:nth-child(16n+16){background:rgba(239,230,214,.82)}
+.sqs i{background:#3a2a1b}
+
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;margin-top:22vh;background:var(--ln);border:1px solid var(--ln)}
+.steps div{background:var(--ink);padding:36px 30px 44px;min-height:250px;display:flex;flex-direction:column;justify-content:space-between}
+.steps h3{font:900 28px/1.05 var(--sans);letter-spacing:-.03em;margin-top:40px}
+.steps p{color:var(--mu);margin-top:12px;font-size:16px}
+.cta{padding-block:24vh 16vh;text-align:center}
+.ctah{margin-inline:auto}
+.cta .row{justify-content:center;margin-top:38px}
+.mag{transition:transform .35s var(--e),background .25s}
+footer{border-top:1px solid var(--ln);padding:40px 0 34px;overflow:hidden}
+footer .gw{font:900 clamp(100px,25vw,420px)/.8 var(--sans);letter-spacing:-.06em;text-align:center;color:rgba(239,230,214,.07);margin-bottom:34px;user-select:none}
+footer .row{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;font-size:13px;color:var(--mu);margin:0}
+footer .row a{text-decoration:underline}footer .row a:hover{color:var(--cream)}
+footer nav{display:flex;gap:20px;flex-wrap:wrap}
+
+#toast{position:fixed;z-index:90;left:50%;bottom:28px;transform:translate(-50%,20px);opacity:0;background:var(--cream);color:var(--ink);font-weight:700;font-size:15px;padding:14px 20px;border-radius:2px;transition:opacity .3s,transform .3s var(--e);pointer-events:none;max-width:calc(100vw - 32px);text-align:center}
+#toast.on{opacity:1;transform:translate(-50%,0)}
+
+/* accessibility */
+.a11y-btn{position:fixed;left:16px;bottom:16px;z-index:80;width:48px;height:48px;border-radius:2px;background:#0b57d0;color:#fff;display:grid;place-items:center;box-shadow:0 6px 20px rgba(0,0,0,.4)}
+.a11y-panel{position:fixed;left:16px;bottom:74px;z-index:81;width:250px;background:#fff;color:#111;border-radius:2px;padding:14px;box-shadow:0 12px 40px rgba(0,0,0,.5);display:flex;flex-direction:column;gap:6px}
+.a11y-panel[hidden]{display:none}
+.a11y-panel strong{font-size:16px;margin-bottom:4px}
+.a11y-panel button{text-align:right;min-height:44px;padding:0 12px;border-radius:2px;border:1.5px solid #d2d2d7;background:#fff;color:#111;font-size:15px}
+.a11y-panel button[aria-pressed=true]{background:#111;color:#fff;border-color:#111}
+.a11y-panel a{font-size:14px;margin-top:4px;color:#0b57d0;text-decoration:underline}
+html.a-big{font-size:112%}html.a-big body{font-size:20px}
+html.a-contrast{--mu:#fff}html.a-contrast #big span{color:rgba(255,255,255,.3)}
+html.a-links a{text-decoration:underline!important;text-decoration-thickness:2px!important}
+html.a-still *{animation:none!important;transition:none!important}
+
+@media(max-width:900px){
+ .nav ul{display:none}
+ .demo .dx{display:none}
+ body.top-demo .nav{top:32px}
+ #big{place-items:start center;padding-top:24vh}
+ #big span{font-size:30vw}
+ .hero h1{font-size:44px}
+ .hero .call{flex-direction:column;align-items:flex-start;gap:20px;padding:0 20px}
+ .hero .call>div:first-child{flex:none}
+ .hero .call p{font-size:16px;max-width:30ch}
+ .sc{min-height:125vh;padding-top:52vh}
+ .sc .w{top:52vh}
+ .hero{padding-top:0;min-height:100vh;min-height:100svh}
+ .bento .b1 .v{font-size:12.5vw}
+ .craft h2,.ctah{font-size:clamp(44px,12vw,64px)}
+ .call,.call.l{max-width:none;margin:0;padding:22px 20px 24px;background:rgba(13,10,7,.6);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border:1px solid var(--ln);border-radius:2px}
+ .hero .call{background:none;border:0;backdrop-filter:none;-webkit-backdrop-filter:none}
+ .call h2{font-size:clamp(34px,9.6vw,48px)}
+ .call p{font-size:16px}
+ #moves{font-size:18px}
+ .shots{grid-template-columns:1fr}.s-a{grid-row:auto}.s-c{display:block}.shots .s-b{display:none}
+ .wide{aspect-ratio:4/3}
+ .bento{grid-template-columns:1fr 1fr;grid-auto-rows:minmax(160px,auto)}.bento .b1,.bento .b4{grid-column:span 2}.bento .b1{grid-row:span 1}
+ .steps{grid-template-columns:1fr}.steps div{min-height:0}.steps h3{margin-top:18px}
+ .a11y-btn{width:44px;height:44px;left:12px;bottom:12px}.a11y-panel{left:12px;bottom:64px}
+}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body class="top-demo">
+<div id="ld" aria-hidden="true"><div class="top"><span class="logo">גמביט</span><span class="lab">מסדרים את הלוח</span></div><div><div class="n"><span id="ldn">0</span><small>%</small></div><div class="bar"><i id="ldb"></i></div></div></div>
+<div class="demo">קונספט להדגמה · גמביט הוא מותג בדיוני<span class="dx"> · התמונות להמחשה · מודל תלת־ממד: A Beautiful Game, CC BY 4.0</span></div>
+
+<header class="nav" id="nav"><div class="in"><a class="logo" href="#top" aria-label="גמביט, חזרה למעלה"><svg viewBox="0 0 32 32" aria-hidden="true"><path fill="#c9a24a" d="M16 3a4 4 0 0 1 2.4 7.2c1.6 1.2 2.6 3 2.6 5.1 0 1.4-.4 2.6-1.2 3.7H22v3h-2l1.6 4H24v3H8v-3h2.4L12 22h-2v-3h2.2a6 6 0 0 1-1.2-3.7c0-2.1 1-3.9 2.6-5.1A4 4 0 0 1 16 3z"/></svg>גמביט</a>
+<ul><b role="listitem"><a href="#s1">מקרוב</a></li><b role="listitem"><a href="#s2">הכלים</a></li><b role="listitem"><a href="#s3">פתיחה</a></li><b role="listitem"><a href="#craft">איך זה נעשה</a></li></ul>
+<a class="btn" href="#order">להזמין סט</a></div></header>
+
+<div id="stage" aria-hidden="true"></div>
+<div id="spot" aria-hidden="true"></div>
+<div id="scrim" aria-hidden="true"></div>
+<div id="big" aria-hidden="true"><span></span><span class="hide">מלך</span><span class="hide">32</span><span class="hide">פתיחה</span><span class="hide">תורך</span></div>
+<canvas id="gl" aria-label="מודל תלת־ממד של לוח שחמט מעץ עם 32 כלים" role="img"></canvas>
+
+<div class="tg">מלך</div><div class="tg">מלכה</div><div class="tg">צריח</div><div class="tg">רץ</div><div class="tg">פרש</div><div class="tg">רגלי</div>
+
+<main id="top">
+<div id="story">
+ <section class="sc hero" id="s0" aria-label="פתיחה">
+  <div class="call">
+   <div><p class="lab"><b>+</b> סט שחמט מעץ</p>
+   <h1>כל משחק מתחיל<br>באותו מקום.</h1>
+   <p>32 כלים מעץ על לוח אחד. תגללו, ותראו את הסט מכל צד.</p></div>
+   <div class="row"><a class="btn br mag" href="#s1">לראות מקרוב</a><a class="btn ghost" href="#order">להזמין סט</a></div>
+  </div>
+ </section>
+ <section class="sc" id="s1"><div class="w"><div class="call">
+  <p class="lab"><b>+</b> הכלי הכי גבוה על הלוח</p>
+  <h2>המלך.</h2>
+  <p>הוא זז רק משבצת אחת בכל תור, ובכל זאת כל המשחק סובב סביבו. ככה הוא נראה כשמתקרבים.</p>
+ </div></div></section>
+ <section class="sc" id="s2"><div class="w"><div class="call">
+  <p class="lab"><b>+</b> הסט מפורק</p>
+  <h2>32 כלים.<br>6 צורות.</h2>
+  <p>מלך, מלכה, צריח, רץ, פרש ורגלי. לכל צורה גובה משלה, וכל כלי מקבל את אותו טיפול.</p>
+ </div></div></section>
+ <section class="sc" id="s3"><div class="w"><div class="call">
+  <p class="lab"><b>+</b> תמשיכו לגלול</p>
+  <h2>הפתיחה האיטלקית.</h2>
+  <p>שלושה מהלכים לכל צד, והכלים זזים יחד עם הגלילה שלכם.</p>
+  <div id="moves" role="list" aria-label="מהלכי הפתיחה"><span class="n">1.</span><b role="listitem">e4</b><b role="listitem">e5</b><span class="n">2.</span><b role="listitem">Nf3</b><b role="listitem">Nc6</b><span class="n">3.</span><b role="listitem">Bc4</b><b role="listitem">Bc5</b></div>
+  <p class="mvname">אחת הפתיחות הוותיקות שתועדו בשחמט.</p>
+ </div></div></section>
+ <section class="sc" id="s4"><div class="w"><div class="call l">
+  <p class="lab"><b>+</b> עכשיו הסט שלכם</p>
+  <h2>תורך.</h2>
+  <p>גררו את הלוח כדי לסובב אותו ולראות את העמדה מכל זווית.</p>
+  <p class="hint">גוררים עם האצבע או עם העכבר</p>
+ </div></div></section>
+</div>
+
+<section class="after">
+ <div class="w craft" id="craft">
+  <p class="lab"><b>+</b> איך זה נעשה</p>
+  <h2>עץ, לבד ומשקל.</h2>
+  <p class="lead">כל כלי עובר במחרטה, מקבל משקל בבסיס ולבד ירוק מתחת, כדי שלא ישרוט את הלוח ולא ייפול בתנועה מהירה.</p>
+  <div class="shots">
+   <figure class="shot s-a"><img data-px="60" src="img/lathe.webp" alt="מחרטת עץ בסדנה עם רגלי חצי גמור ושבבי עץ" loading="lazy" width="1100" height="1375"><figcaption><b>מחרטה.</b>כל כלי מתחיל כגוש עץ.</figcaption></figure>
+   <figure class="shot s-b"><img data-px="40" src="img/felt.webp" alt="תחתית כלי שחמט עם לבד ירוק וטבעת פליז" loading="lazy" width="900" height="1125"><figcaption><b>לבד ומשקל.</b>הבסיס שלא רואים.</figcaption></figure>
+   <figure class="shot s-c"><img data-px="40" src="img/felt.webp" alt="" loading="lazy" width="900" height="1125"><figcaption><b>לבד ומשקל.</b>הבסיס שלא רואים.</figcaption></figure>
+   <figure class="shot s-b"><img data-px="40" src="img/box.webp" alt="קופסת עץ עם ריפוד קטיפה ירוק וכלי שחמט בשורות" loading="lazy" width="900" height="1125"><figcaption><b>קופסה.</b>לכל כלי מקום משלו.</figcaption></figure>
+  </div>
+  <figure class="shot wide"><img data-px="70" src="img/room.webp" alt="לוח שחמט מעץ על שולחן סלון ליד חלון בשעת שקיעה" loading="lazy" width="1600" height="900"><figcaption><b>בבית.</b>על השולחן בסלון, ליד הקפה.</figcaption></figure>
+  <p class="note">התמונות להמחשה.</p>
+
+  <div class="bento" aria-label="שחמט במספרים">
+   <div class="b1"><span class="lab">אחרי 3 מהלכים לכל צד</span><div><div class="v">119,060,324</div><p>משחקים שונים אפשריים. ספרו אותם במחשב, אחד אחד.</p></div></div>
+   <div><span class="lab">אחרי המהלך הראשון של כל צד</span><div><div class="v">400</div><p>עמדות אפשריות על הלוח.</p></div></div>
+   <div><span class="lab">הלוח</span><div class="sqs" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><p>64 משבצות, 32 כלים.</p></div>
+   <div class="b4"><span class="lab">מספר שנון</span><div><div class="v">10<sup>120</sup></div><p>ההערכה של קלוד שנון למספר המשחקים האפשריים בשחמט.</p></div></div>
+  </div>
+
+  <div class="steps">
+   <div><span class="lab">שלב 1</span><div><h3>בוחרים סט.</h3><p>גודל הלוח וסוג העץ.</p></div></div>
+   <div><span class="lab">שלב 2</span><div><h3>אנחנו מחרטים.</h3><p>32 כלים, לבד ומשקל בכל אחד.</p></div></div>
+   <div><span class="lab">שלב 3</span><div><h3>מגיע בקופסה.</h3><p>מוכן למהלך הראשון.</p></div></div>
+  </div>
+ </div>
+ <div class="w cta" id="order">
+  <h2 class="ctah">המהלך הראשון שלכם.</h2>
+  <div class="row"><button class="btn br mag" data-order>להזמין סט</button><a class="btn ghost" href="#top">לראות שוב</a></div>
+ </div>
+ <footer><div class="w">
+  <div class="gw" aria-hidden="true">גמביט</div>
+  <div class="row"><span>גמביט הוא מותג בדיוני לקונספט להדגמה. התמונות להמחשה. מודל תלת־ממד: “A Beautiful Game” © 2020 ASWF (MaterialX), המרה ל־glTF: Ed Mackey, <a href="https://creativecommons.org/licenses/by/4.0/" rel="noopener" target="_blank">CC BY 4.0</a>.</span>
+  <nav aria-label="מידע משפטי"><a href="terms.html">תקנון</a><a href="privacy.html">מדיניות פרטיות</a><a href="accessibility.html">הצהרת נגישות</a></nav></div>
+ </div></footer>
+</section>
+</main>
+
+<div id="toast" role="status" aria-live="polite"></div>
+
+<button class="a11y-btn" id="a11yb" aria-expanded="false" aria-controls="a11yp" aria-label="אפשרויות נגישות"><svg width="26" height="26" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="12" cy="4" r="2"/><path d="M20.5 6.5c-2.3.7-5.4 1.1-8.5 1.1s-6.2-.4-8.5-1.1L3 8.4c1.9.6 4.1 1 6.5 1.2V22h2v-6.5h1V22h2V9.6c2.4-.2 4.6-.6 6.5-1.2z"/></svg></button>
+<div class="a11y-panel" id="a11yp" hidden role="dialog" aria-label="אפשרויות נגישות">
+ <strong>נגישות</strong>
+ <button data-a="a-big" aria-pressed="false">הגדלת טקסט</button>
+ <button data-a="a-contrast" aria-pressed="false">ניגודיות גבוהה</button>
+ <button data-a="a-links" aria-pressed="false">הדגשת קישורים</button>
+ <button data-a="a-still" aria-pressed="false">עצירת אנימציות</button>
+ <a href="accessibility.html">הצהרת נגישות</a>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js"></script>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.169.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.169.0/examples/jsm/"}}</script>
+<script type="module" src="app.js"></script>
+</body>
+</html>
