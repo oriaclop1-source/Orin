@@ -16,7 +16,7 @@ Ori wants REALISTIC sites: real video/photos lead (full-screen video hero, scrol
 ## Ori's build recipe (29.12.2026, from the loop_agent reel): run these in order on EVERY site
 Each step is one pass over the site. Do not skip any:
 1. **Color palette:** three colors, used together across the whole site.
-2. **Display font:** a huge headline font (Heebo 900 by default for Hebrew).
+2. **Display font:** a huge headline font (NEVER Heebo: Ori banned it 31.12.2026; also no Karantina/Assistant/Noto. Show Ori a font comparison and use the one he picks).
 3. **Full bleed:** the opening fills the screen edge to edge.
 4. **3D model:** replace the hero image with a realistic 3D model (GLB or scan; see `3d-product-site`). If no realistic model fits, use a real product photo or video.
 5. **Studio lighting:** light the product like a studio shot, with key light, rim light and soft reflections.
@@ -140,7 +140,7 @@ Menu (vary between sites):
 - Study apple.com product pages (iPhone, AirPods Pro, Vision Pro): white / #f5f5f7 alternating sections, huge tight-tracked bold sans headline + grey lede, bento tiles in tinted colors, video frame that scales up on scroll, sticky sub-nav with blur.
 - At least 3 brand colors, woven into a story, not scattered (Shoni: traffic light red→amber→green = stress→confidence; the 3D car's paint, road dashes, cards, ticket groups and phone number all follow it).
 - Real 3D (three.js GLB) at a "12K" level when it fits. Shoni: car.glb from kestrel, camera flies around it per chapter, wheels roll with scroll.
-- Fonts: Ori called Karantina/Assistant "מזעזעים" and Noto was still not it. DEFAULT for Hebrew sites: Heebo 900 for display (letter-spacing -.04em, line-height .88, like SF Pro Heavy in the Apple Watch refs), Heebo 400–700 body. Rubik 900 if a wide geometric look (WEBLOVE-style) fits better. Change the font everywhere in one pass, legal pages included.
+- Fonts: Ori called Karantina/Assistant "מזעזעים" and Noto was still not it. Heebo is BANNED (31.12.2026, "הפונט המגעיל הזה"). Pick from IBM Plex Sans Hebrew / Rubik / Secular One / Bellefair and show Ori a comparison first.
 
 ## Ori, 28.12.2026 (latest, overrides the Apple tiles idea)
 - "Color" = cinematic full-bleed REAL imagery (golden hour, blue hour, warm interiors) with giant bold type per scroll beat, like the TikTok refs (ARDMERE, AURUM, HEFT, ICG gallery). Not colored UI tiles. The palette is sampled from the photos (Shoni: navy / gold / sand).
