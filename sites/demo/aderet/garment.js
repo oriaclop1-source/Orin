@@ -74,7 +74,7 @@ export class Garment {
     g.setIndex(new THREE.BufferAttribute(new Uint32Array(G[0].concat(G[1])), 1));
     g.addGroup(0, G[0].length, 0); g.addGroup(G[0].length, G[1].length, 1);
     const knit = t => { t.repeat.set(1 / .26, 1 / .26); return t; };
-    const base = { vertexColors: true, roughness: satin ? .5 : .96, metalness: 0, sheen: satin ? .25 : .05, sheenRoughness: satin ? .35 : .8, specularIntensity: satin ? .8 : .35, envMapIntensity: satin ? .5 : .22 };
+    const base = { vertexColors: true, roughness: satin ? .72 : .96, metalness: 0, sheen: satin ? .25 : .05, sheenRoughness: satin ? .35 : .8, specularIntensity: satin ? .45 : .35, envMapIntensity: satin ? .5 : .22 };
     const nm = knit(tex.n), rib = tex.rib; rib.repeat.set(1 / .0052, 1);
     tex.on.push(() => { this.onready && this.onready(); });
     this.m = [new THREE.MeshPhysicalMaterial({ ...base, normalMap: nm, normalScale: new THREE.Vector2(satin ? .35 : 1.6, satin ? .35 : 1.6) }), new THREE.MeshPhysicalMaterial({ ...base, normalMap: rib, normalScale: new THREE.Vector2(1, 1) })];

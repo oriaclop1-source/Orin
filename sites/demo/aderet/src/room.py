@@ -63,7 +63,7 @@ def mat(name,tile,nor,strength,ribm):
         si=n.new('ShaderNodeMath');si.operation='SINE';l.new(mu.outputs[0],si.inputs[0]);bp=n.new('ShaderNodeBump');bp.inputs['Strength'].default_value=1;bp.inputs['Distance'].default_value=.0011;l.new(si.outputs[0],bp.inputs['Height']);l.new(nm.outputs[0],bp.inputs['Normal']);last=bp
     l.new(last.outputs[0],b.inputs['Normal'])
     b.inputs['Roughness'].default_value=.95;b.inputs['Specular IOR Level'].default_value=.12;b.inputs['Sheen Weight'].default_value=.10;b.inputs['Sheen Roughness'].default_value=.75
-    if opt.get('satin'): b.inputs['Roughness'].default_value=opt['satin'];b.inputs['Specular IOR Level'].default_value=.42;b.inputs['Sheen Weight'].default_value=.25;b.inputs['Sheen Roughness'].default_value=.3
+    if opt.get('satin'): b.inputs['Roughness'].default_value=opt['satin'];b.inputs['Specular IOR Level'].default_value=opt.get('sp',.3);b.inputs['Sheen Weight'].default_value=.25;b.inputs['Sheen Roughness'].default_value=.3
     return M
 T=opt.get('tex','jogging_melange')
 me.materials.append(mat('body',.26,T,opt.get('ns',2.2),False));me.materials.append(mat('rib',.26,T,1.2,True))
