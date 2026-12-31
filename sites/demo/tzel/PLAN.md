@@ -22,7 +22,7 @@
 - No purple, no neon, no gradient text.
 
 ## Type
-- IBM Plex Sans Hebrew 700 display (Heebo banned by Ori 31.12), tight (-0.05em), huge. IBM Plex 400/500 body. No serif, no mono labels, no eyebrows.
+- Google Sans 700 display (Ori 31.12: fonts like Apple/Google; Heebo banned), tight (-0.05em), huge. Google Sans 400/500 body. No serif, no mono labels, no eyebrows.
 
 ## Ori's 11 steps → where
 1. **3-color palette:** concrete, ink, awning.
